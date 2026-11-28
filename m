@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795903053;
-	b=2fBZAgR4+dhmpHerbIZXFAU2h64uGTF6tt0JCwRvE1WlhE41tLAiwl2DI2GcuI+9jrNe
-	 b6a0etLTwZJavO5UclJG1vyDnzrCvELx7ojyAMIBPvlQx8uZ0F24QiRYhRizlQaXki/Uy
-	 2xaPBILlduv7wAxFQbVrv0PyQ/0jo1mrf+O4BYCdqxjCUUfahrxKigAT2BwBl9Q+eTWEK
-	 A5k+hXIEe9cYSofvAwicChmxfx2W0Y/sF4k8TridD2gtgwLz8cDjoZ7zv8+1pjMC5J9/g
-	 qfyON0tNqXfX/Q9TdULRPtpSANA4wMgeTwYvzyL9l7B+JhxcPguWHDCm0ZnFJ9GGDvw==
+	t=1795903057;
+	b=naAO0d42Mlf//BP8ILEKHVlKBY6e1Tb+osX9axWFnC38/1TlbVV3V7zexozS6R6aXwcB
+	 xRnFTdUZebgesVl4wJCMh5qd74Hd1/LdwiNQu6x/QYfLnHW5VKYgxGbiEYSPhsIVZiD+r
+	 YP/3xWF2740BEth00PvKHER9bLM4rV5AaIcLQwGANniuq7gSujYAA3XUTeykmzQvfgie+
+	 ZHPaMG5053CMVCAGUhIVSVju6aVV6HFEmFxg1PuhkzgmFex7eeElrSC1yZAETp6AY6lPw
+	 jD9Vf5UUTIyiC9zzTOBErGvTAs1Yl/ejnyOGcz/vPqhIhERJVrqB8OHVv/uJzT+SR4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795903053;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795903057;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=uWPcUqz5k/uge5a16jdanKc2GXuf5PeJatus/+YBask=;
-	b=arJWq501n3KbmZ5x3oPT/W/BQY8p8p5QP73DRQvVrtUWX2SEe3RoWN5wPhZ1c+zCe4pz
-	 I0ss8myLyy9XM/reH8J6+BiNh/wZzVXeY6WFl1zh1BChzrgGydMXtu7dhWSj8kbvtFl54
-	 s7izaYcCB1THqV062Ecye4VEvnNIDpqpSc2J35D61iaXhiL5bTQMmTUk6Az7TfYEuCbyA
-	 bMbGWhiZ5P6p0hU6+EsugO9gmz3B75NXbvW2T0vDFcAZ77m3oqJq53KzURMdCagjN7hyF
-	 cAewzLKSpXe74h17mW7eaYWPFDx4F4lAnGOJOeR7WecYnAVlZgwmZvmnTgJDQe6ZxRw==
+	bh=/vTrtd+HVvrczc1TTQ69xtzTxdZwSLfnMUSvU2qaPDs=;
+	b=oF/9Ceu8wExFIJWHStPQ4z9dn5btuBwA/CKlURElL8FYCW1C7Ut4Inp2HzPn1j+Fg6yb
+	 qp+BRCA0a8hDIOjcTk4nNFitVhT4G3USvAzgjC3isGOISDrnV0sjK/BiNWaeEhWZZYeLY
+	 LXeReYZu1e4smrfW1ByFxBHJDeAdVi0KuDmzzC7HWP/pSc6+DsEBkAznzUqVNfyYTI/ou
+	 YzdTIERHGNPWjY2vVvKpb7tdS7Lb6V0lqcyb1e4r5nHQNQDgo1IABN27oIGQ0vPY4ywRX
+	 tTKYQLJNpqBrKTlix1VC26FRvDCj2dL1e07yO1GxH3BMZ0RoOqWYMHElS6CQ7LSbYTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=axsaqw2g;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gaTdlJwt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id D1457606A33F;
-	Sat, 28 Nov 2026 21:57:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 8F18C606A31C;
+	Sat, 28 Nov 2026 21:57:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=axsaqw2g
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id F3A951F0089C;
-	Sat, 28 Nov 2026 21:57:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gaTdlJwt
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id B8EC61F00899;
+	Sat, 28 Nov 2026 21:57:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795903053;
-	bh=uWPcUqz5k/uge5a16jdanKc2GXuf5PeJatus/+YBask=;
+	s=k20260515; t=1795903057;
+	bh=/vTrtd+HVvrczc1TTQ69xtzTxdZwSLfnMUSvU2qaPDs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=axsaqw2gSwRS0wPfhP/H50rntbVA0HpwAMPLHsU8hu5q/rHlZwoNA3j6Zwm//Wvud
-	 6OWNE56JsmQ6S6mLnL5i0an8cHua+XM4dHzTbA7ft/KPIKQM7DhoL4kYLDyXC+IzFY
-	 9eNXJTxahwlhrRCQDfANM2vHFzd56NxbsAN0kVtAHtGh1h/o/Q+RQkxaz76LZpqeZ4
-	 KyySbfw1k2UaeI8XIFIgIDILMHhL9KUfYbPoe63S1dhrjz988OKBYoKXSyWOWfEyHU
-	 s6wjnbtK/qkSOFdE+iojvWSl5WJy//CM5QbFNR9Zu2U2UXclM1sEu6FigMT043jLw6
-	 pYnyHWOezVPWg==
+	b=gaTdlJwtGvaz1RNRBbKkQhL7T2RWIp/pyJLXu4lnVKWKsW9P5OA5iha43z+dP4XUf
+	 UNzJeho4m3Rn1uC/0DArU5Q3u4H3kYjI0SY+6j3HOVAi8IN231CX0rU4iQQjTAoxAF
+	 EAhELKYWe87c1MJnOOALISSRVtg6/mQHwSMNjp85uSbP5jiGMQRTIPoFK8n4JVXIY4
+	 RN8G9K3JUbjM9Pge4yWye7X+LKOI7Izsq0iTlLlXjYQx3uuWweF2x4ntiS/Qn0IpoN
+	 KmmGGrvtlH//LCGct9yR3XuDAr36ZXW37BK0zxGhhqllYkA+sJHttVDzlcmVErCwhu
+	 yX+b1QKAAyvWQ==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: keyrings@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -77,9 +77,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	"Serge E. Hallyn" <serge@hallyn.com>,
 	Shuah Khan <skhan@linuxfoundation.org>,
 	Sumit Garg <sumit.garg@kernel.org>
-Subject: [PATCH v6 15/18] KEYS: trusted: Factor out TPM2 blob loading
-Date: Sat, 28 Nov 2026 23:56:17 +0200
-Message-ID: <20261128215621.2253928-16-jarkko@kernel.org>
+Subject: [PATCH v6 16/18] KEYS: trusted: Add asymmetric key operations
+Date: Sat, 28 Nov 2026 23:56:18 +0200
+Message-ID: <20261128215621.2253928-17-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261128215621.2253928-1-jarkko@kernel.org>
 References: <20261128215621.2253928-1-jarkko@kernel.org>
@@ -94,307 +94,291 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Prepare for asymmetric TPM2 key operations, which reload the TPM key blob
-and append key authorization on each pkey call, by factoring out common
-helpers:
+Allow trust source backends to expose hardware-protected asymmetric keys
+through KEYCTL_PKEY_* without exposing private key material in plaintext
+or requiring direct userspace access to the underlying hardware device.
 
-1. Decouple tpm2_key_decode() from struct trusted_key_options.
-2. Factor out tpm2_load_blob() and tpm2_buf_append_key_auth() from
-   tpm2_load_cmd() and tpm2_unseal_cmd().
+Add optional asymmetric key callbacks (asym_query, asym_eds_op, and
+asym_verify_signature) to struct trusted_key_ops and wire them to
+key_type_trusted in trusted_core via static calls when a backend
+provides them, reusing trusted-key backend selection, authorization
+options, and wrapped blob handling.
+
+Gate the support with CONFIG_TRUSTED_KEYS_ASYMMETRIC, exposed when a
+backend selects HAVE_TRUSTED_KEYS_ASYMMETRIC.
 
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- security/keys/trusted-keys/trusted_tpm2.c | 202 ++++++++++++----------
- 1 file changed, 112 insertions(+), 90 deletions(-)
+ include/keys/trusted-type.h               |  49 ++++++---
+ security/keys/trusted-keys/Kconfig        |  14 +++
+ security/keys/trusted-keys/trusted_core.c | 121 ++++++++++++++++++++++
+ 3 files changed, 170 insertions(+), 14 deletions(-)
 
-diff --git a/security/keys/trusted-keys/trusted_tpm2.c b/security/keys/trusted-keys/trusted_tpm2.c
-index a19ab2a62f65..467e8570b106 100644
---- a/security/keys/trusted-keys/trusted_tpm2.c
-+++ b/security/keys/trusted-keys/trusted_tpm2.c
-@@ -97,6 +97,7 @@ static int tpm2_key_encode(struct trusted_key_payload *payload,
+diff --git a/include/keys/trusted-type.h b/include/keys/trusted-type.h
+index 6b31b66c0d35..93e00b6947f0 100644
+--- a/include/keys/trusted-type.h
++++ b/include/keys/trusted-type.h
+@@ -27,6 +27,9 @@
+ #define MAX_PCRINFO_SIZE		64
+ #define MAX_DIGEST_SIZE			64
  
- struct tpm2_key_context {
- 	u32 parent;
-+	enum OID oid;
- 	const u8 *pub;
- 	u32 pub_len;
- 	const u8 *priv;
-@@ -104,11 +105,11 @@ struct tpm2_key_context {
- 	bool has_policy;
++struct kernel_pkey_params;
++struct kernel_pkey_query;
++
+ /**
+  * struct trusted_key_payload - In-kernel representation of a trusted key
+  * @rcu:	RCU head for deferred payload reclamation on key update.
+@@ -56,26 +59,44 @@ struct trusted_key_options {
+ 	void *private;
  };
  
--static int tpm2_key_decode(struct trusted_key_payload *payload,
--			   struct trusted_key_options *options,
--			   u8 **buf, unsigned int *blob_len)
-+static int tpm2_key_decode(const struct trusted_key_payload *payload,
-+			   const struct trusted_key_tpm *private,
-+			   u32 *parent, u8 **buf, unsigned int *blob_len,
-+			   enum OID *oid)
- {
--	struct trusted_key_tpm *private = options->private;
- 	int ret;
- 	struct tpm2_key_context ctx;
- 	u8 *blob;
-@@ -132,8 +133,10 @@ static int tpm2_key_decode(struct trusted_key_payload *payload,
++/**
++ * struct trusted_key_ops - Trust source backend operations
++ * @migratable:			Default migratability flag for newly sealed
++ *				symmetric keys (%1 if resealing is supported).
++ * @init:			Initialize the trust source backend.
++ * @seal:			Seal @p->key into @p->blob for ``"new"`` and
++ *				``"update"`` commands.
++ * @unseal:			Unseal a symmetric @p->blob into @p->key, or
++ *				validate and populate @p->private for an
++ *				asymmetric key blob (``p->key_len == 0``).
++ * @get_random:			Optional callback to draw @key_len random bytes
++ *				from the trust source RNG.
++ * @asym_query:			Optional callback to query asymmetric key size,
++ *				buffer bounds, and supported operations.
++ * @asym_eds_op:		Optional callback to encrypt, decrypt, or sign
++ *				with an asymmetric trusted key.
++ * @asym_verify_signature:	Optional callback to verify a signature with an
++ *				asymmetric trusted key.
++ * @exit:			Tear down the trust source backend.
++ *
++ * A backend that supports asymmetric keys provides @asym_query, @asym_eds_op,
++ * and @asym_verify_signature, and selects %CONFIG_HAVE_TRUSTED_KEYS_ASYMMETRIC.
++ */
+ struct trusted_key_ops {
+-	/*
+-	 * flag to indicate if trusted key implementation supports migration
+-	 * or not.
+-	 */
+ 	unsigned char migratable;
+-
+-	/* Initialize key interface. */
+ 	int (*init)(void);
+-
+-	/* Seal a key. */
+ 	int (*seal)(struct trusted_key_payload *p, char *datablob);
+-
+-	/* Unseal a key. */
+ 	int (*unseal)(struct trusted_key_payload *p, char *datablob);
+-
+-	/* Optional: Get a randomized key. */
+ 	int (*get_random)(unsigned char *key, size_t key_len);
+-
+-	/* Exit key interface. */
++	int (*asym_query)(const struct trusted_key_payload *p,
++			  const struct kernel_pkey_params *params,
++			  struct kernel_pkey_query *info);
++	int (*asym_eds_op)(const struct trusted_key_payload *p,
++			   struct kernel_pkey_params *params,
++			   const void *in, void *out);
++	int (*asym_verify_signature)(const struct trusted_key_payload *p,
++				     struct kernel_pkey_params *params,
++				     const void *in, const void *in2);
+ 	void (*exit)(void);
+ };
  
- 	*buf = blob;
- 	*blob_len = ctx.priv_len + ctx.pub_len;
--	if (!private->keyhandle)
--		private->keyhandle = ctx.parent;
-+	if (oid)
-+		*oid = ctx.oid;
-+	if (parent)
-+		*parent = ctx.parent;
+diff --git a/security/keys/trusted-keys/Kconfig b/security/keys/trusted-keys/Kconfig
+index e5a4a53aeab2..30b49460c3d9 100644
+--- a/security/keys/trusted-keys/Kconfig
++++ b/security/keys/trusted-keys/Kconfig
+@@ -4,6 +4,20 @@ config HAVE_TRUSTED_KEYS
+ config HAVE_TRUSTED_KEYS_DEBUG
+ 	bool
  
- 	memcpy(blob, ctx.priv, ctx.priv_len);
- 	blob += ctx.priv_len;
-@@ -209,18 +212,22 @@ int tpm2_key_type(void *context, size_t hdrlen,
- 		unsigned char tag,
- 		const void *value, size_t vlen)
- {
-+	struct tpm2_key_context *ctx = context;
- 	enum OID oid = look_up_OID(value, vlen);
- 
--	if (oid != OID_TPMSealedData) {
-+	if (oid == OID_TPMSealedData) {
-+		ctx->oid = oid;
-+		return 0;
-+	}
++config HAVE_TRUSTED_KEYS_ASYMMETRIC
++	bool
 +
-+	if (IS_ENABLED(CONFIG_DEBUG_KERNEL)) {
- 		char buffer[50];
++config TRUSTED_KEYS_ASYMMETRIC
++	bool "Asymmetric trusted keys"
++	depends on HAVE_TRUSTED_KEYS_ASYMMETRIC
++	default y
++	select KEYCTL_PKEY
++	help
++	  Allow trusted key backends that support asymmetric keys to load
++	  public/private key blobs and expose them through the keyctl
++	  public-key operations (query, encrypt, decrypt, sign, and verify)
++	  without changing support for sealed symmetric keys.
++
+ config TRUSTED_KEYS_DEBUG
+ 	bool "Debug trusted keys"
+ 	depends on HAVE_TRUSTED_KEYS_DEBUG
+diff --git a/security/keys/trusted-keys/trusted_core.c b/security/keys/trusted-keys/trusted_core.c
+index 1db6497ba297..6f96a1ab2de0 100644
+--- a/security/keys/trusted-keys/trusted_core.c
++++ b/security/keys/trusted-keys/trusted_core.c
+@@ -6,6 +6,44 @@
+  * See Documentation/security/keys/trusted-encrypted.rst
+  */
  
- 		sprint_oid(value, vlen, buffer, sizeof(buffer));
--		pr_debug("OID is \"%s\" which is not TPMSealedData\n",
--			 buffer);
--		return -EINVAL;
-+		pr_debug("OID \"%s\" is not supported\n", buffer);
- 	}
++/**
++ * DOC: Asymmetric Trusted Keys
++ *
++ * When ``CONFIG_TRUSTED_KEYS_ASYMMETRIC`` is enabled, a trust source backend
++ * that selects ``CONFIG_HAVE_TRUSTED_KEYS_ASYMMETRIC`` can load hardware-bound
++ * asymmetric key blobs through the ``trusted`` key type and expose public-key
++ * operations via ``KEYCTL_PKEY_QUERY``, ``KEYCTL_PKEY_ENCRYPT``,
++ * ``KEYCTL_PKEY_DECRYPT``, ``KEYCTL_PKEY_SIGN``, and ``KEYCTL_PKEY_VERIFY``.
++ *
++ * Keeping the private portion sealed to a hardware root of trust prevents
++ * private key material from residing in plaintext on disk or in kernel memory.
++ * A privileged provisioning agent can load the wrapped key blob once into a
++ * kernel keyring and grant unprivileged or sandboxed consumers (such as
++ * network authentication daemons like ``iwd``, TLS endpoints, or UEFI Secure
++ * Boot Machine Owner Key signing tools) controlled cryptographic use of the
++ * key without exposing the underlying hardware device node (for example
++ * ``/dev/tpm0`` or ``/dev/tpmrm0``) or requiring a userspace PKCS#11 daemon.
++ *
++ * Wiring public-key callbacks onto ``key_type_trusted`` rather than adding a
++ * separate ``key_type_asymmetric`` subtype reuses ``trusted`` trust-source
++ * selection (``trusted.source=``), backend lifecycle, authorization and policy
++ * option parsing, and wrapped blob serialization. Factoring public-key
++ * ``keyctl`` dispatch behind ``CONFIG_KEYCTL_PKEY`` also lets systems enable
++ * hardware-backed asymmetric ``trusted`` keys without enabling software
++ * asymmetric private-key operations (``CONFIG_ASYMMETRIC_KEY_PKEY``).
++ *
++ * Asymmetric ``trusted`` keys are instantiated via
++ * ``"load <hex_blob> [options]"`` with ``key_len == 0``, ``migratable == 0``,
++ * the wrapped blob in ``payload->blob``, and parsed backend metadata in
++ * ``payload->private``. In-kernel symmetric consumers (``dm-crypt``,
++ * ``encrypted-keys``, ``af_alg``, and ``KEYCTL_UPDATE`` resealing) reject
++ * payloads with ``key_len == 0``. Exporting the wrapped blob via
++ * ``KEYCTL_READ`` requires ``read`` permission on the key, whereas
++ * ``KEYCTL_PKEY_*`` operations require only ``search`` permission
++ * (``KEY_NEED_SEARCH``), allowing a consumer to sign or decrypt without being
++ * able to read out the wrapped key blob.
++ */
++
+ #include <keys/user-type.h>
+ #include <keys/trusted-type.h>
+ #include <keys/trusted_tee.h>
+@@ -18,6 +56,7 @@
+ #include <linux/hex.h>
+ #include <linux/init.h>
+ #include <linux/key-type.h>
++#include <linux/keyctl.h>
+ #include <linux/module.h>
+ #include <linux/parser.h>
+ #include <linux/random.h>
+@@ -64,6 +103,14 @@ DEFINE_STATIC_CALL_NULL(trusted_key_unseal,
+ 			*trusted_key_sources[0].ops->unseal);
+ DEFINE_STATIC_CALL_NULL(trusted_key_get_random,
+ 			*trusted_key_sources[0].ops->get_random);
++#ifdef CONFIG_TRUSTED_KEYS_ASYMMETRIC
++DEFINE_STATIC_CALL_NULL(trusted_key_asym_query,
++			*trusted_key_sources[0].ops->asym_query);
++DEFINE_STATIC_CALL_NULL(trusted_key_asym_eds_op,
++			*trusted_key_sources[0].ops->asym_eds_op);
++DEFINE_STATIC_CALL_NULL(trusted_key_asym_verify_signature,
++			*trusted_key_sources[0].ops->asym_verify_signature);
++#endif
+ static void (*trusted_key_exit)(void);
+ static unsigned char migratable __ro_after_init;
  
--	return 0;
-+	return -EINVAL;
+@@ -333,6 +380,78 @@ static void trusted_destroy(struct key *key)
+ 	trusted_payload_free(key->payload.data[0]);
  }
- int tpm2_key_pub(void *context, size_t hdrlen,
- 	       unsigned char tag,
-@@ -441,6 +448,69 @@ int tpm2_seal_trusted(struct tpm_chip *chip,
- 	return tpm_ret_to_err(rc);
- }
  
-+static int tpm2_load_blob(struct tpm_chip *chip,
-+			  struct trusted_key_tpm *private,
-+			  const u8 *blob, unsigned int blob_len,
-+			  u32 *blob_handle)
++#ifdef CONFIG_TRUSTED_KEYS_ASYMMETRIC
++static int trusted_asym_query(const struct kernel_pkey_params *params,
++			      struct kernel_pkey_query *info)
 +{
-+	u8 parent_name[TPM2_MAX_NAME_SIZE];
-+	struct tpm_buf *buf __free(kfree) = NULL;
-+	bool created_parent = false;
-+	u16 parent_name_size;
-+	u32 parent_handle;
-+	int rc;
++	const struct trusted_key_payload *p;
 +
-+	rc = tpm2_load_parent(chip, private->keyhandle, &parent_handle,
-+			      parent_name, &parent_name_size, &created_parent);
-+	if (rc)
-+		return rc;
++	p = dereference_key_locked(params->key);
++	if (!p || p->key_len || !p->private)
++		return -EOPNOTSUPP;
 +
-+	rc = tpm2_start_auth_session(chip);
-+	if (rc)
-+		goto out;
-+
-+	buf = kzalloc(TPM_BUFSIZE, GFP_KERNEL);
-+	if (!buf) {
-+		tpm2_end_auth_session(chip);
-+		rc = -ENOMEM;
-+		goto out;
-+	}
-+
-+	tpm_buf_init(buf, TPM_BUFSIZE);
-+	tpm_buf_reset(buf, TPM2_ST_SESSIONS, TPM2_CC_LOAD);
-+
-+	rc = tpm_buf_append_name(chip, buf, parent_handle, parent_name,
-+				 parent_name_size);
-+	if (rc)
-+		goto out;
-+
-+	tpm_buf_append_hmac_session(chip, buf, 0, private->keyauth,
-+				    TPM_DIGEST_SIZE);
-+
-+	tpm_buf_append(buf, blob, blob_len);
-+
-+	if (buf->flags & TPM_BUF_INVALID) {
-+		tpm2_end_auth_session(chip);
-+		rc = -E2BIG;
-+		goto out;
-+	}
-+
-+	rc = tpm_buf_fill_hmac_session(chip, buf);
-+	if (rc)
-+		goto out;
-+
-+	rc = tpm_transmit_cmd(chip, buf, 4, "loading blob");
-+	rc = tpm_buf_check_hmac_response(chip, buf, rc);
-+	if (!rc)
-+		*blob_handle = get_unaligned_be32(&buf->data[TPM_HEADER_SIZE]);
-+
-+out:
-+	if (created_parent)
-+		tpm2_flush_context(chip, parent_handle);
-+
-+	return tpm_ret_to_err(rc);
++	return static_call(trusted_key_asym_query)(p, params, info);
 +}
 +
- /**
-  * tpm2_load_cmd() - execute a TPM2_Load command
-  *
-@@ -461,19 +531,15 @@ static int tpm2_load_cmd(struct tpm_chip *chip,
- {
- 	u8 *blob_ref __free(kfree) = NULL;
- 	struct trusted_key_tpm *private = options->private;
--	u8 parent_name[TPM2_MAX_NAME_SIZE];
--	struct tpm_buf *buf __free(kfree) = NULL;
--	bool created_parent = false;
--	u16 parent_name_size;
- 	unsigned int private_len;
- 	unsigned int public_len;
- 	unsigned int blob_len;
--	u32 parent_handle;
-+	u32 parent = 0;
- 	u8 *blob, *pub;
- 	int rc;
- 	u32 attrs;
- 
--	rc = tpm2_key_decode(payload, options, &blob, &blob_len);
-+	rc = tpm2_key_decode(payload, private, &parent, &blob, &blob_len, NULL);
- 	if (rc) {
- 		if (rc != -EBADMSG ||
- 		    (payload->blob_len &&
-@@ -487,6 +553,8 @@ static int tpm2_load_cmd(struct tpm_chip *chip,
- 	} else {
- 		/* Bind for cleanup: */
- 		blob_ref = blob;
-+		if (!private->keyhandle)
-+			private->keyhandle = parent;
- 	}
- 
- 	/* new format carries keyhandle but old format doesn't */
-@@ -524,56 +592,36 @@ static int tpm2_load_cmd(struct tpm_chip *chip,
- 	if (blob_len > payload->blob_len)
- 		return -E2BIG;
- 
--	rc = tpm2_load_parent(chip, private->keyhandle, &parent_handle,
--			      parent_name, &parent_name_size, &created_parent);
--	if (rc)
--		return rc;
--
--	rc = tpm2_start_auth_session(chip);
--	if (rc)
--		goto out;
--
--	buf = kzalloc(TPM_BUFSIZE, GFP_KERNEL);
--	if (!buf) {
--		tpm2_end_auth_session(chip);
--		rc = -ENOMEM;
--		goto out;
--	}
--
--	tpm_buf_init(buf, TPM_BUFSIZE);
--	tpm_buf_reset(buf, TPM2_ST_SESSIONS, TPM2_CC_LOAD);
--
--	rc = tpm_buf_append_name(chip, buf, parent_handle, parent_name,
--				 parent_name_size);
--	if (rc)
--		goto out;
--
--	tpm_buf_append_hmac_session(chip, buf, 0, private->keyauth,
--				    TPM_DIGEST_SIZE);
--
--	tpm_buf_append(buf, blob, blob_len);
-+	return tpm2_load_blob(chip, private, blob, blob_len, blob_handle);
-+}
- 
--	if (buf->flags & TPM_BUF_INVALID) {
--		tpm2_end_auth_session(chip);
--		rc = -E2BIG;
--		goto out;
-+static void tpm2_buf_append_key_auth(struct tpm_chip *chip,
-+				     struct tpm_buf *buf,
-+				     struct trusted_key_tpm *private,
-+				     u8 hmac_attrs)
++static int trusted_asym_eds_op(struct kernel_pkey_params *params,
++			       const void *in, void *out)
 +{
-+	if (!private->policyhandle) {
-+		tpm_buf_append_hmac_session(chip, buf, hmac_attrs,
-+					    private->blobauth,
-+					    private->blobauth_len);
++	const struct trusted_key_payload *p;
++
++	p = dereference_key_locked(params->key);
++	if (!p || p->key_len || !p->private)
++		return -EOPNOTSUPP;
++
++	return static_call(trusted_key_asym_eds_op)(p, params, in, out);
++}
++
++static int trusted_asym_verify_signature(struct kernel_pkey_params *params,
++					 const void *in, const void *in2)
++{
++	const struct trusted_key_payload *p;
++
++	p = dereference_key_locked(params->key);
++	if (!p || p->key_len || !p->private)
++		return -EOPNOTSUPP;
++
++	return static_call(trusted_key_asym_verify_signature)(p, params,
++							      in, in2);
++}
++
++static void trusted_asym_init(const struct trusted_key_ops *ops)
++{
++	if (!ops->asym_query || !ops->asym_eds_op ||
++	    !ops->asym_verify_signature)
 +		return;
- 	}
++
++	static_call_update(trusted_key_asym_query, ops->asym_query);
++	static_call_update(trusted_key_asym_eds_op, ops->asym_eds_op);
++	static_call_update(trusted_key_asym_verify_signature,
++			   ops->asym_verify_signature);
++	key_type_trusted.asym_query = trusted_asym_query;
++	key_type_trusted.asym_eds_op = trusted_asym_eds_op;
++	key_type_trusted.asym_verify_signature = trusted_asym_verify_signature;
++}
++
++static void trusted_asym_reset(void)
++{
++	static_call_update(trusted_key_asym_query, NULL);
++	static_call_update(trusted_key_asym_eds_op, NULL);
++	static_call_update(trusted_key_asym_verify_signature, NULL);
++	key_type_trusted.asym_query = NULL;
++	key_type_trusted.asym_eds_op = NULL;
++	key_type_trusted.asym_verify_signature = NULL;
++}
++#else
++static inline void trusted_asym_init(const struct trusted_key_ops *ops)
++{
++}
++
++static inline void trusted_asym_reset(void)
++{
++}
++#endif
++
+ struct key_type key_type_trusted = {
+ 	.name = "trusted",
+ 	.instantiate = trusted_instantiate,
+@@ -384,6 +503,7 @@ static int __init init_trusted(void)
+ 		static_call_update(trusted_key_seal, trusted_key_sources[i].ops->seal);
+ 		static_call_update(trusted_key_unseal, trusted_key_sources[i].ops->unseal);
+ 		static_call_update(trusted_key_get_random, get_random);
++		trusted_asym_init(trusted_key_sources[i].ops);
+ 		migratable = trusted_key_sources[i].ops->migratable;
  
--	rc = tpm_buf_fill_hmac_session(chip, buf);
--	if (rc)
--		goto out;
--
--	rc = tpm_transmit_cmd(chip, buf, 4, "loading blob");
--	rc = tpm_buf_check_hmac_response(chip, buf, rc);
--	if (!rc)
--		*blob_handle = be32_to_cpup(
--			(__be32 *)&buf->data[TPM_HEADER_SIZE]);
--
--out:
--	if (created_parent)
--		tpm2_flush_context(chip, parent_handle);
-+	/*
-+	 * FIXME: The policy session was generated outside the kernel so we
-+	 * don't know the nonce and thus can't calculate a HMAC on it.
-+	 * Therefore, the user can only really use TPM2_PolicyPassword and we
-+	 * must send down the plain text password, which could be intercepted.
-+	 */
-+	tpm_buf_append_u32(buf, 9 + private->blobauth_len);
-+	tpm_buf_append_u32(buf, private->policyhandle);
-+	tpm_buf_append_u16(buf, 0);
-+	tpm_buf_append_u8(buf, 0);
-+	tpm_buf_append_u16(buf, private->blobauth_len);
-+	tpm_buf_append(buf, private->blobauth, private->blobauth_len);
+ 		ret = trusted_key_sources[i].ops->init();
+@@ -393,6 +513,7 @@ static int __init init_trusted(void)
+ 			static_call_update(trusted_key_seal, NULL);
+ 			static_call_update(trusted_key_unseal, NULL);
+ 			static_call_update(trusted_key_get_random, NULL);
++			trusted_asym_reset();
+ 			migratable = 0;
+ 		}
  
--	return tpm_ret_to_err(rc);
-+	if (tpm2_chip_auth(chip))
-+		tpm_buf_append_hmac_session(chip, buf, hmac_attrs, NULL, 0);
- }
- 
- /**
-@@ -625,33 +673,7 @@ static int tpm2_unseal_cmd(struct tpm_chip *chip,
- 	if (rc)
- 		return rc;
- 
--	if (!private->policyhandle) {
--		tpm_buf_append_hmac_session(chip, buf, TPM2_SA_ENCRYPT,
--					    private->blobauth,
--					    private->blobauth_len);
--	} else {
--		/*
--		 * FIXME: The policy session was generated outside the
--		 * kernel so we don't known the nonce and thus can't
--		 * calculate a HMAC on it.  Therefore, the user can
--		 * only really use TPM2_PolicyPassword and we must
--		 * send down the plain text password, which could be
--		 * intercepted.  We can still encrypt the returned
--		 * key, but that's small comfort since the interposer
--		 * could repeat our actions with the exfiltrated
--		 * password.
--		 */
--		tpm_buf_append_u32(buf, 9 + private->blobauth_len);
--		tpm_buf_append_u32(buf, private->policyhandle);
--		tpm_buf_append_u16(buf, 0);
--		tpm_buf_append_u8(buf, 0);
--		tpm_buf_append_u16(buf, private->blobauth_len);
--		tpm_buf_append(buf, private->blobauth, private->blobauth_len);
--
--		if (tpm2_chip_auth(chip))
--			tpm_buf_append_hmac_session(chip, buf, TPM2_SA_ENCRYPT,
--						    NULL, 0);
--	}
-+	tpm2_buf_append_key_auth(chip, buf, private, TPM2_SA_ENCRYPT);
- 
- 	rc = tpm_buf_fill_hmac_session(chip, buf);
- 	if (rc)
 -- 
 2.47.3
 
