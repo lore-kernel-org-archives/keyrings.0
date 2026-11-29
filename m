@@ -1,84 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795980909;
-	b=Dqbnjilz5xZ7k6GRtdmiO0VMWrruM2BG7cXHdeYGiCYqb+1ZQ8NsvlEU1ayjOblKvSb0
-	 nNqZ5ybqE77ifkBHZbTpJZaCeACSBmBiRBzZLD01njV+xIqtTtj0vdlw8cn7TMejEsDrM
-	 oT17vujriSICiSupTQLT2b80+ROUrK6jOqM4IbYPbRhbOJd7jwunfz0VGsqGIPD7tQ8F8
-	 +AAGPj8D/0mm+IHYiAxRUA7Li0opKtc7F4Hg+SxhcTyPsZkLdX2zFO5aCJwJMSC22YhkJ
-	 zBgiUhOASCvCS3L7D5NbmGr015ac/hVkwnHjeE2r9acA+X4wDe26+MsbQpt29QJMi4Q==
+	t=1795988479;
+	b=XRly5c0Ov1iNS59CIvR5Bmu0VZPwDDvuOK5KWaXyOuqvb0BIKUf1wySI80Qj+ACW/OXG
+	 9wTTXukCADDxMPvPbI7qO3zUZGAfSZGvkvykOB9qZwcgLYxMmyFE5vymgwSv7wLRDmy+w
+	 zFTEzpieXtcUD7pJpcEiYUxLmR3dxzYJVhINmIhDcI8f1XUxQtCqAZR5DSEVuuWl5EEqz
+	 BMbZ/4IIZ84i+2NbgAq/99kMlDAZHdVJyfJnCDXo5qZFYShjuO8K3qWzwd2yvGYMd8W+o
+	 B+MPUlHXtImCi/btJFew3xXxmf9HDDOVOHVZvAyDADPwNMsFN49p5AC+EVcg1KBgeXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795980909;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=lE3+/fKBFdzZ8rGgzr/zQ1U5LWbNxMoUvQsY3s6zrrI=;
-	b=w/LWKRK/EVB49q+SBo765uI84ozuowjPrcNxJuJuA3NSAEwKMIbqUceqktKajGD4Cc+0
-	 RQoH+iD1JOUyh6BqpNbN6PEFfPF/0vrdl9qSH3YWyS+pwSyyJKXRWdHVK5v3FNLtvwcKc
-	 qzObOMqzhGusCx4WUgSn4W/1tS2pQhUStYw7cH+urlEIoa9E25BuKtxAi+QR5VxmoYfoS
-	 EohZnNI7rB6+K/q52MT5J5WIj120F+ChHcRO2LYSLba0oFYbZ5MFFisYNCVLd9LcLcrx8
-	 VS+Vw4GNW5OlGrVjAt7aG5sGEjDtvcGQqh/yfQWSKUm+MfSeoXCe+lZ6m8bYR+sIY6g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795988479;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=vY1ybWNep9dp4QumEI887mKVEQeFVbvSecu1f8BIAzI=;
+	b=Z4U/aJJybtuuiovpOiFxjKv7SacG0q4fwo6a5clhHyynCljFnLZexjm8Q5yYaOZiiqWq
+	 vb12mwq96rWy1VMjAWFHJhihTR2UyxBFKVSqAr8ufdtkQrQ2CLQwgHOBLBZZF4ygEKHsf
+	 /2IGMlx9nys8mGaHv3CDBEJ8Ch2JtxkBqOMvCRe90SKSqitFajBA+yP0wZwYUWo7oK9F6
+	 E6usZJk4K3PMvaP7HDSOTP2vyc+4+eVyyT0Ctx+k7xalrLoj2lmy4MCDJ+XfqVnaCDgHp
+	 /3tIqe2e0HyAhPD7IbyXiBz+FKLMmP1XNrHG770e9GzbY53z+BTPP1zco+jIWcHB4PA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eACrNK9D;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q8+8OQQk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 510EC606A31C;
-	Sun, 29 Nov 2026 19:35:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id C6EB7606A31C;
+	Sun, 29 Nov 2026 21:41:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eACrNK9D
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id CCE661F00896;
-	Sun, 29 Nov 2026 19:35:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q8+8OQQk
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 1D0181F00896;
+	Sun, 29 Nov 2026 21:41:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795980908;
-	bh=lE3+/fKBFdzZ8rGgzr/zQ1U5LWbNxMoUvQsY3s6zrrI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=eACrNK9DQOw5XxFsZyQrPm7xl1KkxVNgIx9Gzhm6kBjRio4txvE0rpsjKQLrJaz+V
-	 NcVZOLDxZzfi89OF94Lf86UKJpBnoQtNQHbp4NbNX1cst+NZhyRpHrspzJIpsgqjO5
-	 7JX9P7EgDGYkpF5mr8Un3ewP0ZYgDE308EkwgZt6AuLhVitys0rwR+pcu5bHfQmleO
-	 RFQX94mmxGHKv1w754jPaS2IKJTjoz+j0Y6VR5VFzUawnpq4kgPn3tHEMDq3ittnGG
-	 sR460nSpt+h/GAlyyBXjFzEq5Z4woTxwQuKuh/ABL5tZzwp+vRkyGGmzSnSgqm/fAZ
-	 AURWae21pj3eA==
-Date: Sun, 29 Nov 2026 21:35:04 +0200
+	s=k20260515; t=1795988479;
+	bh=vY1ybWNep9dp4QumEI887mKVEQeFVbvSecu1f8BIAzI=;
+	h=From:To:Cc:Subject:Date;
+	b=Q8+8OQQkKWBvc8+ZMu6zNp9ldV+Goss2DfS4/T5JyExY/EOZDdlU12fnl+JgI0xU3
+	 aFr5H52CXw2RSZ6Twk+r3XH4aXV03xgj/CCCKxkD7fo4HABEme/VcAgbEi+GRY4QZG
+	 jZvh9z0X4xbnYrpZk08bhapxfdxE6Bd/Lw1f+I1/YuIYQkvWzciuxcWOVMgTadO24e
+	 CQXEwgyIGKBNqs7jeJBcjogN4goOkSVI+S6Tl9JllqohkYPvUqbDNYdbWpBeBKD0Al
+	 FyfzWqTzJbZF23SfUM/CmFDyqLpR4QmO2qrca3y1O2NPWxKGsHwcapGvbxACcD333T
+	 a/Gnxc8/RfKRQ==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: keyrings@vger.kernel.org
-Cc: linux-afs@lists.infradead.org, linux-cifs@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-integrity@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-nfs@vger.kernel.org,
-	linux-s390@vger.kernel.org, linux-security-module@vger.kernel.org,
-	netdev@vger.kernel.org, samba-technical@lists.samba.org,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Anna Schumaker <anna@kernel.org>,
-	Bharath SM <bharathsm@microsoft.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
+Cc: Jarkko Sakkinen <jarkko@kernel.org>,
+	linux-doc@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
 	David Howells <dhowells@redhat.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	James Morris <jmorris@namei.org>, Jonathan Corbet <corbet@lwn.net>,
-	Marc Dionne <marc.dionne@auristor.com>,
-	Marek =?iso-8859-1?Q?Beh=FAn?= <kabel@kernel.org>,
-	Mimi Zohar <zohar@linux.ibm.com>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Paulo Alcantara <pc@manguebit.org>,
+	Guicai Ma <maguicai@kylinos.cn>,
+	James Morris <jmorris@namei.org>,
+	Jann Horn <jannh@google.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Paul Moore <paul@paul-moore.com>,
 	Randy Dunlap <rdunlap@infradead.org>,
-	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
 	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Shyam Prasad N <sprasad@microsoft.com>,
-	Simon Horman <horms@kernel.org>, Sumit Garg <sumit.garg@kernel.org>,
-	Sven Schnelle <svens@linux.ibm.com>, Tom Talpey <tom@talpey.com>,
-	Trond Myklebust <trondmy@kernel.org>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Willem de Bruijn <willemb@google.com>
-Subject: Re: [PATCH v7 00/14] KEYS: Drop key_type_dead
-Message-ID: <awx-aETVVeXvL8cU@kernel.org>
-References: <20261129170543.2915157-1-jarkko@kernel.org>
- <awxcqd5pArbBbCs9@kernel.org>
- <awx8-p5_ylfbt2Gd@kernel.org>
+	Shuah Khan <skhan@linuxfoundation.org>
+Subject: [PATCH 0/2] KEYS: Fix credential handling in lookup_user_key()
+Date: Sun, 29 Nov 2026 23:41:12 +0200
+Message-ID: <20261129214115.3043489-1-jarkko@kernel.org>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -88,38 +66,49 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <awx8-p5_ylfbt2Gd@kernel.org>
+Content-Transfer-Encoding: 8bit
 
-On Sun, Nov 29, 2026 at 09:29:02PM +0200, Jarkko Sakkinen wrote:
-> On Sun, Nov 29, 2026 at 07:11:09PM +0200, Jarkko Sakkinen wrote:
-> > On Sun, Nov 29, 2026 at 07:05:29PM +0200, Jarkko Sakkinen wrote:
-> > > This installation of the series is mainly published due the improved
-> > > draining code that filters according to the key type. Teardown is further
-> > > softened by a dedicated fail-tolerant WQ and chunked reading.  There is no
-> > > rush to merge this but getting the influenced subsystems to review their
-> > > part would be important and valuable so that we can start planning
-> > > scheduling with likely earliest ETA of v7.6.
-> > 
-> > v7.5 lands rhashtable migration (from assoc_array). For neither there
-> > is a perfect timing to land them as they do a "from old to new
-> > world" change but by staging these "vector fixes" the whole process
-> > is manageable. Nothing that unusual or unforeseen.
-> 
-> Although getting patches up to chunk based processing would make sense
-> already for v7.5, if that is possible (with a relaxed tone, would be
-> nice that's all).
-> 
-> That would simplify the changes for key_type_dead removal i.e., this
-> patch set, and we would get part of the code that needs to work properly
-> into production sooner.
+The commit messages looked a bit too stub so I refined them just a bit
+and piggybacked these changes for a sanity check round:
 
-For chunked processing I could bring up keygcbench to kselftest. It's
-right now a C program with eBPF probe (also in C)  but I probably want
-to port it to Python (while keeping already function eBPF probe in C).
+1. Return the user session keyring directly on non-creating
+   KEY_SPEC_SESSION_KEYRING lookups instead of mutating task credentials.
+2. Reject KEY_LOOKUP_CREATE with -EPERM when subjective credentials are
+   overridden, avoiding the BUG_ON() in commit_creds().
 
-That would also help catching up some obvious perf regressions in the
-future.
+Hope this helps with the clarity. They are pushed to my -next mirror
+branch but I can still either drop or add more tags. If nothing comes
+up, I'll just move forward with the PR.
 
-Br, Jarkko
+Link: https://lore.kernel.org/keyrings/CAG48ez0XjVSR=M--UBauTm8sJuc+ZbhKzaPa3a6wrSVHyoKevw@mail.gmail.com/
+
+Cc: keyrings@vger.kernel.org
+Cc: linux-doc@vger.kernel.org
+Cc: linux-security-module@vger.kernel.org
+Cc: David Howells <dhowells@redhat.com>
+Cc: Guicai Ma <maguicai@kylinos.cn>
+Cc: James Morris <jmorris@namei.org>
+Cc: Jann Horn <jannh@google.com>
+Cc: Jonathan Corbet <corbet@lwn.net>
+Cc: Paul Moore <paul@paul-moore.com>
+Cc: Randy Dunlap <rdunlap@infradead.org>
+Cc: "Serge E. Hallyn" <serge@hallyn.com>
+Cc: Shuah Khan <skhan@linuxfoundation.org>
+
+Jarkko Sakkinen (2):
+  KEYS: Return user session keyring on lookup
+  KEYS: Reject keyring creation with overridden credentials
+
+ Documentation/security/keys/core.rst |  7 ++--
+ security/keys/keyctl.c               |  5 ++-
+ security/keys/process_keys.c         | 50 +++++++++-------------------
+ 3 files changed, 22 insertions(+), 40 deletions(-)
+
+
+base-commit: 822ba3a89c7896b26e4beb70e2ebffb881924dfe
+prerequisite-patch-id: 6b9f0c26cb5c2290d5a2a78c18ccf225b09a6bbb
+prerequisite-patch-id: 0f71199bbbbaf9fe1fa82afb1926b452c493532e
+prerequisite-patch-id: 97be79eb77addef7282d5cb9966c4208cf0e965e
+--
+2.47.3
+
