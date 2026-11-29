@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795971983;
-	b=V/kwbXR872olrLBJghhIznEpNg9VyEgAr916qa1dR39AdAHsueALMGhK2+POLJbIXDpr
-	 PzhiscuwZLZiI8MpoDTtyf8WqeJZxBr33ut1rwKfHW55qhNRNwP5R02kmhrvMHHMzAX8m
-	 ctSWh+luAgKQtx6oquANOGzU/SlLpf5+rntqUL/saLOPggKycLROelFurxdV30aFCnBNM
-	 ZWp6iQZ0DTlQWsNYh+TjbO+5NcaqlYgXn1XovGqyEjecHG/CF/xMConNr0glZyPwkdIo7
-	 j12qBrW7qpIP6YTyE6lxBgFnrp+U7/eqLTGAkiPFzSK83btzfJjSD7Nw7f86BZcT33w==
+	t=1795971975;
+	b=gf4MhhqQpGwFqvaoa4FitwBSGTx7tkN9IbNoiM2U2bplyBGble0a549R3dW/+RbEfUgy
+	 lLSF1cGViAeBqvlvoJgi66OZohNQmU1VKagpWjO1F9oxcEXDRWjdd4XqYV4eQ7jvUiPzB
+	 FZ/bAcEvP5YC4w99/Uzt5L8B4scOpYzr2Am+rgkyVj3DkUJzC2sEp4QgRX4FYNNoqdJg9
+	 YLb8+sQw3GvmYSmWbIlsFKR91rxdXEyUR0GkXxFJlsPmVTCTiCih29gYc9vO6M73EDO4D
+	 l+94Y3cvkVbC0bGNltO8ii2vp4b1vNcfibcaRERyr4VJifrMI1Lca16rrqCNksJvL+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795971983;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795971975;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=vLlj6LAIGeYX532xW0s/XjFaq3widbO/eHUwE2kW0YM=;
-	b=JMIVVvMHlHMgV9eRZHl77MkxU53lbCmQcAhyXPSEtBPWQ/siUqOYUj9fbDqTmVhxR0oG
-	 wIrNAhRNeISp8HtJJUAFPy8hOUtqBHz5k0nOhsIx7CJ6Vo2iJ+s7bO1eFy9cz36iDVBSJ
-	 cxqdcovF0xodYmHGL1s28JVVrYlKUUtj+woULSQJK1uV7uHN5F5tjf7jGI12VYBRgVHp9
-	 X4a9umUvj3EFtWB3EYNTrWFpou/DZ2oXUw1s8i76InjBftMUTiP9aXFUtJERfNJFUF+4c
-	 E/VaN+XTNz9sKZBwXwExIdSefHOvq8IY3FGUeewN3jcmSOifVc+hqVlgjkgcRyZ8wYA==
+	bh=xfAfIkcEoyfUWsQzROW1uXPZWmHVHjjhcwVHDEwpius=;
+	b=AHJWjO537ztksjNy0cNgjuFYK+ltGIgD0dE/aTStvdJXTv0HzBcZX2DR4B0JuPpJpxNZ
+	 NjILf7Du7AIJMrLxjWotiREQGuuIobC1O0sUn8CIaZUoPhRUWh/Dez9rQ6QOrqqZbnoWM
+	 xXd1FA2zZZsjgjqq6XpopBgPn8rw61fd61AjgHa5qAUhSn9DAqRpXoVGipwWjMP9jXXfR
+	 4S+87YeX+nZPHdLqd2nTHRSmTDnSZ7MhkXfr7yF8mvswbcPaf9/Xkzs+zSKPi+Ll9h04l
+	 pEDW8f3lk+OCcbScYTVWerNH9ejAM1R95nHY9V9NJuEJwmigLFPt1n1qEXfsbtwIC/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LoDQFaL8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kYl2fVjz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id CFF09606A327;
-	Sun, 29 Nov 2026 17:06:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 7B84B606A325;
+	Sun, 29 Nov 2026 17:06:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LoDQFaL8
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 859ED1F00926;
-	Sun, 29 Nov 2026 17:06:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kYl2fVjz
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 4A9741F00923;
+	Sun, 29 Nov 2026 17:06:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795971983;
-	bh=vLlj6LAIGeYX532xW0s/XjFaq3widbO/eHUwE2kW0YM=;
+	s=k20260515; t=1795971975;
+	bh=xfAfIkcEoyfUWsQzROW1uXPZWmHVHjjhcwVHDEwpius=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LoDQFaL8j5Hb5NJtpxcRPuS27BczU0t4z+lJMTcd2GVYU2vgMmdTWJrPdg+3qqDSA
-	 EzIHn/ki+S7zRFMUzoLjbL449qxzHIX+YUJq09kKY37UhjcaGevOQUhkxsCx1smTlc
-	 1DCfr8PUi9XGZChJAZBLl9iyybiOLGFiiTm1f5jIyHzkH+WMxE5g87lkyu/tHl+HkA
-	 AS7zWXUxOjwWuqVYSXzE3X9Sed+EHs7YzwspjxJjI6I+NGnSRlYbWexUEwIZTAx6ry
-	 caQP4xEDOjr3R1ZNZPhbUZWjT3N55Kn0Pkw1QhUMMTSA6unYkmpeHTyXRvV6rL+Pho
-	 2TSHsx6EqgLXg==
+	b=kYl2fVjz0PJEBA24kCqlMKt6VcFw3NSexYmRku+UMkWzNNcPL9Um457u0gK6se3jC
+	 YibCVdBIAaomf6H7rb0eFjhHOwN7xNmgHJelNmR7TB+ELve2uJ1vJMl1JnSclZKa67
+	 ASRzCp6cDMP7wtmnJOmoDVvcmS86mKkLMJLo4BCL3AfULnqNEUuhfHV2VY+Yr8NaXI
+	 ZSJDJqw7cxvisgmayu2V5oY3/SpMO7eGxIH/8KEaC+D3UNdWUQHVhIsIrhuiwyTq2o
+	 YEUgxRWdnWtYkqB/j135xb6Q9c9wXXk0zE9GtvBq76fi4vd4AjXDnVSXEAAz1ot5Hd
+	 c8hyONVvm9U3Q==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: keyrings@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -83,9 +83,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Trond Myklebust <trondmy@kernel.org>,
 	Vasily Gorbik <gor@linux.ibm.com>,
 	Willem de Bruijn <willemb@google.com>
-Subject: [PATCH v7 08/14] rxrpc: Release conn->key when init_connection_security() fails
-Date: Sun, 29 Nov 2026 19:05:37 +0200
-Message-ID: <20261129170543.2915157-9-jarkko@kernel.org>
+Subject: [PATCH v7 06/14] smb: client: Clear idmap/SPNEGO caches when the last session is unloaded
+Date: Sun, 29 Nov 2026 19:05:35 +0200
+Message-ID: <20261129170543.2915157-7-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261129170543.2915157-1-jarkko@kernel.org>
 References: <20261129170543.2915157-1-jarkko@kernel.org>
@@ -100,97 +100,224 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Clear conn->key before calling key_put() when init_connection_security()
-fails, publish conn->key with smp_store_release(), and read its serial
-under rcu_read_lock() in rxrpc_connection_seq_show().
+CIFS caches cifs.idmap and cifs.spnego keys in module-owned keyrings
+that are only destroyed in module_exit().
 
-Fixes: 17926a79320a ("[AF_RXRPC]: Provide secure RxRPC sockets for use by userspace and kernel both")
+Once keys pin the kernel module of the key type, the cached entries will
+retain CIFS pinned after the last SMB session has been torn down.
+
+Clear the idmap and SPNEGO cache keyrings via a work item when the last
+session is freed, flushing synchronously from normal process context
+while keeping workqueue and noreclaim socket-demux session releases
+non-blocking and reclaim-safe.
+
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- net/rxrpc/conn_event.c | 7 ++++++-
- net/rxrpc/key.c        | 3 ++-
- net/rxrpc/proc.c       | 6 +++++-
- net/rxrpc/rxgk.c       | 3 ++-
- 4 files changed, 15 insertions(+), 4 deletions(-)
+ fs/smb/client/cifs_spnego.c | 14 +++++++++++++
+ fs/smb/client/cifsacl.c     | 14 +++++++++++++
+ fs/smb/client/cifsfs.c      |  4 ++++
+ fs/smb/client/cifsproto.h   |  9 +++++++++
+ fs/smb/client/misc.c        | 39 +++++++++++++++++++++++++++++++++++--
+ 5 files changed, 78 insertions(+), 2 deletions(-)
 
-diff --git a/net/rxrpc/conn_event.c b/net/rxrpc/conn_event.c
-index 611c790bc6d0..096807f13354 100644
---- a/net/rxrpc/conn_event.c
-+++ b/net/rxrpc/conn_event.c
-@@ -298,8 +298,13 @@ static int rxrpc_process_event(struct rxrpc_connection *conn,
+diff --git a/fs/smb/client/cifs_spnego.c b/fs/smb/client/cifs_spnego.c
+index 44c407275680..8072f7b9811d 100644
+--- a/fs/smb/client/cifs_spnego.c
++++ b/fs/smb/client/cifs_spnego.c
+@@ -15,6 +15,7 @@
+ #include <linux/key-type.h>
+ #include <linux/keyctl.h>
+ #include <linux/inet.h>
++#include <linux/ratelimit.h>
+ #include "cifsglob.h"
+ #include "cifs_spnego.h"
+ #include "cifs_debug.h"
+@@ -190,6 +191,19 @@ cifs_get_spnego_key(struct cifs_ses *sesInfo,
+ 	return spnego_key;
+ }
  
- 		ret = conn->security->init_connection_security(
- 			conn, conn->key->payload.data[0]);
--		if (ret < 0)
-+		if (ret < 0) {
-+			struct key *key = conn->key;
++void
++cifs_spnego_clear_cache(void)
++{
++	int ret;
 +
-+			WRITE_ONCE(conn->key, NULL);
-+			key_put(key);
- 			return ret;
-+		}
- 
- 		spin_lock_irq(&conn->state_lock);
- 		if (conn->state == RXRPC_CONN_SERVICE_CHALLENGING) {
-diff --git a/net/rxrpc/key.c b/net/rxrpc/key.c
-index cbd26da44951..8fb30848011d 100644
---- a/net/rxrpc/key.c
-+++ b/net/rxrpc/key.c
-@@ -686,7 +686,8 @@ int rxrpc_get_server_data_key(struct rxrpc_connection *conn,
- 	if (ret < 0)
- 		goto error;
- 
--	conn->key = key;
-+	/* Pair with READ_ONCE() in rxrpc_connection_seq_show(). */
-+	smp_store_release(&conn->key, key);
- 	_leave(" = 0 [%d]", key_serial(key));
++	ret = keyring_clear(spnego_cred->thread_keyring);
++	if (ret)
++		pr_warn_ratelimited("Failed to clear SPNEGO cache: %d; cache pins remain\n",
++				    ret);
++	else
++		key_gc_flush(&cifs_spnego_key_type);
++}
++
+ int
+ init_cifs_spnego(void)
+ {
+diff --git a/fs/smb/client/cifsacl.c b/fs/smb/client/cifsacl.c
+index d8f30c35cbe5..814fe4dfbdad 100644
+--- a/fs/smb/client/cifsacl.c
++++ b/fs/smb/client/cifsacl.c
+@@ -13,6 +13,7 @@
+ #include <linux/string.h>
+ #include <linux/keyctl.h>
+ #include <linux/key-type.h>
++#include <linux/ratelimit.h>
+ #include <uapi/linux/posix_acl.h>
+ #include <linux/posix_acl.h>
+ #include <linux/posix_acl_xattr.h>
+@@ -539,6 +540,19 @@ sid_to_id(struct cifs_sb_info *cifs_sb, struct smb_sid *psid,
  	return 0;
+ }
  
-diff --git a/net/rxrpc/proc.c b/net/rxrpc/proc.c
-index e9a27fa7b25d..8c17514c0c57 100644
---- a/net/rxrpc/proc.c
-+++ b/net/rxrpc/proc.c
-@@ -146,6 +146,7 @@ static int rxrpc_connection_seq_show(struct seq_file *seq, void *v)
- 	struct rxrpc_connection *conn;
- 	struct rxrpc_net *rxnet = rxrpc_net(seq_file_net(seq));
- 	const char *state;
-+	key_serial_t kserial;
- 	char lbuff[RXRPC_PROC_ADDRBUF_SIZE], rbuff[RXRPC_PROC_ADDRBUF_SIZE];
++void
++cifs_idmap_clear_cache(void)
++{
++	int ret;
++
++	ret = keyring_clear(root_cred->thread_keyring);
++	if (ret)
++		pr_warn_ratelimited("Failed to clear idmap cache: %d; cache pins remain\n",
++				    ret);
++	else
++		key_gc_flush(&cifs_idmap_key_type);
++}
++
+ int
+ init_cifs_idmap(void)
+ {
+diff --git a/fs/smb/client/cifsfs.c b/fs/smb/client/cifsfs.c
+index 9faba158f8b6..d2eaefe9db69 100644
+--- a/fs/smb/client/cifsfs.c
++++ b/fs/smb/client/cifsfs.c
+@@ -2292,6 +2292,7 @@ init_cifs(void)
  
- 	if (v == &rxnet->conn_proc_list) {
-@@ -168,6 +169,9 @@ static int rxrpc_connection_seq_show(struct seq_file *seq, void *v)
- 	scnprintf(lbuff, sizeof(lbuff), "%pISpc", &conn->local->srx.transport);
- 	scnprintf(rbuff, sizeof(rbuff), "%pISpc", &conn->peer->srx.transport);
- print:
-+	rcu_read_lock();
-+	kserial = key_serial(READ_ONCE(conn->key));
-+	rcu_read_unlock();
- 	state = rxrpc_is_conn_aborted(conn) ?
- 		rxrpc_call_completions[conn->completion] :
- 		rxrpc_conn_states[conn->state];
-@@ -182,7 +186,7 @@ static int rxrpc_connection_seq_show(struct seq_file *seq, void *v)
- 		   refcount_read(&conn->ref),
- 		   atomic_read(&conn->active),
- 		   state,
--		   key_serial(conn->key),
-+		   kserial,
- 		   conn->tx_serial,
- 		   conn->hi_serial,
- 		   conn->channels[0].call_id,
-diff --git a/net/rxrpc/rxgk.c b/net/rxrpc/rxgk.c
-index 77a67ace1d24..ad0c883ab5d8 100644
---- a/net/rxrpc/rxgk.c
-+++ b/net/rxrpc/rxgk.c
-@@ -1255,7 +1255,8 @@ static int rxgk_verify_response(struct rxrpc_connection *conn,
- 	if (ret < 0)
- 		goto out_gk;
+ out_clean_proc:
+ 	cifs_proc_clean();
++	cifs_cancel_session_cache_clear();
+ 	exit_cifs_idmap();
+ out_cifs_swn_init:
+ #ifdef CONFIG_CIFS_SWN_UPCALL
+@@ -2340,6 +2341,9 @@ exit_cifs(void)
+ 	unregister_filesystem(&smb3_fs_type);
+ 	cifs_proc_clean();
+ 	cifs_release_automount_timer();
++	flush_workqueue(serverclose_wq);
++	flush_workqueue(cifsiod_wq);
++	cifs_cancel_session_cache_clear();
+ 	exit_cifs_idmap();
+ #ifdef CONFIG_CIFS_SWN_UPCALL
+ 	cifs_genl_exit();
+diff --git a/fs/smb/client/cifsproto.h b/fs/smb/client/cifsproto.h
+index 15123c7b9373..9304a85a8ab9 100644
+--- a/fs/smb/client/cifsproto.h
++++ b/fs/smb/client/cifsproto.h
+@@ -58,8 +58,17 @@ do {									\
+ } while (0)
+ int init_cifs_idmap(void);
+ void exit_cifs_idmap(void);
++void cifs_idmap_clear_cache(void);
++void cifs_cancel_session_cache_clear(void);
+ int init_cifs_spnego(void);
+ void exit_cifs_spnego(void);
++#ifdef CONFIG_CIFS_UPCALL
++void cifs_spnego_clear_cache(void);
++#else
++static inline void cifs_spnego_clear_cache(void)
++{
++}
++#endif
+ const char *build_path_from_dentry(struct dentry *direntry, void *page);
+ char *__build_path_from_dentry_optional_prefix(struct dentry *direntry,
+ 					       void *page, const char *tree,
+diff --git a/fs/smb/client/misc.c b/fs/smb/client/misc.c
+index a8f4c8644562..89fb4a685d41 100644
+--- a/fs/smb/client/misc.c
++++ b/fs/smb/client/misc.c
+@@ -9,7 +9,10 @@
+ #include <linux/slab.h>
+ #include <linux/ctype.h>
+ #include <linux/mempool.h>
++#include <linux/mutex.h>
++#include <linux/sched.h>
+ #include <linux/vmalloc.h>
++#include <linux/workqueue.h>
+ #include "cifsglob.h"
+ #include "cifsproto.h"
+ #include "cifs_debug.h"
+@@ -33,6 +36,11 @@ struct tcon_list {
+ 	struct cifs_tcon *tcon;
+ };
  
--	conn->key = key;
-+	/* Pair with READ_ONCE() in rxrpc_connection_seq_show(). */
-+	smp_store_release(&conn->key, key);
- 	key = NULL;
- 	ret = 0;
- out_gk:
++/* Serialize session admission with deferred idmap/SPNEGO cache clearing. */
++static DEFINE_MUTEX(cifs_session_mutex);
++static void cifs_cache_clear_workfn(struct work_struct *work);
++static DECLARE_WORK(cifs_cache_clear_work, cifs_cache_clear_workfn);
++
+ /* The xid serves as a useful identifier for each incoming vfs request,
+    in a similar way to the mid which is useful to track each sent smb,
+    and CurrentXid can also provide a running counter (although it
+@@ -74,7 +82,6 @@ sesInfoAlloc(void)
+ 
+ 	ret_buf = kzalloc_obj(struct cifs_ses);
+ 	if (ret_buf) {
+-		atomic_inc(&sesInfoAllocCount);
+ 		spin_lock_init(&ret_buf->ses_lock);
+ 		ret_buf->ses_status = SES_NEW;
+ 		++ret_buf->ses_count;
+@@ -84,10 +91,31 @@ sesInfoAlloc(void)
+ 		spin_lock_init(&ret_buf->iface_lock);
+ 		INIT_LIST_HEAD(&ret_buf->iface_list);
+ 		spin_lock_init(&ret_buf->chan_lock);
++
++		mutex_lock(&cifs_session_mutex);
++		atomic_inc(&sesInfoAllocCount);
++		mutex_unlock(&cifs_session_mutex);
+ 	}
+ 	return ret_buf;
+ }
+ 
++static void
++cifs_cache_clear_workfn(struct work_struct *work)
++{
++	mutex_lock(&cifs_session_mutex);
++	if (!atomic_read(&sesInfoAllocCount)) {
++		cifs_idmap_clear_cache();
++		cifs_spnego_clear_cache();
++	}
++	mutex_unlock(&cifs_session_mutex);
++}
++
++void
++cifs_cancel_session_cache_clear(void)
++{
++	cancel_work_sync(&cifs_cache_clear_work);
++}
++
+ void
+ sesInfoFree(struct cifs_ses *buf_to_free)
+ {
+@@ -99,7 +127,6 @@ sesInfoFree(struct cifs_ses *buf_to_free)
+ 	}
+ 
+ 	unload_nls(buf_to_free->local_nls);
+-	atomic_dec(&sesInfoAllocCount);
+ 	kfree(buf_to_free->serverOS);
+ 	kfree(buf_to_free->serverDomain);
+ 	kfree(buf_to_free->serverNOS);
+@@ -115,6 +142,14 @@ sesInfoFree(struct cifs_ses *buf_to_free)
+ 		kref_put(&iface->refcount, release_iface);
+ 	spin_unlock(&buf_to_free->iface_lock);
+ 	kfree_sensitive(buf_to_free);
++
++	if (atomic_dec_and_test(&sesInfoAllocCount)) {
++		schedule_work(&cifs_cache_clear_work);
++		if (!(current->flags &
++		      (PF_WQ_WORKER | PF_MEMALLOC | PF_MEMALLOC_NOFS |
++		       PF_MEMALLOC_NOIO)))
++			flush_work(&cifs_cache_clear_work);
++	}
+ }
+ 
+ struct cifs_tcon *
 -- 
 2.47.3
 
