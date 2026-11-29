@@ -1,84 +1,92 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795956062;
-	b=Kne55SYvtF9gFIH/HbsVqrpVo96du4r9ENYgEBiT3v8uRwinDQZwHxZ5LpdM6yoPhEck
-	 du1YA3DNIIonWC5/6Yl878oCaj/yNk77lRb5rDYA/m0lAsDinJap4XcSFIb9nW6azdmqd
-	 UOTXjU7eN9MiK4xIDPNqHiDefhL6irb8sSAfHhESOOt2CGG8TE+mubFlz3TnBHccr+4e7
-	 l7Q5Nr095gsyX8XR03sEnwQTHESxSBB0gJtdn9MCsYvbL5lYyJzDCZGFOshNLCSfStIxg
-	 ROx77IrnZT1NVjY+TjEJ2lv+AangIbk0s0gG6XNRQZZIW/E69wLQhLfLdpB4axHZ13Q==
+	t=1795971950;
+	b=WHCUY6ElGTrpWssnh9mHEiDaSL0DhenviwsLtgGdlM3rRwEz4TCA51n3BUyWw7rDz3vw
+	 tY2TcrAqdm5TPef0SwZwQEhZ2DX6LIQkVUI+b9RhFPzeZevM2RqPsI7pjeNDdS2+AhsMX
+	 wntichWa7ZaEJpsgP7zGKDCy8ortCvmix3D6UKx5KibgOuvdC5ucbwBMx9a0nFZvnE/11
+	 5J2Mtim6y5Ay9UcNilJ642ADJGRdkOI/MIpePZjqKnAcRYROlTqlp65hKJBZehOvNY0cC
+	 hYrWaBFJfUPevY3t6SAI0YcEWJFKjVGuEkJGgaAeUp4CyDqmzQ8QROLgVQRgB60Vxhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795956062;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=cI2OoVrcd9uPUMrapeeL2g7pOqQiuDqmSF/l1UNbdIk=;
-	b=BcLlN2M+ewHh9HKnW2r7ZMMz0v4F4ZjLWW2u1gMvXF2iIE678/ER6lBFY5mkJXxxIHez
-	 56vAII+18kaOTre/xJW14yo2IjK8cinIVhVS1vSJ1LcT6tYfHKVPEPyNK4TY0HH3th4HM
-	 5vOqGhP6Ct4xeX8/NLogaR+MxPQEn2aujlF2UZwyU6IMy2grKWlPtVtw7WrNR5L4aD8aG
-	 qXVP3ErIdHBFWxG4rlsOJUxP/DXAn/x27FDZpLk84qmHC0++AAc+7WvZO17yz+fIuja1L
-	 tls7o1XWUCR1JzqFTZSerMa3yItrOlZKCoU6gh3NU5e2vn+R846Zjqurma/f83RGa8w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795971950;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=KarSrHm+D+fqF95oR5zPKoasZpwoYbaOiWycR6hL01Q=;
+	b=XXXqGbZ2I+TLGuZEWf+o0OkP+l4itS0u+UggHzlqJO0JtZRKAY5cjTTfQ0WSUlv6FqXm
+	 9bXi8N4wyVfmwpjccKfgLdPFqlxG95nGjkfhHB3OqS2UioZEsA91eRmTMlCA+/90Pr+SV
+	 EAqd8tfSlXZw/581Q9nz5DaCgjc01xMRWZzKSXrNb14ERZMi2XO6KSrsxO3btTQhrTcQd
+	 CR8+piMOX4g9ThWKRiA/lFEDu4ju8A3SH4Sh+2jI3Tg/fALlNr77i1TW+qnKGNBIU4Syn
+	 r2POmhdnyw9I+eV1bM62xrz4M2M7HaEwzJ5zS4L6LS95f8eL1yyRUl2nNIyLrGvd93g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NOmrJL5L;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HofmM1Hb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 1600B606A325;
-	Sun, 29 Nov 2026 12:41:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 4F0C6606A31C;
+	Sun, 29 Nov 2026 17:05:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NOmrJL5L
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id B526F1F000C1;
-	Sun, 29 Nov 2026 12:41:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HofmM1Hb
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 386DF1F000C1;
+	Sun, 29 Nov 2026 17:05:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795956061;
-	bh=cI2OoVrcd9uPUMrapeeL2g7pOqQiuDqmSF/l1UNbdIk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=NOmrJL5LaCdZRwnTpywlAF2duLgINIzYimOOfRWNgKu5xH1W1wPGas/6C0lL/6hfL
-	 zV1sdDbU17NTPIBFQwBY1UiSqBXY+39+8tWPbtGS4FqMfAMEhi8DzI0146zUBpGzh3
-	 n0708VsWd115Y2tQKumu6NVZpnxDGV265A6YPMcac7yIC3tcUj7+FKU6HpmelJpzeD
-	 20WwzA53bDNQzppwEK0CcMrdPSK+vKQq7UgquK9FApQa/U3pLsA4akxxUBHFiDLO+K
-	 0ky9xI3vnPHU5vDzNW+NBrq0/hJgu8/oU6M/6lvbYpn1ZH4qbloKR8L29y+PTtJmiG
-	 EpX7uYdJ9Q+0g==
-Date: Sun, 29 Nov 2026 14:40:58 +0200
+	s=k20260515; t=1795971949;
+	bh=KarSrHm+D+fqF95oR5zPKoasZpwoYbaOiWycR6hL01Q=;
+	h=From:To:Cc:Subject:Date;
+	b=HofmM1HbwuppMv6DqqnqKfhqokucuR/Yy5YJplfYv78TgY0ARokk85vssUd77Ne7M
+	 IV0YbQscc91O0cN9YY4WGI7NaCYAgqADTR4FDAa58gQJUea2wDciBL2f1dMyroJCiS
+	 lIymXVJ8iDGJEea2ynNr9bgv/PxKcBRjfuI4MC+CXPZ1fKSAb8rTiHRpz4k+BUQ9A6
+	 LHEeOgxLq+FpFYNra7ocGK02M2KKT+72ttfBYWoVeNsvITdNnV7BDtvjCWzaaEBf1c
+	 lL0cQP8Uj3IxxzotCSnEafRcYtfpyIDJivauBj+b1yrJOfxfJByowHq+hfH9z7CLJ+
+	 DjpkXwHqLL7YQ==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: keyrings@vger.kernel.org
-Cc: dm-devel@lists.linux.dev, linux-crypto@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-integrity@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-security-module@vger.kernel.org,
-	Ahmad Fatoum <a.fatoum@pengutronix.de>,
-	Alasdair Kergon <agk@redhat.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Benjamin Marzinski <bmarzins@redhat.com>,
-	David Gstir <david@sigma-star.at>,
+Cc: Jarkko Sakkinen <jarkko@kernel.org>,
+	linux-afs@lists.infradead.org,
+	linux-cifs@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-nfs@vger.kernel.org,
+	linux-s390@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	netdev@vger.kernel.org,
+	samba-technical@lists.samba.org,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Anna Schumaker <anna@kernel.org>,
+	Bharath SM <bharathsm@microsoft.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
 	David Howells <dhowells@redhat.com>,
-	David Laight <david.laight.linux@gmail.com>,
 	"David S. Miller" <davem@davemloft.net>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Ignat Korchagin <ignat@linux.win>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	James Bottomley <James.Bottomley@HansenPartnership.com>,
 	James Morris <jmorris@namei.org>,
-	James Prestwood <prestwoj@gmail.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>,
-	Jonathan McDowell <noodles@meta.com>,
-	Lukas Wunner <lukas@wunner.de>,
-	Marek =?iso-8859-1?Q?Beh=FAn?= <kabel@kernel.org>,
-	Mike Snitzer <snitzer@kernel.org>,
-	Mikulas Patocka <mpatocka@redhat.com>,
-	Mimi Zohar <zohar@linux.ibm.com>, Paul Moore <paul@paul-moore.com>,
-	Peter Huewe <peterhuewe@gmx.de>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Marc Dionne <marc.dionne@auristor.com>,
+	=?UTF-8?q?Marek=20Beh=C3=BAn?= <kabel@kernel.org>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Paul Moore <paul@paul-moore.com>,
+	Paulo Alcantara <pc@manguebit.org>,
 	Randy Dunlap <rdunlap@infradead.org>,
+	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
 	"Serge E. Hallyn" <serge@hallyn.com>,
 	Shuah Khan <skhan@linuxfoundation.org>,
+	Shyam Prasad N <sprasad@microsoft.com>,
+	Simon Horman <horms@kernel.org>,
 	Sumit Garg <sumit.garg@kernel.org>,
-	Matthew Garrett <mjg59@srcf.ucam.org>
-Subject: Re: [PATCH v6 00/18] KEYS: trusted: asymmetric keys
-Message-ID: <awwdWqdVFkmxHFk0@kernel.org>
-References: <20261128215621.2253928-1-jarkko@kernel.org>
- <awwZUkqkzxLZ-LZy@kernel.org>
- <awwcjBTPDZtHJunO@kernel.org>
+	Sven Schnelle <svens@linux.ibm.com>,
+	Tom Talpey <tom@talpey.com>,
+	Trond Myklebust <trondmy@kernel.org>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Willem de Bruijn <willemb@google.com>
+Subject: [PATCH v7 00/14] KEYS: Drop key_type_dead
+Date: Sun, 29 Nov 2026 19:05:29 +0200
+Message-ID: <20261129170543.2915157-1-jarkko@kernel.org>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -88,233 +96,212 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <awwcjBTPDZtHJunO@kernel.org>
 
-On Sun, Nov 29, 2026 at 02:37:36PM +0200, Jarkko Sakkinen wrote:
-> On Sun, Nov 29, 2026 at 02:23:50PM +0200, Jarkko Sakkinen wrote:
-> > On Sat, Nov 28, 2026 at 11:56:02PM +0200, Jarkko Sakkinen wrote:
-> > > OVERVIEW
-> > > ========
-> > > 
-> > > Extend TPM 2.0 trusted keys to load ASN.1 TPMKey [1] asymmetric keys
-> > > (OID_TPMLoadableKey, 2.23.133.10.1.3) for RSA (2048/3072/4096) and ECC
-> > > (NIST P-256/P-384/P-521), and expose keyctl pkey-operations directly on
-> > > key_type_trusted. In addition, extend TPMKey support to derive a
-> > > transient TCG H-2 NIST P-256 primary key on the fly for 0x40 permanent
-> > > hierarchy handles (such as TPM2_RH_OWNER).
-> > > 
-> > > This allows provisioning an asymmetric key whose private portion stays
-> > > sealed to the TPM rather than sitting in plaintext on disk or in kernel
-> > > memory, while letting privileged setup load the blob into a keyring and
-> > > grant signing or decryption access via KEYCTL_PKEY_* without exposing
-> > > /dev/tpm0, /dev/tpmrm0, or a userspace PKCS#11 stack. For example, a
-> > > UEFI Secure Boot Machine Owner Key (MOK) used for local module signing
-> > > can have its X.509 certificate enrolled into MokList while its private
-> > > key is wrapped into an OID_TPMLoadableKey blob and shredded from disk;
-> > > network daemons such as iwd can similarly authenticate with TPM-bound
-> > > client keys.
-> > > 
-> > > Earlier iterations ([2], [3]) added a separate subtype under
-> > > key_type_asymmetric. Instead, factor public-key keyctl dispatch behind
-> > > CONFIG_KEYCTL_PKEY and wire optional asymmetric callbacks onto
-> > > key_type_trusted, reusing trusted-key backend selection, authorization
-> > > options, and TPM2 HMAC bus sessions without enabling software asymmetric
-> > > private-key operations (CONFIG_ASYMMETRIC_KEY_PKEY). Prerequisite
-> > > tpm2-sessions and tpm-buf cleanups from [4] are folded in.
-> > > 
-> > > [1] https://www.hansenpartnership.com/draft-bottomley-tpm2-keys.html
-> > > [2] https://lore.kernel.org/linux-integrity/20240520184727.22038-1-jarkko@kernel.org/
-> > > [3] https://lore.kernel.org/all/20200518172704.29608-1-prestwoj@gmail.com/
-> > > [4] https://lore.kernel.org/linux-integrity/20261116005105.1573016-1-jarkko@kernel.org/
-> > > 
-> > > CHANGES
-> > > =======
-> > > 
-> > > v6:
-> > > - docs: Move asymmetric trusted-key documentation into modular
-> > >   kernel-doc sections and struct/callback comments in
-> > >   include/keys/trusted-type.h, include/keys/trusted_tpm.h,
-> > >   trusted_core.c, and trusted_tpm2.c, including a UEFI Secure Boot MOK
-> > >   provisioning and signing example, and include them from
-> > >   Documentation/security/keys/trusted-encrypted.rst.
-> > > - Describe motivation and add base-commit metadata.
-> > > 
-> > > v5:
-> > > - tpm / trusted: Fold in the tpm2-sessions and fallible tpm_buf_read*()
-> > >   patches [4] (adding Jonathan McDowell's Reviewed-by to "tpm2-sessions:
-> > >   Drop TPM2_NAME_SIZE"), resolve handle names with tpm2_read_public(),
-> > >   and replace the custom tpm2_read_*() / tpm2_skip_bytes() helpers with
-> > >   tpm_buf_read_u{16,32}() in tpm2_asym_parse_*_public().
-> > > - trusted: Split "KEYS: trusted: Add asymmetric key support for TPM2"
-> > >   into a framework patch ("KEYS: trusted: Add asymmetric key
-> > >   operations", adding optional asym_* callbacks on struct
-> > >   trusted_key_ops and HAVE_TRUSTED_KEYS_ASYMMETRIC) and the TPM2 backend
-> > >   patch.
-> > > - trusted: Move "KEYS: trusted: Validate public_len before reading key
-> > >   attributes" to patch 01/18 and add the Fixes tag for e5fb5d2c5a03.
-> > > 
-> > > v4:
-> > > - KEYS: Turn CONFIG_KEYCTL_PKEY into a hidden helper symbol selected per
-> > >   subsystem: add off-by-default CONFIG_ASYMMETRIC_KEY_PKEY for software
-> > >   asymmetric keys, and switch TURRIS_SIGNING_KEY,
-> > >   TURRIS_OMNIA_MCU_KEYCTL, and TURRIS_MOX_RWTM_KEYCTL from
-> > >   CONFIG_ASYMMETRIC_KEY_TYPE to CONFIG_KEYCTL_PKEY (remaining default y).
-> > > - trusted: Default CONFIG_TRUSTED_KEYS_ASYMMETRIC to y and select
-> > >   CONFIG_KEYCTL_PKEY.
-> > > - trusted: Split "KEYS: trusted: Factor out TPM2 blob loading" into
-> > >   separate patches for public_len bounds checking, the private backend
-> > >   pointer in trusted_key_payload, and TPM2 blob loading.
-> > > 
-> > > v3:
-> > > - KEYS: Move CONFIG_KEYCTL_PKEY factoring to the beginning of the series
-> > >   and make it an off-by-default prompt instead of selecting it from
-> > >   CONFIG_ASYMMETRIC_KEY_TYPE.
-> > > - trusted: Make CONFIG_TRUSTED_KEYS_ASYMMETRIC depend on
-> > >   CONFIG_KEYCTL_PKEY instead of selecting it.
-> > > - trusted: Use unsigned int instead of u16 for data_len and min_len in
-> > >   tpm2_unseal_cmd().
-> > > - asn1: The reason for not supporting implicit tags was that it follows
-> > >   what other functions do in asn1_encoder.c, and is that way coherent.
-> > > 
-> > > v2:
-> > > - lib/asn1_encoder: Remove unreachable !bytes_len branch in
-> > >   asn1_encode_integer_bytes().
-> > > - tpm: Bounds-check ECC coordinates, defer state updates until after
-> > >   validation, and verify subsequent TPM2_RH_NULL primaries against
-> > >   chip->null_key_name in tpm2_parse_create_primary().
-> > > - trusted: Reject trailing or truncated TPM2B bytes in tpm2_key_decode() so
-> > >   tpm2_load_cmd() and tpm2_asym_load() pass the same blob length.
-> > > - trusted: Avoid 32-bit param_size wraparound in tpm2_asym_rsa_decrypt()
-> > >   and tpm2_asym_parse_signature().
-> > > 
-> > > VERSIONS
-> > > ========
-> > > 
-> > > v5: https://lore.kernel.org/keyrings/20261127055602.2357884-1-jarkko@kernel.org/
-> > > v4: https://lore.kernel.org/keyrings/20261126205021.2200819-1-jarkko@kernel.org/
-> > > v3: https://lore.kernel.org/keyrings/20261125180616.1854753-1-jarkko@kernel.org/
-> > > v2: https://lore.kernel.org/keyrings/20261124194043.1651679-1-jarkko@kernel.org/
-> > > v1: https://lore.kernel.org/keyrings/20261124120044.1481752-1-jarkko@kernel.org/
-> > > 
-> > > Cc: dm-devel@lists.linux.dev
-> > > Cc: keyrings@vger.kernel.org
-> > > Cc: linux-crypto@vger.kernel.org
-> > > Cc: linux-doc@vger.kernel.org
-> > > Cc: linux-integrity@vger.kernel.org
-> > > Cc: linux-kernel@vger.kernel.org
-> > > Cc: linux-security-module@vger.kernel.org
-> > > Cc: Ahmad Fatoum <a.fatoum@pengutronix.de>
-> > > Cc: Alasdair Kergon <agk@redhat.com>
-> > > Cc: Andrew Morton <akpm@linux-foundation.org>
-> > > Cc: Benjamin Marzinski <bmarzins@redhat.com>
-> > > Cc: David Gstir <david@sigma-star.at>
-> > > Cc: David Howells <dhowells@redhat.com>
-> > > Cc: David Laight <david.laight.linux@gmail.com>
-> > > Cc: "David S. Miller" <davem@davemloft.net>
-> > > Cc: David Woodhouse <dwmw2@infradead.org>
-> > > Cc: Eric Biggers <ebiggers@kernel.org>
-> > > Cc: Herbert Xu <herbert@gondor.apana.org.au>
-> > > Cc: Ignat Korchagin <ignat@linux.win>
-> > > Cc: James Bottomley <James.Bottomley@HansenPartnership.com>
-> > > Cc: James Morris <jmorris@namei.org>
-> > > Cc: James Prestwood <prestwoj@gmail.com>
-> > > Cc: Jarkko Sakkinen <jarkko@kernel.org>
-> > > Cc: Jason Gunthorpe <jgg@ziepe.ca>
-> > > Cc: Jonathan Corbet <corbet@lwn.net>
-> > > Cc: Jonathan McDowell <noodles@meta.com>
-> > > Cc: Lukas Wunner <lukas@wunner.de>
-> > > Cc: Marek Behún <kabel@kernel.org>
-> > > Cc: Mike Snitzer <snitzer@kernel.org>
-> > > Cc: Mikulas Patocka <mpatocka@redhat.com>
-> > > Cc: Mimi Zohar <zohar@linux.ibm.com>
-> > > Cc: Paul Moore <paul@paul-moore.com>
-> > > Cc: Peter Huewe <peterhuewe@gmx.de>
-> > > Cc: Randy Dunlap <rdunlap@infradead.org>
-> > > Cc: "Serge E. Hallyn" <serge@hallyn.com>
-> > > Cc: Shuah Khan <skhan@linuxfoundation.org>
-> > > Cc: Sumit Garg <sumit.garg@kernel.org>
-> > > 
-> > > Jarkko Sakkinen (18):
-> > >   KEYS: trusted: Validate public_len before reading key attributes
-> > >   KEYS: Factor out KEYCTL_PKEY
-> > >   tpm2-sessions: Drop TPM2_NAME_SIZE
-> > >   KEYS: trusted: Open code tpm2_buf_append_auth()
-> > >   KEYS: trusted: Remove dead branch from tpm2_unseal_cmd
-> > >   tpm2-sessions: Re-orchestrate tpm2_read_public() use
-> > >   tpm-buf: Make tpm_buf_read*() fallible
-> > >   KEYS: trusted: Allow ASN.1 TPM2 sealed data shorter than MIN_KEY_SIZE
-> > >   lib/asn1_encoder: Add asn1_encode_integer_bytes()
-> > >   tpm: Export tpm2_create_primary()
-> > >   tpm: Add persistent hierarchies to tpm2_create_primary()
-> > >   KEYS: trusted: Extend TPMKey support
-> > >   KEYS: trusted: Reject zero-length keys in symmetric consumers
-> > >   KEYS: trusted: Add private backend data to trusted_key_payload
-> > >   KEYS: trusted: Factor out TPM2 blob loading
-> > >   KEYS: trusted: Add asymmetric key operations
-> > >   KEYS: trusted: Add asymmetric key support for TPM2
-> > >   docs: trusted-encrypted: Document asymmetric trusted keys
-> > > 
-> > >  .../security/keys/trusted-encrypted.rst       |   77 +-
-> > >  crypto/af_alg.c                               |    2 +
-> > >  crypto/asymmetric_keys/Kconfig                |   11 +
-> > >  crypto/asymmetric_keys/asymmetric_keys.h      |    2 +
-> > >  crypto/asymmetric_keys/asymmetric_type.c      |    4 +
-> > >  drivers/char/tpm/Kconfig                      |    2 +-
-> > >  drivers/char/tpm/tpm-buf.c                    |   56 +-
-> > >  drivers/char/tpm/tpm-sysfs.c                  |    2 +-
-> > >  drivers/char/tpm/tpm2-cmd.c                   |    9 +-
-> > >  drivers/char/tpm/tpm2-sessions.c              |  523 +++---
-> > >  drivers/firmware/Kconfig                      |    1 -
-> > >  drivers/md/dm-crypt.c                         |    2 +-
-> > >  drivers/platform/cznic/Kconfig                |    3 +-
-> > >  include/keys/trusted-type.h                   |   67 +-
-> > >  include/keys/trusted_tpm.h                    |   45 +-
-> > >  include/linux/asn1_encoder.h                  |    3 +
-> > >  include/linux/tpm.h                           |   20 +-
-> > >  include/linux/tpm_buf.h                       |    6 +-
-> > >  include/linux/tpm_command.h                   |   13 +
-> > >  lib/asn1_encoder.c                            |   56 +
-> > >  security/keys/Kconfig                         |    3 +
-> > >  security/keys/Makefile                        |    2 +-
-> > >  .../keys/encrypted-keys/masterkey_trusted.c   |    5 +
-> > >  security/keys/internal.h                      |    2 +-
-> > >  security/keys/keyctl.c                        |    2 +-
-> > >  security/keys/trusted-keys/Kconfig            |   15 +
-> > >  security/keys/trusted-keys/tpm2key.asn1       |   19 +
-> > >  security/keys/trusted-keys/trusted_core.c     |  141 +-
-> > >  security/keys/trusted-keys/trusted_tpm1.c     |   24 +
-> > >  security/keys/trusted-keys/trusted_tpm2.c     | 1467 +++++++++++++++--
-> > >  30 files changed, 2159 insertions(+), 425 deletions(-)
-> > > 
-> > > 
-> > > base-commit: 822ba3a89c7896b26e4beb70e2ebffb881924dfe
-> > > prerequisite-patch-id: 6b9f0c26cb5c2290d5a2a78c18ccf225b09a6bbb
-> > > prerequisite-patch-id: 0f71199bbbbaf9fe1fa82afb1926b452c493532e
-> > > prerequisite-patch-id: 97be79eb77addef7282d5cb9966c4208cf0e965e
-> > > prerequisite-patch-id: 4517a290b914c1a79717aece49041479eca4b399
-> > > prerequisite-patch-id: 0b49963321abe30437c8e82ffd64fa235c9746bd
-> > > --
-> > > 2.47.3
-> > > 
-> > > 
-> > 
-> > Cc: Matthew Garrett <mjg59@srcf.ucam.org>
-> > 
-> > This has some intersection to lockdown-hibernate mostly doing likely
-> > useful initial shoehorning in terms of exporting functions and stuff.
-> 
-> One idea (unconsidered) that actually came to mind right now is that
-> could tpm2-sessions and hibernate use in-kernel trusted key instance
-> if it provided asymmetric operations. Not a suggestion just writing
-> this down.
+This installation of the series is mainly published due the improved
+draining code that filters according to the key type. Teardown is further
+softened by a dedicated fail-tolerant WQ and chunked reading.  There is no
+rush to merge this but getting the influenced subsystems to review their
+part would be important and valuable so that we can start planning
+scheduling with likely earliest ETA of v7.6.
 
-What I plan to do right after this patch set is to enable policy
-command parsing and execution from TPMKey files. Doing that in 
-the scope of this initial work would be too big leap but that's
-the obvious next thing (for both keyedhash and asymmetric trusted
-keys).
+Replace key_type_dead retyping in unregister_key_type() with module
+reference pinning on struct key_type so live keys and keyring restrictions
+keep their backing module loaded until key_gc_unused_keys() completes, and
+drop key_type_dead along with its multi-pass garbage collection machinery.
+This has a user-space visible effect: rmmod returns -EBUSY while keys or
+keyring restrictions still reference the module.
 
-Br, Jarkko
+CHANGES
+=======
+
+v7:
+- Renamed the patch set to "keys: Drop key_type_dead".
+- Dropped the three KEYS: trusted TEE fixes merged in v7.4-rc5.
+- Reordered the dedicated key_gc workqueue (now WQ_PERCPU without
+  WQ_MEM_RECLAIM) and chunked key_garbage_collector() patches to the
+  front of the series.
+- Filtered key_gc_flush() by struct key_type (including keyring
+  restrictions) and serialized flushes in a single bounded pass.
+- Deferred NFSv4 and SMB client last-user cache clearing to work items so
+  client and noreclaim demux paths do not block on synchronize_rcu().
+- Split nvme_tls_psk_key_type into nvme-psk-key.ko, flushed key GC on
+  turris-signing-key release, and moved TEE key-type unregistration to
+  trusted_tee_exit().
+- Hardened rxrpc, s390/cert_store, and KEYS core module reference release
+  and dead-keytype cleanup based on pre-review findings.
+
+v6:
+- Split "KEYS: trusted: TEE: Synchronize session lifetime" into two
+  patches:
+  1. "KEYS: trusted: Update static calls before init"
+  2. "KEYS: trusted: TEE: Synchronize session lifetime"
+  No actual code changes.
+
+v5:
+- Another round of fixes resolving Sashiko remarks.
+- Reordered TEE session lifetime synchronization patch before suppressing
+  sysfs bind attributes.
+- Release conn->key in rxrpc_process_event() on init_connection_security()
+  failure
+- Update Documentation/networking/rxrpc.rst to reference
+  net/rxrpc/security.c instead of net/rxrpc/server_key.c.
+- Store the delay-adjusted reap timestamp in gc->end in
+  key_garbage_collector() instead of recording unadjusted key->expiry and
+  adding key_gc_delay a second time.
+
+v4:
+- Replaced WARN_ON() around fallible keyring_clear() in CIFS idmap and
+  SPNEGO cache-clearing helpers with pr_warn_ratelimited().
+- Moved key garbage collection from the shared events workqueue onto a
+  dedicated WQ_MEM_RECLAIM | WQ_PERCPU workqueue (key_gc), allocated in
+  key_init(), so WQ_MEM_RECLAIM workers (nfsiod/cifsiod) and reclaim paths
+  can flush key GC safely.
+
+v3:
+- Split dns_resolver and rxrpc key types into dedicated provider modules
+  (dns_resolver_key.ko and rxrpc_keys.ko) instead of client refcounting,
+  so cached or retained keys do not pin dns_resolver.ko or rxrpc.ko.
+- Dropped the standalone nvme-keyring fix as it was picked up by the
+  subsystem maintainers.
+- Hardened key_gc_flush() to serialize against chunked key_gc_work
+  continuations, and fixed a restriction module reference leak on failed
+  keyring instantiation.
+
+v2:
+- Used v1 as a test probe for Sashiko to detect the corner cases instead
+  of trying to resolve even the known ones beforehand.
+- Converted the client subsystems to be compatible with the module
+  pinning semantics.
+
+VERSIONS
+========
+
+- v6:
+  https://lore.kernel.org/keyrings/20261112040242.247168-1-jarkko@kernel.org/
+- v5:
+  https://lore.kernel.org/keyrings/20261108222719.304712-1-jarkko@kernel.org/#t
+- v4:
+  https://lore.kernel.org/keyrings/20261107131512.3603168-1-jarkko@kernel.org/
+- v3:
+  https://lore.kernel.org/keyrings/20261105005311.804098-1-jarkko@kernel.org/
+- v2:
+  https://lore.kernel.org/linux-integrity/20261103030226.2685251-1-jarkko@kernel.org/
+
+Cc: keyrings@vger.kernel.org
+Cc: linux-afs@lists.infradead.org
+Cc: linux-cifs@vger.kernel.org
+Cc: linux-doc@vger.kernel.org
+Cc: linux-integrity@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-nfs@vger.kernel.org
+Cc: linux-s390@vger.kernel.org
+Cc: linux-security-module@vger.kernel.org
+Cc: netdev@vger.kernel.org
+Cc: samba-technical@lists.samba.org
+Cc: Alexander Gordeev <agordeev@linux.ibm.com>
+Cc: Anna Schumaker <anna@kernel.org>
+Cc: Bharath SM <bharathsm@microsoft.com>
+Cc: Christian Borntraeger <borntraeger@linux.ibm.com>
+Cc: David Howells <dhowells@redhat.com>
+Cc: "David S. Miller" <davem@davemloft.net>
+Cc: Eric Dumazet <edumazet@kernel.org>
+Cc: Heiko Carstens <hca@linux.ibm.com>
+Cc: Jakub Kicinski <kuba@kernel.org>
+Cc: James Bottomley <James.Bottomley@HansenPartnership.com>
+Cc: James Morris <jmorris@namei.org>
+Cc: Jarkko Sakkinen <jarkko@kernel.org>
+Cc: Jonathan Corbet <corbet@lwn.net>
+Cc: Marc Dionne <marc.dionne@auristor.com>
+Cc: "Marek BehÃºn" <kabel@kernel.org>
+Cc: Mimi Zohar <zohar@linux.ibm.com>
+Cc: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Paolo Abeni <pabeni@redhat.com>
+Cc: Paul Moore <paul@paul-moore.com>
+Cc: Paulo Alcantara <pc@manguebit.org>
+Cc: Randy Dunlap <rdunlap@infradead.org>
+Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>
+Cc: "Serge E. Hallyn" <serge@hallyn.com>
+Cc: Shuah Khan <skhan@linuxfoundation.org>
+Cc: Shyam Prasad N <sprasad@microsoft.com>
+Cc: Simon Horman <horms@kernel.org>
+Cc: Sumit Garg <sumit.garg@kernel.org>
+Cc: Sven Schnelle <svens@linux.ibm.com>
+Cc: Tom Talpey <tom@talpey.com>
+Cc: Trond Myklebust <trondmy@kernel.org>
+Cc: Vasily Gorbik <gor@linux.ibm.com>
+Cc: Willem de Bruijn <willemb@google.com>
+
+Jarkko Sakkinen (14):
+  KEYS: Move key garbage collection to a dedicated workqueue
+  KEYS: key_garbage_collector(): process in chunks
+  KEYS: Add key_gc_flush() for draining RCU callbacks
+  dns_resolver: Move the key type into a separate module
+  NFSv4: Clear idmap keyring cache when the last client unloads
+  smb: client: Clear idmap/SPNEGO caches when the last session is
+    unloaded
+  s390/cert_store: Start tracking subsystem keys
+  rxrpc: Release conn->key when init_connection_security() fails
+  rxrpc: Move key types to their own module
+  nvme-keyring: Move the PSK key type into a separate module
+  platform/cznic: turris-signing-key: Flush key GC on key release
+  KEYS: trusted: Unregister key type on module exit in TEE backend
+  KEYS: Pin the backing kernel module for a key type
+  KEYS: Remove key_type_dead
+
+ Documentation/networking/dns_resolver.rst   |   8 +-
+ Documentation/networking/rxrpc.rst          |   2 +-
+ Documentation/security/keys/core.rst        |  29 +-
+ arch/s390/kernel/cert_store.c               | 175 ++++----
+ drivers/nvme/common/Kconfig                 |   9 +-
+ drivers/nvme/common/Makefile                |   2 +
+ drivers/nvme/common/keyring.c               |  68 +---
+ drivers/nvme/common/psk_key.c               |  74 ++++
+ drivers/platform/cznic/turris-signing-key.c |  15 +-
+ fs/nfs/nfs4idmap.c                          |  40 ++
+ fs/smb/client/cifs_spnego.c                 |  14 +
+ fs/smb/client/cifsacl.c                     |  14 +
+ fs/smb/client/cifsfs.c                      |   4 +
+ fs/smb/client/cifsproto.h                   |   9 +
+ fs/smb/client/misc.c                        |  39 +-
+ include/linux/key-type.h                    |   8 +-
+ include/linux/key.h                         |   7 +-
+ include/linux/nvme-keyring.h                |   4 +
+ net/Makefile                                |   4 +-
+ net/dns_resolver/Kconfig                    |  15 +
+ net/dns_resolver/Makefile                   |   4 +-
+ net/dns_resolver/dns_key.c                  |  65 +--
+ net/dns_resolver/dns_query.c                |  70 ++++
+ net/dns_resolver/internal.h                 |   7 -
+ net/rxrpc/Kconfig                           |  20 +
+ net/rxrpc/Makefile                          |   7 +-
+ net/rxrpc/af_rxrpc.c                        |  21 +-
+ net/rxrpc/ar-internal.h                     |  53 ++-
+ net/rxrpc/conn_event.c                      |   7 +-
+ net/rxrpc/key.c                             | 128 +++---
+ net/rxrpc/proc.c                            |   6 +-
+ net/rxrpc/rxgk.c                            |  69 +---
+ net/rxrpc/rxkad.c                           |  47 ---
+ net/rxrpc/security.c                        | 185 +++++++++
+ net/rxrpc/server_key.c                      | 260 +++++++-----
+ security/keys/gc.c                          | 418 +++++++++++---------
+ security/keys/internal.h                    |  14 +-
+ security/keys/key.c                         | 233 +++++------
+ security/keys/keyring.c                     |  87 ++--
+ security/keys/permission.c                  |   7 +-
+ security/keys/proc.c                        |   2 +-
+ security/keys/trusted-keys/trusted_tee.c    |  16 +-
+ 42 files changed, 1245 insertions(+), 1021 deletions(-)
+ create mode 100644 drivers/nvme/common/psk_key.c
+
+
+base-commit: 822ba3a89c7896b26e4beb70e2ebffb881924dfe
+prerequisite-patch-id: 6b9f0c26cb5c2290d5a2a78c18ccf225b09a6bbb
+prerequisite-patch-id: 0f71199bbbbaf9fe1fa82afb1926b452c493532e
+prerequisite-patch-id: 97be79eb77addef7282d5cb9966c4208cf0e965e
+prerequisite-patch-id: 4517a290b914c1a79717aece49041479eca4b399
+prerequisite-patch-id: 0b49963321abe30437c8e82ffd64fa235c9746bd
+--
+2.47.3
+
