@@ -1,65 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795988487;
-	b=JVpk1pgK7kIDaoeriukP8IefbdkdClEOLOiKAB7b7br2ENfRmGmOYdznb7QX3xhz1rDf
-	 +8OXl8jC3AcMxuWalc1lmsfZfir24yIRXZ+c1gvOSaAuAgp5gi5RRamAV1s7X06ysa+1k
-	 AAGtjdkZeDLixcBYrIO9cOfy26Wd/7j+jQjC9x4kYEITkPFa3bZO1D++O97tRQgUDGx34
-	 Ci+dCyJZ4MRAseyjA5div2m6CZ+5NFsm7+qUaMmiVeMEQvFeiKvhD6ighgUbgmdrI/8/H
-	 prtnKYzJjdV/N1toHsogpU/v9MJrBUU2yOn+R5mS8g+TpMtzm0vPJgpF3R1k3trsYQQ==
+	t=1795994603;
+	b=bpPdZxKO+kP4N0FOklMJ5mGFg0mdOg930zIicjPeuEEeK/72RZLG9Ys5O812fGDAZGVW
+	 yo+JQ7lHaU1qW8V7Yd+7+iVuRPenMM842eWhCBofSKlwVFc7xELIQUd3mnVgwOuA376HX
+	 m5YwQd0gvqi8oJUO/OEs0tYrBtA3m/tH3Vfd0WNYT1tYEbtHJZ/+vLQ65jQumQ3XL4L6d
+	 fp7T1xfuhMzam6bYIaw0hXokHXHooPOFwcVuvtIe1jMOVNXLTm4l903cvwK9b1HpSy+aL
+	 XmVSH9s0wO93Jg8E2qfSfNoucp9wUXTpcUBYhUiZj/GeMJ7j9RWuIRu94QMjLeFuBQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795988487;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Vs5jWDjbRRRyQiZ/s3VFUtDGBzkYtf4RgVtWzzc0W0M=;
-	b=QANVbRIGFeVUloWIaQvlDpUDiDsO1EulnmeRRakt0NFkAy4a9AZfzTgTV6YE6J/Ho01v
-	 GWoDmCl438wBqMVugUP571zcrLyM4vjGy3NbJy8YWgpG7PDV0F1cUFGbsNxJhIjc40blG
-	 IG2x0b171/nTJyI+n1zmxFqM+gywFwTgmD8n6mWLhaKpG3C0uEiStXzFm9lH+GSdUTD8o
-	 rNQIZ9LpvdviQQedTnNaOD4biuHhDlL+v6xO2kR6FqrHfkW7NlZNv7aaYSUxYQaLOgqYP
-	 dhTwmtIYcy32DGpeQsXDVOBjBQzwnmkmlWl+i7fGt1wJ+WvhdI7tOduqVj34w06q/Hw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795994603;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=J9Rmwxhkk6rL/3Lh/RkutHdOyWa8ipkuO/LfxtnJh24=;
+	b=QzfB0lrYANNxB/ZkPkeFAmw/fQoNSO2CBCPTkHtZCXcI2F1p8J4jKlJZ7FVQuOgnLR1x
+	 8uuAqZ7mYKLfrN4PwiD+azdryCbOUuvQhGSE7x5GSPt7oDAJ2/muK2I1nqLNVISYXOHZ5
+	 MqOKFhX69838BNH/VR1pMcu09+/5XpZcyBU33mWSqHIym9+rO1Bw6BfpoqlF7XXdbMch9
+	 yC1Fuq3WIZKCUhTFUNbvO5tqj4FLnPAa+vBaK2y2fIp/7htsXlDjHyRIr37hUiE443JQv
+	 rnfdtPkJEo0y64WPsCc3xwJcMPwxhpeKlJxF9L7xjqbCbn8JAcGc4Nt3u5IyZdwiHGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HCSrh6Je;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tz5zgHmw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id B52C2606A329;
-	Sun, 29 Nov 2026 21:41:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF94A606A327;
+	Sun, 29 Nov 2026 23:23:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HCSrh6Je
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id A7CDF1F000C1;
-	Sun, 29 Nov 2026 21:41:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tz5zgHmw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 08C031F0089B;
+	Sun, 29 Nov 2026 23:23:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795988487;
-	bh=Vs5jWDjbRRRyQiZ/s3VFUtDGBzkYtf4RgVtWzzc0W0M=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HCSrh6JePLONwCWacXvIxSsHDfocuQVUu8zTog7OD+R4WqliFukz14oQ8CficYR98
-	 Yr4jzEoyPN/tNNNSXHJAzKxlMJQeM3ejyaVf7JTLS6uOW9kNS7ox1dIleyeSLmp2IF
-	 pWP+ZBF77F28ATwEWmnQffcKdvla8YASjuGe8faaWhlXONyqUUpkc35i9dV8LGDGKH
-	 56UmdMM59vkdujBXS6/GKuTE2pdI9dSn5UMoor5qkIqzWZiM4m/uU5y5k3NOhfC8rV
-	 AcdTNlsg+Ntz1N6TYucmIHgQ2gat0dsOs+q1Flf22QF5MIulUJnU9VUMYcoSdEfR2i
-	 yqBiHz7k/Zz3A==
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: keyrings@vger.kernel.org
-Cc: Jarkko Sakkinen <jarkko@kernel.org>,
-	linux-doc@vger.kernel.org,
+	s=k20260515; t=1795994603;
+	bh=J9Rmwxhkk6rL/3Lh/RkutHdOyWa8ipkuO/LfxtnJh24=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Tz5zgHmwTljgp4W7ziy1Za4WVKAge99+qtLxiWNUCIG3jr5UrbnLWBRefHwz0+FfJ
+	 OP5gvGEjvEobQF0maaEOSNQZ/kHptf+znv5W8+wcnDNNjQNQ0bHt17cQF1z5T8uskR
+	 a7S0qCj3OeH4LE4HujOU3wenGi3E2WvLPXK0Qtr0WANlKGUjy/7SX+ob2Ky/oCXu/N
+	 wg5Un/gGtEW9f2uYd8FpRNN5nTjykGjdmShpCwd9UvEkAW4WKiSdi57vbHBji0OgcE
+	 paUNIxDaLHPhnlebbWyzSzVQ6klYyyQkeIHiWy/NQdDpZ0PcClEPgpvC8SlcKVSsz1
+	 2xXUULh+NM3Yg==
+Date: Sun, 29 Nov 2026 15:23:20 -0800
+From: Eric Biggers <ebiggers@kernel.org>
+To: Jarkko Sakkinen <jarkko@kernel.org>
+Cc: keyrings@vger.kernel.org, dm-devel@lists.linux.dev,
+	linux-crypto@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
 	linux-security-module@vger.kernel.org,
+	Ahmad Fatoum <a.fatoum@pengutronix.de>,
+	Alasdair Kergon <agk@redhat.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Benjamin Marzinski <bmarzins@redhat.com>,
+	David Gstir <david@sigma-star.at>,
 	David Howells <dhowells@redhat.com>,
-	Guicai Ma <maguicai@kylinos.cn>,
+	David Laight <david.laight.linux@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Ignat Korchagin <ignat@linux.win>,
+	James Bottomley <James.Bottomley@hansenpartnership.com>,
 	James Morris <jmorris@namei.org>,
-	Jann Horn <jannh@google.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Paul Moore <paul@paul-moore.com>,
+	James Prestwood <prestwoj@gmail.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>,
+	Jonathan McDowell <noodles@meta.com>,
+	Lukas Wunner <lukas@wunner.de>,
+	Marek =?iso-8859-1?Q?Beh=FAn?= <kabel@kernel.org>,
+	Mike Snitzer <snitzer@kernel.org>,
+	Mikulas Patocka <mpatocka@redhat.com>,
+	Mimi Zohar <zohar@linux.ibm.com>, Paul Moore <paul@paul-moore.com>,
+	Peter Huewe <peterhuewe@gmx.de>,
 	Randy Dunlap <rdunlap@infradead.org>,
 	"Serge E. Hallyn" <serge@hallyn.com>,
 	Shuah Khan <skhan@linuxfoundation.org>,
-	stable@vger.kernel.org
-Subject: [PATCH 2/2] KEYS: Reject keyring creation with overridden credentials
-Date: Sun, 29 Nov 2026 23:41:14 +0200
-Message-ID: <20261129214115.3043489-3-jarkko@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261129214115.3043489-1-jarkko@kernel.org>
-References: <20261129214115.3043489-1-jarkko@kernel.org>
+	Sumit Garg <sumit.garg@kernel.org>
+Subject: Re: [PATCH v6 00/18] KEYS: trusted: asymmetric keys
+Message-ID: <20261129232320.GC2118@sol>
+References: <20261128215621.2253928-1-jarkko@kernel.org>
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -69,65 +84,44 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261128215621.2253928-1-jarkko@kernel.org>
 
-Creating a thread, process, or session keyring in lookup_user_key()
-installs new task credentials via commit_creds(), which triggers a
-BUG_ON() when the task runs with overridden credentials.
+On Sat, Nov 28, 2026 at 11:56:02PM +0200, Jarkko Sakkinen wrote:
+> OVERVIEW
+> ========
+> 
+> Extend TPM 2.0 trusted keys to load ASN.1 TPMKey [1] asymmetric keys
+> (OID_TPMLoadableKey, 2.23.133.10.1.3) for RSA (2048/3072/4096) and ECC
+> (NIST P-256/P-384/P-521), and expose keyctl pkey-operations directly on
+> key_type_trusted. In addition, extend TPMKey support to derive a
+> transient TCG H-2 NIST P-256 primary key on the fly for 0x40 permanent
+> hierarchy handles (such as TPM2_RH_OWNER).
+> 
+> This allows provisioning an asymmetric key whose private portion stays
+> sealed to the TPM rather than sitting in plaintext on disk or in kernel
+> memory, while letting privileged setup load the blob into a keyring and
+> grant signing or decryption access via KEYCTL_PKEY_* without exposing
+> /dev/tpm0, /dev/tpmrm0, or a userspace PKCS#11 stack. For example, a
+> UEFI Secure Boot Machine Owner Key (MOK) used for local module signing
+> can have its X.509 certificate enrolled into MokList while its private
+> key is wrapped into an OID_TPMLoadableKey blob and shredded from disk;
+> network daemons such as iwd can similarly authenticate with TPM-bound
+> client keys.
 
-Reject KEY_LOOKUP_CREATE with -EPERM when credentials are overridden.
+Though patch 2 is nice, the feature patches 8-18 seem to add a lot of
+unprivileged attack surface.  Unprivileged processes will be able to do
+add_key("trusted", ...), then KEYCTL_PKEY_* to do expensive TPM
+operations or attack the new ASN.1 and TPMT_PUBLIC parsers.
 
-Cc: stable@vger.kernel.org # v5.10+
-Fixes: 3b11a1decef0 ("CRED: Differentiate objective and effective subjective credentials on a task")
-Suggested-by: Jann Horn <jannh@google.com>
-Closes: https://lore.kernel.org/keyrings/CAG48ez0XjVSR=M--UBauTm8sJuc+ZbhKzaPa3a6wrSVHyoKevw@mail.gmail.com/
-Reviewed-by: Guicai Ma <maguicai@kylinos.cn>
-Tested-by: Guicai Ma <maguicai@kylinos.cn>
-Link: https://lore.kernel.org/r/20261127121433.2400766-2-jarkko@kernel.org
-Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
----
- Documentation/security/keys/core.rst | 3 ++-
- security/keys/process_keys.c         | 6 +++++-
- 2 files changed, 7 insertions(+), 2 deletions(-)
+At the very least CONFIG_TRUSTED_KEYS_ASYMMETRIC needs to be default n,
+just like CONFIG_ASYMMETRIC_KEY_PKEY.
 
-diff --git a/Documentation/security/keys/core.rst b/Documentation/security/keys/core.rst
-index e3a215e55f81..a60b2f725a0b 100644
---- a/Documentation/security/keys/core.rst
-+++ b/Documentation/security/keys/core.rst
-@@ -168,7 +168,8 @@ The key service provides a number of features besides keys:
-      If a process attempts to access its session keyring when it doesn't have
-      one, the default user session keyring for its current UID is returned
-      without being installed into its credentials.  If creation is requested,
--     an anonymous session keyring is installed.
-+     an anonymous session keyring is installed, failing with -EPERM if
-+     credentials are overridden.
- 
-   *  Each user has two quotas against which the keys they own are tracked. One
-      limits the total number of keys and keyrings, the other limits the total
-diff --git a/security/keys/process_keys.c b/security/keys/process_keys.c
-index cdf03b8124d0..c878a5f8d47c 100644
---- a/security/keys/process_keys.c
-+++ b/security/keys/process_keys.c
-@@ -633,7 +633,8 @@ void key_register_fs_verity_keyring(struct key *keyring)
-  * to a key or the best found key was a negative key; -EKEYREVOKED or
-  * -EKEYEXPIRED if the best found key was revoked or expired; -EACCES if the
-  * found key doesn't grant the requested permit or the LSM denied access to it;
-- * or -ENOMEM if a special keyring couldn't be created.
-+ * -ENOMEM if a special keyring couldn't be created; or -EPERM if KEY_LOOKUP_CREATE
-+ * is requested while credentials are overridden.
-  *
-  * In the case of a successful return, the possession attribute is set on the
-  * returned key reference.
-@@ -652,6 +653,9 @@ key_ref_t lookup_user_key(key_serial_t id, unsigned long lflags,
- 	key_ref_t key_ref, skey_ref;
- 	int ret;
- 
-+	if ((lflags & KEY_LOOKUP_CREATE) && current_cred() != current_real_cred())
-+		return ERR_PTR(-EPERM);
-+
- try_again:
- 	ctx.cred = get_current_cred();
- 	key_ref = ERR_PTR(-ENOKEY);
--- 
-2.47.3
+But the motivation (over using the existing /dev/tpm*) seems suspect.
+Is anyone actually planning to use this, and if so, why?  And why does
+the entire flow including add_key() need to be usable by an unprivileged
+user, and even support things like public key operations that do not
+need the TPM at all?
 
+- Eric
