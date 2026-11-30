@@ -1,73 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796033667;
-	b=r0BZclZim4l/jQGd3aTdve5RnxkOh++s1JUtNTLr+6E13wWifsikygxbV913BXzst8tY
-	 oE62qVHA9OVOiPHbhtG7GWjqA4jBk2onyMdgh2lqERXzRMGJJQ10NMnQf3x9Ra4Rn2uwA
-	 kdLiyQVILHCE+Dl32tJU1om5wO+aiDE0rHvh6aD79yZetF/s36X9VHPZvOmSE9oy05AIC
-	 X8OKZIL23KntxCEY2PpHyFCQpVfXktRiXo7VTE6gvu8LwZnNUtMg877CagP0RvPK0T/ze
-	 ejfB/zkleBiFq1nVj28UYk27maCP/YgPffdH1PxuDtx5jZcbOZe70TvjmaqG6GFWHng==
+	t=1796045986;
+	b=rhCTaTTQseRfFnXRcdbagGt34lg9f8wxsU+a6ZEtHzv2KIXEIWvjKe7vrEH7hSSVuqIi
+	 aex6PfDWsAfjvYC2lGzqi96hMPxXPjA30Jp5bwLPrsnX0vRPJ7O9VO3tTTmMHI21CyFcg
+	 6Lc2gB5G0iNt5FXV1W8uX/dzXt3w4gYSMlvORXcr844Xn5xJeMFxt5XXilwVJMEofK1Hy
+	 uWxEQPUWPaFtSxMxlk2spKybsPIxI4FjhBFu8ymS3OYipl4WUG6ycjIppTT0GMcOAtp0W
+	 FtmB7yyWax42x+x1MvJMDRW3CNujw5CPRJGI88uzH9QBQXo5gP4ZUtyZ54VB2iw+X1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796033667;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796045986;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=uhM1UTWuc4g7yfe725dymwVdxVySHHcDwAeuexSN2yc=;
-	b=g0UMhgUi9ZBLsJ12XiiOetPZ7vqMZGCHlR11NogKckSbUhLxUz8Xmeoq0LVS6+6Ppm9T
-	 L4Lc6DHslaOwBAEmYKySVRX+r0eNYwQqcNhx7GvZD1dKfYOaTGdRtYnVX6e+3pnRW5o3C
-	 Nq0ZGdGz+Uzda4VR9rNawp24r3PRvxfk+bIKqQBu1dYzc4GcJ9EugfxfH0Px4Wp+6+CYf
-	 5FiDTPOF8qFslbpeHW3UvdOU7k64wEOAjJZ6FD7vy7qKrajLrQbnMygDQMxfxmD80bo7x
-	 TlA3o0wEMpb/5Vdn4tFiQaXSAaDj+11N6P1tyd1STwwKxiQRpo0rKqP0orqXgejlUag==
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=R0O5l7pVmxm0oYwB2OfWrvhRKZ2P72SIgkp1W8fUE6g=;
+	b=E/33O25WE0C+mwZ7iupN3v/kV/ZOmRDuWkizoS9IJkl+m08sPa2rDdrwL2w2daUHiRL/
+	 qy1N5oxbNrj4LLNxB+C88Lrv2ktVkqW0ZusyqEJ4p8FkmKlyQ253OdaBLX4ueXzMVCVNO
+	 eONJXj2mqKT/MZQQzvlNwbidpXkMlVI4BStC2/RHsTcBUJRGNXqo8rv7hMxPN3+CtNi00
+	 mnxqQn6pkLTjdOnnZ3M2KaW5MmuFsr0NASG2XFSBbMHOG9FPOvXxPSH+uz6MzdbEyHNGh
+	 8KsvsKkTpSFDALvuAFnYGgp6q95FISLZiazOGI8CtGLYj5A7dXtYXf83f4Ma+A72xEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jLGO2vQZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hyJlpfS5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1154606A327;
-	Mon, 30 Nov 2026 10:14:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB41B606A327;
+	Mon, 30 Nov 2026 13:39:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jLGO2vQZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 191B61F00896;
-	Mon, 30 Nov 2026 10:14:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hyJlpfS5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5AEB1F00899;
+	Mon, 30 Nov 2026 13:39:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796033667;
-	bh=uhM1UTWuc4g7yfe725dymwVdxVySHHcDwAeuexSN2yc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=jLGO2vQZEcU6q1K9v0ULLSg6eRkfMkzaDDph+//Yiz8qdPrBA08Ryyp/MF5F0z+T0
-	 2Dk80OQk3RFFSBhmGkt6T8eCXjw6bLu7J3ffDeJric7rq7/Y211g0OcH7GmhHVVZTc
-	 dXRJJ+ieHdTOvrUhyuEbDAbdYitJmNe2r10imyj6wPokdEXHwExL1DyNo0Pq7TIMH4
-	 I8URcZaySlkBAiFgwEFk3Tw4+5+thUu7ACPFkBfZVtvGXtFasHXsSivLlPLcbdXgwa
-	 6iXSgXqsn9n9Ylb318JpVpaPygrQsBviF8v55r1KaoUQuJJcgdnLF2kkTNs2plLWmA
-	 MlNa+oAvzjW+w==
-Date: Mon, 30 Nov 2026 11:14:16 +0100
-From: Marek =?utf-8?B?QmVow7pu?= <kabel@kernel.org>
-To: Jarkko Sakkinen <jarkko@kernel.org>
-Cc: keyrings@vger.kernel.org, linux-afs@lists.infradead.org, 
-	linux-cifs@vger.kernel.org, linux-doc@vger.kernel.org, linux-integrity@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-nfs@vger.kernel.org, linux-s390@vger.kernel.org, 
-	linux-security-module@vger.kernel.org, netdev@vger.kernel.org, samba-technical@lists.samba.org, 
-	Alexander Gordeev <agordeev@linux.ibm.com>, Anna Schumaker <anna@kernel.org>, 
-	Bharath SM <bharathsm@microsoft.com>, Christian Borntraeger <borntraeger@linux.ibm.com>, 
-	David Howells <dhowells@redhat.com>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Heiko Carstens <hca@linux.ibm.com>, 
-	Jakub Kicinski <kuba@kernel.org>, James Bottomley <James.Bottomley@HansenPartnership.com>, 
-	James Morris <jmorris@namei.org>, Jonathan Corbet <corbet@lwn.net>, 
-	Marc Dionne <marc.dionne@auristor.com>, Marek =?utf-8?B?QmVow7pu?= <kabel@kernel.org>, 
-	Mimi Zohar <zohar@linux.ibm.com>, Namjae Jeon <linkinjeon@kernel.org>, 
-	Paolo Abeni <pabeni@redhat.com>, Paul Moore <paul@paul-moore.com>, 
-	Paulo Alcantara <pc@manguebit.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Ronnie Sahlberg <ronniesahlberg@gmail.com>, "Serge E. Hallyn" <serge@hallyn.com>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Shyam Prasad N <sprasad@microsoft.com>, 
-	Simon Horman <horms@kernel.org>, Sumit Garg <sumit.garg@kernel.org>, 
-	Sven Schnelle <svens@linux.ibm.com>, Tom Talpey <tom@talpey.com>, 
-	Trond Myklebust <trondmy@kernel.org>, Vasily Gorbik <gor@linux.ibm.com>, 
-	Willem de Bruijn <willemb@google.com>
-Subject: Re: [PATCH v7 11/14] platform/cznic: turris-signing-key: Flush key
- GC on key release
-Message-ID: <aw1Ma5ClhwzpuGep@solitude>
-References: <20261129170543.2915157-1-jarkko@kernel.org>
- <20261129170543.2915157-12-jarkko@kernel.org>
+	s=k20260515; t=1796045985;
+	bh=R0O5l7pVmxm0oYwB2OfWrvhRKZ2P72SIgkp1W8fUE6g=;
+	h=Date:From:To:Cc:Subject:In-Reply-To;
+	b=hyJlpfS5DxIp2juq+9DGu/GU5z8GprQqB0GWGoiT4z6m/GZNVGlsWJoor5MabXbmE
+	 jZy98ZPPM6wLhdu0wa1CjmjepQ5U/gKRtXTF9xdxINM8uR5X19tejQh3TJRnokzZpy
+	 UuOu06ivFD1u+uAy7pr0IFaDI3yMoFNXFBwJ6/JsPwJ67afHj3uO+s6Z3w+5ggaEJt
+	 E0WiSXpZOOhSKgDisMUI2MJ2DLXHhKZvjtO0bmstKQwomgVnD3V75njMmr/hQ8vaHG
+	 TFJ9Xl09uydlU6JGSN+rpQsKJsmmTHbaYFFXyQGoOhudhJqrAQKPBUm4VQRV3MA4aW
+	 NV4mNXiSaV2Vg==
+Date: Mon, 30 Nov 2026 14:39:35 +0100
+From: Christian Brauner <brauner@kernel.org>
+To: Andy Lutomirski <luto@amacapital.net>, 
+	Andy Lutomirski <luto@kernel.org>
+Cc: "Hallgrimur H. Gunnarsson" <halg@google.com>, 
+	Serge Hallyn <sergeh@kernel.org>, Paul Moore <paul@paul-moore.com>, 
+	James Morris <jmorris@namei.org>, David Howells <dhowells@redhat.com>, 
+	Jarkko Sakkinen <jarkko@kernel.org>, Kees Cook <kees@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	=?utf-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>, Jonathan Calmels <jcalmels@3xx0.net>, 
+	Jann Horn <jannh@google.com>, =?utf-8?Q?G=C3=BCnther?= Noack <gnoack@google.com>, 
+	Singh KP <kpsingh@kernel.org>, Casey Schaufler <casey@schaufler-ca.com>, 
+	linux-fsdevel@vger.kernel.org, linux-security-module@vger.kernel.org, linux-api@vger.kernel.org, 
+	containers@lists.linux.dev, keyrings@vger.kernel.org, linux-doc@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 1/4] userns: introduce capability bounding set for
+ user namespaces
+Message-ID: <20261130-panisch-betreffen-gehasst-54fc826abec6@brauner>
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -77,9 +66,39 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261129170543.2915157-12-jarkko@kernel.org>
+In-Reply-To: <CALCETrV=zSxb6sgA08DLiK2bQovdMEj9ycG=Cc71mLn2C5Pgeg@mail.gmail.com>
 
-Acked-by: Marek Behún <kabel@kernel.org>
+On Fri, Nov 20, 2026 at 09:09:47AM -0800, Andy Lutomirski wrote:
+> Define a whole new set of privilege bits.  As a
+> poorly-painted-bikeshed option, I'll call them eprivs (for exposure
+> privileges - it's a crappy name but at least it's pronounceable).
+> EPRIV_NET_ADMIN: may use traditional CAP_NET_ADMIN abilities (all
+> CAP_NET_ADMIN checks will also check EPRIV_NET_ADMIN)
+> EPRIV_FSOPEN_VIRT: may fsconfig, fsopen, etc a virtual fs like fuse or
+> tmpfs or overlayfs.
+> available, and that my epriv proposal captures much of this but the
+> cap_userns proposal may be too coarse-grained.
+
+I'm rather skeptical about this. It means yet another set of completely
+new bits that will have to be checked all over the tree. Some poor idiot
+(aka me) then has to keep "may use netlink at all" or "may clone a mount
+tree" meaning the same thing while the code behind it gets completely
+rewritten. So especially for the VFS part I'm very very skeptical. I
+would absolutely consider splitting various mount operations off from
+CAP_SYS_ADMIN into dedicated capabilities and I'd have a pretty good
+idea of what they would need to be initially. But new "attack bits"
+don't really do it for me.
+
+I don't think that plumbing a bunch of separate bits on top is going a
+good direction. I remain confused why we would go down that route
+instead of just breaking CAP_* bits into finer pieces and massaging the
+codepaths accordingly.
+
+New bits don't magically make the actual underlying problem go away.
+
+But I really really want to merge CLONE_NO_NNP. But please call it
+CLONE_CLEAR_NNP from the other thread. I merged CLONE_NNP for v7.1 and
+it sets no_new_privs on the child, so CLONE_NO_NNP right next to it is
+going to be confusing.
