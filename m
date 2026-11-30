@@ -1,86 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796050772;
-	b=LJnGCL0ogL9F7bZowyUwPAzMGAL1cgjg8XmqH5JOK0EZaBdzoWGGgIOHEeHLslJ8ZBeh
-	 jwSX0kR08jM1ip2QQ9MleGx9Eo0x4djeyn9oo5ZmNsOw+yV4jHKtlklHqtST2LZy35Mkn
-	 wGmGK9ZQm0p2UY5kUwTpUFf5+owrxIFt7i3G9uXOBCrpnjcqk+RysRnMwjYI7TGWzhqmx
-	 JZM9gErToKeJnJW3jGaJ3lHQ+iweEkkRe2v9/ZG0+ObsRM9emFkCxx6xf0OrZELZ3kK8F
-	 bXKtstSjvIsNK5q7Pgxv7ZnvLSUD+KqtGMHFd2xIeUw7PmBQFBoN+K2rbFcdgtNlVaw==
+	t=1796058773;
+	b=xUY/wL9ephsPI06oWcaTeS/922rxO0VjrSY940KqQC8JMR8i0+DbwYbuWQ0W2xaJ+WqY
+	 br5vMP6x1e//sDkjXnz+/VdT8X0FDMQJ77A1p80v5/UAwAD7/hVoIB+egfONA09mS9frt
+	 EMMB5cPE7jUPplKx69qv7inPVhqtj0rIyiJL2L8TpPTgFINqa87lalzHkhUjKCOL2kIcX
+	 FpjQMQw81zswUTbb8ekWssnjOY0VBhaSxW7AegQ2A5vzvvDlpyh2AphBJlQX7hi4VwyK/
+	 MXQ7M+NL8cpVGT3wDfS+QiOCENiOaBhyheh4WRrN+xWeTggzY585KMa2QiBEawP2AjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796050772;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796058773;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=B4LsK94S4/WbDkPu6QnUQu4n8APo5UUSJ1M1fetnzzk=;
-	b=nPVAGJhPK3VikwtoGE6vf3itN0Sd0gUWsWiU20et5ubrCiB9V2TecpEVK70ntgCX+ObP
-	 PBghszrV6deRGUbntFS1S9M5ITPcfXLtD67q16trfDoqN702NMQlaluCQhVCGaFoxY1B0
-	 NuX7V+eATVZ/EFHVs4wbD7dV2TBvydfnK1sRTQ7AVPUXxhRMHCz8a2oeEhOjpScFuhDvs
-	 l7+80zQi0Yq2qVeExFz8k3Ws3ufjmJrHKPKyC6jGInqElNafIT5Nu5dObdeHik7bFguqK
-	 YWyMvjlBfxGYD2U+iUrOkpaj39Su5brhu5TY1TzF+UlGQ8bZ2RSf8VPpVagB4lxoqbg==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=p3RSE+OftbY4ybMNbeahgW31S1XsIj1J4PqKfP6LNJo=;
+	b=I/C/xsD+CXzt7k3j7sX2kADpzwsDPTAn8i9S4ACZOSQOATAEkHJ+4mcjsFbv/DLPJYbj
+	 TNoensxSiMXm01PtokSwhy335Is9GgD3zAin4zCDa8yvBsq9GX3e3wMJfUkXiCR8D2IJs
+	 98HRqstFZON8evfiXaFsZrl85zUT+Ez3zeP3RlwpWZx9TKI/gbAwyS9vrtHQu59c89Eon
+	 MUQg48zD+QMu+q7AxAPjNu6J62PZhrl0XRvG+fyFhDuWlnGHa+Vru+K7B2AFUj0q78y+9
+	 IQUVianVXIw6AWF+umj9du2SKOtFH2dbd1UrDXwapoSly0RCUqqoYrgFJ2V7/lVXglA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EvfGXnAJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EvsEFc5k;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 3B035606A31C;
-	Mon, 30 Nov 2026 14:59:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 41C70606A320;
+	Mon, 30 Nov 2026 17:12:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EvfGXnAJ
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 3D0521F000C1;
-	Mon, 30 Nov 2026 14:59:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EvsEFc5k
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 479471F0089B;
+	Mon, 30 Nov 2026 17:12:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796050771;
-	bh=B4LsK94S4/WbDkPu6QnUQu4n8APo5UUSJ1M1fetnzzk=;
+	s=k20260515; t=1796058772;
+	bh=p3RSE+OftbY4ybMNbeahgW31S1XsIj1J4PqKfP6LNJo=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=EvfGXnAJjosIyRKS89YFPV0pba7Ybe6peGvELZCp1iKKtRI9sIU/Sfwp/SaZDj9GY
-	 S0Z9z1PChrZCgRp0gijVP1j0xoIYFd+RkNTjk5ApZW2Gl/MuWPsdHgVUcp8qVI8bEJ
-	 LoHWJ0PGnjJHhps4NGqRAEcEyMQ+9KpLxLZzwlSAQaaEiPLkQ5bST6gu80mHfLN/bf
-	 YAYLotGUbGfD4ZsF0KC2E1MdF6PUewWQNB8wksklJgnqG+pDxYi/sHdPk9ZGBja8fa
-	 AM4oWNpL4ij6ujVB/uLDGyqcfKhjElJaFOv2rcrIJbdwTEhdXRINXMYh2G1RzOfJ07
-	 X9h0Px58LX3OQ==
-Date: Mon, 30 Nov 2026 16:59:28 +0200
+	b=EvsEFc5k4GY0qihurUo9fbIneUrlQFXYNq/ql2UaWHDRYkYZxJHiyEN0YDR0eBCO0
+	 ccZsMAZ+FLflKiN8QnCyUzmi97TjAJzBKzPd0h4qTHzIovnt48vwx/Fc1cyVg/Z3a8
+	 +gYdpVggW+zpdZtT6cwj/7+CfCnpMp1msI8qQuld9n/3Fhc/fd6QsvWhHxF+3l601C
+	 T938APb2ViCVmycAlfDExlhqMDy6qgx1XYg4KCVwec8DGNPhg/jG6eR76jwJs6TatA
+	 mmGyS5hCyJDeOXMZfi5vAiyDrwsG8zHjdINjsC82FHVJgTpM2gkGPiNBNwqLRfJu1T
+	 DXzAzVML7pOxQ==
+Date: Mon, 30 Nov 2026 19:12:48 +0200
 From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Marek =?iso-8859-1?Q?Beh=FAn?= <kabel@kernel.org>
-Cc: keyrings@vger.kernel.org, linux-afs@lists.infradead.org,
-	linux-cifs@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-nfs@vger.kernel.org, linux-s390@vger.kernel.org,
-	linux-security-module@vger.kernel.org, netdev@vger.kernel.org,
-	samba-technical@lists.samba.org,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Anna Schumaker <anna@kernel.org>,
-	Bharath SM <bharathsm@microsoft.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	David Howells <dhowells@redhat.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	James Morris <jmorris@namei.org>, Jonathan Corbet <corbet@lwn.net>,
-	Marc Dionne <marc.dionne@auristor.com>,
-	Mimi Zohar <zohar@linux.ibm.com>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Paulo Alcantara <pc@manguebit.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Shyam Prasad N <sprasad@microsoft.com>,
-	Simon Horman <horms@kernel.org>, Sumit Garg <sumit.garg@kernel.org>,
-	Sven Schnelle <svens@linux.ibm.com>, Tom Talpey <tom@talpey.com>,
-	Trond Myklebust <trondmy@kernel.org>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Willem de Bruijn <willemb@google.com>
-Subject: Re: [PATCH v7 11/14] platform/cznic: turris-signing-key: Flush key
- GC on key release
-Message-ID: <aw2PUKkUXIOc8EsR@kernel.org>
+To: Guicai Ma <maguicai@kylinos.cn>
+Cc: David Howells <dhowells@redhat.com>, keyrings@vger.kernel.org,
+	linux-security-module@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v7 14/14] KEYS: Remove key_type_dead
+Message-ID: <aw2ukMnwtnAn8_Ag@kernel.org>
 References: <20261129170543.2915157-1-jarkko@kernel.org>
- <20261129170543.2915157-12-jarkko@kernel.org>
- <aw1Ma5ClhwzpuGep@solitude>
+ <20261129170543.2915157-15-jarkko@kernel.org>
+ <20261130090639.219371-1-maguicai@kylinos.cn>
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -90,14 +58,58 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <aw1Ma5ClhwzpuGep@solitude>
+In-Reply-To: <20261130090639.219371-1-maguicai@kylinos.cn>
 
-On Mon, Nov 30, 2026 at 11:14:16AM +0100, Marek Behún wrote:
-> Acked-by: Marek Behún <kabel@kernel.org>
+On Mon, Nov 30, 2026 at 04:06:39AM -0500, Guicai Ma wrote:
+> On Sun, Nov 29, 2026 at 07:05:43PM +0200, Jarkko Sakkinen wrote:
+> >  void unregister_key_type(struct key_type *ktype)
+> >  {
+> >  	down_write(&key_types_sem);
+> > +	WARN_ON_ONCE(atomic_read(&ktype->nr_keys));
+> >  	list_del_init(&ktype->link);
+> > -	downgrade_write(&key_types_sem);
+> > -	key_gc_keytype(ktype);
+> >  	pr_notice("Key type %s unregistered\n", ktype->name);
+> > -	up_read(&key_types_sem);
+> > +	up_write(&key_types_sem);
+> >  }
+> 
+> I think there is a narrow window where this WARN_ON_ONCE() fires
+> spuriously when key_gc_unused_keys() from patch 13/14 races with
+> unregister_key_type():
+> 
+> 		rcu_read_lock();
+> 		...
+> 		module_put(owner);
+> 		atomic_dec_return_release(&type->nr_keys);
+> 		atomic_dec_return_release(&type->gc_pending);
+> 		rcu_read_unlock();
+> 
+> try_stop_module() proceeds once module_put(owner) drops the refcount
+> to zero, and delete_module() then calls mod->exit() ->
+> unregister_key_type() before free_module() gets to its
+> synchronize_rcu().  rcu_read_lock() keeps struct key_type mapped, but
+> it does not stop rmmod from reaching the WARN_ON_ONCE() check before
+> the nr_keys decrement runs.
+> 
+> Swapping the two would close this window but open another:
+> key_gc_flush()'s unlocked fast path keys off nr_keys, so a decrement
+> landing before module_put() would let a concurrent flush return early
+> while the module refcount is still held, and an rmmod right after it
+> would get -EWOULDBLOCK.  Waiting out the RCU read side only in the
+> slow case should be enough:
+> 
+> 	if (atomic_read_acquire(&ktype->nr_keys))
+> 		synchronize_rcu();
+> 
+> before taking key_types_sem and checking
+> WARN_ON_ONCE(atomic_read(&ktype->nr_keys)).
+> 
+> Thanks,
+> Guicai
 
-Thanks! I promise not to rush with this.
+Thank you for pointing out the issue. I'll address them after v7.5-rc1 is out.
 
 Br, Jarkko
