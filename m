@@ -1,88 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796113370;
-	b=BZwkW3ocbLk7/h1eAb9W080qpyxYFJpafOdtxMBBcncC7I3ffffs4KgqSnaC7Pwkoy4F
-	 W1fOMK0mQ2jnWeMN7uiVGLx1BWwCDKKvOg8Ox5RB6/eHmKv0uIb4FiVd0DrBxxMpLG4kG
-	 WL5htYpLXyP/tmeUVpiyOD8moTc9s4RliYpVkHxI0tMLVFkn16e/4amujoKckfLS6sxe5
-	 GqJ81G7wNCeVyFbFdpn3tCjJGtzxfTUT5OmSuJ3vJrfrSB+AyT2vPorjP20/fcY8mDfDe
-	 TBoH404zqNJ+8IVG998Kx351s73qpgJIhJ1w4ZUMENJOqEPtOZWVMxLpXrnpIXzFEdQ==
+	t=1796113374;
+	b=Mk9mwhQY/JJ05BjVnOgnZtGsFpKegePAIH4oHV20j82hhrBK3lkbqgj9RADePXE/NgPZ
+	 JApeMLS86yACZgvItQQgbd9xROrdRlU+d4N2niRM7RzVlQYiAuxUEmnc6xVYInPF6HcYt
+	 +nNaPTWGNimoqyeDMpTM9jUlklpr8bVCRfBOPFE3dxjbH4sYKsm+LcvZX2x1r4yrzbGBk
+	 2LsD0iwHJcjAaY9eUeEj8/oOZzwjaGglfZ9FZALu1+ufYggojY6x3/QmAoyfKLtg+hhZG
+	 slxxqF3FkqcOhqDJ7WwFrGvFq4DxFb+bRxcIidv9N2ckSyhN0IWKO8+uPjWkRKW4w+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796113370;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796113374;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=L4/YT3ZSrhVG9TY9KS4/Jb7GseVU4QOh/Eg7I9Jd6wE=;
-	b=o5Ih5cmB+3fydXZLOMQ9wOlQNc6fbb654OPVQaIZupsvYwt1U8RTyd4bvTXrvdC8YsRU
-	 N5R3Xm3WO7CLdV/1XPXv2u7stnHUq/U4mmW9ZzItEm8VOtEAOGVZdlo9z9FZ6587CrRFw
-	 RcOmMq0EFee3C+pcCWo+Iui1nspxqsY22Xwj8eonL54BR4CWtSe/tWbO3heHMxVmsHTGK
-	 k9E0SwhWM3x1wz5x7QcB3VGZ2AFk95zM4zJ82Cf8m3WGMKaiQgkkGJ1yOpOFibT9HKCy5
-	 v/8EOEE7s75uJ6S+bQIJBeSe2IJzVTDLgtw/UqOsxegtu+loTRNouAzACA+Ry6mPJFA==
+	bh=7m6dh5QWdWIU4+6oHmTHrPmQyuPEzwIaE0piE29Xx/4=;
+	b=Lwt3whYmRjFkJnKaoBWo6qC17ON7jaydvOb94ngKEtLyaIfNCRTn2JsCkRxv4y0m2ZOs
+	 khALpCkyTm8BHkZ889Fgkcz/vdgZJXSx88g0aayCbz3F4Bl/yjda3zqjf08Bwf5P7oenv
+	 36Z39mcg1faHwO4xnjnIOuD8n/IXVPjDFTxjutewXx2+KzTkkBJ4AfeRby1j2cUfUyxXE
+	 A0O64AgI9wFWBpwJVVfOPAcMWqK4LBEKv4+IiLtUiEj6d7HQQdXj66CIMusJdUcB2OLZw
+	 hjFo8v76gwfRt7rsT5bJdZhlGrlji8VVVcb0fH+IwDcF7oIANvlF9mqpV+ruK5z43xg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=pereq.eu;
 	spf=pass smtp.mailfrom=cryspen.com;
-	dkim=pass header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=GjPlGE1a;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	dkim=pass header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=Aqkm1aLb;
+	arc=none smtp.remote-ip=209.85.221.47
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DA17606A327
-	for <keyrings@vger.kernel.org>; Tue,  1 Dec 2026 08:22:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DA17606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB2C1606A33E
+	for <keyrings@vger.kernel.org>; Tue,  1 Dec 2026 08:22:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB2C1606A33E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pereq.eu
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cryspen.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=GjPlGE1a
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4a35a60499eso88179325e9.0
-        for <keyrings@vger.kernel.org>; Tue, 01 Dec 2026 00:22:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=Aqkm1aLb
+Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-48e20ed3b9dso10197547f8f.2
+        for <keyrings@vger.kernel.org>; Tue, 01 Dec 2026 00:22:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=pereq.eu; s=google; t=1796113368; x=1796718168; darn=vger.kernel.org;
+        d=pereq.eu; s=google; t=1796113372; x=1796718172; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=L4/YT3ZSrhVG9TY9KS4/Jb7GseVU4QOh/Eg7I9Jd6wE=;
-        b=GjPlGE1aFb3p3z4CjuzMrN/qOn9xVeWAvX2nO7Zc2icD+EJ5MOt5/mI1symGk+DVJf
-         PKXgwXStKMPA7VN0H3jjNNr1HNNoCYjMOf4iJlIQ4PUaezU/IAVbW0Ubeivq+CoLaQL+
-         EMFkiSfK+utgzyZ37IE83XCaXSAvFri5+lLrdDbZP1kS+SEJT7xJ9BgzNPyrtFd+Ax67
-         FBNOmkaAXt8O6XpWmG1jtusZfebROLmggY9KfjUfjNKM6J5w5WElq7QVssGHptsqQrR6
-         qhEZlIcvC10jdvcfRVfxJMqh1TUKBAZMDfBTUELOnPjoQDGasVG26t+VolL68f6kGWVL
-         Ixbg==
+        bh=7m6dh5QWdWIU4+6oHmTHrPmQyuPEzwIaE0piE29Xx/4=;
+        b=Aqkm1aLbtbdxUaGKjpZDHmsxW6sRA2NlMkK65dIx+6MWm6zShaegnv1cqTMg40rPOL
+         M2CvobrzMH+Ji1ChSsdNpNiFb1O+X+f3PxC8HDPcPHKW3iC13Gj5vNBh4qLFHGMl+PzQ
+         7zEeleQ/RKAtZwu2i/fQkE7cIURtodYqPLX5hwkYy92HUumBiUo8F6sEOuvd/AeYF6Go
+         FSzD4UuaxFfPH1AtsoM3eUm2PyWlHLHglYnp1i8sXKFcem/at/42ayQ1Uvrd0bBKDLiq
+         uafBRc7chDVqAA5qcgfcJyy+1i6fGsKRSoBTMjNjM+NzpGcI0nB2A++AUPO+6eD6kiHT
+         sDYg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796113368; x=1796718168;
+        d=1e100.net; s=20260707; t=1796113372; x=1796718172;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=L4/YT3ZSrhVG9TY9KS4/Jb7GseVU4QOh/Eg7I9Jd6wE=;
-        b=ljXpoZcuJYuc/SdFE//myxMlTTMFfPFCwhXl9ym3GzwCgdbzKfag4B1Hryzcqtd6mA
-         KDG7j9czWAQwdZ6R+gl2o9ACg7tJBZ58wE8CEbDRP+KexgdAaUh2ZovqmKOEh5CavqbH
-         SLwLT7wP+R08TMBwIEjz1Vkl42OFWeFb++Hu5yQ5RPON9Rwbd0Wr3HpEzPbQSxxNNDaA
-         AEjwEzhKhKFYbfRvERrjQjPfWY6Eu3WJ256/mUjjk6EXJz4vm9bhPb4sWbOJx2yCUwY3
-         rtq3mzpNZtoBTn/zm2AuFLsQf7I2SEAS1MX+579uwj1o9pWUn18Sv3xo3I6Pj5/5Gpz4
-         BLNA==
-X-Forwarded-Encrypted: i=1; AL+hErGqlzPpL/2dstLzK9jX1Ki+pB5K8YqH8itQdcuUgfv2JX3PnC2T/buwftmr48os3VRY/eeZrOw27w==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/C5p18oxMSlDsqtm9HsQE7GGL6Y+kf/QgD4KzSbjiDKc+xHgEs
-	F7WGF2uWvAZoza3q8xpc8+IguWNmxwy2hlHvEYHnH+Jt7OVFLmONkWR4LBtkDTHLxA8=
-X-Gm-Gg: AZFdTZfPlsZd3DcI635K4JRtyKx6W7TjMA/CkTEFAE4VieI8D58DnnUiXdVbDnKjS7a
-	L+n3GfbDfL9D2jq+G8mrTBNvQ2Nlk+r712JTSIKomAUzIwb1zXYTbeqUnM/zTfu9l8wPe3qRfxu
-	XCcW69uarPA47/YzCY7NCrZGWxqS7fh1iuUmAuRYkIlmuUbOpLkRc/EdkAO/HF1jgknGkpgtK8T
-	AwLwN7UdXRY8F11bKVXjbPfA87srAY00ucSXrTIB63vu1rdaIDSYtaeAHCfOGK8WBFgHJ737uaW
-	CRbaGWuU6syI1CzoXKVDbwvTdxxywTP9BkbQ3u6mawSrunAGQGYeQdEw4BjJIeYmRPNRSjyawXt
-	g1eORAcC0Ztxo+PALsvhQI4TzZu0gryvi7sNpAztNdmktukHUn88hGTh8qg7qXCVbTA9MPy7TfU
-	qJplNZTW9AmICcbF/ZiK4/sjbJsD/n3DJ6dEYhSYFaDa45enQgA8zTPH5DmOkhKbu8/Xb4+cOzC
-	or2WkynzWwPoM2B/Aon+BcvhI8PgIuQzylRR1liNskcZciDztd47zZ9YlXUUsnb1mHCSGWpNdF5
-	pb7w7PzpJirD/k8CTEg=
-X-Received: by 2002:a05:600c:3113:b0:4a2:267:25b3 with SMTP id 5b1f17b1804b1-4bb8882a4b9mr763490845e9.35.1796113368266;
-        Tue, 01 Dec 2026 00:22:48 -0800 (PST)
+        bh=7m6dh5QWdWIU4+6oHmTHrPmQyuPEzwIaE0piE29Xx/4=;
+        b=m9CGruZCaSBMZVcPXFGxCAr8+352l53T7jXxNx7T2HG13aQ9z5jWL4A8+O5UduQ280
+         Tg79e/3o5QoC/1w+xPEmhghq+z79bKP7z9OBkUpw1CMVxPEzHOOJ8T4uSR2PaZVqDjQN
+         0l9KzJmZ4BH8uDxbvIAzALL8f6TWmABWpcdR7RzYBqiVnBzp0yOAt3aBHcRb6rBNjY/S
+         c8354TXMMVQtFvNe5rqjgmwkguuIreGOV4ZL3LXwQdFSYzabQVDexk8xDmz2DoPF6QNo
+         r55JdQHhLiUmVEKX1aenU21ojpCcMfMwFCh9Akp5hfxGIwFB91EfX0OcPeb3xTy/tMtv
+         4A/w==
+X-Forwarded-Encrypted: i=1; AL+hErGJ1WqSBJnj6NJFrPzGSa8VpQPiqru2ZZFICU9UYLC9Hg7r4CLuhKWItHpPacqDr/FYOypexuif0Q==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/ecJQL6XwtqY/44c8UYKegKDANS6/C9U3C4wmnjl5Zt60XqbIE
+	JM8vEQ1FxR3HRWr8YS/qWf/xCwe7DkMEwH1eFxL+OGcteO+OXh0XJtvbQy9uNzxZSNo=
+X-Gm-Gg: AZFdTZfWweMd3aCad6cCFPh1j0HacIvN7J3GPcSds739nT8rHjk0FV0vAcVR341BcYv
+	uq77Z13Wa20qynRQCT273+7DS///uEcM5qwR1VFhc2aTQ8L9JXYnnmt8AtbLtn+20FXi+fBgvgm
+	qqfYhvVuCy8/Q6FQ+kFMHNFR+hC2ps4vJuKMIbV0NANZDTS4I7GbkvQ3FGGnOSFl83H8Wv1659J
+	ILZlouzaPkdBKJVMvmCyp0lvDMXmNSNQSxtryRlUKO2STsqshvgy3az6knoXNfznR+xW2VM6Wyc
+	Q4Jkio5T2hWOdcZuYxdzLgwL8N+KnodkuCzcwRGuoR67A/jLWsJ9IA3cEPTjG4NBabvteFALJNp
+	FBpDXBh+k6XG06Jm9HxRGnx8rnmgpKGSelKbFRNIXLAy8WWABWjiooRO7HmPyVA8KnvoA2yX410
+	MzlSjl8lZjmYCZ6u/id389jMhfMnYI7QOe/ZX7sKHc2GdUwwr77LQZ/LaeyWPfIMPYBrPabSz1X
+	TINaEFc5AIKSwyueszR38lHxH6m/oMDVF7Z5g6DoEYANp1pOxlBrd/DxIMA3eOYEow9QV9pEojr
+	1Xbga1CWwDwej2l/KAM=
+X-Received: by 2002:a05:600c:154c:b0:4a2:729:f7ce with SMTP id 5b1f17b1804b1-4bb8881c378mr726682115e9.8.1796113371999;
+        Tue, 01 Dec 2026 00:22:51 -0800 (PST)
 Received: from localhost ([2c0f:3d00:6be:8900:ce5e:9212:ea4b:f30])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884911e3sm1226857265e9.6.2026.12.01.00.22.47
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb906640a2sm606230385e9.0.2026.12.01.00.22.50
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 00:22:47 -0800 (PST)
+        Tue, 01 Dec 2026 00:22:51 -0800 (PST)
 From: Dan Carpenter <dan@pereq.eu>
-Date: Tue, 01 Dec 2026 11:22:30 +0300
-Subject: [PATCH 4/5] pkcs7: Reset the signer identifier fields and check
- them
+Date: Tue, 01 Dec 2026 11:22:31 +0300
+Subject: [PATCH 5/5] pkcs7: Fix support for subjectKeyIdentifier signers
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -94,7 +93,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-pkcs7-v1-4-ace9edcd1a53@pereq.eu>
+Message-Id: <20261201-pkcs7-v1-5-ace9edcd1a53@pereq.eu>
 References: <20261201-pkcs7-v1-0-ace9edcd1a53@pereq.eu>
 In-Reply-To: <20261201-pkcs7-v1-0-ace9edcd1a53@pereq.eu>
 To: David Howells <dhowells@redhat.com>, Lukas Wunner <lukas@wunner.de>, 
@@ -108,60 +107,37 @@ Cc: Karthik Bhargavan <karthik@pereq.eu>,
  Dan Carpenter <dan@pereq.eu>
 X-Mailer: b4 0.16.0
 
-This bug isn't very serious.
+A version 3 SignerInfo names its signer's certificate by
+subjectKeyIdentifier (the ->skid) instead of by issuer and serial number,
+but pkcs7_find_key() only checks the ->id.
 
-The SignerInfo can be either version 1 or version 3.  For version 1
-we use ->raw_serial and ->raw_issuer.  For version 3 we use
-->raw_skid.  The problem is that these fields are not cleared at the
-start so we could accidentally use whatever was put there by the
-previous caller.
+If the key is in the trusted key ring then the /* As a last resort, see
+if we have a trusted public key that matches the signed info directly. */
+fallback code in pkcs7_validate_trust_one() will find the correct key.
+But intermediate keys are rejected.
 
-Clear the fields in pkcs7_note_signerinfo_version(), which is called
-at the start of each SignerInfo.  Add a check in pkcs7_note_signed_info()
-to ensure that the fields are set correctly.
-
-The malformed packets would eventually fail anyway so the impact of
-this bug is minimal.  The difference is that now we return -EBADMSG
-instead of -EINVAL or -EKEYREJECTED.
+Compare the identifier with x509->skid as well.
 
 Fixes: 60d65cacd7c2 ("PKCS#7: Support CMS messages also [RFC5652]")
 Signed-off-by: Dan Carpenter <dan@pereq.eu>
 ---
- crypto/asymmetric_keys/pkcs7_parser.c | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ crypto/asymmetric_keys/pkcs7_verify.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/crypto/asymmetric_keys/pkcs7_parser.c b/crypto/asymmetric_keys/pkcs7_parser.c
-index 7f00e45a33cf..b95205ede202 100644
---- a/crypto/asymmetric_keys/pkcs7_parser.c
-+++ b/crypto/asymmetric_keys/pkcs7_parser.c
-@@ -400,6 +400,13 @@ int pkcs7_note_signerinfo_version(void *context, size_t hdrlen,
- 	struct pkcs7_parse_context *ctx = context;
- 	unsigned version;
- 
-+	ctx->raw_serial = NULL;
-+	ctx->raw_serial_size = 0;
-+	ctx->raw_issuer = NULL;
-+	ctx->raw_issuer_size = 0;
-+	ctx->raw_skid = NULL;
-+	ctx->raw_skid_size = 0;
-+
- 	if (vlen != 1)
- 		goto unsupported;
- 
-@@ -714,6 +721,13 @@ int pkcs7_note_signed_info(void *context, size_t hdrlen,
- 		return -EBADMSG;
- 	}
- 
-+	/* The sid must be of the form that the version calls for */
-+	if (ctx->expect_skid ? !ctx->raw_skid_size :
-+			       !ctx->raw_serial || !ctx->raw_issuer) {
-+		pr_warn("SignerInfo sid does not match its version\n");
-+		return -EBADMSG;
-+	}
-+
- 	/* Generate cert issuer + serial number key ID */
- 	if (!ctx->expect_skid) {
- 		kid = asymmetric_key_generate_id(ctx->raw_serial,
+diff --git a/crypto/asymmetric_keys/pkcs7_verify.c b/crypto/asymmetric_keys/pkcs7_verify.c
+index 474e2c1ae21b..dc9b69478a52 100644
+--- a/crypto/asymmetric_keys/pkcs7_verify.c
++++ b/crypto/asymmetric_keys/pkcs7_verify.c
+@@ -187,7 +187,8 @@ static int pkcs7_find_key(struct pkcs7_message *pkcs7,
+ 		 * PKCS#7 message - but I can't be 100% sure of that.  It's
+ 		 * possible this will need element-by-element comparison.
+ 		 */
+-		if (!asymmetric_key_id_same(x509->id, sinfo->sig->auth_ids[0]))
++		if (!asymmetric_key_id_same(x509->id, sinfo->sig->auth_ids[0]) &&
++		    !asymmetric_key_id_same(x509->skid, sinfo->sig->auth_ids[0]))
+ 			continue;
+ 		pr_devel("Sig %u: Found cert serial match X.509[%u]\n",
+ 			 sinfo->index, certix);
 
 -- 
 2.53.0
