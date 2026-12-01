@@ -1,65 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796125939;
-	b=v4fRYtIfLkc77cQFDrRGesLm7EZEVf7F/wmgHwfQi3tDYB2wkwf0EplI/K7CR93IiOwT
-	 2qskY3YpM3sMSsvAEjjKfQaPafgAahc/m/CHuK7DFURnfiRU1X+/nSbrEALw6CyG6ZwIg
-	 l8tjIkp/75o6aB0Dm2Q0lbDZmGAj7Rur44t1Iw0a/26HElyaSAdtd1eurtc7bNH9XcxUk
-	 S3LCJG/2j0e49dGanYTlAOvT4b6mmSMhNeaE3N+lTZkRycxNZyD4VXGZMxLsPiVJD668u
-	 E4vUicgjVQd4KWRWcjoTTZAS1ycMovYxvcqKs4ZZTPlAExY5XLZehwAM9gMZoscXyiw==
+	t=1796139751;
+	b=Tsn7cfT47mBi9BYElWkwbmhrEbKrDWDm6CDgEeNhyjjpxUKFhc4JIn+zotUeAxHZOnR6
+	 0Cti8NDWJ0XjazDkRUiuUrjA/gTcr5XpNRsudHCwnYLGacQI++ZqhHTKBnVORorKvsj5E
+	 V4qnZyZiWVMs2bN4Qd16w1tbfe4fPcjcg8jdogWRh1FaWxk+kr1/aZ76SPvGwi+J2AnyV
+	 gPrQrkBXrzuAz39MVwyPkh0s8L5xXlxrdBYraunSdknltBnmFFUXB0kGWWP/Gszvr08w7
+	 B3MSEcu1NUq79WSQ6kzEEyyCrZSxAQc6BEu2ygmgJqAQNDZymLux3QnOWfDdFNkZ5xQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796125939;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796139751;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=QAs3b5EY/6sYuaIqRuWJ5bfdRxKHZl4xQRjAxjbkJoI=;
-	b=opYyXnfAPZ9u2sSVjHmWTUZ7UDiJM8651DBUaSoru86yM6RlHjLGn0JJGpr3OwdfDEq8
-	 K3qjW4VM3Wd+Hay+cZEVw/fJaA7ie2s0OrlranCUJeVjm5b57+ovrVIeP5lb8gPkxxg0B
-	 ll1Be8PE0Fc0yxZ6w80YnmMC7vuydxihHNVwJhfOajmgoh+eI5OMthikgFktAYqDtKuEu
-	 eI77qx9wE2Kxy58RZ6zLIrK56URXZfRz6W9xwnh8tDuxNpbjpIJpWuLS8oTGbYvxbQarU
-	 9ntLn7QJeD1Y0SQDRNdbpx+5q9sNWpJ7QNXYzYwmWzdOShJoD1b5JzRDfC/zzUb/88w==
+	bh=IkeAKIw5tvB3ZxXqc3nDRkJ5clfNKQxP2/p34V99Z8Y=;
+	b=i7k+eWKt5eu+w4dpu/Fgb0q/LMeS6i8tmjKlmQLrlcONKgwHb8BGq3ztOKKPaaOO6a/b
+	 8/4RnBPEkjRyOZcq/9Q1xaDzekIUNuzIH99G3VYpsn9JJH9ODGcHumZEjB8+LjvQCCXkM
+	 R+gp9PEMJCZti/4jBp24iAIq+Po5plbFtelG49bepXRELEvP7JvB0mTthD00xGypQF76E
+	 54h2Ege+1nD8wzwgp7SAlQ8LeoYe3CfykKRyZJib4KjtcIJKOrOs7iKaO2Ng3bN5dnKtZ
+	 Z2VJ+dVudbTXVBynAI8+khLAWwIM9wNq4laPNCAJWwL0v263iIiwDMEzAeB/Jjlk8iw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KcFRa1ag;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i55UXpHd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 500DF606A31A;
-	Tue,  1 Dec 2026 11:52:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id B168B606A320;
+	Tue,  1 Dec 2026 15:42:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KcFRa1ag
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C1D01F00893;
-	Tue,  1 Dec 2026 11:52:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i55UXpHd
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id BB6231F00893;
+	Tue,  1 Dec 2026 15:42:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796125939;
-	bh=QAs3b5EY/6sYuaIqRuWJ5bfdRxKHZl4xQRjAxjbkJoI=;
+	s=k20260515; t=1796139751;
+	bh=IkeAKIw5tvB3ZxXqc3nDRkJ5clfNKQxP2/p34V99Z8Y=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=KcFRa1agwz1aX3UoLGJdvlEy1tNexav80PiDk/h+EuCPcOgTUbuDqfupQA9DR9Fra
-	 9lHgvOMxyHrzXwl04Izlrq2fg+UfchVerLltZ8o2OJ7UtKodmSsd0KiqKyxwrpj9Al
-	 6ZFPUtyw0UD3ooLdvjLX1pVgcvo/A+TP2wQq9LtXlXxUpInP8H06+Vl+bz48twotHR
-	 78LlqAOdSLRU1VP/dY7dT5huLmMbJ17X9ZNbdwyisumudf232hCrvUse2iONid3lpf
-	 Dc6VR+BQX5QILYGQq8xrN8cYFR6g2NPeHraPJr9Q2TVQSAv/qG6LevUTLDoP3z1bRN
-	 ugL1yeAV8PjrA==
-Date: Tue, 1 Dec 2026 12:52:09 +0100
-From: Christian Brauner <brauner@kernel.org>
-To: Andy Lutomirski <luto@amacapital.net>, selinux@vger.kernel.org, 
-	apparmor@lists.ubuntu.com
-Cc: Andy Lutomirski <luto@kernel.org>, 
-	"Hallgrimur H. Gunnarsson" <halg@google.com>, Serge Hallyn <sergeh@kernel.org>, 
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, 
-	David Howells <dhowells@redhat.com>, Jarkko Sakkinen <jarkko@kernel.org>, Kees Cook <kees@kernel.org>, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, =?utf-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>, 
-	Jonathan Calmels <jcalmels@3xx0.net>, Jann Horn <jannh@google.com>, 
-	=?utf-8?Q?G=C3=BCnther?= Noack <gnoack@google.com>, Singh KP <kpsingh@kernel.org>, 
-	Casey Schaufler <casey@schaufler-ca.com>, Linux FS Devel <linux-fsdevel@vger.kernel.org>, 
-	LSM List <linux-security-module@vger.kernel.org>, Linux API <linux-api@vger.kernel.org>, 
-	containers@lists.linux.dev, keyrings@vger.kernel.org, 
-	"open list:DOCUMENTATION" <linux-doc@vger.kernel.org>, 
-	"open list:KERNEL SELFTEST FRAMEWORK" <linux-kselftest@vger.kernel.org>, LKML <linux-kernel@vger.kernel.org>
-Subject: Re: CLONE_CLEAR_NNP (Re: [PATCH v2 1/4] userns: introduce capability
- bounding set for user namespaces)
-Message-ID: <20261201-raufen-belieben-seegurke-8f2da01d79b0@brauner>
-References: <CALCETrVHsA8uW3sPiR2x6oucq-be9eqB_QZSvK3=s8qUF2MiLg@mail.gmail.com>
+	b=i55UXpHdFjs6IlU8GB3jMs4dGLBCzAdKjj3JWKOuBYlxtsgybr/pffItIC1HYMw6f
+	 wo4NvqqAfFwAuGD+7z47Dpjbon3Yv98CBikRs6pauawkXKBwHF05LoK8XWExmpMsFE
+	 vTbmbZeseW4VdCuL9bu1s2u/jNdtuFNVgF4zh3y2gp3B2tR9comgNPpS5Pw9SZbgvc
+	 NuqTrVCgvsxXbkf0gKRMoQYgAPj/Aiwa/94YiuNLdCk2+uYQsEzcpbq72ronbTWzNX
+	 YuCkW74ZQvdbG7q2amlIkFB0ilDLh0Qsg6qeT207RT5HcwAcit0I7gZ/wUS0uTM4Nt
+	 1s6vhhtI3sosQ==
+Date: Tue, 1 Dec 2026 17:42:27 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Dan Carpenter <dan@pereq.eu>
+Cc: David Howells <dhowells@redhat.com>, Lukas Wunner <lukas@wunner.de>,
+	Ignat Korchagin <ignat@linux.win>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	Karthik Bhargavan <karthik@pereq.eu>,
+	=?iso-8859-1?Q?Cl=E9ment?= Blaudeau <clement@cryspen.com>,
+	keyrings@vger.kernel.org, linux-crypto@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH 1/5] pkcs7: Don't trust a blacklisted certificate
+Message-ID: <aw7q46YRjkhm9KAH@kernel.org>
+References: <20261201-pkcs7-v1-0-ace9edcd1a53@pereq.eu>
+ <20261201-pkcs7-v1-1-ace9edcd1a53@pereq.eu>
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -69,18 +65,54 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <CALCETrVHsA8uW3sPiR2x6oucq-be9eqB_QZSvK3=s8qUF2MiLg@mail.gmail.com>
+In-Reply-To: <20261201-pkcs7-v1-1-ace9edcd1a53@pereq.eu>
 
-On Mon, Nov 30, 2026 at 11:31:23AM -0800, Andy Lutomirski wrote:
-> We add a new LSM hook clear_nnp.  The logic that one may only use it
-> when unsharing userns goes outside LSM (because there is nothing in
-> the hook that indicates that userns is being unshared, so it can't go
-> in commoncap).  Apparmor implements it by only allowing unconfined
-> tasks to do it (and apparmor devs are welcome to change this policy if
-> it becomes useful).  selinux adds an actual new policy
-> PROCESS2__CLEAR_NNP.
+On Tue, Dec 01, 2026 at 11:22:27AM +0300, Dan Carpenter wrote:
+> If you have a signed module but the signature is blacklisted then it
+> shouldn't load unless you have a second valid signature.  The bug
+> here is that an attacker can load the module by adding a SignerInfo
+> that names a certificate which isn't in the message, with random bytes
+> as the signature.
+> 
+> The problem is that pkcs7_verify() checks for the blacklist but it
+> relies on pkcs7_validate_trust() to check if the nonsense signature
+> is valid.  But pkcs7_validate_trust() says that the blacklisted signature
+> is in the accepted list and accepts it.
+> 
+> Make pkcs7_validate_trust_one() reject a blacklisted SignerInfo.
+> 
+> Fixes: 03bb79315ddc ("PKCS#7: Handle blacklisted certificates")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Dan Carpenter <dan@pereq.eu>
+> ---
+>  crypto/asymmetric_keys/pkcs7_trust.c | 5 +++++
+>  1 file changed, 5 insertions(+)
+> 
+> diff --git a/crypto/asymmetric_keys/pkcs7_trust.c b/crypto/asymmetric_keys/pkcs7_trust.c
+> index 9a87c34ed173..7f8b80c8488a 100644
+> --- a/crypto/asymmetric_keys/pkcs7_trust.c
+> +++ b/crypto/asymmetric_keys/pkcs7_trust.c
+> @@ -30,6 +30,11 @@ static int pkcs7_validate_trust_one(struct pkcs7_message *pkcs7,
+>  
+>  	kenter(",%u,", sinfo->index);
+>  
+> +	if (sinfo->blacklisted) {
+> +		kleave(" = -ENOKEY [blacklisted]");
+> +		return -ENOKEY;
+> +	}
+> +
+>  	if (sinfo->unsupported_crypto) {
+>  		kleave(" = -ENOPKG [cached]");
+>  		return -ENOPKG;
+> 
+> -- 
+> 2.53.0
+> 
 
-Sounds decent. It's fine to add the hooks later.
-Send that soon if you can. That doesn't need to hold up the other stuff.
+Clear enough despite drifts a bit from my expertise scope:
+
+Reviewed-by: Jarkko Sakkinen <jarkko@kernel.org>
+
+Br, Jarkko
