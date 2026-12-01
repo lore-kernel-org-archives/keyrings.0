@@ -1,88 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796124482;
-	b=4ssmCwz/s6TwQGRZgLwCc9tqI4ikogQQoyanHRsF3P2H5UqbOykmbj9MzdMIeocEweAb
-	 bauT4KKlMT+PAX50ZvkpQkATmjPkZp8D0s7GczOlg0Qt+vtCrbKSgYu2k5YHEx2K0l6/t
-	 kHxhfnXJdqFzMewoVEI4rJmNXzhuQRB3BrzzXzVPgSTBMMeup4Sz/uP6TECBojcbhfoCN
-	 YUeloG1pyKYEEkQRQw37dB16vBEPqhf2YyJQX+JqBB1kb0SDLEZw0g0V3eUs2AAoxIAfP
-	 /AIMTzCUVEjIQAELBW34lmegnLKWJbFsvCkEvHxIVmV+i831JiNqmtfCm/dTe8eC4bQ==
+	t=1796125939;
+	b=v4fRYtIfLkc77cQFDrRGesLm7EZEVf7F/wmgHwfQi3tDYB2wkwf0EplI/K7CR93IiOwT
+	 2qskY3YpM3sMSsvAEjjKfQaPafgAahc/m/CHuK7DFURnfiRU1X+/nSbrEALw6CyG6ZwIg
+	 l8tjIkp/75o6aB0Dm2Q0lbDZmGAj7Rur44t1Iw0a/26HElyaSAdtd1eurtc7bNH9XcxUk
+	 S3LCJG/2j0e49dGanYTlAOvT4b6mmSMhNeaE3N+lTZkRycxNZyD4VXGZMxLsPiVJD668u
+	 E4vUicgjVQd4KWRWcjoTTZAS1ycMovYxvcqKs4ZZTPlAExY5XLZehwAM9gMZoscXyiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796124482;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=2W3MVfdPSSdbN43H9coNlciJDA/QjymUCPpvcK+ZQU4=;
-	b=4OLtyOmBRuMQsmWjUj2CacWmjhUaTBXBwAscJB94soAyTjqMlqF+A8ZzHupm6KZWARSp
-	 1sI50GBPmSlcZAJQgKdNMOpFbMboK7J+0CsVHvH7cr5PWlR7QNScayarUFj38SqqQgGCY
-	 nRxOBrLI5stfYbVWIHBa1U1c4KM4Yy+4YUH1TCT9S5UwHDXZQPpH4Q254FNEPQqigJ+fd
-	 e+aQOts4dyyt6HL554J0gcyF2l25D1m+gyTqA+9sOP0FIAmWNjuOPSmXBovLuO++QIDhV
-	 B+drcwnZCV3Lwiz6QfYkF4TlLaoOso/FgFzgcP85ZFWtmPD/GJ2XlXcjC6qpbcuJQwg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796125939;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=QAs3b5EY/6sYuaIqRuWJ5bfdRxKHZl4xQRjAxjbkJoI=;
+	b=opYyXnfAPZ9u2sSVjHmWTUZ7UDiJM8651DBUaSoru86yM6RlHjLGn0JJGpr3OwdfDEq8
+	 K3qjW4VM3Wd+Hay+cZEVw/fJaA7ie2s0OrlranCUJeVjm5b57+ovrVIeP5lb8gPkxxg0B
+	 ll1Be8PE0Fc0yxZ6w80YnmMC7vuydxihHNVwJhfOajmgoh+eI5OMthikgFktAYqDtKuEu
+	 eI77qx9wE2Kxy58RZ6zLIrK56URXZfRz6W9xwnh8tDuxNpbjpIJpWuLS8oTGbYvxbQarU
+	 9ntLn7QJeD1Y0SQDRNdbpx+5q9sNWpJ7QNXYzYwmWzdOShJoD1b5JzRDfC/zzUb/88w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qe6dMndK;
-	arc=none smtp.remote-ip=74.125.224.131
-Received: from mail-yx2-f3.google.com (mail-yx2-f3.google.com [74.125.224.131])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KcFRa1ag;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F06D606A327
-	for <keyrings@vger.kernel.org>; Tue,  1 Dec 2026 11:28:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F06D606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 500DF606A31A;
+	Tue,  1 Dec 2026 11:52:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qe6dMndK
-Received: by mail-yx2-f3.google.com with SMTP id 956f58d0204a3-67de22b31edso4755254d50.0
-        for <keyrings@vger.kernel.org>; Tue, 01 Dec 2026 03:28:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796124481; x=1796729281; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=2W3MVfdPSSdbN43H9coNlciJDA/QjymUCPpvcK+ZQU4=;
-        b=Qe6dMndKInoSNAPkXogt3Q3MHc4/W+RvtuWjcXh3KZikJrL7ULZp6vRXAVuNPRD3n/
-         HiJu9u53jFwf9sX2NIMgS/MAYAquryaEFN42KAQdQDftOLzZq3tIXL6kIt2V6ROxgBef
-         NcsXhlBFah2GokyXr/9V3y8gBhZILgMkJpDKub0gBlxqZSFXUR/64YCRf3ccHqyKzmlp
-         JwY8GuLkS/sF9/9TYYMP75ZurNGzDEWnV9H3XrkVkVP70wdPREortRqWMvwoWMEpgiIz
-         46VX0NUmEmiKpgk5VNxlEq3BU5oM7tjYBhxDGhuqoHkDfMrXAPVniaNnJG+UC+xJv6K/
-         GhjQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796124481; x=1796729281;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=2W3MVfdPSSdbN43H9coNlciJDA/QjymUCPpvcK+ZQU4=;
-        b=0KzIzEXlClDVtTZKu0mRxm06VrRcqTb5rH1n9daYCCj+3Jox1ytcgRJBPsF/0253Bk
-         9mCzFMsB17wdoRAszovJGoApASlm8B+eJxLh2heZ25xGoLvQCIP5qTQbF4ldrNRGkuSN
-         a2LVpH8B3NMG8epEzxuIkjgazvugNzCK4ieDGoGYG116IqBd0rvKWumYLM7WUQQebWA+
-         ewtIa4iOu2CyalWE+MYLuui6IVzkqSwODHaMcDxU0GKf+pQ0GbciCLskvGSheWBr6DWH
-         JmYgEASbHx1m9+nX6CE0xarKEZBnEOfyZ2F7R7yMc86gNYK7Cb19/DjoDWlh70AcSvSz
-         g3iw==
-X-Forwarded-Encrypted: i=1; AL+hErHtkUvGqviYiD8+944eU95tIXfbCfc+4NdQWccdltp8+L4cLcHK2SVsjsC+44JSsCzsppIx1NRPJQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+Ta2v4KjQi9Gu0udKAKIQW+4zg18Ql3eQLlX4Nla/woRXXGo33
-	VSWJhwq8jVPtwEPDnlvUsf2br/CxZlXBVTt/4yVdEIXQFyxErAJvhvyx
-X-Gm-Gg: AZFdTZfX6j7fudQTnBm5rhsuNJi/qy955DUjxc5hQ19Yuv0O9mhJTqm7N5Uf69/RFVS
-	Q1o6sHLb28Ktve5nTa9LfDOCCxjBzPM9m0aNeM0lBXDZQY4oK3vsQVPkJZf4+zqsPVb9RQxW7SK
-	7C3LqMD7ELmH0QmfQ1MEmnZ8DbRKricoyxrvg+pxFhQjAQMTNvzyT+Au1w8bmsbEsEwg+sXsabS
-	+sRgkpHQ6EMppV/J2d6KOahSQANKHD4hWRB1eLOAlA8bghFjs2V9SZDM4PJ3laUI3GCMfo9Ea9t
-	yq2zwGbftjkajfJBumuEVv4yCEtlIjC3K6/dkrOyHJ5BsdEjQKsn1sToEmRcrKv+e+OfJ5RnqQm
-	Po90kWeE84oiQkg1nZawij/xrmEUrtdvhzd0Z3xfomuC9mKPb0nSH/x6HJA8rwUYTTHYLgRDyxp
-	VAXewc2bTKNxh3mW/zCRbDOQUTyTZa5WTy72nteyyqtRpEwl55wlSmz6z/MJJ1oE3RS/pRgtO3O
-	SLTxk5EbKPDdXOv/2mdwy3l5Ue/MwghiHP1mXfk+jMJK2Q+wFboQd+KPH2QoTKOkl0WkmF1SfxP
-	RkVdvJlc3UGTubtOLHychR/iAVn5sD4Wgt8=
-X-Received: by 2002:a05:690e:4505:10b0:67d:be72:879b with SMTP id 956f58d0204a3-67df44c230emr11769299d50.81.1796124481076;
-        Tue, 01 Dec 2026 03:28:01 -0800 (PST)
-Received: from [10.0.0.48] ([71.69.222.122])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67df3378f59sm15828464d50.14.2026.12.01.03.27.59
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 01 Dec 2026 03:28:00 -0800 (PST)
-Message-ID: <92bd7230-87cf-42e6-91ba-05e62bd6f2e5@gmail.com>
-Date: Tue, 1 Dec 2026 06:27:59 -0500
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KcFRa1ag
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C1D01F00893;
+	Tue,  1 Dec 2026 11:52:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796125939;
+	bh=QAs3b5EY/6sYuaIqRuWJ5bfdRxKHZl4xQRjAxjbkJoI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=KcFRa1agwz1aX3UoLGJdvlEy1tNexav80PiDk/h+EuCPcOgTUbuDqfupQA9DR9Fra
+	 9lHgvOMxyHrzXwl04Izlrq2fg+UfchVerLltZ8o2OJ7UtKodmSsd0KiqKyxwrpj9Al
+	 6ZFPUtyw0UD3ooLdvjLX1pVgcvo/A+TP2wQq9LtXlXxUpInP8H06+Vl+bz48twotHR
+	 78LlqAOdSLRU1VP/dY7dT5huLmMbJ17X9ZNbdwyisumudf232hCrvUse2iONid3lpf
+	 Dc6VR+BQX5QILYGQq8xrN8cYFR6g2NPeHraPJr9Q2TVQSAv/qG6LevUTLDoP3z1bRN
+	 ugL1yeAV8PjrA==
+Date: Tue, 1 Dec 2026 12:52:09 +0100
+From: Christian Brauner <brauner@kernel.org>
+To: Andy Lutomirski <luto@amacapital.net>, selinux@vger.kernel.org, 
+	apparmor@lists.ubuntu.com
+Cc: Andy Lutomirski <luto@kernel.org>, 
+	"Hallgrimur H. Gunnarsson" <halg@google.com>, Serge Hallyn <sergeh@kernel.org>, 
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, 
+	David Howells <dhowells@redhat.com>, Jarkko Sakkinen <jarkko@kernel.org>, Kees Cook <kees@kernel.org>, 
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, =?utf-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>, 
+	Jonathan Calmels <jcalmels@3xx0.net>, Jann Horn <jannh@google.com>, 
+	=?utf-8?Q?G=C3=BCnther?= Noack <gnoack@google.com>, Singh KP <kpsingh@kernel.org>, 
+	Casey Schaufler <casey@schaufler-ca.com>, Linux FS Devel <linux-fsdevel@vger.kernel.org>, 
+	LSM List <linux-security-module@vger.kernel.org>, Linux API <linux-api@vger.kernel.org>, 
+	containers@lists.linux.dev, keyrings@vger.kernel.org, 
+	"open list:DOCUMENTATION" <linux-doc@vger.kernel.org>, 
+	"open list:KERNEL SELFTEST FRAMEWORK" <linux-kselftest@vger.kernel.org>, LKML <linux-kernel@vger.kernel.org>
+Subject: Re: CLONE_CLEAR_NNP (Re: [PATCH v2 1/4] userns: introduce capability
+ bounding set for user namespaces)
+Message-ID: <20261201-raufen-belieben-seegurke-8f2da01d79b0@brauner>
+References: <CALCETrVHsA8uW3sPiR2x6oucq-be9eqB_QZSvK3=s8qUF2MiLg@mail.gmail.com>
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -92,75 +69,18 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 09/14] nvme: allow to pass in key description as dhchap
- secret
-To: Hannes Reinecke <hare@suse.de>, Hannes Reinecke <hare@kernel.org>,
- Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
- Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
- Chaitanya Kulkarni <kch@nvidia.com>, Eric Biggers <ebiggers@kernel.org>,
- David Howells <dhowells@redhat.com>, Jarkko Sakkinen <jarkko@kernel.org>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
- "Gustavo A. R. Silva" <gustavoars@kernel.org>
-Cc: linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
- keyrings@vger.kernel.org, linux-doc@vger.kernel.org,
- linux-hardening@vger.kernel.org
-References: <20261126-dhchap-keyring-v4-v7-0-ee438ffea527@kernel.org>
- <20261126-dhchap-keyring-v4-v7-9-ee438ffea527@kernel.org>
- <17a445a0-16ef-452e-a174-5bb09940d3fc@gmail.com>
- <2900913f-d7b2-418f-9a1d-4c7c5c8879a6@suse.de>
-Content-Language: en-US
-From: Martin Belanger <martin.nvme.dev@gmail.com>
-In-Reply-To: <2900913f-d7b2-418f-9a1d-4c7c5c8879a6@suse.de>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <CALCETrVHsA8uW3sPiR2x6oucq-be9eqB_QZSvK3=s8qUF2MiLg@mail.gmail.com>
 
+On Mon, Nov 30, 2026 at 11:31:23AM -0800, Andy Lutomirski wrote:
+> We add a new LSM hook clear_nnp.  The logic that one may only use it
+> when unsharing userns goes outside LSM (because there is nothing in
+> the hook that indicates that userns is being unshared, so it can't go
+> in commoncap).  Apparmor implements it by only allowing unconfined
+> tasks to do it (and apparmor devs are welcome to change this policy if
+> it becomes useful).  selinux adds an actual new policy
+> PROCESS2__CLEAR_NNP.
 
-
-On 12/1/26 05:21, Hannes Reinecke wrote:
-> We have been there before with the TLS keys, and found that using
-> serial numbers to identify keys is really a bad idea if you want
-> to store it in a configuration file.
-
-Agreed, and I did not mean that. A serial cannot go into a
-configuration file. It changes each time a key is added to the
-keyring. The configuration holds the key description.
-
-> And there's an additional attribute dhchap_key and dhchap_ctrl_key
-> which will display the key serial.
-
-You are right, v7 already has them, and I missed them. libnvme can
-use the presence of this attribute to detect keyring support. That
-is all it needs. For everything else, the description that
-dhchap_secret shows for a pre-provisioned key is enough, because
-the kernel accepts it on connect.
-
-On the names: I would still prefer kxchap_key and kxchap_ctrl_key.
-These attributes are new ABI. Base 2.4 renamed DH-HMAC-CHAP to
-KX-HMAC-CHAP because the key exchange is no longer only
-Diffie-Hellman (ML-KEM). The same key is used with any of these
-key exchanges. Also, nvmet configfs already has a dhchap_key
-attribute, and there it holds the secret. A host attribute with
-the same name that shows a serial would be confusing. The
-existing attributes keep their names.
-
-> To honour you original request of not allowing to rotate
-> pre-provisioned keys we could return -EBUSY (-EINVAL?)
-> when someone writes to dhchap_secret / dhchap_ctrl_secret
-> of a pre-provisioned key, and allow writes to dhchap_key /
-> dhchap_ctrl_key for pre-provisioned keys.
-
-My request was a little different. A pre-provisioned key should be
-rotated in the keyring: keyctl update changes the payload, the
-serial stays the same, and the next authentication uses the new
-key. I would like that to be the only way to change such a key.
-
-So I would prefer kxchap_key and kxchap_ctrl_key to stay
-read-only, as in v7. A write can be added later if someone needs
-it. Once it is released, it cannot be removed.
-
-Returning -EBUSY on a write to dhchap_secret for a pre-provisioned
-key is fine with me. libnvme only reads that attribute.
-
-Martin
+Sounds decent. It's fine to add the hooks later.
+Send that soon if you can. That doesn't need to hold up the other stuff.
