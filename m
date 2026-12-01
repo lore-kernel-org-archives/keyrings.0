@@ -1,104 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796120492;
-	b=hkBUqpddvzv05oisqOgvRcDQeyRndp/ZCDAiD4PPU4Fg2j2aDPaFwabBOObYTfx92Rvf
-	 ASUYgx7AZASrzPag6vxQGl5Gp3Coxw6gr/bjfn5iOZX20b3QCXUTTkkHg4EcU0HAZ4fKG
-	 RPMg1R4930ApHJ2IqzCOU1ck5Ie9Ue2TEiCx6Yq0fjFGLLeSjYZvL5Wi7tuF/YtPg+62c
-	 XCRFm4Px6+azTYMtBSpQhLO50iA7NTVI6WLGzo1GhVr15uw0LQ47Gh5hdgbORtizl/cPl
-	 X1BqIRBKmESbgqKDSrHHqL2YCAaMCXY1WxcXeyETOVVv6/q4epl3DAOWz1VNU+QfzJg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796120492;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Spam-Level:
-	 X-Rspamd-Server:X-Rspamd-Action:X-Spam-Flag:X-Spamd-Result:
-	 X-Spam-Score;
-	bh=dI9Lk78fpdmWVaJVS2KvtWI+BRn8W2XZX8K9GzTe7aU=;
-	b=juwIlRHW9Zi5OJCgmwB8uGHTV3O2Q8v/TD0f6D2zsZgrVvhswXH3c0vX+mu8vRfeK160
-	 wkObrIXRLkb0m1dHk1IfLslFilgsVcHGdn5JJ5nTYMA7NmPHsBE26o+P/AifV+KDFQTB2
-	 a9KfYhgfToxCurJhP9K7OFKpzKa2Ii6vCzeeECaJCBDnB7Z8O7OZqpVAl8KQ7WPmZJpM3
-	 xZQS4TVErstOMFdpCjizUl9ZCo02ZqSaxNMa6HDAsWIx+u20QogYMm1Z94BvY/gz+k3Mu
-	 X7DqKqEMovIqH2aBUqHesSP9VLICF8F49OnBfuYtv/ac/3MolqV1G8Ob9vVg0D0uPFA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=0H9h7v1W;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=1K6nSqjj;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=X9Z03d0A;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=BOYSJOAw;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796124108;
+	b=303nPvK5WifLo4/f4LvomvhrInbsdaTJrUDb2QIis4ODlL/3uagn/MBEn278YSKJCOFu
+	 +Plkud3v9wMyunpswoCTq/1dNAOk/FJoQMMQ7iF9OJYkfpCVQrby1LfRzKSaDM6m7nngE
+	 8skBBesVsnqHLDHawLwA+ZK+1YKBRxjYsruAmSNPHASE8ddU+QAvO3gVf+0rqqLEbvQoE
+	 7mMZcSU6oFlEHVnsOXG/sixYxjRPYnF7VTeiUiFeIh8I/OXyQ1K2ZLSoUp5re9goJVveo
+	 0mi0EFFEH+Lf67RefKiZLs6zETgIzn65zAOzImUbiJ+lRmyB5fV31MJ00yLsD7DA3rA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796124108;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=PKcSP/hOYW/FtyJU0Ke6Z6xFuIH69y2acB431hPcmYs=;
+	b=AaS0SDUbOr3loJqu6nkDo7JYkxpV/yTHT6QYcB5hNfBVk2/UwDcm1bnXygxa0OxFjh4j
+	 LbyaZVCzUYKSR3PBRhUlM4q7uEzY8pakl8l7/u5pEP77D5ldfpUxKkQnYvB26+12Of4fO
+	 YPnUIFzYq/EsGQAtJVlsfxBjeFpuguiDY/zSMkhJGXgTLRD2lOd73CTjn+rr2F2lQuVo1
+	 KbEvI4bL2ZzMw4rwU7RSwHf3NuXSfUYTlpvxobwUfTLwlAzWpplb22+U+4pOXzQKKWvvs
+	 Qaw71anblC906lDA4bCfIm4PXVY8uI3/cxmrmHkmcjfDw4adYEoPhHBXxM+zuRMUIpQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cfebRKJz;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CD1F606A31A;
+	Tue,  1 Dec 2026 11:21:48 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cfebRKJz
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796124108;
+	b=z7mkSbUgqydi7SByDLXD8U3qdZsRYYNwoz1ZLLs1eh6AaaCfBYDeamicDWoZoQxqplCs
+	 JhunB1TtuxD8hUmmrtCG7dsJVoaOAHV/vbIPvx0ryiSaj51MBQk8JI53ocAnYOc9ZWmH8
+	 VLnkIobweCEsmvULMCfI+BNyZf+QMRdKBpdnuIPdSkZbUfDrN06M0S/wsgwNf0rFNM8n1
+	 mhf2gXRohcOc7lJe3Nt0UkbUMMB6SFyO4mu/jEhIXqEvg+LCP70Em+tUdqZ/ijj7KODwA
+	 cOrWjYt8T/CPMfYMtTrYtw6j/CUfWu0Xq1O3o5A22GnXgGhxLAMDsk6PVtXZ7DojSNQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796124108;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=PKcSP/hOYW/FtyJU0Ke6Z6xFuIH69y2acB431hPcmYs=;
+	b=gl/uOyBKDUEH4D962UCw3xIQKRdpSDdTqw3iMYDLvn6EOeooW7S1l09xSQ7S6Vpp0EDG
+	 nPrFo2v/sodSalOKHW41On9/G8uodqRs92NujCuSa6/24l6MHq+CNiJmS26Q1axafmngp
+	 s3Sq0vUa4HnFWAO7sKMAZougsKxMWnDGwpTIp/09YrAwu3G3fuCkKmK+OaMQnQqKX/7cX
+	 yikGKzFWcTZ8ebNC9jx6febHgda5nUzglCa9Rzy6rdxOwRBBvrk0ZUrxtEXQrvJ7/KVVj
+	 MTZyagflMwh/YFkZ+pIZNaB50e+dEP0jOIzYKe3Ffm7537jKDBKB+MW6cWRFBYq0Dkw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3567606A332;
-	Tue,  1 Dec 2026 10:21:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3567606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=0H9h7v1W;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=1K6nSqjj;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=X9Z03d0A;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=BOYSJOAw
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 97C541F38C;
-	Tue,  1 Dec 2026 10:21:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796120483; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=dI9Lk78fpdmWVaJVS2KvtWI+BRn8W2XZX8K9GzTe7aU=;
-	b=0H9h7v1W6c4iZ4wB6VpnpQF3DrFHdR42Pg3YximoteH+IzMy+k8ojQDVrD+eXy3/jkyV4m
-	e3xvLdG7SUfWCjfBVgCmwGjt2Dl+kXWc8UUp3ELUZhZMvyS0dkkTceglfhg75C5q6OHtce
-	1XtFyBo+fp5H8ail0tjbrnuO2mtv1RE=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796120483;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=dI9Lk78fpdmWVaJVS2KvtWI+BRn8W2XZX8K9GzTe7aU=;
-	b=1K6nSqjjJ7XJqVbuxxQtj7MUdkonpBPuHBde0sg2YbRGW4CkLxGuY1+WZW9c6j2A0cCRjl
-	z/rwPdyVOJOKYuDA==
-Authentication-Results: smtp-out2.suse.de;
-	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=X9Z03d0A;
-	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=BOYSJOAw
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796120482; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=dI9Lk78fpdmWVaJVS2KvtWI+BRn8W2XZX8K9GzTe7aU=;
-	b=X9Z03d0A4OYNvPfAWpIknwRJB9T7zqMyTQqm4PFeuAXljCp/HQjvSxBV6BbxmmxmspzJxs
-	iJXrkFxaBzPqotPqTSz/aWKhMjwXey27wevuZINGUu+w9Ddn+rGKy5DvabimpI4fq0pe7M
-	JBLOeyRgIOVa0ik6z8waTeyOTyz+GVY=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796120482;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=dI9Lk78fpdmWVaJVS2KvtWI+BRn8W2XZX8K9GzTe7aU=;
-	b=BOYSJOAwXO7gNQOO1EgjiLLNRKS9OEYcYrWPiRv9KACMbyOnLeBbP8AjVSihT8qO3t9FUn
-	EJ1418WEaOURy0CA==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 49D03134E9;
-	Tue,  1 Dec 2026 10:21:22 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id UfgeBKKfDmtmRwAAD6G6ig
-	(envelope-from <hare@suse.de>); Tue, 01 Dec 2026 10:21:22 +0000
-Message-ID: <2900913f-d7b2-418f-9a1d-4c7c5c8879a6@suse.de>
-Date: Tue, 1 Dec 2026 11:21:21 +0100
+	by smtp.kernel.org (Postfix) with ESMTPS id 4BD091F00897;
+	Tue,  1 Dec 2026 11:21:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796124108;
+	bh=PKcSP/hOYW/FtyJU0Ke6Z6xFuIH69y2acB431hPcmYs=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=cfebRKJzVatraRuMb8ubzzTzSXF2rodbn37/qhiq4OYmfRZ/58+F2fl0/uBydg36/
+	 DYzzYkrzrvL6B2OSuwPPeFtA3c6OFBbMRWYIFWl2y9e8/VeDY9E4jjQ5CQk9wVfFmH
+	 kMXt4Oxhd+zMZ6sLbUoMPMGXMGMRdFUOTYDqAXqOukuWO4xHjNyeFxsmatPlSm+p7C
+	 gXEpBPXqxa6mFJRFwS7LeM30DaGTNIGDXfXIQZXgQ4eYh8O6r+zuPXlEZdsw0cGikG
+	 zqg4zhWKVUoPaimlSQFMVhF0zVgrKvBXWL04hlxRJeUejK+tJvnsozQ5rT5wOFsOyP
+	 OF1GBoLzEvELg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id BB9334ED53;
+	Tue,  1 Dec 2026 11:21:46 +0000 (UTC)
+From: Florian Bauckholt via B4 Relay <devnull+florian.bauckholt.cispa.de@kernel.org>
+Date: Tue, 01 Dec 2026 12:21:36 +0100
+Subject: [PATCH v2] crypto: ecdsa - Reject non-DER X9.62 signatures
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -108,119 +82,368 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 09/14] nvme: allow to pass in key description as dhchap
- secret
-To: Martin Belanger <martin.nvme.dev@gmail.com>,
- Hannes Reinecke <hare@kernel.org>, Keith Busch <kbusch@kernel.org>,
- Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>,
- Sagi Grimberg <sagi@grimberg.me>, Chaitanya Kulkarni <kch@nvidia.com>,
- Eric Biggers <ebiggers@kernel.org>, David Howells <dhowells@redhat.com>,
- Jarkko Sakkinen <jarkko@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
- "Gustavo A. R. Silva" <gustavoars@kernel.org>
-Cc: linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
- keyrings@vger.kernel.org, linux-doc@vger.kernel.org,
- linux-hardening@vger.kernel.org
-References: <20261126-dhchap-keyring-v4-v7-0-ee438ffea527@kernel.org>
- <20261126-dhchap-keyring-v4-v7-9-ee438ffea527@kernel.org>
- <17a445a0-16ef-452e-a174-5bb09940d3fc@gmail.com>
-Content-Language: en-US
-From: Hannes Reinecke <hare@suse.de>
-In-Reply-To: <17a445a0-16ef-452e-a174-5bb09940d3fc@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 97C541F38C
-X-Spam-Level: 
-X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
-X-Rspamd-Action: no action
-X-Spam-Flag: NO
-X-Spamd-Result: default: False [-12.00 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	SUSPICIOUS_RECIPS(1.50)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	XM_UA_NO_VERSION(0.01)[];
-	MX_GOOD(-0.01)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	RCPT_COUNT_TWELVE(0.00)[20];
-	FREEMAIL_TO(0.00)[gmail.com,kernel.org,kernel.dk,lst.de,grimberg.me,nvidia.com,redhat.com,lwn.net,linuxfoundation.org,infradead.org];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	RCVD_TLS_ALL(0.00)[];
-	DKIM_TRACE(0.00)[suse.de:+];
-	RCVD_COUNT_TWO(0.00)[2];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	TO_DN_SOME(0.00)[];
-	MID_RHS_MATCH_FROM(0.00)[];
-	TAGGED_RCPT(0.00)[];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo,suse.de:dkim,suse.de:email]
-X-Spam-Score: -12.00
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261201-ecdsa-x962-der-v2-1-00ba1a98a530@cispa.de>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/12NQQ6CQAxFr0K6toZWIODKexgWw0yRugAygwRDu
+ LsDunL5kvffXyGIVwlwTVbwMmvQoY/ApwRsZ/qHoLrIwCkXRGmOYl0wuFQFoxOPlc2YTMMllRX
+ E0eil1eUI3usvh1fzFDvtld3oNEyDfx+PM+3eL078H58JCS9Fw5nN21yIblbDaM5OoN627QNkt
+ 1/pvQAAAA==
+X-Change-ID: 20261105-ecdsa-x962-der-9c421ab28189
+To: Lukas Wunner <lukas@wunner.de>, Ignat Korchagin <ignat@linux.win>, 
+ Stefan Berger <stefanb@linux.ibm.com>, 
+ Herbert Xu <herbert@gondor.apana.org.au>, 
+ "David S. Miller" <davem@davemloft.net>
+Cc: linux-crypto@vger.kernel.org, keyrings@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, 
+ Florian Bauckholt <florian.bauckholt@cispa.de>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796124106; l=13714;
+ i=florian.bauckholt@cispa.de; s=20261105; h=from:subject:message-id;
+ bh=p/stKKY0j/y6RQSJiS55am/r54jheJPAIiNxEJqIg8U=;
+ b=oh6HI4yQEUA2ofELvBGbYz1jwCbdovBk3sIAV47zV++w22WozDaVuxCk+MmuNnrKjeplkgXsw
+ 5POmsZ1hl1EDwSK4hWLy27K3aiofW9knI5qz7d5NR0LbvaEoHxJuJb6
+X-Developer-Key: i=florian.bauckholt@cispa.de; a=ed25519;
+ pk=n9klXQ+dI45FWy0qWLrGpQfXU5ylIA0SN+uWSmOx3ok=
+X-Endpoint-Received: by B4 Relay for florian.bauckholt@cispa.de/20261105
+ with auth_id=1420
+X-Original-From: Florian Bauckholt <florian.bauckholt@cispa.de>
+Reply-To: florian.bauckholt@cispa.de
+Content-Transfer-Encoding: 7bit
 
-On 11/27/26 3:35 PM, Martin Belanger wrote:
-> 
-> 
-> On 11/26/26 09:12, Hannes Reinecke wrote:
->> diff --git a/drivers/nvme/host/sysfs.c b/drivers/nvme/host/sysfs.c
-> [ ... ]
->> -     }
->> +     } else
->> +             count = sysfs_emit(buf, "%s\n", key->description);
->>        up_read(&key->sem);
-> 
-> In my reply to the v6 cover letter (Nov 25), I asked that a read of
-> dhchap_secret returns the key serial. I would like to change that
-> request.
-> 
-> libnvme reads dhchap_secret and passes the value back on the next
-> connect. A serial in dhchap_secret would change what existing user
-> space gets from this attribute. Showing the description, as v7 does,
-> is fine there: the kernel accepts it on connect.
-> 
-> Could v8 add the serial as separate, read-only attributes instead,
-> kxchap_key_serial and kxchap_ctrl_key_serial ("%08x", like tls_key)?
-> NVMe Base 2.4 renamed DH-HMAC-CHAP to KX-HMAC-CHAP, so new attributes
-> could use the new name. libnvme can then use the serial, and it can
-> tell from the presence of the attribute whether the kernel supports
-> keyring keys. Today it cannot, because dhchap_secret= takes all forms.
-> 
+From: Florian Bauckholt <florian.bauckholt@cispa.de>
 
-Grin.
-We have been there before with the TLS keys, and found that using
-serial numbers to identify keys is really a bad idea if you want
-to store it in a configuration file.
+The x962(ecdsa-nist-*) template decodes Ecdsa-Sig-Value with the
+generic BER decoder, and ecdsa_get_signature_rs() only strips one
+leading zero byte without looking at the INTEGER's sign or encoding.
+As a result the following encodings of a valid signature are accepted
+as well:
 
-The plan is (and was, before someone asked me to change it :-)
-to have the existing dhchap_ctrl_secret and dhchap_secret to
-return either the encoded from (if it was auto-generated) or
-the key description (if it was pre-provisioned).
-And there's an additional attribute dhchap_key and dhchap_ctrl_key
-which will display the key serial.
+ - a SEQUENCE tag without the constructed bit (0x10 instead of 0x30),
+   as the decoder ignores that bit when matching a constructed tag
+ - non-minimal length encodings of the SEQUENCE, r or s (long form
+   where the short form fits, or padded with zero bytes)
+ - indefinite length for the SEQUENCE
+ - data following the SEQUENCE (the decoder does not check that the
+   whole buffer was consumed)
+ - r or s with the most significant bit set but without the leading
+   zero byte, i.e. a negative INTEGER read as positive
+ - r or s with a superfluous leading zero byte
 
-To honour you original request of not allowing to rotate
-pre-provisioned keys we could return -EBUSY (-EINVAL?)
-when someone writes to dhchap_secret / dhchap_ctrl_secret
-of a pre-provisioned key, and allow writes to dhchap_key /
-dhchap_ctrl_key for pre-provisioned keys.
-That should cover everything I guess.
+RFC 3279 section 2.2.3 and SEC 1 section C.5 require Ecdsa-Sig-Value to
+be DER-encoded, so all of these are invalid and should be rejected.
 
-And, of course, naming can be changed.
+This is a potential but unlikely behaviour change for users of the x962
+template (X.509 certificates, module and IMA signatures,
+KEYCTL_PKEY_VERIFY): signatures that are valid ECDSA signatures but are
+not DER-encoded used to verify and are now rejected with -EINVAL. The
+p1363 template is not affected.
 
-Cheers,
+Rejecting trailing data relies on KEYCTL_PKEY_VERIFY passing the
+caller's signature length. Between commit cb481e59ea6c ("KEYS: fix
+overflow in keyctl_pkey_params_get_2()") and commit 94cd21592349 ("KEYS:
+Fix asym key overflow in keyctl_pkey_verify()") it passed max_sig_size
+instead, so trees containing the former need the latter before this
+patch, or every signature shorter than the maximum is rejected.
 
-Hannes
--- 
-Dr. Hannes Reinecke                  Kernel Storage Architect
-hare@suse.de                                +49 911 74053 688
-SUSE Software Solutions GmbH, Frankenstr. 146, 90461 Nürnberg
-HRB 36809 (AG Nürnberg), GF: I. Totev, A. McDonald, W. Knoblich
+Add a test vector for each of these encodings, taken or derived from
+Wycheproof's secp256r1/SHA-256 test vectors.
+
+Found by differential testing against other ECDSA implementations.
+
+Fixes: 4e6602916bc6 ("crypto: ecdsa - Add support for ECDSA signature verification")
+Signed-off-by: Florian Bauckholt <florian.bauckholt@cispa.de>
+---
+Hi,
+
+I recently tried out differential testing for crypto libraries and ran
+into a DER-vs-BER discrepancy after hooking up Linux's x962
+implementation via UML. I don't see a security impact: the signature
+must still be valid for the key, only its encoding is malleable. But all
+major implementations reject BER encodings for x962.
+
+The patch works around the fact that the ASN.1 input is parsed by a
+generic BER parser by checking each potential difference between DER and
+BER. This is the minimal change, but a more generic "strict DER parser"
+might be a better solution imo. Should the ASN.1 decoder instead learn
+an opt-in strict mode?
+
+The keyctl dependency mentioned in v1 is resolved: commit 94cd21592349
+("KEYS: Fix asym key overflow in keyctl_pkey_verify()") is in mainline
+now, and v2 is based on it. Without that commit, KEYCTL_PKEY_VERIFY
+passes max_sig_size as the signature length and this patch rejects every
+signature shorter than the maximum (the failure Stefan saw on v1). The
+commit message now says so for backports.
+
+I did not add Cc: stable since this is a behaviour change. If you would
+like it backported, trees containing cb481e59ea6c need 94cd21592349
+first.
+
+Tool-generated content: I used LLMs (Claude) to implement and iterate on
+the patch. I'm fairly confident the fix is complete because it passes
+differential testing.
+
+Thanks!
+---
+Changes in v2:
+- Rebased onto v7.4-rc5, which contains the keyctl fix 94cd21592349
+  this patch depends on (v1 pointed to my keys series instead)
+- Commit message: "potential but unlikely behaviour change" instead of
+  "behaviour change for every user" (Stefan)
+- Commit message: note the dependency on 94cd21592349 for backports
+- No code changes
+- Link to v1: https://patch.msgid.link/20261112-ecdsa-x962-der-v1-1-36b24c5f5e11@cispa.de
+---
+ crypto/ecdsa-x962.c |  36 ++++++++++++
+ crypto/testmgr.h    | 161 ++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 197 insertions(+)
+
+diff --git a/crypto/ecdsa-x962.c b/crypto/ecdsa-x962.c
+index ee71594d10a0..69e932bbd551 100644
+--- a/crypto/ecdsa-x962.c
++++ b/crypto/ecdsa-x962.c
+@@ -6,6 +6,7 @@
+  * Copyright (c) 2024 Intel Corporation
+  */
+ 
++#include <linux/asn1.h>
+ #include <linux/asn1_decoder.h>
+ #include <linux/err.h>
+ #include <linux/module.h>
+@@ -36,6 +37,20 @@ static int ecdsa_get_signature_rs(u64 *dest, size_t hdrlen, unsigned char tag,
+ 	if (!value || !vlen || vlen > bufsize + 1)
+ 		return -EINVAL;
+ 
++	/*
++	 * The signature must be DER-encoded (RFC 3279 section 2.2.3, SEC 1
++	 * section C.5): an INTEGER with a short-form length (vlen never
++	 * exceeds 127 bytes) and minimal two's complement contents that
++	 * encode a non-negative value (X.690 sections 8.3.2 and 10.1).  The
++	 * decoder has already matched the primitive INTEGER tag exactly.
++	 */
++	if (hdrlen != 2)
++		return -EINVAL;
++	if (d[0] & 0x80)
++		return -EINVAL;
++	if (vlen > 1 && d[0] == 0 && !(d[1] & 0x80))
++		return -EINVAL;
++
+ 	/*
+ 	 * vlen may be 1 byte larger than bufsize due to a leading zero byte
+ 	 * (necessary if the most significant bit of the integer is set).
+@@ -73,6 +88,24 @@ int ecdsa_get_signature_s(void *context, size_t hdrlen, unsigned char tag,
+ 				      sig_ctx->ndigits);
+ }
+ 
++/*
++ * The BER decoder accepts a SEQUENCE tag without the constructed bit,
++ * long-form and indefinite lengths, and ignores data following the SEQUENCE.
++ * DER permits only the constructed tag, the shortest length encoding and
++ * nothing after the SEQUENCE.  The decoder has already checked that r and s
++ * fill a definite-length SEQUENCE exactly.
++ */
++static bool ecdsa_x962_seq_is_der(const u8 *src, unsigned int slen)
++{
++	if (src[0] != (ASN1_CONS_BIT | ASN1_SEQ))
++		return false;
++
++	if (src[1] < 0x80)
++		return slen == 2 + src[1];
++
++	return src[1] == 0x81 && src[2] >= 0x80 && slen == 3 + src[2];
++}
++
+ static int ecdsa_x962_verify(struct crypto_sig *tfm,
+ 			     const void *src, unsigned int slen,
+ 			     const void *digest, unsigned int dlen)
+@@ -88,6 +121,9 @@ static int ecdsa_x962_verify(struct crypto_sig *tfm,
+ 	if (err < 0)
+ 		return err;
+ 
++	if (!ecdsa_x962_seq_is_der(src, slen))
++		return -EINVAL;
++
+ 	return crypto_sig_verify(ctx->child, &sig_ctx.sig, sizeof(sig_ctx.sig),
+ 				 digest, dlen);
+ }
+diff --git a/crypto/testmgr.h b/crypto/testmgr.h
+index 0ee15a8fae27..635032615212 100644
+--- a/crypto/testmgr.h
++++ b/crypto/testmgr.h
+@@ -1490,6 +1490,167 @@ static const struct sig_testvec x962_ecdsa_nist_p256_tv_template[] = {
+ 	.verify_error = -EKEYREJECTED,
+ 	.public_key_vec = true,
+ 	},
++	/* Wycheproof secp256r1/SHA-256 tcId 6: negative s. */
++	{
++	.key =
++	"\x04\x29\x27\xb1\x05\x12\xba\xe3\xed\xdc\xfe\x46\x78\x28\x12\x8b"
++	"\xad\x29\x03\x26\x99\x19\xf7\x08\x60\x69\xc8\xc4\xdf\x6c\x73\x28"
++	"\x38\xc7\x78\x79\x64\xea\xac\x00\xe5\x92\x1f\xb1\x49\x8a\x60\xf4"
++	"\x60\x67\x66\xb3\xd9\x68\x50\x01\x55\x8d\x1a\x97\x4e\x73\x41\x51"
++	"\x3e",
++	.key_len = 65,
++	.m =
++	"\xbb\x5a\x52\xf4\x2f\x9c\x92\x61\xed\x43\x61\xf5\x94\x22\xa1\xe3"
++	"\x00\x36\xe7\xc3\x2b\x27\x0c\x88\x07\xa4\x19\xfe\xca\x60\x50\x23",
++	.m_size = 32,
++	.c =
++	"\x30\x44\x02\x20\x2b\xa3\xa8\xbe\x6b\x94\xd5\xec\x80\xa6\xd9\xd1"
++	"\x19\x0a\x43\x6e\xff\xe5\x0d\x85\xa1\xee\xe8\x59\xb8\xcc\x6a\xf9"
++	"\xbd\x5c\x2e\x18\x02\x20\xb3\x29\xf4\x79\xa2\xbb\xd0\xa5\xc3\x84"
++	"\xee\x14\x93\xb1\xf5\x18\x6a\x87\x13\x9c\xac\x5d\xf4\x08\x7c\x13"
++	"\x4b\x49\x15\x68\x47\xdb",
++	.c_size = 70,
++	.verify_error = -EINVAL,
++	.public_key_vec = true,
++	},
++	/* Wycheproof secp256r1/SHA-256 tcId 8: long-form length. */
++	{
++	.key =
++	"\x04\x29\x27\xb1\x05\x12\xba\xe3\xed\xdc\xfe\x46\x78\x28\x12\x8b"
++	"\xad\x29\x03\x26\x99\x19\xf7\x08\x60\x69\xc8\xc4\xdf\x6c\x73\x28"
++	"\x38\xc7\x78\x79\x64\xea\xac\x00\xe5\x92\x1f\xb1\x49\x8a\x60\xf4"
++	"\x60\x67\x66\xb3\xd9\x68\x50\x01\x55\x8d\x1a\x97\x4e\x73\x41\x51"
++	"\x3e",
++	.key_len = 65,
++	.m =
++	"\xbb\x5a\x52\xf4\x2f\x9c\x92\x61\xed\x43\x61\xf5\x94\x22\xa1\xe3"
++	"\x00\x36\xe7\xc3\x2b\x27\x0c\x88\x07\xa4\x19\xfe\xca\x60\x50\x23",
++	.m_size = 32,
++	.c =
++	"\x30\x81\x45\x02\x20\x2b\xa3\xa8\xbe\x6b\x94\xd5\xec\x80\xa6\xd9"
++	"\xd1\x19\x0a\x43\x6e\xff\xe5\x0d\x85\xa1\xee\xe8\x59\xb8\xcc\x6a"
++	"\xf9\xbd\x5c\x2e\x18\x02\x21\x00\xb3\x29\xf4\x79\xa2\xbb\xd0\xa5"
++	"\xc3\x84\xee\x14\x93\xb1\xf5\x18\x6a\x87\x13\x9c\xac\x5d\xf4\x08"
++	"\x7c\x13\x4b\x49\x15\x68\x47\xdb",
++	.c_size = 72,
++	.verify_error = -EINVAL,
++	.public_key_vec = true,
++	},
++	/* Wycheproof secp256r1/SHA-256 tcId 25: data after the SEQUENCE. */
++	{
++	.key =
++	"\x04\x29\x27\xb1\x05\x12\xba\xe3\xed\xdc\xfe\x46\x78\x28\x12\x8b"
++	"\xad\x29\x03\x26\x99\x19\xf7\x08\x60\x69\xc8\xc4\xdf\x6c\x73\x28"
++	"\x38\xc7\x78\x79\x64\xea\xac\x00\xe5\x92\x1f\xb1\x49\x8a\x60\xf4"
++	"\x60\x67\x66\xb3\xd9\x68\x50\x01\x55\x8d\x1a\x97\x4e\x73\x41\x51"
++	"\x3e",
++	.key_len = 65,
++	.m =
++	"\xbb\x5a\x52\xf4\x2f\x9c\x92\x61\xed\x43\x61\xf5\x94\x22\xa1\xe3"
++	"\x00\x36\xe7\xc3\x2b\x27\x0c\x88\x07\xa4\x19\xfe\xca\x60\x50\x23",
++	.m_size = 32,
++	.c =
++	"\x30\x45\x02\x20\x2b\xa3\xa8\xbe\x6b\x94\xd5\xec\x80\xa6\xd9\xd1"
++	"\x19\x0a\x43\x6e\xff\xe5\x0d\x85\xa1\xee\xe8\x59\xb8\xcc\x6a\xf9"
++	"\xbd\x5c\x2e\x18\x02\x21\x00\xb3\x29\xf4\x79\xa2\xbb\xd0\xa5\xc3"
++	"\x84\xee\x14\x93\xb1\xf5\x18\x6a\x87\x13\x9c\xac\x5d\xf4\x08\x7c"
++	"\x13\x4b\x49\x15\x68\x47\xdb\x00\x00",
++	.c_size = 73,
++	.verify_error = -EINVAL,
++	.public_key_vec = true,
++	},
++	/* Wycheproof secp256r1/SHA-256 tcId 48: indefinite length. */
++	{
++	.key =
++	"\x04\x29\x27\xb1\x05\x12\xba\xe3\xed\xdc\xfe\x46\x78\x28\x12\x8b"
++	"\xad\x29\x03\x26\x99\x19\xf7\x08\x60\x69\xc8\xc4\xdf\x6c\x73\x28"
++	"\x38\xc7\x78\x79\x64\xea\xac\x00\xe5\x92\x1f\xb1\x49\x8a\x60\xf4"
++	"\x60\x67\x66\xb3\xd9\x68\x50\x01\x55\x8d\x1a\x97\x4e\x73\x41\x51"
++	"\x3e",
++	.key_len = 65,
++	.m =
++	"\xbb\x5a\x52\xf4\x2f\x9c\x92\x61\xed\x43\x61\xf5\x94\x22\xa1\xe3"
++	"\x00\x36\xe7\xc3\x2b\x27\x0c\x88\x07\xa4\x19\xfe\xca\x60\x50\x23",
++	.m_size = 32,
++	.c =
++	"\x30\x80\x02\x20\x2b\xa3\xa8\xbe\x6b\x94\xd5\xec\x80\xa6\xd9\xd1"
++	"\x19\x0a\x43\x6e\xff\xe5\x0d\x85\xa1\xee\xe8\x59\xb8\xcc\x6a\xf9"
++	"\xbd\x5c\x2e\x18\x02\x21\x00\xb3\x29\xf4\x79\xa2\xbb\xd0\xa5\xc3"
++	"\x84\xee\x14\x93\xb1\xf5\x18\x6a\x87\x13\x9c\xac\x5d\xf4\x08\x7c"
++	"\x13\x4b\x49\x15\x68\x47\xdb\x00\x00",
++	.c_size = 73,
++	.verify_error = -EINVAL,
++	.public_key_vec = true,
++	},
++	/* Wycheproof secp256r1/SHA-256 tcId 5 with a primitive SEQUENCE tag. */
++	{
++	.key =
++	"\x04\x29\x27\xb1\x05\x12\xba\xe3\xed\xdc\xfe\x46\x78\x28\x12\x8b"
++	"\xad\x29\x03\x26\x99\x19\xf7\x08\x60\x69\xc8\xc4\xdf\x6c\x73\x28"
++	"\x38\xc7\x78\x79\x64\xea\xac\x00\xe5\x92\x1f\xb1\x49\x8a\x60\xf4"
++	"\x60\x67\x66\xb3\xd9\x68\x50\x01\x55\x8d\x1a\x97\x4e\x73\x41\x51"
++	"\x3e",
++	.key_len = 65,
++	.m =
++	"\xbb\x5a\x52\xf4\x2f\x9c\x92\x61\xed\x43\x61\xf5\x94\x22\xa1\xe3"
++	"\x00\x36\xe7\xc3\x2b\x27\x0c\x88\x07\xa4\x19\xfe\xca\x60\x50\x23",
++	.m_size = 32,
++	.c =
++	"\x10\x44\x02\x20\x2b\xa3\xa8\xbe\x6b\x94\xd5\xec\x80\xa6\xd9\xd1"
++	"\x19\x0a\x43\x6e\xff\xe5\x0d\x85\xa1\xee\xe8\x59\xb8\xcc\x6a\xf9"
++	"\xbd\x5c\x2e\x18\x02\x20\x4c\xd6\x0b\x85\x5d\x44\x2f\x5b\x3c\x7b"
++	"\x11\xeb\x6c\x4e\x0a\xe7\x52\x5f\xe7\x10\xfa\xb9\xaa\x7c\x77\xa6"
++	"\x7f\x79\xe6\xfa\xdd\x76",
++	.c_size = 70,
++	.verify_error = -EINVAL,
++	.public_key_vec = true,
++	},
++	/* Wycheproof secp256r1/SHA-256 tcId 5 with a superfluous zero in r. */
++	{
++	.key =
++	"\x04\x29\x27\xb1\x05\x12\xba\xe3\xed\xdc\xfe\x46\x78\x28\x12\x8b"
++	"\xad\x29\x03\x26\x99\x19\xf7\x08\x60\x69\xc8\xc4\xdf\x6c\x73\x28"
++	"\x38\xc7\x78\x79\x64\xea\xac\x00\xe5\x92\x1f\xb1\x49\x8a\x60\xf4"
++	"\x60\x67\x66\xb3\xd9\x68\x50\x01\x55\x8d\x1a\x97\x4e\x73\x41\x51"
++	"\x3e",
++	.key_len = 65,
++	.m =
++	"\xbb\x5a\x52\xf4\x2f\x9c\x92\x61\xed\x43\x61\xf5\x94\x22\xa1\xe3"
++	"\x00\x36\xe7\xc3\x2b\x27\x0c\x88\x07\xa4\x19\xfe\xca\x60\x50\x23",
++	.m_size = 32,
++	.c =
++	"\x30\x45\x02\x21\x00\x2b\xa3\xa8\xbe\x6b\x94\xd5\xec\x80\xa6\xd9"
++	"\xd1\x19\x0a\x43\x6e\xff\xe5\x0d\x85\xa1\xee\xe8\x59\xb8\xcc\x6a"
++	"\xf9\xbd\x5c\x2e\x18\x02\x20\x4c\xd6\x0b\x85\x5d\x44\x2f\x5b\x3c"
++	"\x7b\x11\xeb\x6c\x4e\x0a\xe7\x52\x5f\xe7\x10\xfa\xb9\xaa\x7c\x77"
++	"\xa6\x7f\x79\xe6\xfa\xdd\x76",
++	.c_size = 71,
++	.verify_error = -EINVAL,
++	.public_key_vec = true,
++	},
++	/* Wycheproof secp256r1/SHA-256 tcId 5 with a long-form length of r. */
++	{
++	.key =
++	"\x04\x29\x27\xb1\x05\x12\xba\xe3\xed\xdc\xfe\x46\x78\x28\x12\x8b"
++	"\xad\x29\x03\x26\x99\x19\xf7\x08\x60\x69\xc8\xc4\xdf\x6c\x73\x28"
++	"\x38\xc7\x78\x79\x64\xea\xac\x00\xe5\x92\x1f\xb1\x49\x8a\x60\xf4"
++	"\x60\x67\x66\xb3\xd9\x68\x50\x01\x55\x8d\x1a\x97\x4e\x73\x41\x51"
++	"\x3e",
++	.key_len = 65,
++	.m =
++	"\xbb\x5a\x52\xf4\x2f\x9c\x92\x61\xed\x43\x61\xf5\x94\x22\xa1\xe3"
++	"\x00\x36\xe7\xc3\x2b\x27\x0c\x88\x07\xa4\x19\xfe\xca\x60\x50\x23",
++	.m_size = 32,
++	.c =
++	"\x30\x45\x02\x81\x20\x2b\xa3\xa8\xbe\x6b\x94\xd5\xec\x80\xa6\xd9"
++	"\xd1\x19\x0a\x43\x6e\xff\xe5\x0d\x85\xa1\xee\xe8\x59\xb8\xcc\x6a"
++	"\xf9\xbd\x5c\x2e\x18\x02\x20\x4c\xd6\x0b\x85\x5d\x44\x2f\x5b\x3c"
++	"\x7b\x11\xeb\x6c\x4e\x0a\xe7\x52\x5f\xe7\x10\xfa\xb9\xaa\x7c\x77"
++	"\xa6\x7f\x79\xe6\xfa\xdd\x76",
++	.c_size = 71,
++	.verify_error = -EINVAL,
++	.public_key_vec = true,
++	},
+ 	/* Wycheproof secp256r1/SHA-256 tcId 60. */
+ 	{
+ 	.key =
+
+---
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+change-id: 20261105-ecdsa-x962-der-9c421ab28189
+
+Best regards,
+--  
+Florian Bauckholt <florian.bauckholt@cispa.de>
+
+
