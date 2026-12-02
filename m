@@ -1,81 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796246023;
-	b=0a0G1xiT4qSFlFhOzKHNxCJffzWvOi0aIKfcjlN0jk2saX+P17J7sxnAZnpFZUIPVf7O
-	 +YiH0P0+jVl34EH3cMNrpqV6lKyOOopOojI8v5TNDBBFRB+T+DcCatlSHiN1yN6vXKEM1
-	 iKbZYZyuOYKfiqClLvrX/aB6OP9qX+Ye+6LZwW/p4SRkAO0PyGsoGylydqPcwXkaSSs0J
-	 FIBQetAD/omK2E+mvgW23RCF6KC4ln+sgMwbWBE2WHN40ADzUQ6n1K8ij5/xr+JShUEEN
-	 /b5P/AJDb8AxWabWp4ZiRvAeFWAbEayX9j6i7LdJBGIZcPEGMq4YGeSa1v+iBthBVkw==
+	t=1796247885;
+	b=1sMp14jYho+lVxhNz+V8PfZge4BE9cespQXenLJxj91ZHLiQNuOZp5E7VBpmgqo5lklq
+	 zZzzZ2r8BzLgtqwEbi/igXX8lqCtsdr8hCp1OXT0XdcqiBGkYlvTcfp9qn1We8iLBzxnT
+	 vKQJpHr+b1SNI6H+m91EOmwMDb+thoW3S4QRk86PMTpoUo1Q7i8gc7GfCTVHGLxVV8Cle
+	 U+PUdT0KqIihw3ChjREFFpB/+Q/vXaGU5gqN9xpuolxBcvmQug9UynkSNWFWO4I0iEmUR
+	 Lv1L9PJ57ZZNOZNjodHOQ7GLQhbr6ppS1TK4j4Kr5lhC0hxulyip6EjhhmefhrrXB8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796246023;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=Ya9jKUIXeowWsO1hYr0apVSy5GXQrV6BfkALg49/+LU=;
-	b=hjqC51JTWwO7cmqZmYFFQmvnOa4D/7P+6Re2uKFcmD1Nzrn66n1xOeNZmUrKq6XMmR2x
-	 6FWghdmAwE7K836NEscTu/AhJ2BJI5MPYVP2ygAJlGpYdY/Y6Id7763uJ8ziRUF8MqVaX
-	 bGuQEGb+Wgyg/oPagGalSxQagkakZZ1g8y9mYgI+8AQYNXPjpkZ0JjKDEKNO8v3PYx1Mh
-	 2O0FSsDejt6XAH1B94kEEpItleQnNRPt4oo9D0hbob/KSNUY+fSGE1Mi5hhppqoV5w0EF
-	 TMKdxp/PrPvZkU5PoQzG6POEZ7A7d6MDTq4hFTP0qdlQTBtr2eo2BdPItz13oQ/jHhQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796247885;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=c3/7PfUMfB/QUGk40lpY5vt1TGVoeShZZsYSjX6Qubk=;
+	b=D7KcAFdyxvKmvuqUPf8phj4jkpNtJME1rrm/03Fa5mzQObqi/i2sVJg7vu5ubGobpji4
+	 GkOk9ApV+5t1P/wVm9yw47Zvmop9mBQnY0lGsWMi2Oj7reT7Qlc31gwD+3pJYyoPap5uW
+	 tGRjfKVME86cgNQXSWZnYEe3QY+pWdzLNr1fKg2hAz9slZx86XdRBAB3yAz7ByAXaJr/J
+	 pRIz/bVf5ADPKy4l4Mew3jA2J5o4YVrmSvKbZw8hJIbceDbcrYqrHfpyU2Cy1BqUF/+AB
+	 qDoLCn25KsISHTcucuupKAqV/u70qNmeYmEsWK7ZEAfP8I59IGuDmn15o1E/L4EiiXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=V4F+sfAz;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LbiNzAyK;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8876F606A322;
-	Wed,  2 Dec 2026 21:13:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8876F606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 194CC606A322;
+	Wed,  2 Dec 2026 21:44:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=V4F+sfAz
-Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2J4dju3878305;
-	Wed, 2 Dec 2026 21:13:23 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=Ya9jKU
-	IXeowWsO1hYr0apVSy5GXQrV6BfkALg49/+LU=; b=V4F+sfAzJmbsXJaqTMFpvq
-	6zlStgj5SFCYJvcnUElpLT8pJy7taO1JvJsHm5jxoWK8fFZdMXdxO7/Zy0u0240i
-	NcgfM3mp2Z0KWvZVQiHJtMF9VoAeRZktt8AeJNDgUoZDiHjvNjY/j7D+01PzhtIu
-	3NtoTvdtNgcjZnbTZqbdTpiSunjC0gom7LlnTHmHhlu0Qahl1v620UD+HkKTIScJ
-	t63pKwquUjyNz/RmYjIR2No1+FyYUWkfjVFy5u72yiWXu/KM87pcPttaCodAaiqy
-	5vmVy1loD1e2xgBlwFUVcGaXfspCOXO/NVSpfHPTbsv/KXAXgHzNQahSOcqGVG9A
-	==
-Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pmtby9k-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 02 Dec 2026 21:13:22 +0000 (GMT)
-Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2J4Lqn479582;
-	Wed, 2 Dec 2026 21:13:22 GMT
-Received: from smtprelay07.dal12v.mail.ibm.com ([172.16.1.9])
-	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4ja2uv56ce-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 02 Dec 2026 21:13:22 +0000 (GMT)
-Received: from smtpav04.wdc07v.mail.ibm.com (smtpav04.wdc07v.mail.ibm.com [10.39.53.231])
-	by smtprelay07.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B2LDLOe29098530
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Wed, 2 Dec 2026 21:13:21 GMT
-Received: from smtpav04.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 06A5358050;
-	Wed,  2 Dec 2026 21:13:21 +0000 (GMT)
-Received: from smtpav04.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 4B0DA58045;
-	Wed,  2 Dec 2026 21:13:20 +0000 (GMT)
-Received: from [9.47.158.153] (unknown [9.47.158.153])
-	by smtpav04.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Wed,  2 Dec 2026 21:13:20 +0000 (GMT)
-Message-ID: <66003f46-9f45-46c2-9f5b-2bdda2ee533b@linux.ibm.com>
-Date: Wed, 2 Dec 2026 16:13:19 -0500
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LbiNzAyK
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 1B6AF1F00893;
+	Wed,  2 Dec 2026 21:44:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796247884;
+	bh=c3/7PfUMfB/QUGk40lpY5vt1TGVoeShZZsYSjX6Qubk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=LbiNzAyKfiaB6In8c1qwWcnmQykUJthQsUTEEv6IdyQM79gp3hamSalRNHe6Z4UX7
+	 Ys8G6r9+XVi4SK0KN53AV/UXr8Vl1Pixt5UvLwL49RVbPmH1YNxtfPKtLMaU4JXIqk
+	 28DBvCwIm9+paci8Ve7oN/KZnPXM3sAzPkiWM30klTEzW9+Yiyf8JkGrZ6SgBmVYBj
+	 qhDATKGRjs6ylIXwS4f40ZAnR9fuvFRAwqPlYajtVZ9hfAq34JQCFRevS3++bq4sAr
+	 izsaow0JORrXEXVEKQ4wFvWDbx5SXX5M+/+cUC/6eu0Blob2opFU1adSfh1RIEfw00
+	 lLK9Fc8jl6xyA==
+Date: Wed, 2 Dec 2026 23:44:41 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Yingjie Wang <x-professor@outlook.com>
+Cc: David Howells <dhowells@redhat.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	"keyrings@vger.kernel.org" <keyrings@vger.kernel.org>,
+	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH net] keys, dns: Limit the payload dump in
+ dns_resolver_preparse()
+Message-ID: <axCRSeYmA64XvWFm@kernel.org>
+References: <20261202123156.764901-1-x-professor@outlook.com>
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -85,93 +63,81 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] crypto: ecdsa - Reject non-DER X9.62 signatures
-To: florian.bauckholt@cispa.de, Lukas Wunner <lukas@wunner.de>,
-        Ignat Korchagin <ignat@linux.win>,
-        Herbert Xu <herbert@gondor.apana.org.au>,
-        "David S. Miller" <davem@davemloft.net>
-Cc: linux-crypto@vger.kernel.org, keyrings@vger.kernel.org,
-        linux-kernel@vger.kernel.org
-References: <20261201-ecdsa-x962-der-v2-1-00ba1a98a530@cispa.de>
-Content-Language: en-US
-From: Stefan Berger <stefanb@linux.ibm.com>
-In-Reply-To: <20261201-ecdsa-x962-der-v2-1-00ba1a98a530@cispa.de>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-ORIG-GUID: FG7ia3HBg3NlJkzq6ow8wYVkJbXoU2Kw
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA4NCBTYWx0ZWRfX6E3XVOx3gg48
- F3u6SkvA08hM7j4gb1VhijLjpCx8ipsbbEmSpCv3PtlFee6JdSYuS+zylZ3UUtrDNdJVIWSVhvD
- OlAIQW4hDOnpI6TVOBl3hhQmOsOKevie2ZqvaVJzBo28mLEBmKCYwO3qW9v2pi/qCYzN+5UHV1J
- oPj5N8ctOXPEzsxGWaOD3iJJ5C+suR+U1iy7jpazHLRLWXR/jLWnsG3LsMOpJfHyGkNdUr4xaKf
- 4TyZMphdwGfBTnsUYx+816XK5zxbo4T9ghGRcOw2E1fsqc0r6G9bxRcKR8RhIORL2yhbeXUJq7D
- lJRTVRU5q2fUkq+Mr2BI/Znx6PaWO3uW/UOrT3RolTZuI+4a2yg5Ny+wfSZDVj0knRJn9eKdT10
- +w7WJkiRVKfqCU/rjI2Gy88BhSHzniboSm4z+jH/bBvoY4flQWGw9MSCQQAZJvoZDbHQqfGJDr0
- YfuyY57K0afsmSZ55Ew==
-X-Proofpoint-GUID: FG7ia3HBg3NlJkzq6ow8wYVkJbXoU2Kw
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA4NCBTYWx0ZWRfX8JM7zLQ/YA/L
- v9Pgu8WXSkGUgQaFbM4rer+lR+lUx+XDCVmrp0aitEovsPZjhl31kzoxFmG4niXcEBZkCYLrpiF
- vCZyE1ryKUogFFfDwWIjmw8t9fQDs5c=
-X-Authority-Analysis: v=2.4 cv=U9cHnuru c=1 sm=1 tr=0 ts=6b1089f3 cx=c_pps
- a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VnNF1IyMAAAA:8
- a=YEb2fhS1726XOHPAqp4A:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-02_05,2026-12-02_07,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 adultscore=0 phishscore=0 malwarescore=0 impostorscore=0
- lowpriorityscore=0 clxscore=1015 spamscore=0 priorityscore=1501 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020084
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261202123156.764901-1-x-professor@outlook.com>
 
+On Wed, Dec 02, 2026 at 12:31:59PM +0000, Yingjie Wang wrote:
+> With the dns_resolver "debug" module parameter set,
+> dns_resolver_preparse() prints the whole key payload, using datalen as
+> the "%*.*s" precision.  add_key() accepts payloads of up to 1MiB - 1
+> bytes, but vsnprintf() limits the precision to 32767, so a larger
+> payload hits:
+> 
+>   precision 32768 too large
+>   WARNING: lib/vsprintf.c:2659 at vsnprintf+0x1019/0x12a0, CPU#0: repro/284
+> 
+> With panic_on_warn, this panics the kernel.  Once debugging is enabled,
+> any user who can call add_key() can trigger it, because the payload is
+> preparsed before the key quota is checked.
+> 
+> Commit 9c438d7a3a52 ("KEYS: DNS: limit the length of option strings")
+> fixed the same warning for option strings, but the entry trace still
+> dumps the full payload.
+> 
+> A printk record is limited to 1024 bytes anyway, so print at most the
+> first 128 bytes of the payload.  Its length is still printed, so the
+> truncation remains visible.  The field width only padded the output
+> with spaces, so drop it.
+> 
+> This bug was found by a fuzzer.
+> 
+> Fixes: d46d494214ca ("KEYS: DNS: Use key preparsing")
+> Signed-off-by: Yingjie Wang <x-professor@outlook.com>
+> ---
+> Tested on top of 4dce97c6c265 (x86_64, KASAN) with debug=1 and add_key()
+> payloads from 128 bytes to 1MiB - 1 from an unprivileged user.  Without
+> this patch, a 32768-byte payload triggers the warning, and panics the
+> kernel with panic_on_warn=1.  With it, there is no warning at any size,
+> the trace shows at most 128 bytes followed by the length, and add_key()
+> returns the same results as before.
+> 
+> Jarkko's "KEYS: Drop key_type_dead" series (v7) moves the key type into
+> its own module but does not touch this line; this patch applies on top
+> of it as well.
+> 
+>  net/dns_resolver/dns_key.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/net/dns_resolver/dns_key.c b/net/dns_resolver/dns_key.c
+> index 451247864a63..c12bf47d6363 100644
+> --- a/net/dns_resolver/dns_key.c
+> +++ b/net/dns_resolver/dns_key.c
+> @@ -121,7 +121,7 @@ dns_resolver_preparse(struct key_preparsed_payload *prep)
+>  		goto store_result;
+>  	}
+>  
+> -	kenter("'%*.*s',%u", datalen, datalen, data, datalen);
+> +	kenter("'%.*s',%u", min(datalen, 128), data, datalen);
+>  
+>  	if (!data || data[datalen - 1] != '\0')
+>  		return -EINVAL;
+> 
+> base-commit: 4dce97c6c265544342e716e62fd24bbb232590c5
+> -- 
+> 2.43.0
+> 
 
+Good catch. And these type of changes contribute to e.g., key_type_dead
+removal a lot because they also "transmutate" patches on a healthy
+vector. Messy but working code is also quality code IMHO. So no need to
+disregard value of these changes at all.
 
-On 12/1/26 6:21 AM, Florian Bauckholt via B4 Relay wrote:
-> From: Florian Bauckholt <florian.bauckholt@cispa.de>
-> 
-> The x962(ecdsa-nist-*) template decodes Ecdsa-Sig-Value with the
-> generic BER decoder, and ecdsa_get_signature_rs() only strips one
-> leading zero byte without looking at the INTEGER's sign or encoding.
-> As a result the following encodings of a valid signature are accepted
-> as well:
-> 
->   - a SEQUENCE tag without the constructed bit (0x10 instead of 0x30),
->     as the decoder ignores that bit when matching a constructed tag
->   - non-minimal length encodings of the SEQUENCE, r or s (long form
->     where the short form fits, or padded with zero bytes)
->   - indefinite length for the SEQUENCE
->   - data following the SEQUENCE (the decoder does not check that the
->     whole buffer was consumed)
->   - r or s with the most significant bit set but without the leading
->     zero byte, i.e. a negative INTEGER read as positive
->   - r or s with a superfluous leading zero byte
-> 
-> RFC 3279 section 2.2.3 and SEC 1 section C.5 require Ecdsa-Sig-Value to
-> be DER-encoded, so all of these are invalid and should be rejected.
-> 
-> This is a potential but unlikely behaviour change for users of the x962
-> template (X.509 certificates, module and IMA signatures,
-> KEYCTL_PKEY_VERIFY): signatures that are valid ECDSA signatures but are
-> not DER-encoded used to verify and are now rejected with -EINVAL. The
-> p1363 template is not affected.
-> 
-> Rejecting trailing data relies on KEYCTL_PKEY_VERIFY passing the
-> caller's signature length. Between commit cb481e59ea6c ("KEYS: fix
-> overflow in keyctl_pkey_params_get_2()") and commit 94cd21592349 ("KEYS:
-> Fix asym key overflow in keyctl_pkey_verify()") it passed max_sig_size
-> instead, so trees containing the former need the latter before this
-> patch, or every signature shorter than the maximum is rejected.
-> 
-> Add a test vector for each of these encodings, taken or derived from
-> Wycheproof's secp256r1/SHA-256 test vectors.
-> 
-> Found by differential testing against other ECDSA implementations.
-> 
-> Fixes: 4e6602916bc6 ("crypto: ecdsa - Add support for ECDSA signature verification")
-> Signed-off-by: Florian Bauckholt <florian.bauckholt@cispa.de>
+If e.g., bug fix for instance gets deleted by some bigger change it
+makes sure that "cuts are better" i.e., they accelarate quality.
+I don't see anything upimportant in that; or I should stop
+doing this if I ever think otherwise.
 
-Tested-by: Stefan Berger <stefanb@linux.ibm.com>
+Reviewed-by: Jarkko Sakkinen <jarkko@kernel.org>
 
+Br, Jarkko
