@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796393476;
-	b=U6Ys/Lp27WrATjs5rnKJKK5KtpWWiZXuzGsA9GO3Fa5y2wJa5APRAHyG5KY3rsKksfnt
-	 WecU9d2aW1m/GQGnWRM8dc9luxWCXbDPEkiucg+6ElNazDTiII76/unmAGWgbKws/ROk/
-	 l457I3hgbMqhJJOfWZWsx/I7KX9wCk1s2xqWONiCmXOj4hftObXamC+FjMsvQcm7viVqw
-	 x0A2iUyooStlnFGgK/rqin5jCQagBwao7yrXLX1NmpWIDqNXVBu9dJ0Cj8gPrnqMsYvFi
-	 8Ktqb7JyISh5VVUXKUyH/+nNv7TpSFrpau+jAUNs99KE20f6ZtLj20QPzd9gr2l2WGA==
+	t=1796393509;
+	b=DyN/ejPejvvYR+jpQzh/zNDMgsT3WRAEE+TYvd255kzmIfUlb/YbsZNRuXgRbC2SW+NV
+	 e0uxdLYiKmNBxM4QLULTctpyu//a/THwskVDckIV8ZAxpPXzDF60+lhdTGYf1EcaUw8Mc
+	 yLNRwWzgv0aj7+8SkOYR0bGMSGY1mc/MFcgKzFbsMqqRDbrLpk/wZFF+wMOaanMNl0o3X
+	 JKViJY8N4yLQUse2YMmwhPzjBVoi9Oib2fhNrAS2cUbIkqLx6pgBVjn0k1k0Fw2sLKChs
+	 y4iJBavBbaF2ptWIPVyIIo9A5261Ma7v/yj/dScuceUzT363YU+KTvo2wi+d05swtiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796393476;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796393509;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=g6I7+fIExs/yFebSc+cRQQRJayAPKykfPnM7EdR+QnA=;
-	b=ta7L77iWos+fkzg6RuPFVY9QYQHGDyXzQ0wU+5KdNKFQHdCv8Ee0hMbqREBbU5lR2oNX
-	 gZExc2tYv8yVW+J+xxcB3Jmy/8UwDgrbPCuu1BrPSrV1rWFPvMqn2Y8CCem/3foKn65tE
-	 HzVRDNXjMM/Li99DoX0gRnDffu+yTcqz6InMZ/Ku0pmnTzWrJNtjPCaUTf/fHdn3ypNRh
-	 IddAUB6gRMHwo+urWHLtNC3gRk793OCs08mDNwbZ+tEKflY9lrenszjpxyyCgF6cw/7wO
-	 woXAG/tGWA/c8S5arDNU9Un5YRra0SqDEAKJgCFxzugDvVWD4VZiDiiESaKBd8Bb/JA==
+	bh=23cDlpczU6Xyvd87wzrNYvfPXI6cCmj9I83l3NtSSdU=;
+	b=nzirmcL43SXyuxABdhY6n3kPdPJ2eLWK45CLUyB7pt/ACsUFHakuCJwL8CtRmBMVBOH/
+	 ekkK/m0/VEhDaInr577yN5mDbWIol/3CeJ7RN0TqGk3suKeCx7CYJDHjkp7MnePQcSuF7
+	 eUmF2WQLqjFympDBsqSA5BN62jLuV0brMbumboi8xTnMpyl+j7s57YNMCG7nlrI3XJRNb
+	 rhCBKTMqchX3NK7IQym8EQak9szIzH5FUN0/qy+2Ww7FMXjBolBLSV0GgXaLqJXoQewmF
+	 EPqMe4kpKhZlzBHfBu+fL3aqPON3QD7OUf+sZqe2WkC1uWCKcvyZJv0UoLq8YtSYhzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Z5uFGl/o";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BD1Bx1ky;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76EA0606A333;
-	Fri,  4 Dec 2026 14:11:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDBD4606A322;
+	Fri,  4 Dec 2026 14:11:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z5uFGl/o
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 633901F00937;
-	Fri,  4 Dec 2026 14:11:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BD1Bx1ky
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36A9E1F000C2;
+	Fri,  4 Dec 2026 14:11:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796393476;
-	bh=g6I7+fIExs/yFebSc+cRQQRJayAPKykfPnM7EdR+QnA=;
+	s=k20260515; t=1796393509;
+	bh=23cDlpczU6Xyvd87wzrNYvfPXI6cCmj9I83l3NtSSdU=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Z5uFGl/oebPyGzBs44UBa0RBQPOVjjH9sZFa2lQLw0DObQcnMDvoEE7ZZWahzTfS7
-	 1NBKvRfM97uTLIGMkjK6mABzgz57OOSk1qO2ZiIwb0CBDExBLleay/uPgRScpzCVBs
-	 wLfnErLUOLcARJ2buXDafmUGGE1V+dNVVKp4Ca8IEGXYj25PqW/1IndwnwgyqU7sUN
-	 VIZuW0g2COyXCfd5Zb7LHxMZ+ZlCzkzFn2CMh9zJjT+hS+LOevhhmQDKeOxJ04vXep
-	 w6T6WDxWWUhSzN8mIfvOaiQFJZD65zTL747rbNnpoQHL3KudLJpiZ6srHkUau3qY3c
-	 QDDeSKNmAVpUA==
-Message-ID: <sashiko-outbox-249934@kernel.org>
+	b=BD1Bx1kynr/kUed2IEbNPLivLkr3J6br/xHxYSW4yTS9hjojkfKxrft44hYv1zwu5
+	 6IDokNsnbr6J9awrrC0D+kM/zgRs1W5a35DIj2QgJutklXAyjBvnFl9LBcadHOeA8p
+	 hr0DbrVkCAqwDeYM2Kgxf86/QStoqueKzLKVLTRda0Lh5HIl2ocCmvGf1dW4xb3vWz
+	 IJ9s/F5e+FfdL1YgqHXgdKkt3gMPg3AcujsBGCcGVQNIKusgXJ1aFO+7mWV0OQAxQl
+	 XUEgLTKsvtOgXTAwyGMJ3OvWOS9BF4m3IhFJ2nTodgHSTfmsfkJwY+iAtGtwyTuBux
+	 4bQnoYdPrOIkw==
+Message-ID: <sashiko-outbox-249936@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 05/14] iio/accel: add driver for apple SMS
+Subject: Re: [PATCH 08/14] treewide: Add a flag to detect the Apple T2 chip
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Atharva Tiwari" <atharvatiwarilinuxdev@gmail.com>
-Cc: "Ihor Odainyi" <pv4k@odayny.com>, "Bjorn Helgaas" <bhelgaas@google.com>, "Thomas
+Cc: "Aditya Garg" <aditya.garg@linux.dev>, "Bjorn Helgaas" <bhelgaas@google.com>, "Thomas
  Gleixner" <tglx@kernel.org>, "Ingo Molnar" <mingo@redhat.com>, "Borislav
  Petkov" <bp@alien8.de>, "Dave Hansen" <dave.hansen@linux.intel.com>, x86@kernel.org, "H.
  Peter Anvin" <hpa@zytor.com>, "Rafael J. Wysocki" <rafael@kernel.org>, "Len
@@ -62,12 +62,12 @@ Cc: "Ihor Odainyi" <pv4k@odayny.com>, "Bjorn Helgaas" <bhelgaas@google.com>, "Th
  Kasatkin" <dmitry.kasatkin@gmail.com>, "Eric Snowberg" <eric.snowberg@oracle.com>, "Paul
  Moore" <paul@paul-moore.com>, "James Morris" <jmorris@namei.org>, "Serge E.
  Hallyn" <serge@hallyn.com>, linux-pci@vger.kernel.org, linux-gpio@vger.kernel.org, linux-hwmon@vger.kernel.org, linux-leds@vger.kernel.org, mfd@lists.linux.dev, linux-rtc@vger.kernel.org, linux-watchdog@vger.kernel.org, keyrings@vger.kernel.org, linux-security-module@vger.kernel.org
-In-Reply-To: <20261204131619.5059-6-atharvatiwarilinuxdev@gmail.com>
+In-Reply-To: <20261204131619.5059-9-atharvatiwarilinuxdev@gmail.com>
 References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
- <20261204131619.5059-6-atharvatiwarilinuxdev@gmail.com>
+ <20261204131619.5059-9-atharvatiwarilinuxdev@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 14:11:10 +0000
+Date: Fri, 04 Dec 2026 14:11:46 +0000
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -77,264 +77,119 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 7 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Medium] iio: accel: macsmc-accel: missing event config callbacks in
-  macsmc_accel_info
-- [Medium] iio: accel: macsmc_accel_probe() enables notifier before IIO
-  registration
-- [Medium] iio: accel: macsmc_accel_dev_init() ignores SMC errors and
-  misorders poll
-- [Medium] iio: accel: macsmc-accel: undocumented orientation change
-  event ABI
-- [Medium] mfd: macsmc: probing absent MOCN via apple_smc_key_exists()
-  stalls PIO boot
-- [Low] iio: accel: macsmc-accel: s16 passed to be16_to_cpu() in
-  macsmc_accel_read()
-- [Low] iio: accel: macsmc-accel: Makefile order, MFD cell ID, and
-  subject conventions
+- [Low] x86: inconsistent naming and missing __ro_after_init on
+  has_apple_t2_chip
+- [Low] x86: open-coded match_string(), early return, and __initconst
+  style
+- [Low] x86/apple: missing var keyword in has_apple_t2_chip kernel-doc
+  comment
+- [Low] treewide: commit message omits load_uefi.c refactoring and
+  export context
 --
 
-commit 72edf11305348abc7eba7049f44352095cfc9e6d
+commit a2285f7954298eb43ab5023f81b0b6900c8dde80
 Author: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
 
-iio/accel: add driver for apple SMS
-
-This commit adds an IIO accelerometer driver for the Apple SMC Sudden
-Motion Sensor (reporting X/Y/Z axes and drop, orientation, and shock
-events) and registers it from the ACPI SMC MFD core when the MOCN key
-exists.
-
-> diff --git a/drivers/iio/accel/Makefile b/drivers/iio/accel/Makefile
-> index fa440a8592839..52fe661dec666 100644
-> --- a/drivers/iio/accel/Makefile
-> +++ b/drivers/iio/accel/Makefile
-> @@ -54,6 +54,7 @@ obj-$(CONFIG_KXSD9)	+=3D kxsd9.o
->  obj-$(CONFIG_KXSD9_SPI)	+=3D kxsd9-spi.o
->  obj-$(CONFIG_KXSD9_I2C)	+=3D kxsd9-i2c.o
->  obj-$(CONFIG_MC3230)	+=3D mc3230.o
-> +obj-$(CONFIG_MACSMC_ACCEL)	+=3D macsmc-accel.o
+> treewide: Add a flag to detect the Apple T2 chip
+>
+> Add a flag to detect Apple T2 chips on Intel Macs.
+> Cache the result to avoid repeated checks. That will
+> be used in upcoming patches.
+>
+> Tested-by: Aditya Garg <aditya.garg@linux.dev>
+> Signed-off-by: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
 
 [Severity: Low]
-This isn't a bug, but CONFIG_MACSMC_ACCEL is placed after CONFIG_MC3230,
-breaking the alphabetical ordering in this Makefile.  Similarly, the new
-devm_mfd_add_devices() call in drivers/mfd/macsmc-core.c passes -1 instead
-of PLATFORM_DEVID_AUTO (or PLATFORM_DEVID_NONE), and the commit subject
-uses "iio/accel:" instead of the standard "iio: accel:" prefix.
+Should the commit message mention that this patch also converts
+load_uefi_certs() in security/integrity/platform_certs/load_uefi.c to use
+has_apple_t2_chip and removes uefi_skip_cert and UEFI_QUIRK_SKIP_CERT?
+It would also help reviewers to note which upcoming drivers or runtime
+paths need has_apple_t2_chip exported globally.
 
-> diff --git a/drivers/iio/accel/macsmc-accel.c b/drivers/iio/accel/macsmc-=
-accel.c
-> new file mode 100644
-> index 0000000000000..79891fd13c56a
-> --- /dev/null
-> +++ b/drivers/iio/accel/macsmc-accel.c
-
-[ ... ]
-
-> +static int macsmc_accel_read(struct macsmc_accel *drv, smc_key key, s16 =
-*p)
-> +{
-> +	int ret;
-> +
-> +	ret =3D apple_smc_read_s16(drv->smc, key, p);
-> +	if (ret < 0)
-> +		return ret;
-> +
-> +	*p =3D (s16)be16_to_cpu(*p);
-> +	return 0;
-> +}
-
-[Severity: Low]
-Does passing host-endian s16 *p directly to be16_to_cpu() trigger a sparse
-endianness warning?  __be16_to_cpu() expects a restricted __be16 value, so
-reading into a local __be16 (e.g., via apple_smc_read()) and converting
-with be16_to_cpu() into *p keeps the endianness types sparse-clean.
-
-> +static int macsmc_accel_dev_init(struct macsmc_accel *drv)
-> +{
-> +	int ret, total;
-> +	u16 buf, write_value;
-> +
-> +	ret =3D apple_smc_read_u16(drv->smc, SMC_KEY(MOCN), &buf);
-> +	if (ret < 0)
-> +		return ret;
-> +
-> +	/* 0xE0 enables the interrupts and the actual motion sensors */
-> +	write_value =3D buf | 0xE0;
-> +
-> +	for (total =3D 0; total < 100; total++) {
-> +		ret =3D apple_smc_read_u16(drv->smc, SMC_KEY(MOCN), &buf);
-> +		if (!ret && (buf & 0xE0) =3D=3D 0xE0)
-> +			return 0;
-> +
-> +		apple_smc_write_u16(drv->smc, SMC_KEY(MOCN), write_value);
-> +		msleep(50);
-> +	}
-> +
-> +	return -ENODEV;
-> +}
-
-[Severity: Medium]
-Can this retry loop stall probe or hibernation restore for minutes while
-holding smc->mutex?
-
-Both read errors from apple_smc_read_u16() and the return value of
-apple_smc_write_u16() are ignored across 100 iterations.  Each SMC
-transaction holds smc->mutex and can wait up to SMC_TIMEOUT_MS (1000 ms),
-turning persistent timeouts into a multi-minute stall for sibling drivers.
-
-The loop also re-reads MOCN on iteration 0 without checking the initial
-read for (buf & 0xE0) =3D=3D 0xE0, and returns -ENODEV after the 100th write
-and sleep without checking whether that final write took effect.  Checking
-the initial read, propagating I/O errors (or bounding wall-clock time),
-and doing write, sleep, then read in the loop avoids these issues.
-
-[ ... ]
-
-> +	case SMC_INT_SMS_ORIENTATION:
-> +		code =3D IIO_MOD_EVENT_CODE(IIO_ACCEL, 0, IIO_MOD_X_OR_Y_OR_Z,
-> +					  IIO_EV_TYPE_CHANGE, IIO_EV_DIR_NONE);
-> +		break;
-
-[Severity: Medium]
-As reported by Jonathan Cameron on RFC [1], what acceleration condition
-triggers SMC_INT_SMS_ORIENTATION?  No other IIO_ACCEL driver uses
-IIO_EV_TYPE_CHANGE, and in_accel_x|y|z_change_en is undocumented in
-Documentation/ABI/testing/sysfs-bus-iio, so userspace cannot interpret it.
-
-[ ... ]
-
-> +static const struct iio_event_spec macsmc_accel_drop_events[] =3D {
-> +	{
-> +		.type =3D IIO_EV_TYPE_THRESH,
-> +		.dir =3D IIO_EV_DIR_FALLING,
-> +		.mask_separate =3D BIT(IIO_EV_INFO_ENABLE),
-> +	},
-> +};
-> +
-> +static const struct iio_event_spec macsmc_accel_any_axis_events[] =3D {
-> +	{
-> +		.type =3D IIO_EV_TYPE_THRESH,
-> +		.dir =3D IIO_EV_DIR_RISING,
-> +		.mask_separate =3D BIT(IIO_EV_INFO_ENABLE),
-> +	},
-> +	{
-> +		.type =3D IIO_EV_TYPE_CHANGE,
-> +		.dir =3D IIO_EV_DIR_NONE,
-> +		.mask_separate =3D BIT(IIO_EV_INFO_ENABLE),
-> +	},
-> +};
-
-[ ... ]
-
-> +static const struct iio_info macsmc_accel_info =3D {
-> +	.read_raw =3D macsmc_accel_read_raw
-> +};
-
-[Severity: Medium]
-Will all three exported *_en event sysfs attributes unconditionally fail
-with -EINVAL?
-
-Setting BIT(IIO_EV_INFO_ENABLE) registers the *_en attributes via
-iio_ev_state_show() and iio_ev_state_store(), which both return -EINVAL
-when read_event_config and write_event_config are NULL in
-macsmc_accel_info.  This either needs those callbacks implemented or
-BIT(IIO_EV_INFO_ENABLE) omitted if the events are always enabled.
-
-[ ... ]
-
-> +	ret =3D macsmc_accel_dev_init(drv);
-> +	if (ret)
-> +		return ret;
-> +
-> +	drv->indio_dev =3D indio_dev;
-> +	drv->nb.notifier_call =3D macsmc_accel_event;
-> +	ret =3D blocking_notifier_chain_register(drv->smc->event_handlers, &drv=
-->nb);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret =3D devm_add_action_or_reset(&pdev->dev, macsmc_accel_unregister_no=
-tifier, drv);
-> +	if (ret)
-> +		return ret;
-> +
-> +	platform_set_drvdata(pdev, drv);
-> +
-> +	indio_dev->name =3D "macsmc-accel";
-> +	indio_dev->modes =3D INDIO_DIRECT_MODE;
-> +	indio_dev->info =3D &macsmc_accel_info;
-> +	indio_dev->channels =3D macsmc_accel_channels;
-> +	indio_dev->num_channels =3D ARRAY_SIZE(macsmc_accel_channels);
-> +
-> +	return devm_iio_device_register(&pdev->dev, indio_dev);
-> +}
-
-[Severity: Medium]
-Can macsmc_accel_event() hit a use-after-free on ev_int if
-devm_iio_device_register() fails?
-
-The parent SMC IRQ and notifier work are already active before
-macsmc_accel_probe() runs, and macsmc_accel_dev_init() enables motion
-sensor interrupts before the IIO device is registered.  If a late step in
-__iio_device_register() fails, it frees ev_int before devres unregisters
-the notifier:
-
-CPU0                              CPU1 (kworker)
-macsmc_accel_probe()
-  macsmc_accel_dev_init()
-  blocking_notifier_chain_register()
-  devm_iio_device_register()
-    iio_device_register_eventset()
-      iio_dev_opaque->event_interface =3D ev_int
-                                  apple_smc_acpi_notifier_work()
-                                    macsmc_accel_event()
-                                      iio_push_event()
-                                        ev_int =3D ...->event_interface
-    ... (error unwind)
-    kfree(ev_int)
-    iio_dev_opaque->event_interface =3D NULL
-                                        iio_event_enabled(ev_int)
-                                          <-- use-after-free
-
-If the freed slab object is reused with its enabled bit set, kfifo_put()
-and wake_up_poll() can also corrupt memory.  Registering the IIO device
-before registering the SMC notifier closes this window and ensures the
-notifier is torn down before iio_device_unregister() on remove.
-
-> diff --git a/drivers/mfd/macsmc-core.c b/drivers/mfd/macsmc-core.c
-> index 6014df4fe1c0a..6567d2f1f8f53 100644
-> --- a/drivers/mfd/macsmc-core.c
-> +++ b/drivers/mfd/macsmc-core.c
-
-[ ... ]
-
-> @@ -169,6 +173,12 @@ int apple_smc_probe(struct device *dev, const struct=
- apple_smc_backend_ops *ops,
->  				return ret;
->  		}
+> diff --git a/arch/x86/kernel/quirks.c b/arch/x86/kernel/quirks.c
+> index a92f18db96100..6651e5d4d106f 100644
+> --- a/arch/x86/kernel/quirks.c
+> +++ b/arch/x86/kernel/quirks.c
+> @@ -664,8 +664,45 @@ DECLARE_PCI_FIXUP_EARLY(PCI_VENDOR_ID_INTEL, 0x2083,=
+ quirk_intel_purley_xeon_ras
+>  bool x86_apple_machine;
+>  EXPORT_SYMBOL(x86_apple_machine);
 > =20
-> +		if (apple_smc_key_exists(smc, SMC_KEY(MOCN))) {
-> +			ret =3D devm_mfd_add_devices(dev, -1, apple_smc_acpi_accel,
-> +				ARRAY_SIZE(apple_smc_acpi_accel), NULL, 0, NULL);
-> +			if (ret < 0)
-> +				return ret;
+> +bool has_apple_t2_chip;
+> +EXPORT_SYMBOL(has_apple_t2_chip);
+
+[Severity: Low]
+Should this flag keep the x86_apple_ prefix from x86_apple_machine (such
+as x86_apple_t2 or x86_apple_t2_machine)?  Because x86/apple.h defines it
+to false when CONFIG_X86 is disabled, an unprefixed name is misleading on
+arm64 kernels running on Apple T2 SoC hardware.
+
+Since has_apple_t2_chip is only written during early_platform_quirks(),
+it can also be marked __ro_after_init.
+
+> +
+> +static const char * const __initconst apple_t2_models[] =3D {
+> +	"MacBookPro15,1",
+
+[ ... ]
+
+> +	"iMacPro1,1",
+> +};
+> +
+>  void __init early_platform_quirks(void)
+>  {
+>  	x86_apple_machine =3D dmi_match(DMI_SYS_VENDOR, "Apple Inc.") ||
+>  			    dmi_match(DMI_SYS_VENDOR, "Apple Computer, Inc.");
+> +
+> +	if (x86_apple_machine) {
+> +		const char *product_name =3D dmi_get_system_info(DMI_PRODUCT_NAME);
+> +		int i;
+> +
+> +		if (!product_name)
+> +			return;
+> +
+> +		for (i =3D 0; i < ARRAY_SIZE(apple_t2_models); i++) {
+> +			if (!strcmp(product_name, apple_t2_models[i])) {
+> +				has_apple_t2_chip =3D true;
+> +				break;
+> +			}
 > +		}
->  	} else
->  		ret =3D devm_mfd_add_devices(dev, -1, apple_smc_rtkit_devs,
->  			ARRAY_SIZE(apple_smc_rtkit_devs), NULL, 0, NULL);
+> +	}
+>  }
 
-[Severity: Medium]
-Does probing SMC_KEY(MOCN) via apple_smc_key_exists() add a 1-second
-synchronous boot stall on PIO-based Intel Macs without a motion sensor?
+[Severity: Low]
+Could this loop reuse match_string(apple_t2_models,
+ARRAY_SIZE(apple_t2_models), product_name) >=3D 0?  Returning early when
+product_name is NULL also exits early_platform_quirks() entirely, which
+would skip any future quirks added after this block.
 
-On PIO Macs, apple_smc_acpi_port_get_key_info() has no non-timeout error
-check, so an absent key only fails after apple_smc_acpi_port_wait() polls
-SMC_IO_CMD_PORT for the full SMC_TIMEOUT_MS (1000 ms).  Binary searching
-via GET_KEY_BY_INDEX (like applesmc_has_key()) avoids this timeout.
+Also, per include/linux/init.h, __initconst belongs between the variable
+name and "=3D" (apple_t2_models[] __initconst =3D).  Note that an array of
+pointers only puts the pointer table in .init.rodata while leaving the
+model strings in permanent .rodata.
 
-[1] https://lore.kernel.org/r/20261101013540.3af16ea0@jic23-hlaptop
+> diff --git a/include/linux/platform_data/x86/apple.h b/include/linux/plat=
+form_data/x86/apple.h
+> index 079e816c3c219..47b27dceab18c 100644
+> --- a/include/linux/platform_data/x86/apple.h
+> +++ b/include/linux/platform_data/x86/apple.h
+> @@ -6,8 +6,13 @@
+>   * x86_apple_machine - whether the machine is an x86 Apple Macintosh
+>   */
+>  extern bool x86_apple_machine;
+> +/**
+> + * has_apple_t2_chip - whether the machine has the Apple T2 chip
+> + */
+> +extern bool has_apple_t2_chip;
+
+[Severity: Low]
+Does this kernel-doc comment need the "var" keyword ("* var
+has_apple_t2_chip - ...")?  Without it, scripts/kernel-doc parses the
+declaration as a function and emits a "cannot understand function
+prototype" warning.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204131619.5059=
--1-atharvatiwarilinuxdev@gmail.com?part=3D5
+-1-atharvatiwarilinuxdev@gmail.com?part=3D8
