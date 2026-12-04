@@ -1,50 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796394455;
-	b=JRYOfsF2t5tu+2sCAxCUooQ4xJapfKg6iVhZS3Ehwt1vN+u4cCLjkMfV+6SMeLNzIOiR
-	 EDyvnb0f5gwbElBqm8quSc1jZD3KBAykqNXYjdT06C20ZfP4wqsJ5SidwEntTn3iutGL0
-	 rQgVRiJi36kBVYlT8iOjZQITHxaQw0PV0TjRzxwN5qZLpMua/vXNvxnvjx1YZGU3J+r9h
-	 tJoA+C4Bo7hQI1QH+FfQE6d6Py2PaZftTLb2UXqs7WdGpvWVrnw50lCGYgsg+UqC2pUR9
-	 JzPJ1ZeuUnzdroSoCrXUw9nud3pAXOb7ahbKePaFPJ/5VeG3j2QjBjfGhpI+LAaSAHg==
+	t=1796395027;
+	b=N6Y+UMn66bweWU3zj48RAx2o/iTXSp++Me9wKBFiNBoZBUHQ0vFGOvHtLZPYoshEHxGT
+	 qaQ273U7ZhyC23oLvW+4IAJYT/tT4cxeQKBLPaSDUnM6UHuAnSGWMgUFbcd46iVubVolX
+	 g0I0/4kT6xKPm7uV60pgNL1zOWfcj9eK4r+piOAc2/dVSFsNv0W2Kq99vRQAqPJy+VppX
+	 P92MCLdjJGMgqLsI1tJ9ggAa/ulUghBY0hm1Jj7ivaUaQMC82MMMlYxNDKNkx1cwxXoHa
+	 A1T+9ahec6gefUDAH0qMoKdQiUB/M+Cj7iQ93sqRC7W89IwHEf5+3e2qeacuqBa+/hg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796394455;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796395027;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=2pmQBq4uBXI2jc097ETAJMWZQbjnApioXYBJCq5MdRo=;
-	b=1S+i17VwOtNBkTJnp3KSaRgAf3CLxtmSCH+vsrmZ58SPDM0LsQ2OS2HSYDquY5CTmOJq
-	 XMyUtp2K3i8YfVxVgbE7oYtV3CxDsL07/uOihkTPR8LU/+g1TDBfha0gQhDXPnpQh8gyp
-	 a5rHDexDt6HTUvLmGC4TiWa5WYZV1ii8+UP+vY9GPHvGa1s6ZXNN4bBlBBaQAoW2q2mjv
-	 CYV2A/K3hav2eYaeJmh3ECmJ9CY/lL0sUziMBev7QV1SIOaY1D/10qxgXcg6iz2nEuLYa
-	 0mZEVSrT+Q3tKkXTeB62OvvDJsHZ9yvT/EFezQAC6oI/uyn6sHDYu1Hp6B0GPm+Hv4A==
+	bh=9uHWiiFPnKNYkVqnlJMj72+cPitZ9Zykll8M47A0aRM=;
+	b=uYVayxgz3z+erypYb1K4UMi3Z6katwwqrS1mPWjDSgpSr8fs6XJKPoklMH04UAqwQVIc
+	 1cK8PUl7uzrrZl96Iou+q1LyW0HRwPirt63ZWKBOV1cyQ2nHP063CEp94/S1EjNjZGYQh
+	 pjuNX7TTHdH53LOanBP5PsK9wBl32bEZWPJfOExXXBtKbRV31aIYc/IxFt6xcdxlllnhA
+	 xrVDf2hkIn+wI1J64IW81cC5w/y+b8PMyq66aMulZpMzNfKMuO3ghGTBv0igvZpFjzAeL
+	 bFex9IhCE17chv1mSpHqEMw57XAk4T5mu1Uk9Z7ziE1SHhSWYZXqXHmiLjKg41aWmLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aHUxaiDI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tu1JDFfx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C0E8606A322;
-	Fri,  4 Dec 2026 14:27:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3A78606A338;
+	Fri,  4 Dec 2026 14:37:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aHUxaiDI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5288E1F0092C;
-	Fri,  4 Dec 2026 14:27:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tu1JDFfx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 459C81F000C2;
+	Fri,  4 Dec 2026 14:37:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796394455;
-	bh=2pmQBq4uBXI2jc097ETAJMWZQbjnApioXYBJCq5MdRo=;
+	s=k20260515; t=1796395027;
+	bh=9uHWiiFPnKNYkVqnlJMj72+cPitZ9Zykll8M47A0aRM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=aHUxaiDICMfqOvvNYUTHSZNcykXPEFxkaTMZmQ2fWaCbs+ul8lwk3et3cEEnBqxaJ
-	 IEESNovj37O7adBaERqKl0u/PFW82/rv9yqOd8I3exPhf+ary5DPUCyG24ecQDDp5e
-	 ZNV5udj/mzN39Gk6CsobHM7vM8qWYK/6AOrftPdeF86WK6uDNNEpd9U3eVvxg2Tfwz
-	 ZbEYg2wuNSC5+mvxmTDxOnrxzOLuJChg0Ntq+JyCO0ukztEOmNc7sDabhks8joce+c
-	 6j/w7apOm/LFdgJ/xy0wWH15b5MMl/4QWJk7WdU95tAaX6RpXpAhZ8Ojkhokyeql6w
-	 wV0BWdCid4Geg==
-Message-ID: <sashiko-outbox-249970@kernel.org>
+	b=Tu1JDFfxeCtnypkg3bqmi+XMs8OXntt+GS5e/1yiTUQGfapkHDpMNeikWrGgGf6tp
+	 rleMh8bliNLGWM6sK5fSWhU3zTpYdBDxGZkw7BuCPpHKNwJLSBVx7poLv9HPZ0kq4M
+	 dYAY2N1UFjyWU/KGSOdTGm11lgd8ERkVxpU4CJKKIEVSTP+vYcgvym14GkhJ9ZE/Wv
+	 xfkHdDMxeWJDsZbVNQ2VZ5Fxc1wUux2IcO26R3fS3yBTsj8MmIPmbaqh99gK3Ku+eI
+	 je6f8h6VSK505nrF7E5XXaI5Hj4ZiIypm2p47aNbHApRMLu2EHU/b+f2fGOH0UZ/YW
+	 KpuItsyolVRFA==
+Message-ID: <sashiko-outbox-249988@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 09/14] treewide: disable other rtc's in t2 macs
+Subject: Re: [PATCH 12/14] hwmon/macsmc: add more types
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Atharva Tiwari" <atharvatiwarilinuxdev@gmail.com>
-Cc: "Aditya Garg" <aditya.garg@linux.dev>, "Bjorn Helgaas" <bhelgaas@google.com>, "Thomas
+Cc: "Ihor Odainyi" <pv4k@odayny.com>, "Antoine Sidem" <sidemantoine@gmail.com>, "Aditya
+ Garg" <aditya.garg@linux.dev>, "Bjorn Helgaas" <bhelgaas@google.com>, "Thomas
  Gleixner" <tglx@kernel.org>, "Ingo Molnar" <mingo@redhat.com>, "Borislav
  Petkov" <bp@alien8.de>, "Dave Hansen" <dave.hansen@linux.intel.com>, x86@kernel.org, "H.
  Peter Anvin" <hpa@zytor.com>, "Rafael J. Wysocki" <rafael@kernel.org>, "Len
@@ -62,12 +63,12 @@ Cc: "Aditya Garg" <aditya.garg@linux.dev>, "Bjorn Helgaas" <bhelgaas@google.com>
  Kasatkin" <dmitry.kasatkin@gmail.com>, "Eric Snowberg" <eric.snowberg@oracle.com>, "Paul
  Moore" <paul@paul-moore.com>, "James Morris" <jmorris@namei.org>, "Serge E.
  Hallyn" <serge@hallyn.com>, linux-pci@vger.kernel.org, linux-gpio@vger.kernel.org, linux-hwmon@vger.kernel.org, linux-leds@vger.kernel.org, mfd@lists.linux.dev, linux-rtc@vger.kernel.org, linux-watchdog@vger.kernel.org, keyrings@vger.kernel.org, linux-security-module@vger.kernel.org
-In-Reply-To: <20261204131619.5059-10-atharvatiwarilinuxdev@gmail.com>
+In-Reply-To: <20261204131619.5059-13-atharvatiwarilinuxdev@gmail.com>
 References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
- <20261204131619.5059-10-atharvatiwarilinuxdev@gmail.com>
+ <20261204131619.5059-13-atharvatiwarilinuxdev@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 14:27:32 +0000
+Date: Fri, 04 Dec 2026 14:37:04 +0000
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -79,152 +80,157 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [High] x86/rtc: read_persistent_clock64() still reads broken CMOS RTC
-  on T2 Macs
-- [Medium] rtc: compile-time IS_ENABLED() disables T2 Mac RTCs if
-  macsmc-rtc fails
-- [Low] ACPI: TAD: acpi_tad_probe() clears ACPI_TAD_RT without
-  ACPI_TAD_RT_IN_MS
-- [Low] treewide: duplicated leaf-driver Kconfig guard across x86, ACPI,
-  and RTC
-- [Low] treewide: commit message reverses NTP-to-RTC synchronization
-  direction
+- [High] hwmon: (macsmc) missing endian conversion in
+  macsmc_hwmon_read_key()
+- [Medium] hwmon: (macsmc) unclamped s64 to long truncation in
+  macsmc_hwmon_read_key()
+- [Low] hwmon: macsmc: sparse __be16 type mismatches on SMC fixed-point
+  I/O
+- [Low] hwmon: macsmc: duplicate fixed-point decoding in
+  macsmc_hwmon_read_key()
+- [Low] hwmon: missing range check for fpe2 write in
+  macsmc_hwmon_write_key()
 --
 
-commit 4cff46337e95a353ab01666127ac4401097aabbb
+commit fa0827d4a4896bab5a321d44d03d23f333c92b8e
 Author: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
 
-treewide: disable other rtc's in t2 macs
+hwmon/macsmc: add more types
 
-This commit disables the CMOS RTC, the ACPI TAD real-time clock capability,
-and legacy x86 persistent clock updates on Apple T2 Macs when
-CONFIG_MACSMC_ACPI and CONFIG_RTC_DRV_MACSMC are enabled.
+This commit adds read support for common integer and fixed-point SMC key
+types in macsmc_hwmon_read_key() and write support for fpe2 fan speed keys
+in macsmc_hwmon_write_key().
 
-> Apple also uses RTC to update NTP instead of wallclock so we
-> do that also.
-
-[Severity: Low]
-Does this sentence have the synchronization direction reversed?  Returning
--ENODEV from update_persistent_clock64() causes sync_hw_clock() in
-kernel/time/ntp.c to fall back to update_rtc(), so NTP updates the RTC
-class device instead of the legacy x86 wallclock, rather than the RTC
-updating NTP.
-
-> diff --git a/arch/x86/kernel/rtc.c b/arch/x86/kernel/rtc.c
-> index 314b062a15de9..90f24e6cebfda 100644
-> --- a/arch/x86/kernel/rtc.c
-> +++ b/arch/x86/kernel/rtc.c
+> diff --git a/drivers/hwmon/macsmc-hwmon.c b/drivers/hwmon/macsmc-hwmon.c
+> index 1500ec2cc9f83..14b68cf8c283e 100644
+> --- a/drivers/hwmon/macsmc-hwmon.c
+> +++ b/drivers/hwmon/macsmc-hwmon.c
+> @@ -221,6 +221,313 @@ static int macsmc_hwmon_read_key(struct apple_smc *=
+smc,
 
 [ ... ]
 
-> @@ -101,6 +102,10 @@ EXPORT_SYMBOL(rtc_cmos_write);
-> =20
->  int update_persistent_clock64(struct timespec64 now)
->  {
-> +	if (IS_ENABLED(CONFIG_MACSMC_ACPI) &&
-> +			IS_ENABLED(CONFIG_RTC_DRV_MACSMC) && has_apple_t2_chip)
-> +		return -ENODEV;
+> +	/* unsigned 16-bit integer */
+> +	case __SMC_KEY('u', 'i', '1', '6'): {
+> +		u16 ui16 =3D 0;
 > +
->  	return x86_platform.set_wallclock(&now);
->  }
+> +		ret =3D apple_smc_read_u16(smc, sensor->macsmc_key, &ui16);
+> +		if (ret)
+> +			return ret;
+> +
+> +		*val =3D (s64)ui16 * scale;
+> +		break;
+> +	}
 
 [Severity: High]
-Should read_persistent_clock64() also bypass the CMOS RTC on T2 Macs?
-Right now it still calls x86_platform.get_wallclock(ts), which invokes
-mach_get_cmos_time() on the broken CMOS clock that NTP will no longer
-update.
+Do the ui16, si16, ui32, and si32 cases need endianness conversion?
 
-On boot, if that read returns any valid non-zero timestamp,
-timekeeping_init() initializes wall time from it and sets
-persistent_clock_exists =3D true.  That makes timekeeping_rtc_skipsuspend()
-return true, so rtc_suspend() skips snapshotting macsmc-rtc.
+The ACPI SMC backend copies raw big-endian firmware bytes without
+swapping, as macsmc_battery_get_property() accounts for when smc->is_acpi
+is true.  Using the raw values directly returns byte-swapped readings and
+corrupted signs on Intel ACPI Macs.
 
-On S3 resume, timekeeping_resume() then either injects a bogus CMOS delta
-and skips rtc_resume(), or leaves rtc_resume() to compute sleep time
-against zeroed old_rtc and old_system snapshots.  If CMOS UIP is stuck,
-mc146818_get_time() also busy-waits for 1000 ms on boot, suspend, and
-resume.
-
-Returning early from read_persistent_clock64() with ts->tv_sec and
-ts->tv_nsec zeroed under the same T2 guard keeps persistent_clock_exists
-false so boot and suspend/resume use macsmc-rtc.
-
-> diff --git a/drivers/acpi/acpi_tad.c b/drivers/acpi/acpi_tad.c
-> index 45459a4cafae3..a137164511f7b 100644
-> --- a/drivers/acpi/acpi_tad.c
-> +++ b/drivers/acpi/acpi_tad.c
+Converting from big-endian when smc->is_acpi is true and from
+little-endian otherwise (sign-extending si16 and si32 afterward) would
+handle both Intel and Apple Silicon backends.
 
 [ ... ]
 
-> @@ -845,6 +846,10 @@ static int acpi_tad_probe(struct platform_device *pd=
-ev)
->  		return -ENODEV;
->  	}
-> =20
-> +	if (IS_ENABLED(CONFIG_MACSMC_ACPI) &&
-> +			IS_ENABLED(CONFIG_RTC_DRV_MACSMC) && has_apple_t2_chip)
-> +		caps &=3D ~ACPI_TAD_RT;
+> +	/* unsigned 32-bit integer */
+> +	case __SMC_KEY('u', 'i', '3', '2'): {
+> +		u32 ui32 =3D 0;
 > +
->  	if (!acpi_has_method(handle, "_PRW")) {
->  		dev_info(dev, "Missing _PRW\n");
->  		caps &=3D ~(ACPI_TAD_AC_WAKE | ACPI_TAD_DC_WAKE);
-
-[Severity: Low]
-Should this also clear ACPI_TAD_RT_IN_MS?  Leaving it set in
-dd->capabilities lets caps_show() report millisecond real-time accuracy in
-sysfs even though ACPI_TAD_RT has been disabled, unlike the
-ACPI_TAD_AC_WAKE / ACPI_TAD_DC_WAKE handling just below.
-
-> diff --git a/drivers/rtc/rtc-cmos.c b/drivers/rtc/rtc-cmos.c
-> index 209aa4ec732c8..9a6cecc192955 100644
-> --- a/drivers/rtc/rtc-cmos.c
-> +++ b/drivers/rtc/rtc-cmos.c
-
-[ ... ]
-
-> @@ -968,6 +969,10 @@ cmos_do_probe(struct device *dev, struct resource *p=
-orts, int rtc_irq)
->  		.priv =3D &cmos_rtc,
->  	};
-> =20
-> +	if (IS_ENABLED(CONFIG_MACSMC_ACPI) &&
-> +			IS_ENABLED(CONFIG_RTC_DRV_MACSMC) && has_apple_t2_chip)
-> +		return -ENODEV;
+> +		ret =3D apple_smc_read_u32(smc, sensor->macsmc_key, &ui32);
+> +		if (ret)
+> +			return ret;
 > +
->  	/* there can be only one ... */
->  	if (cmos_rtc.dev)
->  		return -EBUSY;
+> +		*val =3D (s64)ui32 * scale;
+> +		break;
+> +	}
 
 [Severity: Medium]
-Can gating these checks on compile-time IS_ENABLED() leave a T2 Mac with
-no working RTC when CONFIG_MACSMC_ACPI=3Dm and CONFIG_RTC_DRV_MACSMC=3Dm?
+Can assigning the scaled s64 product directly to long *val truncate on
+32-bit kernels?
 
-drivers/hwmon/applesmc.c still matches all T2 Macs via
-applesmc_whitelist[] with no exclusion against macsmc-acpi, and reserves
-the same SMC I/O ports (0x300..0x31f).  If applesmc loads first,
-apple_smc_acpi_probe() fails with -EBUSY in devm_request_region(), so
-macsmc-rtc is never instantiated.
+SENSORS_MACSMC_HWMON does not depend on 64BIT, and macsmc_hwmon_read()
+passes scale =3D 1000000 for power sensors.  On 32-bit builds where long is
+32 bits, scaled values for ui16, si16, ui32, si32, spc3, spd2, and spf0
+can exceed [LONG_MIN, LONG_MAX] and silently wrap or invert sign.
 
-Because cmos_do_probe(), acpi_tad_probe(), and update_persistent_clock64()
-already returned early, the system ends up with no /dev/rtc* device (and
-no cmos_nvram or acpi_cmos_wake_setup()), and sync_hw_clock() fails with
--ENODEV.
+Clamping with clamp_t(s64, ..., LONG_MIN, LONG_MAX) before assigning to
+*val would match the saturation done for flt and ioft above.
 
-Either the broken T2 RTCs should be quirked directly while resolving the
-applesmc port conflict, or the fallback should not be disabled based
-solely on tristate Kconfig symbols.
+[ ... ]
+
+> +	/* 2.14 unsigned fixed point decimal */
+> +	case __SMC_KEY('f', 'p', '2', 'e'): {
+> +		u16 fp2e;
+> +
+> +		ret =3D apple_smc_read_u16(smc, sensor->macsmc_key, &fp2e);
+> +		if (ret)
+> +			return ret;
+> +
+> +		*val =3D mult_frac((s64)be16_to_cpu(fp2e), scale, BIT(14));
+> +		break;
+> +	}
 
 [Severity: Low]
-This isn't a bug, but repeating the leaf-driver Kconfig check across
-arch/x86, ACPI, and RTC couples generic drivers to downstream symbol
-names.  Moving it to a static inline helper in
-include/linux/platform_data/x86/apple.h (and splitting the changes per
-subsystem) would keep the checks consistent and easier to review.
+Will sparse warn about __be16 type mismatches across the fixed-point
+cases?
 
-The commit message would also benefit from explaining how the CMOS RTC
-and ACPI TAD fail on T2 Macs, and why disabling all of rtc-cmos
-(including cmos_nvram and acpi_cmos_wake_setup()) is safe there.
+All 20 new fp* and sp* cases pass host-endian u16 or s16 variables to
+be16_to_cpu(), and the fpe2 case in macsmc_hwmon_write_key() passes
+cpu_to_be16() to apple_smc_write_u16().
+
+Using __be16 buffers with apple_smc_read()/apple_smc_write() or dedicated
+__be16 helpers would eliminate these sparse warnings.
+
+> +
+> +	/* 3.13 unsigned fixed point decimal */
+> +	case __SMC_KEY('f', 'p', '3', 'd'): {
+> +		u16 fp3d;
+> +
+> +		ret =3D apple_smc_read_u16(smc, sensor->macsmc_key, &fp3d);
+> +		if (ret)
+> +			return ret;
+> +
+> +		*val =3D mult_frac((s64)be16_to_cpu(fp3d), scale, BIT(13));
+> +		break;
+> +	}
+
+[Severity: Low]
+Can the 20 fp* and sp* cases be collapsed into a parameterized helper
+instead of repeating the read and scaling boilerplate?
+
+Aside from the repetition (and minor inconsistencies between BIT(n) and
+1 << n divisors and variable initialization), similar fixed-point
+decoding also exists in macsmc_battery_acpi_read() in
+drivers/power/supply/macsmc-power.c and could potentially be shared.
+
+[ ... ]
+
+> @@ -263,6 +570,9 @@ static int macsmc_hwmon_write_key(struct apple_smc *s=
+mc,
+>  	/* unsigned 8-bit integer */
+>  	case __SMC_KEY('u', 'i', '8', ' '):
+>  		return apple_smc_write_u8(smc, sensor->macsmc_key, val);
+> +	/* 14.2 fixed point decimal */
+> +	case __SMC_KEY('f', 'p', 'e', '2'):
+> +		return apple_smc_write_u16(smc, sensor->macsmc_key, cpu_to_be16(val <<=
+ 2));
+
+[Severity: Low]
+Should this check that val is within [0, 0x3fff] before shifting and
+narrowing to 16 bits?
+
+macsmc_hwmon_write_fan() only bounds val against fan->min and fan->max,
+which macsmc_hwmon_create_fan() parses independently without requiring
+them to be fpe2.  If a negative value reaches this path, val << 2 is
+signed left-shift undefined behavior, and val >=3D 0x4000 silently wraps.
+
+Returning -EINVAL when val < 0 || val >=3D 0x4000, matching
+applesmc_hwmon_write() in drivers/hwmon/applesmc.c, would prevent both.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204131619.5059=
--1-atharvatiwarilinuxdev@gmail.com?part=3D9
+-1-atharvatiwarilinuxdev@gmail.com?part=3D12
