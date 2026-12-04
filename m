@@ -1,108 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796394052;
-	b=mS20Ee2CGLdISPpIG/zorafhsvRIpEPY5LfuoDzmC1djedHaudEQxqEErc/OphJm+UN3
-	 McRVH7V6F2nOsFpiUJhKCTHZcQeM422zodP5ca5zNEsg8fOsQ+LDqNx85SjRNyO1EKxSW
-	 DlQRgwrN+davWSh+oBpdZK6b68ZnRV7mi6idledPFewMVSFcUqF+RvVBbzGrnz4LuKFRV
-	 NS+nWFO91zIsxG6sVdYUNMoJ3drtFRBPyc6pECjdCxFSM/OaOBnjiOfoz7+zYXO6Tnv1J
-	 xxRO+UkIf5F5N2hOGFL7l5SbZ8fGMmGyR0HA0iOQQgPPKZXtFLYTgN8H3IBpAOaALFA==
+	t=1796394329;
+	b=ElXKyDFQZAX7nNndGRPoDxPDidcff91jv+ULgG/1R8g7smf88YmOZv6WoLGRFYjMbIGs
+	 N2CswsVcAqTm0/9MFEOOZUeeTzFGc54aoTXQWk+nWKJxpMK4PhpZmZgABfzgEqnGhCH5Q
+	 rTVJvtS5aCDteDkHDKUrTGVxc6qktEf1YZVsKGd+cmoqb/zr/SfEa0OPhD8gghJ8snwk7
+	 jaTp5KVP7XNcPoFlyh2riDZFVN7VbEiE0U5+Kp5s3dHlvQyPBj7yLtGRjp8mw3gVDpdsY
+	 rNOFSeDg5lA91hQDz6f3AsvbCkZiYveme4c3jyBnES3RRR0mAZI+qsYRsAqS9MlvbmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796394052;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=JL7sWXJT873QcVBipmdv6cdiThbZD0ftyT57WAbJhuE=;
-	b=LOOP9yaprYMWv6YPFv4fi+D4U3nRCwHHLNhGaeYz8w0aKc3k0HvaVrU7TJeJEw9p/Uju
-	 jERn5Mo471mi/lp5M1R60+DNu6MkDO2Sib9pHJC9kwMUt0c7UEmuoqj5b9MgAKHDEfXkY
-	 79ilv+7U8COYrX5MDX38DNoXP3EjrQn4pwAb1cyqaWl4L9YB+wcOdBt1LmRNUOVh5JsGh
-	 YbcUePJCwZBNW9vd85Z7dIzKMIloNFMuNLVzD9mpCTlarlkeHnDalNkxGAihVY5LTMm03
-	 r9t4E74IKJQMRIe3hK2ySgYJpCsfTNnAsv9c1MtSuObLfnuVCEheofi32gBt8WnShIg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796394329;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=N5Kh18Qw23VTW7/5bADRCqRMPu+UBK2i6GLNeqQfX0c=;
+	b=3nkvkpBEd1ZGrbam+7dfC1EVsMAacC85kvAwFDnrx6CBpy8nvwSK7xuATIVf1pShm4pi
+	 i/coi6SWxZQaFU8rsMwcbgN6ARlFkwlKLVH64w3toTYxDmRbrcMaKP/XaI2NC0yREBkai
+	 LkebfbWjbAFRswAkipK8V8rg548QADPa3oQ9QJ/7IxG8U3eqDMbCfxB/1xQwY+SzJzJYc
+	 25sMqyQBxTX4oqn/NPK8INQ3TijasTD7+Z+dgv7Z2UUyLSpJjnR5ggoAEdlcCUdcFSnPY
+	 S0RZ2d7ASi2dIjp1X+0TD+kRtl1xOQzgddjE4b6ImcQ8lXNdXW/U+HwGjFcCtQ9EZeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HjQy1MH8;
-	arc=none smtp.remote-ip=192.198.163.6
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kriH7mrI;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E91EE606A322;
-	Fri,  4 Dec 2026 14:20:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E91EE606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FA78606A322;
+	Fri,  4 Dec 2026 14:25:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HjQy1MH8
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796394052; x=1827930052;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=lh3B1iibBHPzYsrqFutq/21LsPvBtcF13QL+Utm+kts=;
-  b=HjQy1MH8A5S0TTD/Y85qnkSi1fpqzdChU9CV6FPonciHE4CTBc6nyOQW
-   09DC35aLWn7YTaZHFtnKYzs1uARF6FmQvy2CmplPbdBUymwqKp/mKCKef
-   0pMtQTo2rATZo1tcCHYW9EU9XfKf8pRlyL1o7wzUKDTA/MP1R9UaZqb6w
-   Napob6pVkhNtfac1KMrPhSo9uNrgV9VA/lWDezXXx0r14GZDb/W2QD559
-   A0CRbGI3D/5VnnVHZMeoJKpKVw2qTelx+V2pZHwqeG42aGqgV3N9Zzt6D
-   Bo+fV2iJTN3SkynPDcgbUIeghRCuLuXBLwwi3ClPziNq4pzQvZXkL5vSU
-   w==;
-X-CSE-ConnectionGUID: ANZYQxAPTxe9TBgjknrAFg==
-X-CSE-MsgGUID: f+aBv5D1SvSy3Ugs+wyPSw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="14837"
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="14837"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
-  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 06:20:51 -0800
-X-CSE-ConnectionGUID: BIMPdcfuQ8Oq0e1tID6lWg==
-X-CSE-MsgGUID: BtclBQlFR2eognQf0Ykkxg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="14402566"
-Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.10])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 06:20:40 -0800
-Date: Fri, 4 Dec 2026 16:20:38 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
-Cc: Bjorn Helgaas <bhelgaas@google.com>, Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Len Brown <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>, Sven Peter <sven@kernel.org>,
-	Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>,
-	Guenter Roeck <linux@roeck-us.net>,
-	Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, Lee Jones <lee@kernel.org>,
-	Pavel Machek <pavel@kernel.org>,
-	Griffin Kroah-Hartman <griffin@kroah.com>,
-	Hans de Goede <hansg@kernel.org>,
-	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Sebastian Reichel <sre@kernel.org>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Jarkko Sakkinen <jarkko@kernel.org>,
-	Mimi Zohar <zohar@linux.ibm.com>,
-	Roberto Sassu <roberto.sassu@huawei.com>,
-	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
-	Eric Snowberg <eric.snowberg@oracle.com>,
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>, linux-kernel@vger.kernel.org,
-	linux-pci@vger.kernel.org, linux-acpi@vger.kernel.org,
-	linux-gpio@vger.kernel.org, asahi@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org, linux-hwmon@vger.kernel.org,
-	linux-iio@vger.kernel.org, linux-leds@vger.kernel.org,
-	mfd@lists.linux.dev, platform-driver-x86@vger.kernel.org,
-	linux-pm@vger.kernel.org, linux-rtc@vger.kernel.org,
-	linux-watchdog@vger.kernel.org, linux-integrity@vger.kernel.org,
-	keyrings@vger.kernel.org, linux-security-module@vger.kernel.org
-Subject: Re: [PATCH 00/14] Add macsmc support for Intel Macs, replacing
- applesmc
-Message-ID: <axLMNkKCA0QgPuH4@ashevche-desk.local>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kriH7mrI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ACEF31F000C2;
+	Fri,  4 Dec 2026 14:25:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796394329;
+	bh=N5Kh18Qw23VTW7/5bADRCqRMPu+UBK2i6GLNeqQfX0c=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=kriH7mrIg90Lhi7WodnuOy44VexHlgWyjG9PSUFqKaS5DiH5FZAbWhtep2RZCWNsl
+	 zeGTERHKE1665M1IPBDsIMj0auw2xSmDGMnacv7rHDKLhEUOoPSW02EGhUvUmG775e
+	 YMmsw2CDPCdqMS2+duKHKcPkr8vCi4adhnnSlOamhjwPkdSP76sNB2re8Evj/AkqUH
+	 9BSF2ZO7XN0+WuR0idiJs1RPx9KtIL5d4m5FtyLKkFx3kMY1NYzZV100O5NBpi2Ia/
+	 Hl22TzbJpFq1T8IitDoa4Gkl/ys8Kgg7hTszIgtDZsaDoNSR1iSJgzhwf3zLzi04en
+	 DNd6vd3xPMVRg==
+Message-ID: <sashiko-outbox-249968@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 11/14] acpi: disable battery and adapter for x86 apple
+ machines
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Atharva Tiwari" <atharvatiwarilinuxdev@gmail.com>
+Cc: "Ihor Odainyi" <pv4k@odayny.com>, "Antoine Sidem" <sidemantoine@gmail.com>, "Aditya
+ Garg" <aditya.garg@linux.dev>, "Bjorn Helgaas" <bhelgaas@google.com>, "Thomas
+ Gleixner" <tglx@kernel.org>, "Ingo Molnar" <mingo@redhat.com>, "Borislav
+ Petkov" <bp@alien8.de>, "Dave Hansen" <dave.hansen@linux.intel.com>, x86@kernel.org, "H.
+ Peter Anvin" <hpa@zytor.com>, "Rafael J. Wysocki" <rafael@kernel.org>, "Len
+ Brown" <lenb@kernel.org>, "Linus Walleij" <linusw@kernel.org>, "Bartosz
+ Golaszewski" <brgl@kernel.org>, "Sven Peter" <sven@kernel.org>, "Janne
+ Grunau" <j@jannau.net>, "Neal Gompa" <neal@gompa.dev>, "Guenter Roeck" <linux@roeck-us.net>, "Jonathan
+ Cameron" <jic23@kernel.org>, "David Lechner" <dlechner@baylibre.com>,
+ =?utf-8?b?TnVubyBTw6E=?= <nuno.sa@analog.com>, "Andy Shevchenko" <andy@kernel.org>, "Lee
+ Jones" <lee@kernel.org>, "Pavel Machek" <pavel@kernel.org>, "Griffin
+ Kroah-Hartman" <griffin@kroah.com>, "Hans de Goede" <hansg@kernel.org>,
+ =?utf-8?b?SWxwbyBKw6RydmluZW4=?= <ilpo.jarvinen@linux.intel.com>, "Sebastian
+ Reichel" <sre@kernel.org>, "Alexandre Belloni" <alexandre.belloni@bootlin.com>, "Wim
+ Van Sebroeck" <wim@linux-watchdog.org>, "Jarkko Sakkinen" <jarkko@kernel.org>, "Mimi
+ Zohar" <zohar@linux.ibm.com>, "Roberto Sassu" <roberto.sassu@huawei.com>, "Dmitry
+ Kasatkin" <dmitry.kasatkin@gmail.com>, "Eric Snowberg" <eric.snowberg@oracle.com>, "Paul
+ Moore" <paul@paul-moore.com>, "James Morris" <jmorris@namei.org>, "Serge E.
+ Hallyn" <serge@hallyn.com>, linux-pci@vger.kernel.org, linux-gpio@vger.kernel.org, linux-hwmon@vger.kernel.org, linux-leds@vger.kernel.org, mfd@lists.linux.dev, linux-rtc@vger.kernel.org, linux-watchdog@vger.kernel.org, keyrings@vger.kernel.org, linux-security-module@vger.kernel.org
+In-Reply-To: <20261204131619.5059-12-atharvatiwarilinuxdev@gmail.com>
 References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
+ <20261204131619.5059-12-atharvatiwarilinuxdev@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 14:25:25 +0000
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -111,56 +78,119 @@ List-Subscribe: <mailto:keyrings+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Fri, Dec 04, 2026 at 08:12:40AM -0500, Atharva Tiwari wrote:
-> applesmc is very old, and all of its code is lumped into one
-> driver. Fan control, sensors, the light sensor, the motion
-> sensor and the keyboard backlight in a single file
-> with its own way of talking to the SMC. It is hard to extend
-> and to support new machines.
-> 
-> This series adds Intel Mac support to the macsmc drivers that
-> were written for Apple Silicon (the Asahi implementation).
-> The SMC works the same way on both platforms, so we share a
-> lot of code with Asahi. Only the way of talking to the SMC
-> differs.
-> 
-> To make that work, patch 1 splits the macsmc driver into a
-> common core and a backend. The existing RTKit code moves into
-> its own backend. Patch 2 adds an ACPI backend for Intel Macs
-> with I/O port, MMIO and interrupt support. After that, each
-> function gets its own small driver using the standard kernel
-> interfaces (hwmon, IIO, LEDs, power supply, RTC, watchdog),
-> instead of one large driver doing everything.
-> 
-> On Intel Macs these drivers replace applesmc (hwmon, light
-> sensor, motion sensor and keyboard backlight) and acpi-sbs
-> (battery and adapter). They are mutually exclusive with the
-> drivers they replace, so only one is used at a time.
-> 
-> The series is organised as follows:
-> 
->   1      Split macsmc into a core and backends
->   2      ACPI backend for Intel Macs
->   3-6    New drivers: watchdog, IIO light and accelerometer,
->          keyboard backlight LED
->   7-9    RTC support for T2 Macs, a T2 detection flag, and
->          disabling the broken ACPI RTCs
->   10-11  Power supply support, replacing acpi-sbs
->   12-13  hwmon support for Intel Macs
->   14     ioctl for userspace access to SMC keys
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] acpi: unconditional skip leaves Intel Macs without battery or
+  AC drivers
+- [High] power: supply: NULL power->adapter deref in
+  macsmc_power_probe()
+- [Low] acpi: Apple skip check bypasses DMI overrides and is duplicated
+  in sbs.c
+--
 
-This AI slop needs a lot more *human* work. Take your time, polish
-the output. This series anyways missed v7.5.
+commit 1f23bca9ef468a05d91753f57047443718511acf
+Author: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
 
--- 
-With Best Regards,
-Andy Shevchenko
+acpi: disable battery and adapter for x86 apple machines
 
+This commit skips probing acpi-sbs and disables the ACPI AC and battery
+drivers on x86 Apple machines when CONFIG_MACSMC_ACPI and
+CONFIG_MACSMC_POWER are enabled.
 
+> diff --git a/drivers/acpi/sbs.c b/drivers/acpi/sbs.c
+> index f10bbf13c242f..368bcae7223f3 100644
+> --- a/drivers/acpi/sbs.c
+> +++ b/drivers/acpi/sbs.c
+> @@ -634,6 +634,10 @@ static int acpi_sbs_probe(struct platform_device *pd=
+ev)
+>  	int result =3D 0;
+>  	int id;
+> =20
+> +	if (IS_ENABLED(CONFIG_MACSMC_ACPI) &&
+> +			IS_ENABLED(CONFIG_MACSMC_POWER) && x86_apple_machine)
+> +		return -ENODEV;
+> +
+>  	device =3D ACPI_COMPANION(&pdev->dev);
+>  	if (!device)
+>  		return -ENODEV;
+
+[Severity: High]
+Can this leave Intel Macs without any battery or AC adapter drivers?
+
+Both acpi_sbs_probe() here and acpi_quirk_skip_acpi_ac_and_battery() in
+drivers/acpi/x86/utils.c disable the ACPI drivers using compile-time
+IS_ENABLED() checks and x86_apple_machine, without verifying that
+macsmc-acpi and macsmc-power actually bind or that APP0001 and ACPI0003
+are present.
+
+Because CONFIG_MACSMC_ACPI, CONFIG_MACSMC_POWER, and
+CONFIG_SENSORS_APPLESMC are tristate options with no Kconfig exclusion, a
+distribution or allmodconfig kernel can load applesmc first.
+applesmc_init() then claims the SMC I/O ports with request_region(),
+causing apple_smc_acpi_probe() to fail with -EBUSY so macsmc-power is
+never instantiated.
+
+Similarly, macsmc_power_probe() fails with -ENODEV on battery-equipped
+Intel Macs that lack ACPI0003. Since acpi_ac_init() and acpi_battery_init()
+only check acpi_quirk_skip_acpi_ac_and_battery() once at init and return
+-ENODEV, the system ends up with no battery or AC power_supply devices.
+
+> diff --git a/drivers/acpi/x86/utils.c b/drivers/acpi/x86/utils.c
+> index 418951639f511..2c54c0f679bfd 100644
+> --- a/drivers/acpi/x86/utils.c
+> +++ b/drivers/acpi/x86/utils.c
+
+[ ... ]
+
+> @@ -608,6 +609,10 @@ bool acpi_quirk_skip_acpi_ac_and_battery(void)
+>  	long quirks =3D 0;
+>  	int i;
+> =20
+> +	if (IS_ENABLED(CONFIG_MACSMC_ACPI) &&
+> +			IS_ENABLED(CONFIG_MACSMC_POWER) && x86_apple_machine)
+> +		return true;
+> +
+>  	dmi_id =3D dmi_first_match(acpi_quirk_skip_dmi_ids);
+>  	if (dmi_id)
+>  		quirks =3D (unsigned long)dmi_id->driver_data;
+
+[Severity: Low]
+Does returning before dmi_first_match(acpi_quirk_skip_dmi_ids) bypass the
+ACPI_QUIRK_USE_ACPI_AC_AND_BATTERY override mechanism?
+
+Unlike the existing PMIC checks further down in this function, this early
+return would prevent any future Apple DMI entry from opting back into the
+ACPI AC and battery drivers.
+
+Also, acpi_sbs_probe() duplicates this check instead of reusing
+acpi_quirk_skip_acpi_ac_and_battery(), and the drivers/acpi/sbs.c diff
+drops an unrelated blank line.
+
+[Severity: High]
+With this commit relying on macsmc-power to replace the ACPI drivers, can
+macsmc_power_probe() from commit "power/supply: add support for x86 macs
+in macsmc-power" dereference a NULL power->adapter during probe?
+
+macsmc_power_probe() registers power->batt and power->ac with
+devm_power_supply_register() before assigning power->adapter via
+acpi_dev_get_first_match_dev("ACPI0003", NULL, -1):
+
+CPU0                               CPU1
+macsmc_power_probe()
+  devm_power_supply_register()
+                                   sysfs read (status)
+                                     macsmc_battery_acpi_get_status()
+                                       power->adapter->handle <-- NULL deref
+  power->adapter =3D ...
+
+Any read of POWER_SUPPLY_PROP_STATUS in macsmc_battery_acpi_get_status()
+or POWER_SUPPLY_PROP_ONLINE in macsmc_ac_get_property() during this window,
+or during devm teardown if the ACPI0003 lookup or notify installation
+fails, hits a NULL pointer dereference and kernel oops. Looking up
+power->adapter before registering the power_supply devices would avoid
+this window.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204131619.5059=
+-1-atharvatiwarilinuxdev@gmail.com?part=3D11
