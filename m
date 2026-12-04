@@ -1,48 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796395196;
-	b=fifTFfQQiCqe0TaVpjBkM5o9S9xrYR86hrKDCBnZiWoFhcHXSuAsSiME0U4obxgosJYr
-	 lIk48vdKT7GmmN6WGsswppBu44b3UiQ9lVaiy9kVCtzlpSo7uAXZV7QrXLcEyGYnCYYmY
-	 azNuPKdZC/CWElVFWC4oR1Myb9iruSjyFT6u4U2gqWWQ83VoOzD+d8i/Exx3IJjHs4uNO
-	 S01M5YzDN7NH9/4QukCVORNpd9ZKp38y+M7GhWLZfgJYnhomFaoK5srNIwgdsJ5HdmwZI
-	 rShKOZGDRwmIUr+/Nic1TwjvkYE/BdsL1IjBfJoPRM7Xho6r/1lNhr/1gv0/8qEvhUA==
+	t=1796395734;
+	b=DQ+kKyjqOHm4siPA3bXoDHVpmEWomOnuyUN+afaGEBD8hspvspeir3+ZJxmErA2hzTtS
+	 7z59e3yGPMVOd4G+66c02EJ+ldvFa6O+5UmXiVV/0IxE02n8lazXkSh40wvveBnNziXhf
+	 bvGbOXodzOe1GlKeFw81aARgVzxpX+HwdqYVtj5D+Yj/xz/LvETykIYnjl7pGq6R7Y64+
+	 P3MhFJQGFD33LkcKuz0MxG3MqqQ32ywZqThGsMm0CbyG1Z/dAvbn7p9YolDX5IhUbuRgZ
+	 B8L6fzxZvIu+l7Zn5TYZCtiNqan3zjHheCmvw2IAU+k28vAaXYjyGWIWbRR8FBRxsSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796395196;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796395734;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=Njln5u3ZuaRu6gymg8/cilvuzqz2WtN2WO8yR+/7ETU=;
-	b=bkio7yy4NHiIEWOERiMDzrZsZ+/ea34oJfFH/ZtdjRYb4rZG61db23zKTcIycYaErbL1
-	 FI0iTPr7VtgO031BxuhArxrx6DapiHzc5gzaM0A2Fa5Z+xpkQtPjLRNPbQFrVFbb2kV1+
-	 KUgJ4XIRvH+QDZWt7lSbnTjA6vDMUjFyts1TyR1Af51hD9S2RLHjGC2gKLCDLU1XHqGmO
-	 0Bnhk68gO9XJHgkV3so2N/XzrGWAadVeRDBybk1Vt+1PlBtxiLEnKIFeg0Q/90gsjyaAj
-	 qAe0sQJb6gYHRX2M5x40721CaSnjJWq+DoUEjdxiMjP9VTyYcxKvo+7K9nuL+yC6tOA==
+	bh=mmkhS0OxqicR6Rkr3rzGuqZQMRfHXwnqDvb/+6pxyo4=;
+	b=d35NU+UDVUhRAKdv4bWeiaNawLsn/qnzUtlQWUnRo+CNLltbxz++NU+X+V1AggJv53Rj
+	 PFEPJMGAoE5hpxMy5mz1h45sCt5cUEzrOlcxpZKad7ojMC0SXxUYXmT8jWVmd+L+efz/o
+	 0q36R0oWtnXkMxAV5Np1cXVj5W3n7Ah/v/G8IDlZwKX9np2nitspnqxG7yeEAtySysbYG
+	 d/tPcYCL4jp3e8dHqJBZnxq5I2Uuw0Ij1h2TRrC+xAABVqlrh6twgkz+hDvWmQt4fXWFm
+	 pAlj78WhBRla8uqWjlZxsJL5wVFRtzv9o1+oAzv5jC64ku9w1QdgKBiJ9EBeeWcCclw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kDifR1Dm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FOCHgqcc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0A44606A322;
-	Fri,  4 Dec 2026 14:39:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F18E606A32C;
+	Fri,  4 Dec 2026 14:48:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kDifR1Dm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA8261F000C2;
-	Fri,  4 Dec 2026 14:39:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FOCHgqcc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 880501F000CE;
+	Fri,  4 Dec 2026 14:48:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796395196;
-	bh=Njln5u3ZuaRu6gymg8/cilvuzqz2WtN2WO8yR+/7ETU=;
+	s=k20260515; t=1796395733;
+	bh=mmkhS0OxqicR6Rkr3rzGuqZQMRfHXwnqDvb/+6pxyo4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=kDifR1Dm+l/IEMaJKPWqWhCLihv1pKziRfx9P0h3hyMUoj8zcV48gDaOxhgxmvsah
-	 mZ/syHUq/HnT7rnh3CZT5qvXvzi0pIjPgFBQDwudLHz4dII35GbIvzhDKRPoHJyAPO
-	 4SnGwANeWgAgm4XW3Oe5vq5jIb0+DiGNd8aYk6+VDwwS/6MbsX3rHYaZ4X9E3DnuQz
-	 09sYdP6+Zavx++OFRVmlxXwnVK1vj3d0MubQWe4jMFXttYDJOGsO66urJet1pPfG35
-	 X8MHhvW6nEyfbPwTA07rQj+ZrRLF+eDQRSQ5KfxU829rNAAd48azch9ssEvAoKAZGn
-	 WbQV0L667N1jA==
-Message-ID: <sashiko-outbox-249994@kernel.org>
+	b=FOCHgqcc0wse4sVrtl21dsTqCjq/72EVepv+spu/YcpaCXHGnEUnsv34sJiLenxCq
+	 67MW8smfcFQJEBa1SAEbSCQfYrLfvltMznnvXAOfl1ptoVs82OMxO/HVOc1aX5HwL7
+	 l4qZ0m7u+7JX7mD517GZrwEeHKFM8wH5FkbHue7AQY04zQYGFUqJ2OhZFxq8wc6mTk
+	 sIDwqtp/3hzHSp3Q0PiOFpiEX7AP0dyLbL8XtKaoBETV+WT0xfp5DfYj6c/VKrJRum
+	 4ZBdfS0ew/p/+UplIIKNGR+ElN1wQv9QbnQqgathFmM5BCIgqhJwH2DcKqUSTMtWiu
+	 aIextEEGwHxkQ==
+Message-ID: <sashiko-outbox-250014@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 10/14] power/supply: add support for x86 macs in
- macsmc-power
+Subject: Re: [PATCH 13/14] hwmon: add support for x86 macs in macsmc-hwmon
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Atharva Tiwari" <atharvatiwarilinuxdev@gmail.com>
 Cc: "Ihor Odainyi" <pv4k@odayny.com>, "Antoine Sidem" <sidemantoine@gmail.com>, "Aditya
@@ -64,12 +63,12 @@ Cc: "Ihor Odainyi" <pv4k@odayny.com>, "Antoine Sidem" <sidemantoine@gmail.com>, 
  Kasatkin" <dmitry.kasatkin@gmail.com>, "Eric Snowberg" <eric.snowberg@oracle.com>, "Paul
  Moore" <paul@paul-moore.com>, "James Morris" <jmorris@namei.org>, "Serge E.
  Hallyn" <serge@hallyn.com>, linux-pci@vger.kernel.org, linux-gpio@vger.kernel.org, linux-hwmon@vger.kernel.org, linux-leds@vger.kernel.org, mfd@lists.linux.dev, linux-rtc@vger.kernel.org, linux-watchdog@vger.kernel.org, keyrings@vger.kernel.org, linux-security-module@vger.kernel.org
-In-Reply-To: <20261204131619.5059-11-atharvatiwarilinuxdev@gmail.com>
+In-Reply-To: <20261204131619.5059-14-atharvatiwarilinuxdev@gmail.com>
 References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
- <20261204131619.5059-11-atharvatiwarilinuxdev@gmail.com>
+ <20261204131619.5059-14-atharvatiwarilinuxdev@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 14:39:54 +0000
+Date: Fri, 04 Dec 2026 14:48:51 +0000
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -79,404 +78,391 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 12 potential
+Thank you for your contribution! Sashiko AI review found 11 potential
 issues to consider:
-- [High] power: supply: macsmc: NULL deref of power->adapter in
-  macsmc_power_probe()
-- [Medium] power: supply: macsmc: build failure when CONFIG_ACPI is
-  disabled
-- [Medium] power: supply: macsmc: premature acpi_dev_put() in
-  macsmc_power_remove()
-- [Medium] power: supply: macsmc: signed 64-bit overflow via BIT() in
-  mult_frac()
-- [Medium] power: supply: macsmc: ENERGY_FULL* uses live B0AV instead of
-  nominal voltage
-- [Medium] power: supply: macsmc: missing swab16() for B0TE on ACPI Macs
-- [Medium] power: supply: macsmc: AC properties registered without SMC
-  key checks
-- [Medium] power: supply: macsmc: reversed OR probes non-existent CHIS
-  on Intel Macs
-- [Low] power: supply: macsmc: duplicate float decoder in macsmc-power
-- [Low] power: supply: macsmc: sparse __be16 mismatch in
-  macsmc_battery_acpi_read()
-- [Low] power: supply: macsmc: uninitialized voltage read on B0AV
-  failure
-- [Low] power: supply: macsmc: repeated apple_smc_get_key_info() on
-  runtime reads
+- [High] hwmon: macsmc: NULL pointer dereference in DT sensor label
+  handling
+- [High] hwmon: macsmc: redundant SMC probes cause multi-minute PIO
+  probe stalls
+- [Medium] hwmon: macsmc: uninitialized count read in
+  macsmc_hwmon_populate_sensors_acpi()
+- [Medium] hwmon: macsmc: heap OOB write in
+  macsmc_hwmon_register_sensors_acpi()
+- [Medium] hwmon: macsmc: invalid sensor keys and missing key validation
+  on ACPI
+- [Medium] hwmon: macsmc: unvalidated F%dID read and fatal optional fan
+  key errors
+- [Medium] hwmon: macsmc: missing big-endian conversion for integer keys
+  on ACPI
+- [Medium] hwmon: macsmc_hwmon_resume() skips FS! and target restore,
+  uses legacy PM
+- [Low] hwmon: macsmc: outdated docs, MODULE_DESCRIPTION, and whitespace
+  changes
+- [Low] hwmon: macsmc: u16/__be16 mismatch in
+  macsmc_hwmon_write_old_fan_manual()
+- [Low] hwmon: macsmc-hwmon uses deprecated legacy
+  platform_driver.resume callback
 --
 
-commit 82e1fded22961a0b758f2413ade4066e910b5ff5
+commit cda7f94f03b9c07639e3fb001f94e54d739b4e68
 Author: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
 
-power/supply: add support for x86 macs in macsmc-power
+hwmon: add support for x86 macs in macsmc-hwmon
 
-This commit adds Intel x86 Mac support to the macsmc-power driver using
-ACPI adapter status and notifications along with big-endian and
-fixed-point SMC keys, exposing battery charge thresholds and AC power
-telemetry.
+This commit extends macsmc-hwmon to support Intel Macs over ACPI by
+adding static sensor descriptor tables, ACPI sensor and fan discovery,
+legacy FS! manual fan control, and a resume callback.
 
-> diff --git a/drivers/power/supply/macsmc-power.c b/drivers/power/supply/m=
-acsmc-power.c
-> index ced37a7019981..2ebf620a22c9c 100644
-> --- a/drivers/power/supply/macsmc-power.c
-> +++ b/drivers/power/supply/macsmc-power.c
+> diff --git a/drivers/hwmon/macsmc-hwmon.c b/drivers/hwmon/macsmc-hwmon.c
+> index 14b68cf8c283e..d531eb4122f89 100644
+> --- a/drivers/hwmon/macsmc-hwmon.c
+> +++ b/drivers/hwmon/macsmc-hwmon.c
 
 [ ... ]
 
-> @@ -195,6 +204,41 @@ static int macsmc_battery_get_status(struct macsmc_p=
-ower *power)
->  	return POWER_SUPPLY_STATUS_CHARGING;
+> @@ -47,7 +52,7 @@ MODULE_PARM_DESC(fan_control,
+>  struct macsmc_hwmon_sensor {
+>  	struct apple_smc_key_info info;
+>  	smc_key macsmc_key;
+> -	char label[MAX_LABEL_LENGTH];
+> +	char *label;
+>  	u32 attrs;
+>  };
+
+[Severity: High]
+Does changing label to a char * pointer cause a NULL pointer dereference on
+Apple Silicon Device Tree systems?
+
+macsmc_hwmon_populate_sensors() zero-allocates each sensor array with
+devm_kcalloc(), leaving sensor->label NULL.  When a Device Tree sensor node
+has a label property, macsmc_hwmon_create_sensor() calls
+strscpy_pad(sensor->label, label, sizeof(sensor->label)), writing to NULL
+with a pointer size; when a node omits label, macsmc_hwmon_populate_sensors=
+()
+dereferences NULL via if (*sensor->label).
+
+Making label (and macsmc_sensor_desc.name) const char *, assigning the DT
+label pointer directly (or via devm_kstrdup_const()), and checking
+sensor->label && *sensor->label would avoid this.
+
+[ ... ]
+
+> @@ -599,6 +605,25 @@ static int macsmc_hwmon_read_fan(struct macsmc_hwmon=
+ *hwmon, u32 attr, int chan,
+>  	}
 >  }
 > =20
-> +static int macsmc_battery_acpi_get_status(struct macsmc_power *power)
-> +{
-
-[ ... ]
-
-> +	status =3D acpi_evaluate_integer(power->adapter->handle, "_PSR", NULL, =
-&adapter_status);
-
-[Severity: Medium]
-Does this build when CONFIG_ACPI is disabled?
-
-CONFIG_MACSMC_POWER only depends on MFD_MACSMC_CORE, which does not depend
-on ACPI (for example on DeviceTree-only Apple Silicon ARM64 kernels).  When
-CONFIG_ACPI is disabled, struct acpi_device is only forward-declared and
-acpi_evaluate_integer(), acpi_dev_install_notify_handler(), and
-acpi_dev_remove_notify_handler() have no stubs in include/acpi/acpi_bus.h.
-The same unguarded ACPI calls also appear in macsmc_ac_get_property(),
-macsmc_power_probe(), and macsmc_power_remove().
-
-[ ... ]
-
-> @@ -322,6 +366,210 @@ static int macsmc_battery_get_capacity_level(struct=
- macsmc_power *power)
-
-[ ... ]
-
-> +static int macsmc_battery_acpi_read_f32_scaled(struct apple_smc *smc, sm=
-c_key key,
-> +	int *p, int scale)
-
-[Severity: Low]
-Can macsmc_battery_acpi_read_f32_scaled() and the fixed-point decoders in
-macsmc_battery_acpi_read() be shared in macsmc-core instead of duplicating
-macsmc_hwmon_read_f32_scaled() and the fixed-point decoding from
-drivers/hwmon/macsmc-hwmon.c?
-
-Keeping separate copies has already led to drift between the two drivers,
-such as the unsigned BIT() divisor issue below.
-
-[ ... ]
-
-> +static int macsmc_battery_acpi_read(struct apple_smc *smc, smc_key key, =
-int *val,
-> +	int scale)
+> +static int macsmc_hwmon_write_old_fan_manual(struct macsmc_hwmon *hwmon,=
+ u8 val, int channel)
 > +{
 > +	int ret;
-> +	struct apple_smc_key_info info;
+> +	u16 buf;
 > +
-> +	ret =3D apple_smc_get_key_info(smc, key, &info);
+> +	ret =3D apple_smc_read_u16(hwmon->smc, __SMC_KEY('F', 'S', '!', ' '), &=
+buf);
+> +	if (ret)
+> +		return ret;
+> +
+> +	buf =3D be16_to_cpu(buf);
+> +
+> +	if (val)
+> +		buf |=3D BIT(channel);
+> +	else
+> +		buf &=3D ~BIT(channel);
+> +
+> +	return apple_smc_write_u16(hwmon->smc, __SMC_KEY('F', 'S', '!', ' '), c=
+pu_to_be16(buf));
+> +}
+
+[Severity: Low]
+Will buf trigger sparse endianness warnings here?  buf is declared as
+host-endian u16, passed directly to be16_to_cpu(), and then cpu_to_be16(buf)
+is passed to apple_smc_write_u16(), which takes a plain u16.  Reading and
+writing a __be16 variable via apple_smc_read() and apple_smc_write() would
+keep endianness annotations consistent.
+
+[ ... ]
+
+> +static int macsmc_hwmon_create_sensor_acpi(struct apple_smc *smc,
+> +		struct macsmc_hwmon_sensor *sensor, smc_key key, char *name, u32 attrs)
+> +{
+> +	int ret;
+> +
+> +	ret =3D apple_smc_get_key_info(smc, key, &sensor->info);
+> +	if (ret)
+> +		return ret;
+> +
+> +	sensor->macsmc_key =3D key;
+> +	sensor->label =3D name;
+> +	sensor->attrs =3D attrs;
+> +
+> +	return 0;
+> +}
+
+[Severity: Medium]
+Can this register unreadable keys, unsupported SMC types, or non-sensor keys
+as hwmon attributes and thermal zones?
+
+macsmc_hwmon_create_sensor_acpi() never checks APPLE_SMC_READABLE or whether
+sensor->info.type_code is handled by macsmc_hwmon_read_key(), so keys with
+types such as flag, hex_, or ch8* fail every read with -EOPNOTSUPP or -EIO.
+
+The static tables also include non-sensor entries such as audio scratchpads
+(MST1, MST2), power limits and throttles (MSTc, MSTg, PZ0T..PZ5T), and
+non-temperature keys (TCFC, TMBS, TH0e) in temp_sensors[], which are exposed
+as kernel thermal zones because HWMON_C_REGISTER_TZ is set.
+
+[ ... ]
+
+> +static int macsmc_hwmon_create_fan_acpi(struct apple_smc *smc,
+> +					struct macsmc_hwmon_fan *fan, int num)
+> +{
+> +	const char num_char =3D num + '0';
+> +	int ret;
+> +
+> +	ret =3D macsmc_hwmon_create_sensor_acpi(smc, &fan->now,
+> +			__SMC_KEY('F', num_char, 'A', 'c'), NULL, 0);
+> +	if (ret)
+> +		return ret;
+> +
+> +	if (apple_smc_key_exists(smc, __SMC_KEY('F', num_char, 'I', 'D'))) {
+> +		char buf[17];
+> +
+> +		ret =3D apple_smc_read(smc, __SMC_KEY('F', num_char, 'I', 'D'), buf, 1=
+6);
+> +		if (ret < 0)
+> +			return ret;
+> +
+> +		buf[16] =3D '\0';
+> +		snprintf(fan->label, sizeof(fan->label), "%s", buf + 4);
+> +	} else
+> +		snprintf(fan->label, sizeof(fan->label), "Fan %d", num);
+> +
+> +	ret =3D macsmc_hwmon_create_sensor_acpi(smc, &fan->min,
+> +			__SMC_KEY('F', num_char, 'M', 'n'), NULL, 0);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret =3D macsmc_hwmon_create_sensor_acpi(smc, &fan->max,
+> +			__SMC_KEY('F', num_char, 'M', 'x'), NULL, 0);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret =3D macsmc_hwmon_create_sensor_acpi(smc, &fan->set,
+> +			__SMC_KEY('F', num_char, 'T', 'g'), NULL, 0);
 > +	if (ret)
 > +		return ret;
 
-[Severity: Low]
-Can the key info for these SMC keys be cached at probe time instead of
-calling apple_smc_get_key_info() on every property read?
+[Severity: Medium]
+Can a short or unreadable F%dID key copy stale MMIO bytes or abort the enti=
+re
+hwmon probe?
 
-apple_smc_get_key_info() is uncached and performs a full synchronous SMC
-transaction under smc->mutex, doubling the hardware IPC round-trips for
-each runtime read of B0AP, TB0T, and the AC telemetry keys.
+apple_smc_key_exists() discards info.size, so apple_smc_read() requests 16
+bytes without checking that F%dID is 16 bytes long; apple_smc_acpi_mmio_rea=
+d()
+copies len bytes unconditionally from SRAM, and PIO mode times out with -EI=
+O.
+On read failure, or if any of F%dMn, F%dMx, or F%dTg is absent, returning r=
+et
+aborts macsmc_hwmon_probe() completely instead of falling back to "Fan %d" =
+or
+treating those keys as optional like macsmc_hwmon_create_fan() does.
 
 [ ... ]
 
-> +	/* 3.13 fixed point decimal */
-> +	case __SMC_KEY('f', 'p', '3', 'd'): {
-> +		u16 fp3d;
+> +static int macsmc_hwmon_register_sensors_acpi(
+> +	struct macsmc_hwmon *hwmon,
+> +	struct macsmc_hwmon_sensors *sensors,
+> +	const struct macsmc_sensor_desc *descs,
+> +	size_t num_descs,
+> +	u32 attrs)
+> +{
+> +	size_t count =3D 0;
+> +	size_t i;
+> +	int ret;
 > +
-> +		ret =3D apple_smc_read_u16(smc, key, &fp3d);
+> +	for (i =3D 0; i < num_descs; i++) {
+> +		if (apple_smc_key_exists(hwmon->smc, descs[i].key))
+> +			count++;
+> +	}
+> +
+> +	if (!count)
+> +		return 0;
+> +
+> +	sensors->sensors =3D devm_kcalloc(hwmon->dev, count,
+> +					sizeof(*sensors->sensors),
+> +					GFP_KERNEL);
+> +	if (!sensors->sensors)
+> +		return -ENOMEM;
+> +
+> +	sensors->count =3D 0;
+> +
+> +	for (i =3D 0; i < num_descs; i++) {
+> +		if (!apple_smc_key_exists(hwmon->smc, descs[i].key))
+> +			continue;
+> +
+> +		ret =3D macsmc_hwmon_create_sensor_acpi(hwmon->smc,
+> +						&sensors->sensors[sensors->count],
+> +						descs[i].key,
+> +						descs[i].name,
+> +						attrs);
 > +		if (ret)
 > +			return ret;
 > +
-> +		*val =3D mult_frac((s64)be16_to_cpu(fp3d), scale, BIT(13));
-> +		break;
+> +		sensors->count++;
 > +	}
-
-[Severity: Low]
-Will sparse warn about passing host-endian u16 and s16 values to
-be16_to_cpu() across all nine fixed-point cases in
-macsmc_battery_acpi_read()?
-
-be16_to_cpu() expects __be16, whereas fp3d through sp87 are declared as
-plain u16 or s16.
-
-[ ... ]
-
-> +	/* 3.12 signed fixed point decimal */
-> +	case __SMC_KEY('s', 'p', '3', 'c'): {
-> +		s16 sp3c;
 > +
-> +		ret =3D apple_smc_read_s16(smc, key, &sp3c);
-> +		if (ret)
-> +			return ret;
-> +
-> +		*val =3D mult_frac((s64)(s16)be16_to_cpu(sp3c), scale, BIT(12));
-> +		break;
-> +	}
+> +	return 0;
+> +}
 
 [Severity: Medium]
-Can BIT(12) as the divisor in mult_frac() trigger signed 64-bit overflow
-when sp3c is negative?
+Can a transient SMC timeout cause a heap out-of-bounds write past
+sensors->sensors?
 
-BIT(12) has type unsigned long (64-bit on x86_64), so inside mult_frac()
-the division x_ / d_ converts negative s64 x_ to unsigned 64-bit and
-produces a quotient around 4.5e15.  Multiplying that by scale =3D 1000000 in
-s64 overflows S64_MAX (triggering UBSAN under CONFIG_UBSAN_SIGNED_WRAP).
-The remaining signed fixed-point cases (sp4b through sp87) similarly pass
-unsigned BIT() divisors to mult_frac(), forcing unsigned division on
-negative s16 values.  Using a signed divisor such as (1 << 12) avoids the
-unsigned promotion.
-
-[ ... ]
-
-> @@ -418,27 +734,64 @@ static int macsmc_battery_get_property(struct power=
-_supply *psy,
-
-[ ... ]
-
->  	case POWER_SUPPLY_PROP_ENERGY_FULL_DESIGN:
->  		ret =3D apple_smc_read_u16(power->smc, SMC_KEY(B0DC), &vu16);
-> -		val->intval =3D vu16 * power->nominal_voltage_mv;
-> +		if (power->smc->is_acpi) {
-> +			if (ret < 0)
-> +				return ret;
-> +
-> +			u16 voltage;
-> +
-> +			ret =3D apple_smc_read_u16(power->smc, SMC_KEY(B0AV), &voltage);
-> +			val->intval =3D vu16 * swab16(voltage);
-> +		} else
-> +			val->intval =3D vu16 * power->nominal_voltage_mv;
->  		break;
->  	case POWER_SUPPLY_PROP_ENERGY_FULL:
->  		ret =3D apple_smc_read_u16(power->smc, SMC_KEY(B0FC), &vu16);
-> -		val->intval =3D vu16 * power->nominal_voltage_mv;
-> +		if (power->smc->is_acpi) {
-> +			if (ret < 0)
-> +				return ret;
-> +
-> +			u16 voltage;
-> +
-> +			ret =3D apple_smc_read_u16(power->smc, SMC_KEY(B0AV), &voltage);
-> +			val->intval =3D swab16(vu16) * swab16(voltage);
-> +		} else
-> +			val->intval =3D vu16 * power->nominal_voltage_mv;
->  		break;
-
-[Severity: Medium]
-Should ENERGY_FULL_DESIGN and ENERGY_FULL on ACPI Macs use
-power->nominal_voltage_mv instead of the live battery voltage B0AV?
-
-Multiplying B0DC and B0FC by live B0AV makes the reported design and full
-energy fluctuate with state of charge and load sag, distorting userspace
-battery wear calculations.  macsmc_power_probe() already sets
-power->num_cells on ACPI Macs, so power->nominal_voltage_mv can be
-computed the same way as on Apple Silicon.
-
->  	case POWER_SUPPLY_PROP_ENERGY_NOW:
->  		ret =3D apple_smc_read_u16(power->smc, SMC_KEY(B0RM), &vu16);
-> -		val->intval =3D macsmc_swap_b0rm(power, vu16) * power->nominal_voltage=
-_mv;
-> +		if (power->smc->is_acpi) {
-> +			if (ret < 0)
-> +				return ret;
-> +
-> +			u16 voltage;
-> +
-> +			ret =3D apple_smc_read_u16(power->smc, SMC_KEY(B0AV), &voltage);
-> +			val->intval =3D swab16(vu16) * swab16(voltage);
-> +		} else
-> +			val->intval =3D macsmc_swap_b0rm(power, vu16) * power->nominal_voltag=
-e_mv;
->  		break;
-
-[Severity: Low]
-Does this read an uninitialized stack variable voltage if reading B0AV
-fails?
-
-In all three ENERGY_* cases, ret is not checked after
-apple_smc_read_u16(power->smc, SMC_KEY(B0AV), &voltage), so an SMC I/O
-error leaves voltage uninitialized when passed to swab16().
-
-[ ... ]
-
-> @@ -667,18 +1093,23 @@ static int macsmc_power_probe(struct platform_devi=
-ce *pdev)
-
-[ ... ]
-
-> -	if (apple_smc_key_exists(smc, SMC_KEY(CHIS)))
-> +	if (apple_smc_key_exists(smc, SMC_KEY(CHIS)) || smc->is_acpi)
->  		has_ac_adapter =3D true;
-
-[Severity: Medium]
-Should smc->is_acpi be checked before apple_smc_key_exists(smc, SMC_KEY(CHI=
-S))?
-
-With CHIS on the left side of ||, every PIO-mode Intel Mac probes the
-Apple-Silicon-only CHIS key and discards the result.  When CHIS is
-missing, apple_smc_acpi_port_wait() stalls for 1-2 seconds while holding
-smc->mutex and clears smc->interrupt_enabled, forcing all subsequent SMC
-commands to fall back to 1 ms polling.
-
-[ ... ]
-
-> @@ -694,118 +1125,161 @@ static int macsmc_power_probe(struct platform_de=
-vice *pdev)
-
-[ ... ]
-
-> +			if (apple_smc_key_exists(smc, SMC_KEY(B0TE)))
-> +				props[nprops++] =3D POWER_SUPPLY_PROP_TIME_TO_EMPTY_NOW;
-
-[Severity: Medium]
-Is POWER_SUPPLY_PROP_TIME_TO_EMPTY_NOW missing a swab16() conversion for
-ACPI Macs?
-
-macsmc_battery_get_property() was updated to byte-swap B0TF for
-TIME_TO_FULL_NOW, but B0TE was left unchanged:
-
-drivers/power/supply/macsmc-power.c:macsmc_battery_get_property() {
-	case POWER_SUPPLY_PROP_TIME_TO_EMPTY_NOW:
-		ret =3D apple_smc_read_u16(power->smc, SMC_KEY(B0TE), &vu16);
-		val->intval =3D vu16 =3D=3D 0xffff ? 0 : vu16 * 60;
-		break;
-}
-
-On Intel ACPI Macs where B0TE is big-endian, reading time_to_empty_now
-returns corrupted byte-swapped values whenever B0TE is not 0xffff.
-
-[ ... ]
-
-> @@ -829,16 +1303,27 @@ static int macsmc_power_probe(struct platform_devi=
-ce *pdev)
-
-[ ... ]
-
-> +		if (smc->is_acpi) {
-> +			props[nprops++] =3D POWER_SUPPLY_PROP_CURRENT_NOW;
-> +			props[nprops++] =3D POWER_SUPPLY_PROP_POWER_NOW;
-> +			if (apple_smc_key_exists(power->smc, SMC_KEY(PD0R)))
-> +				power->has_pd0r =3D true;
-> +			/* MacBookPro5,x and 7,x dosent have VD0R key or any equivalent */
-> +			if (!power->has_battery || apple_smc_key_exists(power->smc, SMC_KEY(V=
-D0R)))
-> +				props[nprops++] =3D POWER_SUPPLY_PROP_VOLTAGE_NOW;
-
-[Severity: Medium]
-Can registering CURRENT_NOW, POWER_NOW, and desktop VOLTAGE_NOW without
-checking for their backing SMC keys break macsmc-ac uevents?
-
-If ID0R/ID2R, PDTR/PD2R, or VD2R is absent (for example on a laptop with
-its battery disconnected where power->has_battery is false and
-macsmc_ac_get_property() queries desktop keys ID2R, PD2R, and VD2R),
-apple_smc_get_key_info() returns -EIO.  Because add_prop_uevent() in
-drivers/power/supply/power_supply_sysfs.c only ignores -ENODEV, -ENODATA,
-and -EINVAL, returning -EIO fails power_supply_uevent() for the entire
-macsmc-ac device.
-
-[ ... ]
-
-> @@ -858,9 +1343,22 @@ static int macsmc_power_probe(struct platform_devic=
-e *pdev)
->  	if (!power->batt && !power->ac)
->  		return -ENODEV;
-> =20
-> -	power->nb.notifier_call =3D macsmc_power_event;
-> -	blocking_notifier_chain_register(smc->event_handlers, &power->nb);
-> +	if (!smc->is_acpi) {
-> +		power->nb.notifier_call =3D macsmc_power_event;
-> +		blocking_notifier_chain_register(smc->event_handlers, &power->nb);
-> +	} else if (power->has_battery) {
-> +		power->adapter =3D acpi_dev_get_first_match_dev("ACPI0003", NULL, -1);
-> +		if (!power->adapter)
-> +			return -ENODEV;
-> =20
-> +		ret =3D acpi_dev_install_notify_handler(power->adapter, ACPI_DEVICE_NO=
-TIFY,
-> +					macsmc_power_acpi_notify, power);
-> +		if (ret) {
-> +			acpi_dev_put(power->adapter);
-> +			power->adapter =3D NULL;
-> +			return ret;
-> +		}
-> +	}
->  	return 0;
->  }
+apple_smc_key_exists() treats transient -EIO timeouts the same as missing
+keys.  If a key query fails during the counting pass and succeeds during the
+second pass, sensors->count exceeds the allocated count without any bounds
+check, overflowing sensors->sensors.
 
 [Severity: High]
-Can power->adapter be dereferenced while NULL during macsmc_power_probe()?
+Will probing all 558 static keys twice over live SMC hardware stall boot for
+minutes on PIO Intel Macs?
 
-Both power->batt and power->ac are registered with
-devm_power_supply_register() before power->adapter is acquired.  As soon
-as device_add() emits KOBJ_ADD, userspace (such as udevd or upowerd) or
-deferred_register_work can read status or online before power->adapter is
-assigned:
+This function queries every key twice via apple_smc_key_exists() and a third
+time in macsmc_hwmon_create_sensor_acpi() for present keys
+(macsmc_hwmon_create_fan_acpi() similarly double-queries F%dMd).  On PIO
+Macs, apple_smc_acpi_port_read() detects nonexistent keys only by timing out
+for 1,000 ms in apple_smc_acpi_port_wait() and disabling SMC interrupts on
+the first miss, so probing hundreds of absent keys twice stalls probe for
+over 15 minutes.
 
-CPU0                              CPU1
-macsmc_power_probe()
-  devm_power_supply_register(batt)
-                                  sysfs read: macsmc-battery/status
-                                    macsmc_battery_acpi_get_status()
-                                      power->adapter->handle <-- NULL deref
-  power->adapter =3D acpi_dev_get_first_match_dev(...)
+Enumerating or binary-searching the sorted SMC key table via
+apple_smc_get_key_by_index() (like applesmc.c does) would avoid probing
+missing keys.
 
-The same NULL pointer dereference happens if acpi_dev_get_first_match_dev()
-or acpi_dev_install_notify_handler() fails and leaves power->adapter NULL
-until devres unregisters the power supplies.  Acquiring power->adapter
-with a devm cleanup action before calling devm_power_supply_register()
-avoids both windows.
-
-> @@ -868,7 +1366,13 @@ static void macsmc_power_remove(struct platform_dev=
-ice *pdev)
->  {
->  	struct macsmc_power *power =3D dev_get_drvdata(&pdev->dev);
-> =20
-> -	blocking_notifier_chain_unregister(power->smc->event_handlers, &power->=
-nb);
-> +	if (!power->smc->is_acpi)
-> +		blocking_notifier_chain_unregister(power->smc->event_handlers, &power-=
->nb);
-> +	else if (power->has_battery) {
-> +		acpi_dev_remove_notify_handler(power->adapter, ACPI_DEVICE_NOTIFY,
-> +				macsmc_power_acpi_notify);
-> +		acpi_dev_put(power->adapter);
-> +	}
->  }
+> +static int macsmc_hwmon_populate_sensors_acpi(struct macsmc_hwmon *hwmon)
+> +{
+> +	int ret, i;
+> +	u8 count;
+> +
+> +	ret =3D apple_smc_read_u8(hwmon->smc, SMC_KEY(FNum), &count);
+> +	if (count && !ret) {
 
 [Severity: Medium]
-Does calling acpi_dev_put(power->adapter) in macsmc_power_remove() drop
-the reference before power->batt and power->ac are unregistered?
+Does if (count && !ret) read uninitialized stack variable count when reading
+FNum fails?
 
-__device_release_driver() runs macsmc_power_remove() before
-devres_release_all() unregisters devm-managed power supplies, leaving a
-window where sysfs reads still dereference power->adapter->handle without
-a reference:
+On error, both apple_smc_acpi_mmio_read() and apple_smc_acpi_port_read()
+return without writing to the output buffer, leaving count uninitialized on
+fanless Macs without FNum and triggering KMSAN uninit-value reports.
+Checking if (!ret && count) avoids this.
 
-CPU0                            CPU1
-__device_release_driver()
-  macsmc_power_remove()
-    acpi_dev_put(power->adapter)
-                                sysfs read: macsmc-battery/status
-                                  macsmc_battery_acpi_get_status()
-                                    power->adapter->handle <-- use-after-put
-  devres_release_all()
-    power_supply_unregister(...)
+[ ... ]
 
-Releasing power->adapter via a devm_add_action_or_reset() callback
-registered before devm_power_supply_register() guarantees both power
-supplies are unregistered before acpi_dev_put().
+> +	if (hwmon->smc->is_acpi)
+> +		ret =3D macsmc_hwmon_populate_sensors_acpi(hwmon);
+> +	else
+> +		ret =3D macsmc_hwmon_populate_sensors(hwmon, hwmon->dev->of_node);
+
+[Severity: Medium]
+Will Intel Mac sensors backed by ui16, si16, ui32, or si32 SMC keys return
+byte-swapped values?
+
+Multi-byte integer keys on Intel ACPI SMCs are big-endian (as handled for F=
+S!
+in macsmc_hwmon_write_old_fan_manual() and in macsmc-power.c), but
+macsmc_hwmon_read_key() reads them in host byte order without converting wh=
+en
+smc->is_acpi is true:
+
+drivers/hwmon/macsmc-hwmon.c:macsmc_hwmon_read_key() {
+	...
+	case __SMC_KEY('u', 'i', '1', '6'): {
+		u16 ui16 =3D 0;
+
+		ret =3D apple_smc_read_u16(smc, sensor->macsmc_key, &ui16);
+		if (ret)
+			return ret;
+
+		*val =3D (s64)ui16 * scale;
+		break;
+	}
+	...
+}
+
+The same applies to si16, ui32, and si32, so any ACPI sensor using those
+types reports garbage on little-endian x86 hosts.
+
+[ ... ]
+
+> +static int macsmc_hwmon_resume(struct platform_device *pdev)
+> +{
+> +	struct macsmc_hwmon *hwmon =3D dev_get_drvdata(&pdev->dev);
+> +
+> +	if (hwmon->smc->is_acpi && !hwmon->fan.has_old_manual) {
+> +		int idx;
+> +		int ret;
+> +
+> +		for (idx =3D 0; idx < hwmon->fan.count; idx++)
+> +			if (hwmon->fan.fans[idx].manual) {
+> +				ret =3D macsmc_hwmon_write_key(hwmon->smc,
+> +						&hwmon->fan.fans[idx].mode, 1);
+> +				if (ret < 0) {
+> +					dev_warn(&pdev->dev,
+> +						"Unable to reenable fan manual, disabling\n");
+> +					hwmon->fan.fans[idx].manual =3D false;
+> +				}
+> +			}
+> +
+> +	}
+> +
+> +	return 0;
+> +}
+
+[Severity: Medium]
+Does macsmc_hwmon_resume() leave fan control state desynchronized with the
+SMC after suspend or hibernation?
+
+Checking !hwmon->fan.has_old_manual skips older Intel Macs that use FS!, so
+fans[idx].manual stays true in memory after the SMC resets to automatic mode
+and later fanX_target writes will not re-set FS! until userspace writes 0
+first.  On newer Intel Macs, re-enabling manual mode (F%dMd =3D 1) without
+restoring the saved F%dTg target speed locks fans in manual mode at the SMC=
+'s
+post-sleep or post-boot default target.
+
+[ ... ]
+
+>  static struct platform_driver macsmc_hwmon_driver =3D {
+>  	.probe =3D macsmc_hwmon_probe,
+> +	.resume =3D macsmc_hwmon_resume,
+>  	.driver =3D {
+>  		.name =3D "macsmc-hwmon",
+>  		.of_match_table =3D macsmc_hwmon_of_table,
+
+[Severity: Low]
+Should this use DEFINE_SIMPLE_DEV_PM_OPS() with .driver.pm =3D pm_sleep_ptr=
+()
+instead of the deprecated legacy platform_driver.resume callback?  Using
+dev_pm_ops matches the other macsmc drivers in this series and allows the
+compiler to drop macsmc_hwmon_resume() when CONFIG_PM_SLEEP is disabled.
+
+[ ... ]
+
+>  MODULE_DESCRIPTION("Apple Silicon SMC hwmon driver");
+>  MODULE_AUTHOR("James Calligeros <jcalligeros99@gmail.com>");
+>  MODULE_LICENSE("Dual MIT/GPL");
+> +MODULE_ALIAS("platform:macsmc-hwmon");
+
+[Severity: Low]
+This isn't a bug, but Documentation/hwmon/macsmc-hwmon.rst,
+MODULE_DESCRIPTION, and the file header comment still describe the driver as
+Apple Silicon only.  The patch also includes unrelated whitespace changes in
+macsmc_hwmon_write_f32(), macsmc_hwmon_is_visible(), and
+macsmc_hwmon_populate_sensors() that misalign continuation lines away from
+the opening parenthesis.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204131619.5059=
--1-atharvatiwarilinuxdev@gmail.com?part=3D10
+-1-atharvatiwarilinuxdev@gmail.com?part=3D13
