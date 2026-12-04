@@ -1,73 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796393509;
-	b=DyN/ejPejvvYR+jpQzh/zNDMgsT3WRAEE+TYvd255kzmIfUlb/YbsZNRuXgRbC2SW+NV
-	 e0uxdLYiKmNBxM4QLULTctpyu//a/THwskVDckIV8ZAxpPXzDF60+lhdTGYf1EcaUw8Mc
-	 yLNRwWzgv0aj7+8SkOYR0bGMSGY1mc/MFcgKzFbsMqqRDbrLpk/wZFF+wMOaanMNl0o3X
-	 JKViJY8N4yLQUse2YMmwhPzjBVoi9Oib2fhNrAS2cUbIkqLx6pgBVjn0k1k0Fw2sLKChs
-	 y4iJBavBbaF2ptWIPVyIIo9A5261Ma7v/yj/dScuceUzT363YU+KTvo2wi+d05swtiQ==
+	t=1796393585;
+	b=EGnSX4LE5wa65K6NyFotgnUiBQBzyxDkg4/+UKfTxYYv0No/FuqsW+X9vUxyRRDe4Ing
+	 cVGOX0lhTlrua8aI0KS0jt8Lsojjun09Lve60Bv8ePXwY1Da15z9iEdaRP4Z3LHmpRBy3
+	 X3uS8yWV4KDdV0GO90dpsAyZzy2LefX36DzAR7popXVbp0FD7sDRPVb43pr+DpfoaH8ET
+	 vdPhIgG0ejv1hUnUbwmTL9hxagK7iKa77qG3fu9deV5Yweav5ypoyVhe8S1DN5vaJN7we
+	 3XZREEQdPg1tPMGYK3tuERU8a3w6fZVwgubER8nsFNBNRY2pdz1VzJL4Nz4/w2hkKDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796393509;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=23cDlpczU6Xyvd87wzrNYvfPXI6cCmj9I83l3NtSSdU=;
-	b=nzirmcL43SXyuxABdhY6n3kPdPJ2eLWK45CLUyB7pt/ACsUFHakuCJwL8CtRmBMVBOH/
-	 ekkK/m0/VEhDaInr577yN5mDbWIol/3CeJ7RN0TqGk3suKeCx7CYJDHjkp7MnePQcSuF7
-	 eUmF2WQLqjFympDBsqSA5BN62jLuV0brMbumboi8xTnMpyl+j7s57YNMCG7nlrI3XJRNb
-	 rhCBKTMqchX3NK7IQym8EQak9szIzH5FUN0/qy+2Ww7FMXjBolBLSV0GgXaLqJXoQewmF
-	 EPqMe4kpKhZlzBHfBu+fL3aqPON3QD7OUf+sZqe2WkC1uWCKcvyZJv0UoLq8YtSYhzg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796393585;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=DtCfjAt0M2LXPZxmQiDjRQJ3cNi5imdILpWawbew3tQ=;
+	b=qZlFpypcDYLkigg6WjRHCXFenN+vT0XLYWonQIGO246whkL0SoE/9OCutYSEiDjuaSqJ
+	 4iUuUJOOXFWbTRzKlZEgbloD446f3qIaaRZRz3lWqup/KBtzuJtWMGIf9v+8Dk+wIfYy7
+	 kUSNc1lbWihLkL2MFgafRHybmkIFIa7wiWjsfFtbliDLp3t/AOwIoYBEO+gRYkEtzZebj
+	 992kYMtFNr9FQ/37ZNi5QmjWSVIUaN3EInlG4SWmSZKWcMhhqUzHhbnqoxBIsuZQkYtkq
+	 QnUGrxxuSnPh15MOpdNnGwBSmIuYDfDTWKX9b3H8aJ3IcddVPjtk7ZfhAUK32tDg1gA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BD1Bx1ky;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mKV12Hqh;
+	arc=none smtp.remote-ip=198.175.65.18
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDBD4606A322;
-	Fri,  4 Dec 2026 14:11:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56AAE606A32C;
+	Fri,  4 Dec 2026 14:13:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56AAE606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BD1Bx1ky
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36A9E1F000C2;
-	Fri,  4 Dec 2026 14:11:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796393509;
-	bh=23cDlpczU6Xyvd87wzrNYvfPXI6cCmj9I83l3NtSSdU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=BD1Bx1kynr/kUed2IEbNPLivLkr3J6br/xHxYSW4yTS9hjojkfKxrft44hYv1zwu5
-	 6IDokNsnbr6J9awrrC0D+kM/zgRs1W5a35DIj2QgJutklXAyjBvnFl9LBcadHOeA8p
-	 hr0DbrVkCAqwDeYM2Kgxf86/QStoqueKzLKVLTRda0Lh5HIl2ocCmvGf1dW4xb3vWz
-	 IJ9s/F5e+FfdL1YgqHXgdKkt3gMPg3AcujsBGCcGVQNIKusgXJ1aFO+7mWV0OQAxQl
-	 XUEgLTKsvtOgXTAwyGMJ3OvWOS9BF4m3IhFJ2nTodgHSTfmsfkJwY+iAtGtwyTuBux
-	 4bQnoYdPrOIkw==
-Message-ID: <sashiko-outbox-249936@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 08/14] treewide: Add a flag to detect the Apple T2 chip
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Atharva Tiwari" <atharvatiwarilinuxdev@gmail.com>
-Cc: "Aditya Garg" <aditya.garg@linux.dev>, "Bjorn Helgaas" <bhelgaas@google.com>, "Thomas
- Gleixner" <tglx@kernel.org>, "Ingo Molnar" <mingo@redhat.com>, "Borislav
- Petkov" <bp@alien8.de>, "Dave Hansen" <dave.hansen@linux.intel.com>, x86@kernel.org, "H.
- Peter Anvin" <hpa@zytor.com>, "Rafael J. Wysocki" <rafael@kernel.org>, "Len
- Brown" <lenb@kernel.org>, "Linus Walleij" <linusw@kernel.org>, "Bartosz
- Golaszewski" <brgl@kernel.org>, "Sven Peter" <sven@kernel.org>, "Janne
- Grunau" <j@jannau.net>, "Neal Gompa" <neal@gompa.dev>, "Guenter Roeck" <linux@roeck-us.net>, "Jonathan
- Cameron" <jic23@kernel.org>, "David Lechner" <dlechner@baylibre.com>,
- =?utf-8?b?TnVubyBTw6E=?= <nuno.sa@analog.com>, "Andy Shevchenko" <andy@kernel.org>, "Lee
- Jones" <lee@kernel.org>, "Pavel Machek" <pavel@kernel.org>, "Griffin
- Kroah-Hartman" <griffin@kroah.com>, "Hans de Goede" <hansg@kernel.org>,
- =?utf-8?b?SWxwbyBKw6RydmluZW4=?= <ilpo.jarvinen@linux.intel.com>, "Sebastian
- Reichel" <sre@kernel.org>, "Alexandre Belloni" <alexandre.belloni@bootlin.com>, "Wim
- Van Sebroeck" <wim@linux-watchdog.org>, "Jarkko Sakkinen" <jarkko@kernel.org>, "Mimi
- Zohar" <zohar@linux.ibm.com>, "Roberto Sassu" <roberto.sassu@huawei.com>, "Dmitry
- Kasatkin" <dmitry.kasatkin@gmail.com>, "Eric Snowberg" <eric.snowberg@oracle.com>, "Paul
- Moore" <paul@paul-moore.com>, "James Morris" <jmorris@namei.org>, "Serge E.
- Hallyn" <serge@hallyn.com>, linux-pci@vger.kernel.org, linux-gpio@vger.kernel.org, linux-hwmon@vger.kernel.org, linux-leds@vger.kernel.org, mfd@lists.linux.dev, linux-rtc@vger.kernel.org, linux-watchdog@vger.kernel.org, keyrings@vger.kernel.org, linux-security-module@vger.kernel.org
-In-Reply-To: <20261204131619.5059-9-atharvatiwarilinuxdev@gmail.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mKV12Hqh
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796393586; x=1827929586;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=DtCfjAt0M2LXPZxmQiDjRQJ3cNi5imdILpWawbew3tQ=;
+  b=mKV12Hqh9faPCUWDngj/zAwKldmw14Jln08GLfAHoSWCjl9Kiwwaoc3h
+   DebLgpGP68RddI24BAx81ySvJb04kyN1eruEavtEcnAf15WT5GBSlIh5F
+   RHJw2+MTzQRKmRCJn2uYK3lqzdFz4PViGay8EsELp6tRsYvcrKbs52h80
+   GGQH3xNqzgwEBhFk8b11EtntZqAGPkKiAQT7KcBCDTJki3aUxXdjTZp3f
+   qMjNTn61HS7d58UwdonFf80ulXhuv3aUKGUMg3d86NixXoGzgyqg4yPhp
+   2G9+Qsj0GHl8NNgUXcew7cKVNfV/EcPt+t8fsKRzMQtl+3bvEmFL6I1KH
+   g==;
+X-CSE-ConnectionGUID: 93F5xHBGTGiFn7+vsxlaWQ==
+X-CSE-MsgGUID: 5dfcBGZEQSqqK36Bt1rilA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5393364"
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="5393364"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 06:13:05 -0800
+X-CSE-ConnectionGUID: 05K2PdLZT4GEB+xRSYZy8g==
+X-CSE-MsgGUID: Jnc9HB3ER0+xB/GWgTndcw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="15848120"
+Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.10])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 06:12:53 -0800
+Date: Fri, 4 Dec 2026 16:12:50 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+Cc: Aditya Garg <aditya.garg@linux.dev>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Len Brown <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>, Sven Peter <sven@kernel.org>,
+	Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, Lee Jones <lee@kernel.org>,
+	Pavel Machek <pavel@kernel.org>,
+	Griffin Kroah-Hartman <griffin@kroah.com>,
+	Hans de Goede <hansg@kernel.org>,
+	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Sebastian Reichel <sre@kernel.org>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>, linux-kernel@vger.kernel.org,
+	linux-pci@vger.kernel.org, linux-acpi@vger.kernel.org,
+	linux-gpio@vger.kernel.org, asahi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, linux-hwmon@vger.kernel.org,
+	linux-iio@vger.kernel.org, linux-leds@vger.kernel.org,
+	mfd@lists.linux.dev, platform-driver-x86@vger.kernel.org,
+	linux-pm@vger.kernel.org, linux-rtc@vger.kernel.org,
+	linux-watchdog@vger.kernel.org, linux-integrity@vger.kernel.org,
+	keyrings@vger.kernel.org, linux-security-module@vger.kernel.org
+Subject: Re: [PATCH 07/14] rtc: add support for x86 macs in macsmc-rtc
+Message-ID: <axLKYu1AxH7NJF1Z@ashevche-desk.local>
 References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
- <20261204131619.5059-9-atharvatiwarilinuxdev@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 14:11:46 +0000
+ <20261204131619.5059-8-atharvatiwarilinuxdev@gmail.com>
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -76,120 +113,98 @@ List-Subscribe: <mailto:keyrings+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204131619.5059-8-atharvatiwarilinuxdev@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Low] x86: inconsistent naming and missing __ro_after_init on
-  has_apple_t2_chip
-- [Low] x86: open-coded match_string(), early return, and __initconst
-  style
-- [Low] x86/apple: missing var keyword in has_apple_t2_chip kernel-doc
-  comment
-- [Low] treewide: commit message omits load_uefi.c refactoring and
-  export context
---
+On Fri, Dec 04, 2026 at 08:12:47AM -0500, Atharva Tiwari wrote:
+> Make macsmc-rtc work on Intel Macs. The ACPI RTC doesn't
+> work correctly on T2 Macs, so the clock from the SMC is
+> used instead.
+> 
+> On these machines the time offset is kept in the SMC instead
+> of NVMEM, and the clock rate is read from the SMC too.
 
-commit a2285f7954298eb43ab5023f81b0b6900c8dde80
-Author: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+...
 
-> treewide: Add a flag to detect the Apple T2 chip
->
-> Add a flag to detect Apple T2 chips on Intel Macs.
-> Cache the result to avoid repeated checks. That will
-> be used in upcoming patches.
->
-> Tested-by: Aditya Garg <aditya.garg@linux.dev>
-> Signed-off-by: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+> +static bool force_clkm;
+> +module_param(force_clkm, bool, 0644);
+> +MODULE_PARM_DESC(force_clkm, "Force CLKM Key, instead of trying to use CLKL");
 
-[Severity: Low]
-Should the commit message mention that this patch also converts
-load_uefi_certs() in security/integrity/platform_certs/load_uefi.c to use
-has_apple_t2_chip and removes uefi_skip_cert and UEFI_QUIRK_SKIP_CERT?
-It would also help reviewers to note which upcoming drivers or runtime
-paths need has_apple_t2_chip exported globally.
+No, why?!
 
-> diff --git a/arch/x86/kernel/quirks.c b/arch/x86/kernel/quirks.c
-> index a92f18db96100..6651e5d4d106f 100644
-> --- a/arch/x86/kernel/quirks.c
-> +++ b/arch/x86/kernel/quirks.c
-> @@ -664,8 +664,45 @@ DECLARE_PCI_FIXUP_EARLY(PCI_VENDOR_ID_INTEL, 0x2083,=
- quirk_intel_purley_xeon_ras
->  bool x86_apple_machine;
->  EXPORT_SYMBOL(x86_apple_machine);
-> =20
-> +bool has_apple_t2_chip;
-> +EXPORT_SYMBOL(has_apple_t2_chip);
+...
 
-[Severity: Low]
-Should this flag keep the x86_apple_ prefix from x86_apple_machine (such
-as x86_apple_t2 or x86_apple_t2_machine)?  Because x86/apple.h defines it
-to false when CONFIG_X86 is disabled, an unprefixed name is misleading on
-arm64 kernels running on Apple T2 SoC hardware.
+>  struct macsmc_rtc {
+>  	struct device *dev;
+>  	struct apple_smc *smc;
+>  	struct rtc_device *rtc_dev;
+>  	struct nvmem_cell *rtc_offset;
+> +	uint8_t shift;
 
-Since has_apple_t2_chip is only written during early_platform_quirks(),
-it can also be marked __ro_after_init.
+No, use kernel types.
 
+> +	bool async_rtc;
+>  };
+
+...
+
+> +static int macsmc_rtc_read_clkl(struct macsmc_rtc *rtc, u64 *ctr)
+> +{
+> +	u64 request = 0xffffffffffffULL;
+> +	u64 response = 0;
+> +	int i, j, ret;
 > +
-> +static const char * const __initconst apple_t2_models[] =3D {
-> +	"MacBookPro15,1",
-
-[ ... ]
-
-> +	"iMacPro1,1",
-> +};
-> +
->  void __init early_platform_quirks(void)
->  {
->  	x86_apple_machine =3D dmi_match(DMI_SYS_VENDOR, "Apple Inc.") ||
->  			    dmi_match(DMI_SYS_VENDOR, "Apple Computer, Inc.");
-> +
-> +	if (x86_apple_machine) {
-> +		const char *product_name =3D dmi_get_system_info(DMI_PRODUCT_NAME);
-> +		int i;
-> +
-> +		if (!product_name)
-> +			return;
-> +
-> +		for (i =3D 0; i < ARRAY_SIZE(apple_t2_models); i++) {
-> +			if (!strcmp(product_name, apple_t2_models[i])) {
-> +				has_apple_t2_chip =3D true;
+> +	for (i = 0; i < 4; i++) {
+> +		for (j = 0; j < 40; j++) {
+> +			ret = apple_smc_write(rtc->smc, SMC_KEY(CLKL), &request, RTC_BYTES);
+> +			if (ret == RTC_BYTES)
 > +				break;
+> +		}
+> +		if (ret != RTC_BYTES)
+> +			continue;
+> +
+> +		msleep(20);
+> +
+> +		for (j = 0; j < 20; j++) {
+> +			ret = apple_smc_read(rtc->smc, SMC_KEY(CLKL), &response, RTC_BYTES);
+> +			if (ret == RTC_BYTES) {
+> +				if ((response & 0x7fff) == 5 || (response & 0x7fff) == 6)
+> +					return -EAGAIN;
+> +
+> +				if (response != 0xffffffffffffULL) {
+> +					*ctr = response;
+> +					return RTC_BYTES;
+> +				}
 > +			}
+> +			fsleep(1000);
 > +		}
 > +	}
->  }
+> +
+> +	return -EIO;
+> +}
 
-[Severity: Low]
-Could this loop reuse match_string(apple_t2_models,
-ARRAY_SIZE(apple_t2_models), product_name) >=3D 0?  Returning early when
-product_name is NULL also exits early_platform_quirks() entirely, which
-would skip any future quirks added after this block.
+Really, folks, read the last a year code or so to understand why the above is
+no go (style-wise). It's your homework, you can find all of the typical issues
+in the mailing list archives.
 
-Also, per include/linux/init.h, __initconst belongs between the variable
-name and "=3D" (apple_t2_models[] __initconst =3D).  Note that an array of
-pointers only puts the pointer table in .init.rodata while leaving the
-model strings in permanent .rodata.
+...
 
-> diff --git a/include/linux/platform_data/x86/apple.h b/include/linux/plat=
-form_data/x86/apple.h
-> index 079e816c3c219..47b27dceab18c 100644
-> --- a/include/linux/platform_data/x86/apple.h
-> +++ b/include/linux/platform_data/x86/apple.h
-> @@ -6,8 +6,13 @@
->   * x86_apple_machine - whether the machine is an x86 Apple Macintosh
->   */
->  extern bool x86_apple_machine;
-> +/**
-> + * has_apple_t2_chip - whether the machine has the Apple T2 chip
-> + */
-> +extern bool has_apple_t2_chip;
+> +MODULE_ALIAS("platform:macsmc-rtc");
 
-[Severity: Low]
-Does this kernel-doc comment need the "var" keyword ("* var
-has_apple_t2_chip - ...")?  Without it, scripts/kernel-doc parses the
-declaration as a function and emits a "cannot understand function
-prototype" warning.
+Are you sure it's a best approach?
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204131619.5059=
--1-atharvatiwarilinuxdev@gmail.com?part=3D8
+...
+
+Overall impression that you copied'n'pasted AI slop without much effort made on
+editing and understanding. Also looks like each patch requires a logical split
+to a mini-series.
+
+-- 
+With Best Regards,
+Andy Shevchenko
+
+
