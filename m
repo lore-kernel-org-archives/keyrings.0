@@ -1,88 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796373477;
-	b=CrCFJRPOzuqoAVGG3U07a6QBEhe13jAs4g7NlBHTk8z5mFAjcMlYHIZvMltSoHj7slA9
-	 imfppgTh0ZasEzouZX+fBVWOaUcbfCVDaGsLLFf8f5uoNGirWb3OxWiwHTdLjJPuz+IZJ
-	 jnoqb24+SgFB1HIbgYO6vLmp72GnIszLC1a2wThf3qAMmAYinkrel+a/SciK3SQzD29Xz
-	 Bn2U0Tcu3N6BpVwqSaNIJnxV98CtKI+qoVVVH+apwBG5SIB7QjxbqAPvbWzr1Y1NA1+QB
-	 4vWyfp/VcPCLw/LVttpESyJDNgZwVT+PYZHw65xoJsn0nlqqjjpWWsK1UrlGaw2JzSQ==
+	t=1796373478;
+	b=eXymRwU2WkFIYS82rv9BBCnyT/PwhRSdn0xFD9bnM/AWLNUEYXJcFU9z2+pY9MFHUUdU
+	 6S35w3Wre+yD89px9x7JAywSEUm27SjV2xSCunHeIV7SosBPkKoMZRr7MMKO5MS8F80gN
+	 7IIt5ObQ5nvC6irVyapY0mUlxwkBp//F+r5sCVmXjMlgXGVPJcTgrdoPiJrF4uHwq1MbO
+	 9F/OEhcpkSD2ID/Z4+aGh+18UsV5Tt85W0F7ptvVnbBnQmMhaK0EAPSUfHbbdeA89XdCl
+	 b0+/ZFdFC32jywgvtv3KzMVUtxNbnMfPE0fTA+h8L9yeCux5kpJLwvlw1dmurcZGcVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796373477;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796373478;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=Whg2IBp4eUlPF3EDvLpAstiio1ifHqFIlwsvTFjjUzk=;
-	b=xOxCE/DWkiw+UXQvjNKaJa7LQPrJW+3TVek7yGRqA9Td3NtYKX7b6QmVbnlNU1HOESSJ
-	 S6acc4X7V/bGaztMhY2g7DeejF90qLP3ttDHfMLg+2Cp+CEAocD9tPSfThVcCDB5m3d+C
-	 UY0u5GNMPQ2gfmW7YHw5Ix4sDtIBTWI+Z+TDqCtLuszEpSHMcXfZ9onstrSQkB3xi2o76
-	 hcrDtTnswFymIk7UkrLbDgbGfih3ZMBmJa1TC73uRkdcAaKGGFr9A2L/YJutHVkEIe7qg
-	 m4tH368ZBWS1yj3nSHlhB14G+S7Jc3vvV/i1miwuXtvtuov6CO8QGCTfUwSTFtJtUKg==
+	bh=LELbAojVKc0RcIJLfTD1OJKNppvhVwsENilLDurVutc=;
+	b=eldPaukRJRCb2ubqHXZa0RgzjobBQLhTDgSIae6euDTdmh+KHnX1KDy+T6O29SXOPGMI
+	 dzja1tGMr6rKLQ/fY2T7fH4158wihQMssl2EGk2zirdfrPudIv8O/Iofzd8KdwCSHcQuH
+	 cNk1gs9fZP/y+PpvTdk4NQzVSFPSna0NFfRpPTB6f7rS3H6NjtzFPtp7OiAhxsUeHXZ6J
+	 fCWKR/upKj4Gp1JHpk9zrB2IZWQhS86/sPXc+X7pJEA2yfOAKxyBH6Ha+mmBJmvgGBMIm
+	 SRq2Xf43GuuqNBvmHj6bQ6hzl+XcVjGDEXGDjqLWJQrTCTtp0LJDCu6mCcsO+tA1esA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=pereq.eu;
 	spf=pass smtp.mailfrom=cryspen.com;
-	dkim=pass header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=G0QPoPju;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	dkim=pass header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=EiMlJohy;
+	arc=none smtp.remote-ip=209.85.221.52
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68912606A6A9
-	for <keyrings@vger.kernel.org>; Fri,  4 Dec 2026 08:37:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68912606A6A9
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDBD5606A338
+	for <keyrings@vger.kernel.org>; Fri,  4 Dec 2026 08:37:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDBD5606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pereq.eu
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cryspen.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=G0QPoPju
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bb64c99d2fso5122505e9.3
-        for <keyrings@vger.kernel.org>; Fri, 04 Dec 2026 00:37:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=EiMlJohy
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4b52fcb410dso1203204f8f.1
+        for <keyrings@vger.kernel.org>; Fri, 04 Dec 2026 00:37:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=pereq.eu; s=google; t=1796373475; x=1796978275; darn=vger.kernel.org;
+        d=pereq.eu; s=google; t=1796373469; x=1796978269; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Whg2IBp4eUlPF3EDvLpAstiio1ifHqFIlwsvTFjjUzk=;
-        b=G0QPoPjuKyUA3bxh7tYNpoBr8RqZcwZIetSPKh2vqoL+CuuktJrCv820ceqUWI32I0
-         F++YHuYoe8Fy2v/GEA3t2aKJT3Wa0Uyqx2o+N5w5KyzQdFqwdSpxMRD7huMY1IVIKeZ0
-         s+C6/EwKIkIhgdAI5RCjxWBX7Lqfp8oj2q1I6Q9HO8SYV0JuRkhTA15IQL0/VHnI4gqc
-         PX2JUoBrKKi5BDFMZ9Nyi5i9VEbAOBwAc7oPVTwg/ers6auSH8yBCix6lxg6O/leVAl7
-         Rg0BwipjlO3e3XC+MCBlPlzOZpathWercLqJ6S2orvz1kd4rH8xZCq5okWhuBAhOH8jr
-         aTYQ==
+        bh=LELbAojVKc0RcIJLfTD1OJKNppvhVwsENilLDurVutc=;
+        b=EiMlJohyDusxmLWBuufdX5hmGoxXPzslEfi8nUS7psDyVGnBLFQdMomE2QyYmhogkJ
+         mGw+UiIQptaFgZ0ZktGeb4BX1zy0yexjHPH3fCFwcbXED71OaxApeDeRYoDahZWU2dfO
+         kpSw9HxUZwbc60NBFI8pmZUWXONwkENLxUIz/pFmK/A10XODK94kt06s31zEKZpfHeY1
+         iZfQAGPfGv73/eg48qhRyGxHU8wTldbxZHk7cQD+8q4ziPvAkSNI8zplHqoea5SAQa/q
+         GES6rGz1EJn0Vmqd6IGoG9p0CiksfXid+WHh9xyf7uixRQij8fBKrFy+fOWLQoJm/aNg
+         6wrQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796373475; x=1796978275;
+        d=1e100.net; s=20260707; t=1796373469; x=1796978269;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Whg2IBp4eUlPF3EDvLpAstiio1ifHqFIlwsvTFjjUzk=;
-        b=DEEniPGlg9ubXDAQ6GU+NrZlFWTosvu53TF+sQHoo+02zeI9xTfMry3cc/FThgPsa5
-         +XXRLreKd9ZDC43lXLI2ZD4Z0T0pBMsmsRbncZgSPCBWeIsA940P+GhWhcWC2B41Oi6Q
-         jatlvCf0R8K1YGwH39EcAg3ncD4rnD7UnIpKjfWQayiYACUp8ln23xuUo1cFkl3tLEkI
-         5nCm9RWcBaIkVQRJJjJG4e4cpc25qh/TE2JvHiyThrR8GpCmOcxUg4uhcCDarkA6sHjz
-         OVSPvfDP4EuJKO/J8CzzzVP1JtgHkbeW8jXIERsSTA4siajVjEFRu1IIn4dyntNQHptf
-         jqzg==
-X-Forwarded-Encrypted: i=1; AL+hErGR0d/QAO8EH+8D01N4HPmkZ4sr2gGJkvH5r5zeeJ+Uf7EGjAsGBbyLNte/v40RwhagxfjJ/jOMuQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+7wGoT/pY1zXmVECt2WmkqfAWeauF7+TBIqO0flXARwHMyb0Pd
-	mZqjczQhSMCs/zMdKL/mVxjzFZDbFISrMl+orASo8WMJ++xJ5v0BVx2LXE7qO5dn8rU=
-X-Gm-Gg: AZFdTZdHcjx+8Rdp/g9gH21B63W0D6D/1vZvFCbhhJUxHO+Yc2eUbR2pTlbjgu0Mv5d
-	mYjjKxxqI+yALtSwz4WiYI26DwpB2HJP2BzK16EEnOGDoGoqxXe25HDAZFdUzkuFJ+08x5CU/tv
-	mPhuFWQ7g1lBqf/ejnD7Ha8BXao1JyZe7PRoGtB3POq9xIU6QQrIwlfZGl4eMm4RHzvzd1hZ76Q
-	q71G1LdX60wTrnXeg5jDKhH9guNtUdGRFWwfFN2gH19h2cizhCkN+U0sYD69YqrRG9ohfvyT5sL
-	PQOqwK2i+tYfcPirpYW1wAWLoDlAPKKNqoinM/QZ70wlsDot/Zc1tZWGG7bia+CChNnaZPU5YOe
-	/ywGe/GWCcKhHzhbSQtrh1KFPJwGjRKOXS9LHt+kPSsots7z+QqpzCvUmd0pEliP9Pk9s+ZN64s
-	236w8EyY+/k114X6oL1CSuBYEVq6GYV7Zy+yq0tbfI/pGopBMz302IZJqNizX927uLzpYBa2AAP
-	N1lihQHxsstAQPfxcdrGSfxzZzGVd0+q2gi8cmw5f2HjDjHCCAhsEI7bdaqYihzS3XuUzHLvirC
-	vuiyCoNl03/soryVp1TbJaAeTxsxV+vzSP0aLiL/
-X-Received: by 2002:a05:600c:4505:b0:4a6:eca1:7d5c with SMTP id 5b1f17b1804b1-4bbeb8d54b0mr23364695e9.32.1796373474917;
-        Fri, 04 Dec 2026 00:37:54 -0800 (PST)
+        bh=LELbAojVKc0RcIJLfTD1OJKNppvhVwsENilLDurVutc=;
+        b=HlOKxk9CMODLgFwbNojdB6bg2cGnN29WCDwI7dyWQBdvEioY7CHzgVKiD1FuL1g+BA
+         qHngHRtMQgB2CoQR9/dl0qS2bvQsFDsUcJYnRbWbm74s7Tdh1Smy8QJhT2B5jeefXv/r
+         aaLhNmM5Bvt6q6xYGv3//uf1zyoppowqEA+BiyumgfmbX/oNaA6h8VIfuonTpaf1zKOA
+         mwxQnnR4XAEXklmjvY5hkA1hwSU/+s0GTMl3k3EpnVYSScngQvFdvrUzK9iK7eq0dCqi
+         XqiPhUfmXXQPAf6tu83+pRyy84EKE7z2bz0457v1kVSpnZxTAsU2xRA5sSKzlnFLhVdI
+         Xm6Q==
+X-Forwarded-Encrypted: i=1; AL+hErG+NVKagT/Za5A0FfFMkFroLsIe37jhNjl8oDjxzi/B1tbii/fwR6G/2IEjt2/qDo0M0TJbhSb5DQ==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8UWfwFb36DFOTcB3f9jF1mwOO5+ghp1ssM4BS+uClOCo5Vg86K
+	Dr+UYpZvp+dtikyieHqdg8GE96HpOXcq0H+qaly6MHKQxgJ4TuMEHHU+y1iN0ppKL2U=
+X-Gm-Gg: AZFdTZdHcJ1fKIcmYGCB4eAJ20emnhLb8C2fpqV9/hk3PWpJaEUvle3K4YmARbFumu9
+	kHkIdj1NI9nh0POzRkgk7KCmW9u67iXxh3ndK+Eq5QmISUuabOluYpeyvCTSK933dB0n/I+Zndv
+	YcjLqAMxfjV0q2g4qJ4G20mUha0fMV7nPUQ/mI2I6EZ/b4thIH0TNUmNZWJLNv/DTPrVtJPuRz4
+	mE+DMXmCxw+bFHSRrwkLynryyUzaQvHY6aE+fnv1/60jSG9jmuXiGemobeUsYZoI9HCw3lvwSf7
+	4V6Zqbb9SJod6GXiMinOF6yO838RHfynS/8C6XaWS48ww9JnEmBO2RQ0t1rOQP+ih885eRQQV/k
+	H70ymvEeQUHhqVMRBhiXzmppkMArnHolgGb/dvFhGxy8vwopTXU1UsOhr9nRbdF4ee9xSk6EsP6
+	M3YkfhSZMCbRevlyw2BHAIMWVEoAaaZe1Yi/jDG7IN9jNkRAaXxi//DdMnhf3Zk1fi4rHJ4A0Qs
+	YHeRsNSqF0bfH/jQnlcljsaHOqwI319VscP5DK/M8RSF/I1gHZtduaokfMy8Zuc/jxzD0+gBC7g
+	Joz0Z5irztZgUXMVr7E=
+X-Received: by 2002:a05:600c:3f10:b0:4a2:526b:d40f with SMTP id 5b1f17b1804b1-4bbeb60246fmr25143365e9.0.1796373469209;
+        Fri, 04 Dec 2026 00:37:49 -0800 (PST)
 Received: from localhost ([2c0f:3d00:6be:8900:ce5e:9212:ea4b:f30])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbeb6f0085sm27780055e9.4.2026.12.04.00.37.53
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbeeef5176sm3032155e9.0.2026.12.04.00.37.48
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 00:37:54 -0800 (PST)
+        Fri, 04 Dec 2026 00:37:48 -0800 (PST)
 From: Dan Carpenter <dan@pereq.eu>
-Date: Fri, 04 Dec 2026 11:37:39 +0300
-Subject: [PATCH 3/4] crypto: asymmetric_keys - Fix warning in
- pefile_strip_sig_wrapper()
+Date: Fri, 04 Dec 2026 11:37:37 +0300
+Subject: [PATCH 1/4] crypto: rsassa-pkcs1 - Fix check for no hash prefix
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -94,7 +93,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-crypto_trivial-v1-3-9e0865f6d9ff@pereq.eu>
+Message-Id: <20261204-crypto_trivial-v1-1-9e0865f6d9ff@pereq.eu>
 References: <20261204-crypto_trivial-v1-0-9e0865f6d9ff@pereq.eu>
 In-Reply-To: <20261204-crypto_trivial-v1-0-9e0865f6d9ff@pereq.eu>
 To: Lukas Wunner <lukas@wunner.de>, Ignat Korchagin <ignat@linux.win>, 
@@ -108,28 +107,42 @@ Cc: Karthik Bhargavan <karthik@pereq.eu>,
  Dan Carpenter <dan@pereq.eu>
 X-Mailer: b4 0.16.0
 
-The order is reversed so the error message says the smaller number
-is larger than the bigger number.  Flip it.
+The test:
 
-Fixes: 4fc5c74dde69 ("verify_pefile: relax wrapper length check")
+	if (p->data == hash_prefix_none)
+		return false;
+
+is supposed to test if we don't have a hash prefix.  However it
+doesn't work since hash_prefix_none[] is a zero length array and the
+compiler puts it next to something else.  Where it goes exactly
+depends on the compiler and the features.  But, for example, if you
+are using GCC with the -fno-toplevel-reorder it will be the same
+address as hash_prefix_md5[] and md5 hashes accidentally return early.
+
+Test for if "p->size" instead.
+
+We still verify the whole digest so this doesn't have any real security
+impact.
+
+Fixes: a03a728e377a ("crypto: rsassa-pkcs1 - Reinstate support for legacy protocols")
 Signed-off-by: Dan Carpenter <dan@pereq.eu>
 ---
- crypto/asymmetric_keys/verify_pefile.c | 2 +-
+ crypto/rsassa-pkcs1.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/crypto/asymmetric_keys/verify_pefile.c b/crypto/asymmetric_keys/verify_pefile.c
-index 23918e3dfd47..18f5183872a1 100644
---- a/crypto/asymmetric_keys/verify_pefile.c
-+++ b/crypto/asymmetric_keys/verify_pefile.c
-@@ -148,7 +148,7 @@ static int pefile_strip_sig_wrapper(const void *pebuf,
+diff --git a/crypto/rsassa-pkcs1.c b/crypto/rsassa-pkcs1.c
+index 39137476ce81..fc91afbc7fee 100644
+--- a/crypto/rsassa-pkcs1.c
++++ b/crypto/rsassa-pkcs1.c
+@@ -130,7 +130,7 @@ static bool rsassa_pkcs1_invalid_hash_len(unsigned int len,
+ 	 * do not prepend a Full Hash Prefix to the hash.  In that case,
+ 	 * the size of the Full Hash Prefix is zero.
  	 */
- 	if (wrapper.length > ctx->sig_len) {
- 		pr_warn("Signature wrapper bigger than sig len (%x > %x)\n",
--			ctx->sig_len, wrapper.length);
-+			wrapper.length, ctx->sig_len);
- 		return -ELIBBAD;
- 	}
- 	if (wrapper.length < sizeof(wrapper)) {
+-	if (p->data == hash_prefix_none)
++	if (!p->size)
+ 		return false;
+ 
+ 	/*
 
 -- 
 2.53.0
