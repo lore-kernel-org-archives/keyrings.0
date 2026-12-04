@@ -1,104 +1,141 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384190;
-	b=WXQd4fyzhWK6lGZGIUP6RAgY2x3LX8CrxBzZzuJOguTKJwIluB/IKpdd6byRr5WzzIqW
-	 HY4XHs3BEtsxayosz3mM+ZFmFSZcq17yAMwQl4wMEMzvfdNJy5zHJZE+hadJSG+RMP3Hw
-	 7cp0MyDx7zhSiEwRqd+r02c7RdQCG0jdY0n4BWbwq4x8ZbbiwgqNd4ThGCjlNMQgrYT/s
-	 px7Y3NJ1ngwLfs88CaJ6gLPJwRyED/Zi5ZkkGz4WEazF9fVXS7huLhTiIIJScVVmxDBy8
-	 cSG4kwm5R0bCHNL8tGi8lY2TIyNJdyniq6CrVzfgeb+ZONxHpbuat3NYSE2jy3oHibw==
+	t=1796390306;
+	b=fBlE2NoJmLhZk6/ZSnDjDf4PngSrSqFMlIpLuXdrWufNbaptxpworKlUm+taOkbJSi8j
+	 c99Sg4jfiUVXhvc0G6c020wNU5JsqDQ0QB4mafo5d625D1PEm4DRMnBHtgHm17VNcS45Z
+	 JI5QtQX+ZD18mC1y04W/hVUpntkdCqYxAibdhw3sR31jOtcJiMbHsf+bwT1s6fDaDewNP
+	 JSjSrCSBI7DgSSX0PGwFtb91RbvhfgMDsMaDT4f0cTEYrHvQEBlmO0X5zwCxe3Q0wSKL8
+	 QM0RcJrpZI+Ll1eTKEzd8XxuOK4k7+TYnU7R3sp98nelFAnp+mQe5U70x9gA3IOtACw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384190;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796390306;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=xkIu1PdliN+vv4AclyDoMhyjeNDKC9JR6qQT+op9LaY=;
-	b=nI5yJWnw3HwI9vzzpKesn042xlCSIS9t00REX/Zz3LHJdDFmT6ekyeDR7PZDH7eVHB3m
-	 su/Lrt46YMUWwQqXB9uGBiEFVfxij5iJUDe2yFC/ScsU8ikqVRASZsLWqr5aBSiWlbbe9
-	 GrLjJ3rXBNkKLHSM7+lpw11wzpcquUtcZ84gHZgV4QGoacjh9OMclWunurBngpbYzBkvR
-	 IH/JeoABzzCmaA57ZeTvkalN9bMVXTmxH3A58/Xos7094Jt+VzIDsvEhsYxOlWcktFHz2
-	 WkoWRjQnj+6pKhJQyJaTJqUXpXVhMQNxTi94/JPtGPaP9xq2xf6BoXpeCIr66q8FJ0g==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=5ly0vxZ25mfyGW1/QUSSUTt6ff3qnx/1D7kV7aH05xg=;
+	b=qtVGEJaCUSACijCDxcVBRvlw6rPoEXNtIP9KQx6EvcqBBxFptwvbAGUzgHLw0rDweJKK
+	 Uxb4nFpUHL7/++nkfcDQ5AwxLcC1AzhwsXoFROlzI/4s2WcnwoFx7qKdF+JIXrlsrFo0e
+	 o2ibF7RPy7L7E4WMNnFF1VYLERqnsQfHUb/uNvGau/mbtcXQ2/phV6Cioc4zsk0lOqaco
+	 TJsQcp8Qrxv2mYMTMRRjAiYuehJo5gIPM1u0aAtLuOYMQ00nuPZNzOCAA/IC060H+lhSG
+	 IoUa62do+MUCHMUKnstq6SVlXTTw3izI/wf4lHTbuxM5SUi06H51Mu2qxRjhrhwDxvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pereq.eu;
-	spf=pass smtp.mailfrom=cryspen.com;
-	dkim=pass header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=BOKNfR7W;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="H8cyA/oT";
+	arc=none smtp.remote-ip=74.125.82.172
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03A73606A32C
-	for <keyrings@vger.kernel.org>; Fri,  4 Dec 2026 11:36:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03A73606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pereq.eu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cryspen.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51C97606A334
+	for <keyrings@vger.kernel.org>; Fri,  4 Dec 2026 13:18:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51C97606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=BOKNfR7W
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4a357b1c649so469398f8f.3
-        for <keyrings@vger.kernel.org>; Fri, 04 Dec 2026 03:36:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H8cyA/oT
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-3866a784546so1314178eec.0
+        for <keyrings@vger.kernel.org>; Fri, 04 Dec 2026 05:18:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=pereq.eu; s=google; t=1796384188; x=1796988988; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=xkIu1PdliN+vv4AclyDoMhyjeNDKC9JR6qQT+op9LaY=;
-        b=BOKNfR7WgMqacekyvxmqUP5u33w4zbgi/AeaqcmtxycUKMhRnU3Fn+WGSNrg03GeVu
-         B/yYDyUU53EMbNcKg/AkzBmcKr61dxalxbpqwISXIUs7aJ4PNZtf7hIDtzSKqRjGrkYB
-         RERwEeGuPhjnTA66epi5leETETXXeMl4CjrJL9I5qmlydTHeM+UzYUKVzlfgMaSFy3u5
-         qv6PAuAh0H1qv5Q4prwkr/lScI68YUg92TpwQmwKSWAeVBpqtJjaLP9CojUKY8KRLbRz
-         4oPbabORTAiJw7HBHhyAcQyxRkWAF4yaegugvlhEUTjjlpXysaGeoWymf90FbStxL8my
-         Sp3g==
+        d=gmail.com; s=20260707; t=1796390305; x=1796995105; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=5ly0vxZ25mfyGW1/QUSSUTt6ff3qnx/1D7kV7aH05xg=;
+        b=H8cyA/oTRvWnA5Dvvo3slNbHvdHCkxUS4u/bvMoQNw9GDJHAi9HcTLh3fn+v27OuC4
+         W/+HAY2qCbkmG0nMAI7gpdewOcdElLzg6fW1beyUOpxurADSP9Vz4IPvC5+1/MfJcJrS
+         bLQTdpun2FwTcO0FzAsg3Z4xQL7ikFAaDazvRAnD8BDtAwFVB7F+5/G0CfFXDLIsNqn7
+         ocSA2VYetB0c2FX/i3K6vpZC4hyLpIBbupdmCQ8zdFwp4IcaBUN5BMMcJmqjU3RjMT54
+         V8wnkiX1EB93qdjQiStihO8Ul2csIKixtNWQAFqTHQ/+599ky4250g0AJ6RTN1hPLciz
+         sxng==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796384188; x=1796988988;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=xkIu1PdliN+vv4AclyDoMhyjeNDKC9JR6qQT+op9LaY=;
-        b=hdb1VSjvSanHsAnXwIBIahxy1fPVDLvsWNmbBRV3ajMVZB9L7C3zx/63sh+QcWM8P5
-         gpBRiy0ZguU0HXZcXVy110lp94HEP1zcbM87AhmJCN3dCHl1iI5eIWcrxFUBp5yf9oIZ
-         3jmY7FZCGd3cFKayHys6ab/zlO8t8FzzP9GtZdRDIoXKGm1lQ9OCvwQXkWgi52Uo7TNl
-         J32TrTGr6Lf3Nd/pWwXtN1bDaWuewKb+8ilNj+ycvY+XJ2o/RUbPJiGVGKbROiY2CUO2
-         V0gfrbM0H9T3zAJ6nRXPMotMZs8eJVsdU36y6dWrNBkjAKGMZOb3fWiLNU6IhkA8NmDh
-         zbFw==
-X-Forwarded-Encrypted: i=1; AL+hErG6yiI5r2wdIU8di+jtGEYJwt1m40+rHel4pmKLw0Y2H/cp2/bRdbST8usk1kpOFzBUyEFt9/m+8A==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8/XMX9whZD6c4IZG0I/P/AWWbjRLSl5O6Dsr1V625qxtfGVAbR
-	YRq1cRN80vQ+44xIFIq8zcJB8z1V0KYUnASo3zkK4Fp6QggBPLqQc6mEdxwodNSCO/aUqMzblJr
-	YeZSFxm4bgW2o
-X-Gm-Gg: AZFdTZdo9zb+dBax3byiIkAIb+2+1GXfZNaPoCfBTk1W0Oe32L0EwOtwneSZ5k/l0eR
-	5446OknXYis82Yrcjr1aQ0MEl742UQEebemfmQgRfwG0Oap2bksouEaWWfW9KgrLMS5U530AkPh
-	lHfF0aSrXtjx42pwHpOm8Gg0cjM3c+bJiiU+AAlhkolqNu/T73wDdgkohEcynI7Z4sBM/OK6zPI
-	XcrWpuCjQ3tkqjAu0AyDTJc84fq86w8iFAwgVDILuE1ssiKXa/e44Ek02uj8DQRlNRLSHhUm3UI
-	XOYF7Aukexvr6pdlehfcyPG9B1v0qApu1o8gRgmQaGaYvIXNquzYYRqsi/H/wn6QbrJhbRNUU32
-	y/xtqinZxzDz6FyAO98HkvDYU1Lj5oxtTJxOT0M1ZxkCGLcwXPSgVrlmi9ZUESMNPYB0u9Wz3qI
-	ZaFUfqakNzpMQIUL9ktoGCia2Py1MVm6/TIwSbS+BoYkSg+6oYiMqa181uWiFAaotBLndx01e5Q
-	X9m8/4KVKceuJGcevhcbNNK4xvruZnt9Toyf6F6/GUQCORzNgdZHkPFtGD7S6wMLuB5GvvYbKkU
-	r5deXahvw+0Tl4ubRw==
-X-Received: by 2002:a05:6000:2310:b0:4a9:4dfa:c150 with SMTP id ffacd0b85a97d-4d1ea1d5f3amr3498312f8f.33.1796384188350;
-        Fri, 04 Dec 2026 03:36:28 -0800 (PST)
-Received: from localhost ([2c0f:3d00:6be:8900:ce5e:9212:ea4b:f30])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17302b0f6sm3827752f8f.31.2026.12.04.03.36.26
+        d=1e100.net; s=20260707; t=1796390305; x=1796995105;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=5ly0vxZ25mfyGW1/QUSSUTt6ff3qnx/1D7kV7aH05xg=;
+        b=S0bRw94b3D4mcxEjWRvYrPCTdP1+40bB83V2TZ/eIPMh+PL7azaUsQfXcrlklkN3IY
+         q+xOU1k3LhcUBawmdOmNakrZh9FXmZnguZG65zmf3HHY70iMovxhKUzhkNXhRk1lBW+T
+         7k8VQRYVdnRdC75+k9n3E3FSUiHL1yBz7eNfO840AStidHqR9TdGrdzxLHY6GRlcZ2RD
+         +XEbJOEsnc61cyS2R5v7YyKKv2/5DZRqOOavOl4U0Z/Us8iRoOuBUdlJul/Sg8fv5qdr
+         DOarujNysTmqAsgEC3wQgl0saQPDTOAIaWPSfPlw1iPmjoeq9jx+NSUMCiSjFQ+Wvw95
+         /UXw==
+X-Forwarded-Encrypted: i=1; AL+hErFqA4BiPNS8/9/nJXfL+LxhSAUk7XQgZc2iH6K+HuyuAmbpzSPwlPlk8AVCGhiikF0n+lQpu3pSEQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGn2zc/FFcYh0b2w2ZMFJtZjJ82D3AUwjhHo8P9FpXC8WQceFp5
+	0aF2FTYr2C5DP0xh8dI7QDX4e2ieIy+5iz/WEDaf17v5LmBWgCo+phk=
+X-Gm-Gg: AZFdTZdBKIS8hjVhXKJGbObLlvwlvYw5cRU9oAQXgeylNOOifTxYA/+C2dVv09U7d2M
+	zLOHzo8tANUzRLJrtnJ//jhk3Clug5tcjBsZerXzeyBddw6hc5cZoWT+PtE/U/3QT4KEesNv4cD
+	6CdO7kLCxHNcgeL/yqEndwoY74NTTueuNtwmT8y1uLtaKUcrGaAyBF8j6xkTDSiYXs8wAN1rT+6
+	+PuXNe/oce+UorrgGLYJNiczeiZlLgUxEgw/TlsXJFM8jJz8tJYa02Pw30ABho3o/bB30sNkgGh
+	7ATZTXp5OAkLAEI7riilXttEsXtMN4oHQnUXGPaOyqfOLquA9xX7q0EJyIYKBsz4hJY6AZTsbAJ
+	fHv7gfVNvtzse3Pw8y7pbw3qTG0GR92TVljZED22BP2yaplh1mbkhR0+pI/upAk1M6aKNlLDkIP
+	09h7sI2HchaWSGD0xRHTVukZ4Zc5ANVMdJjiQuxVw02HBd41Mg1cyOLY8dydzCzKACQx4TD2f8J
+	e7pi6bU/sdfcsJYkAeDUskXrb8w52IgZzuZLb1dwUja3JBWInNTC6Isgq/j9HWWOW/21bOnwCVA
+	3dF31KvLtAOnDo46JxNWIc7Za1k5aboI5M/5QXqGw4Wnn+ab7KQ0UyH1A5h8/Q==
+X-Received: by 2002:a05:7301:d819:b0:36a:31b2:8643 with SMTP id 5a478bee46e88-38752173510mr2046130eec.38.1796390305127;
+        Fri, 04 Dec 2026 05:18:25 -0800 (PST)
+Received: from at-Standard-PC-Q35-ICH9-2009 ([27.60.19.167])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e1c55sm7152700eec.16.2026.12.04.05.18.10
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 03:36:27 -0800 (PST)
-Date: Fri, 4 Dec 2026 14:36:24 +0300
-From: Dan Carpenter <dan@pereq.eu>
-To: sashiko-reviews@lists.linux.dev
-Cc: Lukas Wunner <lukas@wunner.de>, Ignat Korchagin <ignat@linux.win>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>,
-	Joy Latten <latten@austin.ibm.com>,
-	David Howells <dhowells@redhat.com>,
-	Robbie Harwood <rharwood@redhat.com>,
-	Vivek Goyal <vgoyal@redhat.com>,
-	Karthik Bhargavan <karthik@pereq.eu>,
-	=?iso-8859-1?Q?Cl=E9ment?= Blaudeau <clement@cryspen.com>,
-	linux-crypto@vger.kernel.org, keyrings@vger.kernel.org
-Subject: Re: [PATCH 4/4] crypto: asymmetric_keys - Print the correct offset
- in a debug message
-Message-ID: <axKluHb6KbEVHZre@stanley.mountain>
-References: <20261204-crypto_trivial-v1-0-9e0865f6d9ff@pereq.eu>
- <20261204-crypto_trivial-v1-4-9e0865f6d9ff@pereq.eu>
- <sashiko-outbox-249439@kernel.org>
+        Fri, 04 Dec 2026 05:18:24 -0800 (PST)
+From: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+To: 
+Cc: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Len Brown <lenb@kernel.org>,
+	Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Sven Peter <sven@kernel.org>,
+	Janne Grunau <j@jannau.net>,
+	Neal Gompa <neal@gompa.dev>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Lee Jones <lee@kernel.org>,
+	Pavel Machek <pavel@kernel.org>,
+	Griffin Kroah-Hartman <griffin@kroah.com>,
+	Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Sebastian Reichel <sre@kernel.org>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	Paul Moore <paul@paul-moore.com>,
+	James Morris <jmorris@namei.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	linux-kernel@vger.kernel.org,
+	linux-pci@vger.kernel.org,
+	linux-acpi@vger.kernel.org,
+	linux-gpio@vger.kernel.org,
+	asahi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-hwmon@vger.kernel.org,
+	linux-iio@vger.kernel.org,
+	linux-leds@vger.kernel.org,
+	mfd@lists.linux.dev,
+	platform-driver-x86@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	linux-rtc@vger.kernel.org,
+	linux-watchdog@vger.kernel.org,
+	linux-integrity@vger.kernel.org,
+	keyrings@vger.kernel.org,
+	linux-security-module@vger.kernel.org
+Subject: [PATCH 00/14] Add macsmc support for Intel Macs, replacing applesmc
+Date: Fri,  4 Dec 2026 08:12:40 -0500
+Message-ID: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -108,55 +145,117 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-249439@kernel.org>
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 04, 2026 at 08:52:20AM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] crypto: off-by-hdrlen debug offset in pkcs7_extract_cert()
-> --
-> 
-> commit f0faf0419a12880593a89a85374f99bb1edc3463
-> Author: Dan Carpenter <dan@pereq.eu>
-> 
-> crypto: asymmetric_keys - Print the correct offset in a debug message
-> 
-> This commit updates a pr_debug() call in pkcs7_extract_cert() to compute
-> the logged offset from value instead of ctx.
-> 
-> > diff --git a/crypto/asymmetric_keys/pkcs7_parser.c b/crypto/asymmetric_keys/pkcs7_parser.c
-> > index 7f00e45a33cf6..c5dd638a50fe4 100644
-> > --- a/crypto/asymmetric_keys/pkcs7_parser.c
-> > +++ b/crypto/asymmetric_keys/pkcs7_parser.c
-> > @@ -445,7 +445,7 @@ int pkcs7_extract_cert(void *context, size_t hdrlen,
-> >  
-> >  	if (tag != ((ASN1_UNIV << 6) | ASN1_CONS_BIT | ASN1_SEQ)) {
-> >  		pr_debug("Cert began with tag %02x at %lu\n",
-> > -			 tag, (unsigned long)ctx - ctx->data);
-> > +			 tag, (unsigned long)value - ctx->data);
-> >  		return -EBADMSG;
-> >  	}
-> 
-> [Severity: Low]
-> Should this subtract hdrlen from value when computing the offset?
-> 
-> asn1_ber_decoder() advances past the tag and length header before invoking
-> the action, so value points to the payload rather than the tag byte, as
-> shown right below where value is adjusted by hdrlen for x509_cert_parse().
-> The debug message therefore logs an offset hdrlen bytes past the tag.
-> 
+applesmc is very old, and all of its code is lumped into one
+driver. Fan control, sensors, the light sensor, the motion
+sensor and the keyboard backlight in a single file
+with its own way of talking to the SMC. It is hard to extend
+and to support new machines.
 
-Sashiko is correct.  It should be
-"(unsigned long)value - hdrlen - ctx->data".  I copy and pasted bad code.
-I'll fix the other code too:
+This series adds Intel Mac support to the macsmc drivers that
+were written for Apple Silicon (the Asahi implementation).
+The SMC works the same way on both platforms, so we share a
+lot of code with Asahi. Only the way of talking to the SMC
+differs.
 
-Old: PKCS7: Unknown OID: [39] 1.2.3.4
-     PKCS7: Cert began with tag 04 at 311626400
+To make that work, patch 1 splits the macsmc driver into a
+common core and a backend. The existing RTKit code moves into
+its own backend. Patch 2 adds an ACPI backend for Intel Macs
+with I/O port, MMIO and interrupt support. After that, each
+function gets its own small driver using the standard kernel
+interfaces (hwmon, IIO, LEDs, power supply, RTC, watchdog),
+instead of one large driver doing everything.
 
-New: PKCS7: Unknown OID: [37] 1.2.3.4
-     PKCS7: Cert began with tag 04 at 57
+On Intel Macs these drivers replace applesmc (hwmon, light
+sensor, motion sensor and keyboard backlight) and acpi-sbs
+(battery and adapter). They are mutually exclusive with the
+drivers they replace, so only one is used at a time.
 
-regards,
-dan carpenter
+The series is organised as follows:
+
+  1      Split macsmc into a core and backends
+  2      ACPI backend for Intel Macs
+  3-6    New drivers: watchdog, IIO light and accelerometer,
+         keyboard backlight LED
+  7-9    RTC support for T2 Macs, a T2 detection flag, and
+         disabling the broken ACPI RTCs
+  10-11  Power supply support, replacing acpi-sbs
+  12-13  hwmon support for Intel Macs
+  14     ioctl for userspace access to SMC keys
+
+
+Tested-on: MacBookPro16,1 , iMac20,1 , MacBookAir4,2 , MacBookPro12,1 ,
+MacBookPro15,1, MacBookPro9,2, MacBookAir5,2.
+
+Atharva Tiwari (14):
+  treewide: Add backend for macsmc
+  platform/x86: add backend for macsmc in intel macs
+  watchdog: add driver for apple smc
+  iio/light: add new driver for macsmc
+  iio/accel: add driver for apple SMS
+  leds: add support for macsmc kbl
+  rtc: add support for x86 macs in macsmc-rtc
+  treewide: Add a flag to detect the Apple T2 chip
+  treewide: disable other rtc's in t2 macs
+  power/supply: add support for x86 macs in macsmc-power
+  acpi: disable battery and adapter for x86 apple machines
+  hwmon/macsmc: add more types
+  hwmon: add support for x86 macs in macsmc-hwmon
+  mfd/macsmc: add ioctl to access smc keys
+
+ MAINTAINERS                                   |    2 +-
+ arch/x86/kernel/quirks.c                      |   37 +
+ arch/x86/kernel/rtc.c                         |    5 +
+ drivers/acpi/acpi_tad.c                       |    5 +
+ drivers/acpi/sbs.c                            |    5 +-
+ drivers/acpi/x86/utils.c                      |    5 +
+ drivers/gpio/Kconfig                          |    2 +-
+ drivers/gpio/gpio-macsmc.c                    |   13 +-
+ drivers/hwmon/Kconfig                         |    7 +-
+ drivers/hwmon/macsmc-hwmon.c                  | 1152 ++++++++++++++++-
+ drivers/iio/accel/Kconfig                     |   10 +
+ drivers/iio/accel/Makefile                    |    1 +
+ drivers/iio/accel/macsmc-accel.c              |  260 ++++
+ drivers/iio/light/Kconfig                     |   11 +
+ drivers/iio/light/Makefile                    |    1 +
+ drivers/iio/light/macsmc-light.c              |  209 +++
+ drivers/leds/Kconfig                          |   11 +
+ drivers/leds/Makefile                         |    1 +
+ drivers/leds/leds-macsmc.c                    |   91 ++
+ drivers/mfd/Kconfig                           |   15 +-
+ drivers/mfd/Makefile                          |    2 +-
+ drivers/mfd/macsmc-core.c                     |  347 +++++
+ drivers/platform/x86/Kconfig                  |   10 +
+ drivers/platform/x86/Makefile                 |    1 +
+ drivers/platform/x86/macsmc-acpi.c            |  695 ++++++++++
+ drivers/power/reset/Kconfig                   |    2 +-
+ drivers/power/supply/Kconfig                  |    2 +-
+ drivers/power/supply/macsmc-power.c           |  803 +++++++++---
+ drivers/rtc/Kconfig                           |    2 +-
+ drivers/rtc/rtc-cmos.c                        |    5 +
+ drivers/rtc/rtc-macsmc.c                      |  132 +-
+ drivers/soc/apple/Kconfig                     |   14 +
+ drivers/soc/apple/Makefile                    |    2 +
+ .../macsmc.c => soc/apple/macsmc-rtkit.c}     |  185 ++-
+ drivers/watchdog/Kconfig                      |   11 +
+ drivers/watchdog/Makefile                     |    1 +
+ drivers/watchdog/macsmc_wdt.c                 |  158 +++
+ include/linux/mfd/macsmc.h                    |  153 +--
+ include/linux/platform_data/x86/apple.h       |    5 +
+ include/uapi/linux/macsmc.h                   |  119 ++
+ .../platform_certs/keyring_handler.h          |    8 -
+ security/integrity/platform_certs/load_uefi.c |   38 +-
+ 42 files changed, 4090 insertions(+), 448 deletions(-)
+ create mode 100644 drivers/iio/accel/macsmc-accel.c
+ create mode 100644 drivers/iio/light/macsmc-light.c
+ create mode 100644 drivers/leds/leds-macsmc.c
+ create mode 100644 drivers/mfd/macsmc-core.c
+ create mode 100644 drivers/platform/x86/macsmc-acpi.c
+ rename drivers/{mfd/macsmc.c => soc/apple/macsmc-rtkit.c} (70%)
+ create mode 100644 drivers/watchdog/macsmc_wdt.c
+ create mode 100644 include/uapi/linux/macsmc.h
+
+-- 
+2.55.0
+
