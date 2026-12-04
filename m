@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796395734;
-	b=DQ+kKyjqOHm4siPA3bXoDHVpmEWomOnuyUN+afaGEBD8hspvspeir3+ZJxmErA2hzTtS
-	 7z59e3yGPMVOd4G+66c02EJ+ldvFa6O+5UmXiVV/0IxE02n8lazXkSh40wvveBnNziXhf
-	 bvGbOXodzOe1GlKeFw81aARgVzxpX+HwdqYVtj5D+Yj/xz/LvETykIYnjl7pGq6R7Y64+
-	 P3MhFJQGFD33LkcKuz0MxG3MqqQ32ywZqThGsMm0CbyG1Z/dAvbn7p9YolDX5IhUbuRgZ
-	 B8L6fzxZvIu+l7Zn5TYZCtiNqan3zjHheCmvw2IAU+k28vAaXYjyGWIWbRR8FBRxsSA==
+	t=1796395731;
+	b=slVet1kF/2I5zbrtwO8rTDIyn8hmtHiXpjjBlUxTkl/DsS1FourXANsYwFlJS9Eo/v12
+	 exyNZ7rPlxgSCtEzKnrQ786bKnNSlUqscbvcFiGdI0YEFr3Qo/dj8W6TXUcxXUqv1oaGr
+	 wG73+QgjgC44ga5fPEySAPJCa/u7niLfYoprX0xlcZhEFZtZZwaCDDSFyCRXFcUBxXNNt
+	 0RBCJG/M8QVoUeN0BtheL/3rXmTyKg2turqNc4251KaD2F9AsddHQ7ueefsbHnxuIZ5wq
+	 aSnKEHxxESapJztoud8msc/BKBAWaTghutnjwUPEKqMoNvIpmgjvO2gTTjRtczqHH4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796395734;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796395731;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=mmkhS0OxqicR6Rkr3rzGuqZQMRfHXwnqDvb/+6pxyo4=;
-	b=d35NU+UDVUhRAKdv4bWeiaNawLsn/qnzUtlQWUnRo+CNLltbxz++NU+X+V1AggJv53Rj
-	 PFEPJMGAoE5hpxMy5mz1h45sCt5cUEzrOlcxpZKad7ojMC0SXxUYXmT8jWVmd+L+efz/o
-	 0q36R0oWtnXkMxAV5Np1cXVj5W3n7Ah/v/G8IDlZwKX9np2nitspnqxG7yeEAtySysbYG
-	 d/tPcYCL4jp3e8dHqJBZnxq5I2Uuw0Ij1h2TRrC+xAABVqlrh6twgkz+hDvWmQt4fXWFm
-	 pAlj78WhBRla8uqWjlZxsJL5wVFRtzv9o1+oAzv5jC64ku9w1QdgKBiJ9EBeeWcCclw==
+	bh=P45RPifaTZPHinPUf4AW6j6t2I5UebcW1W9Jehatdr4=;
+	b=fq+fSXucz6ory7bgGwjBQON3KK0u0pXTPPoGAPjuugV//lWCngqSwc+XJ/Gkg4CjWQL/
+	 NteeP3EORXx5CmO8H/svZ8IzSgta6bb8Q7VMS9NwN0KOVLPQj8xI/f5hvkNGFq3wLuAAu
+	 dszSDvM4m5bsPXV1R3MrmtFuXf3h5OV1CtQeJGkkgmMV+wRF6UYaychii3+WZUfmdtvHo
+	 hEs0MRKYYD4oGFNMomNKTlF+Oo4f5mL0oLghzEhkAYZIGfhXu7EdTBr+fQ4PcEjh+7TyW
+	 Iy8rDhcnJ/WcbBu/VDssSKtJUV++CBuB+volyZY1Kz18IZIJMNrzxHjyzRApdz1Qo1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FOCHgqcc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k2Xf3DSS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F18E606A32C;
-	Fri,  4 Dec 2026 14:48:53 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FOCHgqcc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 880501F000CE;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 737FF606A322;
 	Fri,  4 Dec 2026 14:48:51 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k2Xf3DSS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1AAF01F000C2;
+	Fri,  4 Dec 2026 14:48:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796395733;
-	bh=mmkhS0OxqicR6Rkr3rzGuqZQMRfHXwnqDvb/+6pxyo4=;
+	s=k20260515; t=1796395731;
+	bh=P45RPifaTZPHinPUf4AW6j6t2I5UebcW1W9Jehatdr4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=FOCHgqcc0wse4sVrtl21dsTqCjq/72EVepv+spu/YcpaCXHGnEUnsv34sJiLenxCq
-	 67MW8smfcFQJEBa1SAEbSCQfYrLfvltMznnvXAOfl1ptoVs82OMxO/HVOc1aX5HwL7
-	 l4qZ0m7u+7JX7mD517GZrwEeHKFM8wH5FkbHue7AQY04zQYGFUqJ2OhZFxq8wc6mTk
-	 sIDwqtp/3hzHSp3Q0PiOFpiEX7AP0dyLbL8XtKaoBETV+WT0xfp5DfYj6c/VKrJRum
-	 4ZBdfS0ew/p/+UplIIKNGR+ElN1wQv9QbnQqgathFmM5BCIgqhJwH2DcKqUSTMtWiu
-	 aIextEEGwHxkQ==
-Message-ID: <sashiko-outbox-250014@kernel.org>
+	b=k2Xf3DSSyJoKMmzxuxHDbHG9iMSECVBoUg3pDIet9BMaw9MV72qVFm9SaWrDkBw2D
+	 UZChlXE8SQqdRujHckf5PnTUKnjHnUWwxNfZaMVVthsdqM0IHzZhVqk7r/2O2EOUFG
+	 DjOsv57s1ODAA7y939hhigM/aqS3rIXWzk/OYOq3UdAqe1/3c6/b3QydIAVEKqWIym
+	 yM/Rt5HiH4nWAtyka7+Bbnxki/i9kFPBhkXrIbp+TUozuaJO2BP6bIJer3tl7jHEVg
+	 c03XRbq0jykIZdvx+CBkg5UBa6B6mxk/3i/psXoMWcg0v+VhnwGoXuwAX6x5jdttgg
+	 O4eo4ELbHqy0A==
+Message-ID: <sashiko-outbox-250013@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 13/14] hwmon: add support for x86 macs in macsmc-hwmon
+Subject: Re: [PATCH 14/14] mfd/macsmc: add ioctl to access smc keys
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Atharva Tiwari" <atharvatiwarilinuxdev@gmail.com>
 Cc: "Ihor Odainyi" <pv4k@odayny.com>, "Antoine Sidem" <sidemantoine@gmail.com>, "Aditya
- Garg" <aditya.garg@linux.dev>, "Andre Eikmeyer" <dev@deq.rocks>, "Bjorn
- Helgaas" <bhelgaas@google.com>, "Thomas Gleixner" <tglx@kernel.org>, "Ingo
- Molnar" <mingo@redhat.com>, "Borislav Petkov" <bp@alien8.de>, "Dave Hansen" <dave.hansen@linux.intel.com>, x86@kernel.org, "H.
+ Garg" <aditya.garg@linux.dev>, "Bjorn Helgaas" <bhelgaas@google.com>, "Thomas
+ Gleixner" <tglx@kernel.org>, "Ingo Molnar" <mingo@redhat.com>, "Borislav
+ Petkov" <bp@alien8.de>, "Dave Hansen" <dave.hansen@linux.intel.com>, x86@kernel.org, "H.
  Peter Anvin" <hpa@zytor.com>, "Rafael J. Wysocki" <rafael@kernel.org>, "Len
  Brown" <lenb@kernel.org>, "Linus Walleij" <linusw@kernel.org>, "Bartosz
  Golaszewski" <brgl@kernel.org>, "Sven Peter" <sven@kernel.org>, "Janne
@@ -63,12 +63,12 @@ Cc: "Ihor Odainyi" <pv4k@odayny.com>, "Antoine Sidem" <sidemantoine@gmail.com>, 
  Kasatkin" <dmitry.kasatkin@gmail.com>, "Eric Snowberg" <eric.snowberg@oracle.com>, "Paul
  Moore" <paul@paul-moore.com>, "James Morris" <jmorris@namei.org>, "Serge E.
  Hallyn" <serge@hallyn.com>, linux-pci@vger.kernel.org, linux-gpio@vger.kernel.org, linux-hwmon@vger.kernel.org, linux-leds@vger.kernel.org, mfd@lists.linux.dev, linux-rtc@vger.kernel.org, linux-watchdog@vger.kernel.org, keyrings@vger.kernel.org, linux-security-module@vger.kernel.org
-In-Reply-To: <20261204131619.5059-14-atharvatiwarilinuxdev@gmail.com>
+In-Reply-To: <20261204131619.5059-15-atharvatiwarilinuxdev@gmail.com>
 References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
- <20261204131619.5059-14-atharvatiwarilinuxdev@gmail.com>
+ <20261204131619.5059-15-atharvatiwarilinuxdev@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 14:48:51 +0000
+Date: Fri, 04 Dec 2026 14:48:48 +0000
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -78,391 +78,346 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 11 potential
+Thank you for your contribution! Sashiko AI review found 17 potential
 issues to consider:
-- [High] hwmon: macsmc: NULL pointer dereference in DT sensor label
-  handling
-- [High] hwmon: macsmc: redundant SMC probes cause multi-minute PIO
-  probe stalls
-- [Medium] hwmon: macsmc: uninitialized count read in
-  macsmc_hwmon_populate_sensors_acpi()
-- [Medium] hwmon: macsmc: heap OOB write in
-  macsmc_hwmon_register_sensors_acpi()
-- [Medium] hwmon: macsmc: invalid sensor keys and missing key validation
-  on ACPI
-- [Medium] hwmon: macsmc: unvalidated F%dID read and fatal optional fan
-  key errors
-- [Medium] hwmon: macsmc: missing big-endian conversion for integer keys
-  on ACPI
-- [Medium] hwmon: macsmc_hwmon_resume() skips FS! and target restore,
-  uses legacy PM
-- [Low] hwmon: macsmc: outdated docs, MODULE_DESCRIPTION, and whitespace
-  changes
-- [Low] hwmon: macsmc: u16/__be16 mismatch in
-  macsmc_hwmon_write_old_fan_manual()
-- [Low] hwmon: macsmc-hwmon uses deprecated legacy
-  platform_driver.resume callback
+- [High] mfd: macsmc: use-after-free in apple_smc_fops_ioctl() after
+  device unbind
+- [Medium] mfd: macsmc: IOCTL_SMC_WRITE ignores FMODE_WRITE on /dev/smc
+  fd
+- [Medium] mfd: macsmc: missing APPLE_SMC_WRITABLE check and late
+  allowlist validation
+- [Medium] mfd: macsmc: raw /dev/smc ioctl UAPI in MFD core with
+  undocumented allowlist
+- [Medium] mfd: macsmc: commit message mischaracterizes 6-key write
+  allowlist
+- [Medium] mfd: macsmc: Missing index bounds check in
+  IOCTL_SMC_GET_KEY_INDEX
+- [Medium] mfd: macsmc: apple_smc_probe() omits OSWD and NATi for
+  macsmc-wdt
+- [Medium] mfd: macsmc: kernel-only BIT() macro used in UAPI header
+- [Medium] mfd: macsmc: UAPI ioctl structs have implicit padding and
+  32-byte key cap
+- [Medium] mfd: macsmc: unconditional /dev/smc registration and
+  unfiltered key reads
+- [Low] mfd: macsmc: return -ENOTTY for unknown cmd in
+  apple_smc_fops_ioctl()
+- [Low] mfd: macsmc: implicit padding holes in new UAPI ioctl structs
+- [Low] mfd: macsmc: commit subject violates MFD prefix and
+  capitalization rules
+- [Low] mfd: macsmc: invalid SPDX license expression in UAPI header
+- [Low] mfd: macsmc: apple_smc_fops_ioctl() returns -EINVAL for unknown
+  commands
+- [Low] mfd: macsmc: ioctl magic 'S' conflicts and lacks
+  ioctl-number.rst entry
+- [Low] mfd: macsmc: commit message misdescribes IOCTL_SMC_WRITE key
+  allowlist
 --
 
-commit cda7f94f03b9c07639e3fb001f94e54d739b4e68
+commit 4104c5546b08cdfee61eacef164c47b7d69ce901
 Author: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
 
-hwmon: add support for x86 macs in macsmc-hwmon
+mfd/macsmc: add ioctl to access smc keys
 
-This commit extends macsmc-hwmon to support Intel Macs over ACPI by
-adding static sensor descriptor tables, ACPI sensor and fan discovery,
-legacy FS! manual fan control, and a resume callback.
+This commit registers a /dev/smc miscdevice in macsmc-core and adds a
+UAPI header exposing ioctls to read keys, write a fixed set of keys,
+enumerate keys by index, and query key metadata.
 
-> diff --git a/drivers/hwmon/macsmc-hwmon.c b/drivers/hwmon/macsmc-hwmon.c
-> index 14b68cf8c283e..d531eb4122f89 100644
-> --- a/drivers/hwmon/macsmc-hwmon.c
-> +++ b/drivers/hwmon/macsmc-hwmon.c
-
-[ ... ]
-
-> @@ -47,7 +52,7 @@ MODULE_PARM_DESC(fan_control,
->  struct macsmc_hwmon_sensor {
->  	struct apple_smc_key_info info;
->  	smc_key macsmc_key;
-> -	char label[MAX_LABEL_LENGTH];
-> +	char *label;
->  	u32 attrs;
->  };
-
-[Severity: High]
-Does changing label to a char * pointer cause a NULL pointer dereference on
-Apple Silicon Device Tree systems?
-
-macsmc_hwmon_populate_sensors() zero-allocates each sensor array with
-devm_kcalloc(), leaving sensor->label NULL.  When a Device Tree sensor node
-has a label property, macsmc_hwmon_create_sensor() calls
-strscpy_pad(sensor->label, label, sizeof(sensor->label)), writing to NULL
-with a pointer size; when a node omits label, macsmc_hwmon_populate_sensors=
-()
-dereferences NULL via if (*sensor->label).
-
-Making label (and macsmc_sensor_desc.name) const char *, assigning the DT
-label pointer directly (or via devm_kstrdup_const()), and checking
-sensor->label && *sensor->label would avoid this.
-
-[ ... ]
-
-> @@ -599,6 +605,25 @@ static int macsmc_hwmon_read_fan(struct macsmc_hwmon=
- *hwmon, u32 attr, int chan,
->  	}
->  }
-> =20
-> +static int macsmc_hwmon_write_old_fan_manual(struct macsmc_hwmon *hwmon,=
- u8 val, int channel)
-> +{
-> +	int ret;
-> +	u16 buf;
-> +
-> +	ret =3D apple_smc_read_u16(hwmon->smc, __SMC_KEY('F', 'S', '!', ' '), &=
-buf);
-> +	if (ret)
-> +		return ret;
-> +
-> +	buf =3D be16_to_cpu(buf);
-> +
-> +	if (val)
-> +		buf |=3D BIT(channel);
-> +	else
-> +		buf &=3D ~BIT(channel);
-> +
-> +	return apple_smc_write_u16(hwmon->smc, __SMC_KEY('F', 'S', '!', ' '), c=
-pu_to_be16(buf));
-> +}
+> mfd/macsmc: add ioctl to access smc keys
 
 [Severity: Low]
-Will buf trigger sparse endianness warnings here?  buf is declared as
-host-endian u16, passed directly to be16_to_cpu(), and then cpu_to_be16(buf)
-is passed to apple_smc_write_u16(), which takes a plain u16.  Reading and
-writing a __be16 variable via apple_smc_read() and apple_smc_write() would
-keep endianness annotations consistent.
+This isn't a bug, but MFD commit subjects use the format
+"mfd: <driver>: <Capitalized description>", e.g.
+"mfd: macsmc: Add ioctl to access SMC keys".
 
-[ ... ]
-
-> +static int macsmc_hwmon_create_sensor_acpi(struct apple_smc *smc,
-> +		struct macsmc_hwmon_sensor *sensor, smc_key key, char *name, u32 attrs)
-> +{
-> +	int ret;
-> +
-> +	ret =3D apple_smc_get_key_info(smc, key, &sensor->info);
-> +	if (ret)
-> +		return ret;
-> +
-> +	sensor->macsmc_key =3D key;
-> +	sensor->label =3D name;
-> +	sensor->attrs =3D attrs;
-> +
-> +	return 0;
-> +}
+> Keys already managed by kernel drivers can't be written this
+> way, to avoid conflicts.
 
 [Severity: Medium]
-Can this register unreadable keys, unsupported SMC types, or non-sensor keys
-as hwmon attributes and thermal zones?
+Does this accurately describe the write restriction?  The changelog
+describes a denylist of driver-managed keys, whereas
+apple_smc_fops_ioctl() enforces a strict hardcoded allowlist of six
+keys (HE0N, HE2N, HI0N, MSTS, MSPC, QENA) and rejects every other key
+with -EPERM.
 
-macsmc_hwmon_create_sensor_acpi() never checks APPLE_SMC_READABLE or whether
-sensor->info.type_code is handled by macsmc_hwmon_read_key(), so keys with
-types such as flag, hex_, or ch8* fail every read with -EOPNOTSUPP or -EIO.
-
-The static tables also include non-sensor entries such as audio scratchpads
-(MST1, MST2), power limits and throttles (MSTc, MSTg, PZ0T..PZ5T), and
-non-temperature keys (TCFC, TMBS, TH0e) in temp_sensors[], which are exposed
-as kernel thermal zones because HWMON_C_REGISTER_TZ is set.
+> diff --git a/drivers/mfd/macsmc-core.c b/drivers/mfd/macsmc-core.c
+> index bc4200f574bd5..a53df6f6cd3f2 100644
+> --- a/drivers/mfd/macsmc-core.c
+> +++ b/drivers/mfd/macsmc-core.c
 
 [ ... ]
 
-> +static int macsmc_hwmon_create_fan_acpi(struct apple_smc *smc,
-> +					struct macsmc_hwmon_fan *fan, int num)
+> @@ -112,6 +115,129 @@ static void apple_smc_disable_notifications(void *d=
+ata)
+>  	smc->be->disable_notifications(smc->be_cookie);
+>  }
+> =20
+> +static long apple_smc_fops_ioctl(struct file *file, unsigned int cmd, un=
+signed long arg)
 > +{
-> +	const char num_char =3D num + '0';
-> +	int ret;
+
+[ ... ]
+
+> +	case IOCTL_SMC_WRITE: {
+> +		struct ioctl_smc_rw_payload payload;
+> +		struct apple_smc_key_info info;
 > +
-> +	ret =3D macsmc_hwmon_create_sensor_acpi(smc, &fan->now,
-> +			__SMC_KEY('F', num_char, 'A', 'c'), NULL, 0);
-> +	if (ret)
-> +		return ret;
-> +
-> +	if (apple_smc_key_exists(smc, __SMC_KEY('F', num_char, 'I', 'D'))) {
-> +		char buf[17];
-> +
-> +		ret =3D apple_smc_read(smc, __SMC_KEY('F', num_char, 'I', 'D'), buf, 1=
-6);
+> +		if (copy_from_user(&payload, argp, sizeof(payload)))
+> +			return -EFAULT;
+
+[Severity: Medium]
+Can an O_RDONLY file descriptor write SMC keys here?  vfs_ioctl() does
+not enforce FMODE_WRITE on behalf of drivers, so IOCTL_SMC_WRITE should
+reject callers whose file->f_mode lacks FMODE_WRITE.
+
+> +		ret =3D apple_smc_get_key_info(smc, payload.key, &info);
 > +		if (ret < 0)
 > +			return ret;
 > +
-> +		buf[16] =3D '\0';
-> +		snprintf(fan->label, sizeof(fan->label), "%s", buf + 4);
-> +	} else
-> +		snprintf(fan->label, sizeof(fan->label), "Fan %d", num);
+> +		if (payload.size !=3D info.size)
+> +			return -EINVAL;
 > +
-> +	ret =3D macsmc_hwmon_create_sensor_acpi(smc, &fan->min,
-> +			__SMC_KEY('F', num_char, 'M', 'n'), NULL, 0);
-> +	if (ret)
-> +		return ret;
+> +		if (payload.size > 32)
+> +			return -EINVAL;
 > +
-> +	ret =3D macsmc_hwmon_create_sensor_acpi(smc, &fan->max,
-> +			__SMC_KEY('F', num_char, 'M', 'x'), NULL, 0);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret =3D macsmc_hwmon_create_sensor_acpi(smc, &fan->set,
-> +			__SMC_KEY('F', num_char, 'T', 'g'), NULL, 0);
-> +	if (ret)
-> +		return ret;
+> +		switch (payload.key) {
+> +		case __SMC_KEY('H', 'E', '0', 'N'):
+> +		case __SMC_KEY('H', 'E', '2', 'N'):
+> +		case __SMC_KEY('H', 'I', '0', 'N'):
+> +		case __SMC_KEY('M', 'S', 'T', 'S'):
+> +		case __SMC_KEY('M', 'S', 'P', 'C'):
+> +		case __SMC_KEY('Q', 'E', 'N', 'A'):
+> +			break;
+> +		default:
+> +			return -EPERM;
+> +		}
 
 [Severity: Medium]
-Can a short or unreadable F%dID key copy stale MMIO bytes or abort the enti=
-re
-hwmon probe?
+Should IOCTL_SMC_WRITE check (info.flags & APPLE_SMC_WRITABLE) before
+writing, and validate payload.size and the key allowlist before calling
+apple_smc_get_key_info()?
 
-apple_smc_key_exists() discards info.size, so apple_smc_read() requests 16
-bytes without checking that F%dID is 16 bytes long; apple_smc_acpi_mmio_rea=
-d()
-copies len bytes unconditionally from SRAM, and PIO mode times out with -EI=
-O.
-On read failure, or if any of F%dMn, F%dMx, or F%dTg is absent, returning r=
-et
-aborts macsmc_hwmon_probe() completely instead of falling back to "Fan %d" =
-or
-treating those keys as optional like macsmc_hwmon_create_fan() does.
+Unlike IOCTL_SMC_READ, IOCTL_SMC_WRITE omits the writability flag check;
+on the ACPI PIO backend, apple_smc_acpi_port_write() does not read back
+a firmware error status, so a write to a read-only key can silently
+succeed.  Running apple_smc_get_key_info() before the static size and
+allowlist checks also acquires smc->mutex and performs hardware IPC for
+disallowed or oversized requests (and on ACPI PIO, a nonexistent key
+stalls for 1000 ms and clears smc->interrupt_enabled).
+
+[Severity: Low]
+Neither the commit message nor comments here explain what these six
+allowlisted keys control or why userspace needs write access to them;
+the changelog only mentions excluding driver-managed keys.
 
 [ ... ]
 
-> +static int macsmc_hwmon_register_sensors_acpi(
-> +	struct macsmc_hwmon *hwmon,
-> +	struct macsmc_hwmon_sensors *sensors,
-> +	const struct macsmc_sensor_desc *descs,
-> +	size_t num_descs,
-> +	u32 attrs)
-> +{
-> +	size_t count =3D 0;
-> +	size_t i;
-> +	int ret;
+> +	case IOCTL_SMC_GET_KEY_INDEX: {
+> +		struct ioctl_smc_index_payload payload;
 > +
-> +	for (i =3D 0; i < num_descs; i++) {
-> +		if (apple_smc_key_exists(hwmon->smc, descs[i].key))
-> +			count++;
-> +	}
+> +		if (copy_from_user(&payload, argp, sizeof(payload)))
+> +			return -EFAULT;
 > +
-> +	if (!count)
-> +		return 0;
-> +
-> +	sensors->sensors =3D devm_kcalloc(hwmon->dev, count,
-> +					sizeof(*sensors->sensors),
-> +					GFP_KERNEL);
-> +	if (!sensors->sensors)
-> +		return -ENOMEM;
-> +
-> +	sensors->count =3D 0;
-> +
-> +	for (i =3D 0; i < num_descs; i++) {
-> +		if (!apple_smc_key_exists(hwmon->smc, descs[i].key))
-> +			continue;
-> +
-> +		ret =3D macsmc_hwmon_create_sensor_acpi(hwmon->smc,
-> +						&sensors->sensors[sensors->count],
-> +						descs[i].key,
-> +						descs[i].name,
-> +						attrs);
-> +		if (ret)
-> +			return ret;
-> +
-> +		sensors->count++;
-> +	}
-> +
-> +	return 0;
-> +}
+> +		ret =3D apple_smc_get_key_by_index(smc, payload.index, &payload.key);
 
 [Severity: Medium]
-Can a transient SMC timeout cause a heap out-of-bounds write past
-sensors->sensors?
+Does IOCTL_SMC_GET_KEY_INDEX need to check payload.index >=3D smc->key_count
+before calling apple_smc_get_key_by_index()?
 
-apple_smc_key_exists() treats transient -EIO timeouts the same as missing
-keys.  If a key query fails during the counting pass and succeeds during the
-second pass, sensors->count exceeds the allocated count without any bounds
-check, overflowing sensors->sensors.
+Because the UAPI documents sequential enumeration with increasing index
+values, normal callers will pass payload.index =3D=3D smc->key_count to find
+the end of the table.  On ACPI PIO Intel Macs, an out-of-range query
+stalls apple_smc_acpi_port_wait() for up to 2 seconds while holding
+smc->mutex and permanently clears smc->interrupt_enabled =3D 0, reverting
+subsequent SMC PIO transactions to polling.
+
+[ ... ]
+
+> +	default:
+> +		return -EINVAL;
+> +	}
+> +}
+
+[Severity: Low]
+Should unrecognized ioctl commands return -ENOTTY instead of -EINVAL?
+Returning -EINVAL breaks standard userspace ioctl probing such as
+isatty() / TCGETS on /dev/smc.
+
+[Severity: Low]
+Per Documentation/driver-api/ioctl.rst, unlocked_ioctl handlers should
+return -ENOTTY (or -ENOIOCTLCMD) for unknown command numbers so
+userspace can distinguish unsupported ioctls from invalid payload
+arguments (-EINVAL).
+
+[ ... ]
+
+> @@ -150,6 +276,20 @@ int apple_smc_probe(struct device *dev, const struct=
+ apple_smc_backend_ops *ops,
+>  	if (ret)
+>  		return ret;
+> =20
+> +	smc->miscdev.minor =3D MISC_DYNAMIC_MINOR;
+> +	smc->miscdev.name =3D "smc";
+> +	smc->miscdev.fops =3D &apple_smc_fops;
+> +	smc->miscdev.parent =3D dev;
+> +	smc->miscdev.mode =3D 0600;
+> +
+> +	ret =3D misc_register(&smc->miscdev);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret =3D devm_add_action_or_reset(dev, apple_smc_misc_unregister, &smc->=
+miscdev);
+> +	if (ret)
+> +		return ret;
+> +
+>  	if (smc->is_acpi) {
+>  		ret =3D devm_mfd_add_devices(dev, -1, apple_smc_acpi_common,
+>  			ARRAY_SIZE(apple_smc_acpi_common), NULL, 0, NULL);
 
 [Severity: High]
-Will probing all 558 static keys twice over live SMC hardware stall boot for
-minutes on PIO Intel Macs?
+Can apple_smc_fops_ioctl() hit a use-after-free when the SMC device is
+unbound or a backend module is unloaded while /dev/smc is open?
 
-This function queries every key twice via apple_smc_key_exists() and a third
-time in macsmc_hwmon_create_sensor_acpi() for present keys
-(macsmc_hwmon_create_fan_acpi() similarly double-queries F%dMd).  On PIO
-Macs, apple_smc_acpi_port_read() detects nonexistent keys only by timing out
-for 1,000 ms in apple_smc_acpi_port_wait() and disabling SMC interrupts on
-the first miss, so probing hundreds of absent keys twice stalls probe for
-over 15 minutes.
+struct apple_smc and its backend context are devm-allocated,
+apple_smc_fops_open() caches a raw pointer to smc in file->private_data
+with no reference counting or revocation lock, and apple_smc_fops.owner
+pins only macsmc-core rather than the loadable macsmc-acpi or
+macsmc-rtkit backend modules.  misc_deregister() does not revoke open
+file descriptors or wait for in-flight ioctls:
 
-Enumerating or binary-searching the sorted SMC key table via
-apple_smc_get_key_by_index() (like applesmc.c does) would avoid probing
-missing keys.
+CPU0                              CPU1
+sysfs unbind / rmmod macsmc-acpi  open("/dev/smc")
+  devres_release_all()              file->private_data =3D smc
+    misc_deregister()
+    kfree(smc) & backend teardown
+                                  ioctl(fd, IOCTL_SMC_READ, ...)
+                                    apple_smc_fops_ioctl()
+                                      mutex_lock(&smc->mutex) <-- UAF
+                                      smc->be->read(...)
 
-> +static int macsmc_hwmon_populate_sensors_acpi(struct macsmc_hwmon *hwmon)
-> +{
-> +	int ret, i;
-> +	u8 count;
-> +
-> +	ret =3D apple_smc_read_u8(hwmon->smc, SMC_KEY(FNum), &count);
-> +	if (count && !ret) {
-
-[Severity: Medium]
-Does if (count && !ret) read uninitialized stack variable count when reading
-FNum fails?
-
-On error, both apple_smc_acpi_mmio_read() and apple_smc_acpi_port_read()
-return without writing to the output buffer, leaving count uninitialized on
-fanless Macs without FNum and triggering KMSAN uninit-value reports.
-Checking if (!ret && count) avoids this.
-
-[ ... ]
-
-> +	if (hwmon->smc->is_acpi)
-> +		ret =3D macsmc_hwmon_populate_sensors_acpi(hwmon);
-> +	else
-> +		ret =3D macsmc_hwmon_populate_sensors(hwmon, hwmon->dev->of_node);
+The same race also exists if devm_mfd_add_devices() fails after
+misc_register() exposes /dev/smc.  Registering the miscdevice after MFD
+child registration, refcounting the open-file context independently of
+devm, and synchronizing deregistration with a lock (such as an
+rw_semaphore) before tearing down backend resources would prevent this.
 
 [Severity: Medium]
-Will Intel Mac sensors backed by ui16, si16, ui32, or si32 SMC keys return
-byte-swapped values?
+As reported by Jonathan Cameron on RFC [1], should a raw firmware
+pass-through miscdevice and custom ioctl UAPI live in drivers/mfd/?
 
-Multi-byte integer keys on Intel ACPI SMCs are big-endian (as handled for F=
-S!
-in macsmc_hwmon_write_old_fan_manual() and in macsmc-power.c), but
-macsmc_hwmon_read_key() reads them in host byte order without converting wh=
-en
-smc->is_acpi is true:
-
-drivers/hwmon/macsmc-hwmon.c:macsmc_hwmon_read_key() {
-	...
-	case __SMC_KEY('u', 'i', '1', '6'): {
-		u16 ui16 =3D 0;
-
-		ret =3D apple_smc_read_u16(smc, sensor->macsmc_key, &ui16);
-		if (ret)
-			return ret;
-
-		*val =3D (s64)ui16 * scale;
-		break;
-	}
-	...
-}
-
-The same applies to si16, ui32, and si32, so any ACPI sensor using those
-types reports garbage on little-endian x86 hosts.
-
-[ ... ]
-
-> +static int macsmc_hwmon_resume(struct platform_device *pdev)
-> +{
-> +	struct macsmc_hwmon *hwmon =3D dev_get_drvdata(&pdev->dev);
-> +
-> +	if (hwmon->smc->is_acpi && !hwmon->fan.has_old_manual) {
-> +		int idx;
-> +		int ret;
-> +
-> +		for (idx =3D 0; idx < hwmon->fan.count; idx++)
-> +			if (hwmon->fan.fans[idx].manual) {
-> +				ret =3D macsmc_hwmon_write_key(hwmon->smc,
-> +						&hwmon->fan.fans[idx].mode, 1);
-> +				if (ret < 0) {
-> +					dev_warn(&pdev->dev,
-> +						"Unable to reenable fan manual, disabling\n");
-> +					hwmon->fan.fans[idx].manual =3D false;
-> +				}
-> +			}
-> +
-> +	}
-> +
-> +	return 0;
-> +}
+Core MFD drivers normally handle only shared resources and child
+registration, and exposing a permanent opaque ioctl interface for six
+undocumented keys bypasses standard kernel subsystems (or fwctl) without
+explaining what those keys do or why standard interfaces cannot be used.
 
 [Severity: Medium]
-Does macsmc_hwmon_resume() leave fan control state desynchronized with the
-SMC after suspend or hibernation?
+As reported by Sasha Finkelstein on RFC [2], why is /dev/smc registered
+unconditionally here instead of being restricted to T2 Macs, and why
+does IOCTL_SMC_READ allow reading arbitrary readable keys?
 
-Checking !hwmon->fan.has_old_manual skips older Intel Macs that use FS!, so
-fans[idx].manual stays true in memory after the SMC resets to automatic mode
-and later fanX_target writes will not re-set FS! until userspace writes 0
-first.  On newer Intel Macs, re-enabling manual mode (F%dMd =3D 1) without
-restoring the saved F%dTg target speed locks fans in manual mode at the SMC=
-'s
-post-sleep or post-boot default target.
+Because misc_register() runs before checking smc->is_acpi or
+has_apple_t2_chip (added in commit "treewide: Add a flag to detect the
+Apple T2 chip"), /dev/smc is exposed on Apple Silicon RTKit and non-T2
+Intel Macs as well.  On the read path, IOCTL_SMC_READ only checks
+APPLE_SMC_READABLE and size <=3D 32, without a read allowlist or
+filtering read-sensitive keys such as APPLE_SMC_FUNCTION or
+APPLE_SMC_PRIVATE_READ.
 
-[ ... ]
+[Severity: Medium]
+In the smc->is_acpi branch right below, apple_smc_probe() gates
+apple_smc_acpi_wdt registration solely on SMC_KEY(NATJ).
 
->  static struct platform_driver macsmc_hwmon_driver =3D {
->  	.probe =3D macsmc_hwmon_probe,
-> +	.resume =3D macsmc_hwmon_resume,
->  	.driver =3D {
->  		.name =3D "macsmc-hwmon",
->  		.of_match_table =3D macsmc_hwmon_of_table,
+macsmc_wdt_probe() in drivers/watchdog/macsmc_wdt.c supports newer SMCs
+via SMC_KEY(OSWD) and otherwise requires both SMC_KEY(NATJ) and
+SMC_KEY(NATi).  Checking only NATJ leaves the watchdog unregistered on
+OSWD-only Macs and registers it even when NATi is absent.
+
+> diff --git a/include/uapi/linux/macsmc.h b/include/uapi/linux/macsmc.h
+> new file mode 100644
+> index 0000000000000..ef784539d3252
+> --- /dev/null
+> +++ b/include/uapi/linux/macsmc.h
+> @@ -0,0 +1,119 @@
+> +/* SPDX-License-Identifier: GPL-2.0-only OR MIT WITH Linux-syscall-note =
+*/
 
 [Severity: Low]
-Should this use DEFINE_SIMPLE_DEV_PM_OPS() with .driver.pm =3D pm_sleep_ptr=
-()
-instead of the deprecated legacy platform_driver.resume callback?  Using
-dev_pm_ops matches the other macsmc drivers in this series and allows the
-compiler to drop macsmc_hwmon_resume() when CONFIG_PM_SLEEP is disabled.
+Is this SPDX expression valid?  WITH binds more tightly than OR, so this
+attaches Linux-syscall-note to MIT (which scripts/spdxcheck.py rejects)
+and leaves GPL-2.0-only without the syscall note.  It should be
+"(GPL-2.0-only WITH Linux-syscall-note) OR MIT".
 
 [ ... ]
 
->  MODULE_DESCRIPTION("Apple Silicon SMC hwmon driver");
->  MODULE_AUTHOR("James Calligeros <jcalligeros99@gmail.com>");
->  MODULE_LICENSE("Dual MIT/GPL");
-> +MODULE_ALIAS("platform:macsmc-hwmon");
+> +#define APPLE_SMC_READABLE		BIT(7)
+> +#define APPLE_SMC_WRITABLE		BIT(6)
+> +#define APPLE_SMC_FUNCTION		BIT(4)
+> +#define APPLE_SMC_CONST		BIT(3)
+> +#define APPLE_SMC_ATOMIC		BIT(2)
+> +#define APPLE_SMC_PRIVATE_READ		BIT(1)
+> +#define APPLE_SMC_PRIVATE_WRITE		BIT(0)
+
+[Severity: Medium]
+Does this break userspace compilation when any APPLE_SMC_* flag is
+referenced?  BIT() is a kernel-internal macro not provided by UAPI
+headers; UAPI constants should use _BITUL() (with <linux/const.h>) or
+plain unsigned shifts such as (1U << 7).
+
+[ ... ]
+
+> +struct ioctl_smc_rw_payload {
+> +	smc_key key;
+> +	__u32 size;
+> +	__u8 buf[32];
+> +};
+
+[Severity: Medium]
+Does hardcoding __u8 buf[32] permanently prevent accessing SMC keys
+larger than 32 bytes?  struct apple_smc_key_info.size is __u8 and the
+RTKit backend defines SMC_MAX_SIZE as 255, so baking sizeof(struct
+ioctl_smc_rw_payload) into the ioctl ABI makes larger keys inaccessible
+without new ioctls.
+
+In addition, struct ioctl_smc_index_payload narrows index to __u16
+despite u32 smc->key_count (with a 2-byte internal padding hole), and
+struct apple_smc_key_info leaves 2 bytes of implicit tail padding when
+embedded in struct ioctl_smc_info_payload.
+
+[ ... ]
+
+> +struct ioctl_smc_index_payload {
+> +	__u16 index;
+> +	smc_key key;
+> +};
 
 [Severity: Low]
-This isn't a bug, but Documentation/hwmon/macsmc-hwmon.rst,
-MODULE_DESCRIPTION, and the file header comment still describe the driver as
-Apple Silicon only.  The patch also includes unrelated whitespace changes in
-macsmc_hwmon_write_f32(), macsmc_hwmon_is_visible(), and
-macsmc_hwmon_populate_sensors() that misalign continuation lines away from
-the opening parenthesis.
+Both struct ioctl_smc_index_payload (between __u16 index and smc_key
+key) and struct apple_smc_key_info (trailing 2 bytes) contain implicit
+compiler padding holes.  Widening index to __u32 and adding explicit
+reserved padding fields avoids unnamed holes in the UAPI structs.
+
+[ ... ]
+
+> +#define APPLE_SMC_MAGIC 'S'
+> +#define IOCTL_SMC_READ    _IOWR(APPLE_SMC_MAGIC, 1, struct ioctl_smc_rw_=
+payload)
+> +#define IOCTL_SMC_WRITE   _IOW(APPLE_SMC_MAGIC, 2, struct ioctl_smc_rw_p=
+ayload)
+> +#define IOCTL_SMC_GET_KEY_INDEX  _IOWR(APPLE_SMC_MAGIC, 3, struct ioctl_=
+smc_index_payload)
+> +#define IOCTL_SMC_GET_KEY_INFO   _IOWR(APPLE_SMC_MAGIC, 4, struct ioctl_=
+smc_info_payload)
+
+[Severity: Low]
+Does APPLE_SMC_MAGIC 'S' conflict with existing ioctl numbers?
+Documentation/userspace-api/ioctl/ioctl-number.rst already lists 'S' as
+conflicted across cdrom.h, asequencer.h, scsi_ioctl.h, and scsi.h, and
+this new range is not registered there.
+
+[1] https://lore.kernel.org/r/20261101013817.22d67ea7@jic23-hlaptop
+[2] https://lore.kernel.org/r/525E5B4D-A947-4567-9FCD-5FFF2CA8B161@chaosmai=
+l.tech
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204131619.5059=
--1-atharvatiwarilinuxdev@gmail.com?part=3D13
+-1-atharvatiwarilinuxdev@gmail.com?part=3D14
