@@ -1,73 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796393787;
-	b=vYl5dT/jqHKV77/pLmRyKeQ63ZsKCKjvJQInt5xF/DRNpeLMwcPRlLf6uioSQWZGpkXj
-	 0AmcrFLR07WVqv4IbNgKOkZd+OGvnkZJmWFSkpa1tMwx62hA6+KGp4YFYI5WcaNLCwvBE
-	 y7cx9iubn1ytS4pYN1UnbRF/7TNT81u+EF3xFT8/w4LO4vJC9n9gM1Bd5X4fEA0Ozu251
-	 i6KVzEHnsUJZAk25AaC6v+YVbPA2Jjqc8kWHTjqnhmRphLKRSC0nF8B9a4PhbHmTvXuTM
-	 50bjig7qN9wNX5QdjH3cQRMdAnECsdRkaEHMsCKr3VMidOloya2Q6iAagfo64Muku7Q==
+	t=1796393984;
+	b=4aXi0zE0JOT9CoMZ06MlyRbHLPewynmM+UJnjCpiZFL67IwSR6gBLcbai46ZpYwRhZIj
+	 yJ2ENr6Lf0jH2ZHc29M1JFTSbDWBeBdAo7QkcIhd5fBAvjhz2mkWQ9va4Z1kSqr8qwB0U
+	 ghdsMPlycOCmsBMLgvXqosMXB9WrovCS2FmVjXsh+/W9DZT4p3KQ1htwdNyqI6mwKfirh
+	 qYj5NYAGm+R9+VeLm07OlBgsLGrO4ywVxoZXf5NMfxl+BWOGWz7dXS8cIdAJD6gh7rOIP
+	 7XszYU6EOA0byqYrBJdhrC19vj3OOm8fGQ8BHknbl+r9H98aLLZlrEDRO4/3Tir+piA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796393787;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=sHNNLgcTnC5eqVs2xi4+pVYgScY0AADVPb/ze12eL9g=;
-	b=cXoW/qZs8E2+D8iYsYYW5OlsyLo1Ii5rb1C0pQNBhV/VcXd6phQLCJulpeI/GmRqhvlg
-	 Jtk0WeKrlb83ci2Yb3pXIdXK1HCzvl6ETHzMgetvMB9pkZl2pKlyHVXCpGwOZO4bOddPq
-	 NPnBLVtulju2gN7DtkAuZhyYFgSQVd24QiPFBIgagqKfA0zKKES8mPpqX6WdRVq2hgzHo
-	 m5axUyFk6j+UjYXne3jBTvNU1ptSxDdRGc03vlLWiabodu4SSHQfG14wi4S/a8FVdDv7N
-	 gkVIWKdNeUwDg+bTac7N1cT1iAQ3VANU8P398px4D1DvE6DvqAWb9zYEzZyR4cHWeIQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796393984;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=w96CnA4HnBXMpLD4tyI5PVFKQVzlH3+oTN4i6J2ylvA=;
+	b=UQ0zLNnNMrbryh4ngq3N+5SG/hgSt8ky9YhxaVr2fNYFC8W5b0LCIWbx50Bs9I9YBnOW
+	 QlG/zWo9EBQ/n+WVcY+jT5mH6ubAjsrz4/A2+OBzEAcl72DWnN9oPUk+7HHwAMH9zeFnC
+	 6a5KzXI6pA0UkwSlJHiXtT+CEokM1dTph8fOKFq5hytdMugEeFCyZT0cm77f2slWmXQfc
+	 8TmlxApZBahQxU3Tcp35mEleDsFGCr+dEv3BHnYTWfaaHwfga3LhhyrJQ7B4IB5zRc2OY
+	 tZrUkI2FMSRN0U3RQjmuViR0jyydTJZ6iVbmhB1011cd5iLaS2sTPC8krrwFvZOBDZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V4b9G4ig;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BfO0W7F4;
+	arc=none smtp.remote-ip=192.198.163.8
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CCF2606A335;
-	Fri,  4 Dec 2026 14:16:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D994606A32C;
+	Fri,  4 Dec 2026 14:19:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D994606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V4b9G4ig
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 939581F000C2;
-	Fri,  4 Dec 2026 14:16:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796393787;
-	bh=sHNNLgcTnC5eqVs2xi4+pVYgScY0AADVPb/ze12eL9g=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=V4b9G4igCBV3CcvoYv2N3IxwhbGB6/IVGM0h3PrFfE8zrU51xMC0NYQvjqp0qwaCN
-	 WB2T0279vc7ZZqoGz1jqwHEbRXOmTYdINX/OHFaMBTV7HST5Jm1GAi/eDov+1tO2zb
-	 zKXuV99uY3qaCRwOpI6ZUvFGUln56JtvMA8R3jfB+tzRpoTFM5SiWJfYXpkdV3uhFp
-	 Ko43AjrEuK2BG6+7zr9WVs0XTujKOFAL+Ecuj0azihq5d5+feD5me8a8wPQPdBFJ62
-	 nzi79U/PA4MntrmUMwe/7Y7ofqrGfqhk3ugSDvPFcS4lq//EIqAF86CahSOwiDIb1a
-	 FWKcB8hvkWx0Q==
-Message-ID: <sashiko-outbox-249947@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 07/14] rtc: add support for x86 macs in macsmc-rtc
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Atharva Tiwari" <atharvatiwarilinuxdev@gmail.com>
-Cc: "Aditya Garg" <aditya.garg@linux.dev>, "Bjorn Helgaas" <bhelgaas@google.com>, "Thomas
- Gleixner" <tglx@kernel.org>, "Ingo Molnar" <mingo@redhat.com>, "Borislav
- Petkov" <bp@alien8.de>, "Dave Hansen" <dave.hansen@linux.intel.com>, x86@kernel.org, "H.
- Peter Anvin" <hpa@zytor.com>, "Rafael J. Wysocki" <rafael@kernel.org>, "Len
- Brown" <lenb@kernel.org>, "Linus Walleij" <linusw@kernel.org>, "Bartosz
- Golaszewski" <brgl@kernel.org>, "Sven Peter" <sven@kernel.org>, "Janne
- Grunau" <j@jannau.net>, "Neal Gompa" <neal@gompa.dev>, "Guenter Roeck" <linux@roeck-us.net>, "Jonathan
- Cameron" <jic23@kernel.org>, "David Lechner" <dlechner@baylibre.com>,
- =?utf-8?b?TnVubyBTw6E=?= <nuno.sa@analog.com>, "Andy Shevchenko" <andy@kernel.org>, "Lee
- Jones" <lee@kernel.org>, "Pavel Machek" <pavel@kernel.org>, "Griffin
- Kroah-Hartman" <griffin@kroah.com>, "Hans de Goede" <hansg@kernel.org>,
- =?utf-8?b?SWxwbyBKw6RydmluZW4=?= <ilpo.jarvinen@linux.intel.com>, "Sebastian
- Reichel" <sre@kernel.org>, "Alexandre Belloni" <alexandre.belloni@bootlin.com>, "Wim
- Van Sebroeck" <wim@linux-watchdog.org>, "Jarkko Sakkinen" <jarkko@kernel.org>, "Mimi
- Zohar" <zohar@linux.ibm.com>, "Roberto Sassu" <roberto.sassu@huawei.com>, "Dmitry
- Kasatkin" <dmitry.kasatkin@gmail.com>, "Eric Snowberg" <eric.snowberg@oracle.com>, "Paul
- Moore" <paul@paul-moore.com>, "James Morris" <jmorris@namei.org>, "Serge E.
- Hallyn" <serge@hallyn.com>, linux-pci@vger.kernel.org, linux-gpio@vger.kernel.org, linux-hwmon@vger.kernel.org, linux-leds@vger.kernel.org, mfd@lists.linux.dev, linux-rtc@vger.kernel.org, linux-watchdog@vger.kernel.org, keyrings@vger.kernel.org, linux-security-module@vger.kernel.org
-In-Reply-To: <20261204131619.5059-8-atharvatiwarilinuxdev@gmail.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BfO0W7F4
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796393984; x=1827929984;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=w96CnA4HnBXMpLD4tyI5PVFKQVzlH3+oTN4i6J2ylvA=;
+  b=BfO0W7F4H0NcOBnuW+yMy0vrc7ApFfVexJbEL8M2lspW4LoEKwY1E8ki
+   aqquUY2YVxoM36Sdtmg2RZlB7LcljCgXyrzz1bMQdeJPdec0jXSwVFCrj
+   vb/8UNrumClE9d1BKKBM5Tl/A3o+KKWKM0bwY2MIFm6qlahHfvtV5zlc3
+   pO7J1RpnO0wtfDmmN7TR0iaILw2vkm2aRIZPLwgJhRcaXRfV3Px7xdQnP
+   mlLfxyM4sGISFm/QGlZmoUu9nK96ZdFUD1f2T1Ye3jIljstr2X4LlqCbt
+   RTEXagnyL0ATae1rZ8asA3oY7n6NsPGm9vvhV1fnMNXADWlzeVHAdvCsV
+   A==;
+X-CSE-ConnectionGUID: NnPuMwOzTty3VULBf/oKQw==
+X-CSE-MsgGUID: h5xgBb28SK24DEKIpl0n/Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5261194"
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="5261194"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 06:19:31 -0800
+X-CSE-ConnectionGUID: uMp9hYK4Ss+4kYGW1utrYQ==
+X-CSE-MsgGUID: 5YgDIjtFSBaUunTamDd1JA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="13895413"
+Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.10])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 06:19:19 -0800
+Date: Fri, 4 Dec 2026 16:19:17 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+Cc: Ihor Odainyi <pv4k@odayny.com>, Antoine Sidem <sidemantoine@gmail.com>,
+	Aditya Garg <aditya.garg@linux.dev>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Len Brown <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>, Sven Peter <sven@kernel.org>,
+	Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, Lee Jones <lee@kernel.org>,
+	Pavel Machek <pavel@kernel.org>,
+	Griffin Kroah-Hartman <griffin@kroah.com>,
+	Hans de Goede <hansg@kernel.org>,
+	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Sebastian Reichel <sre@kernel.org>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>, linux-kernel@vger.kernel.org,
+	linux-pci@vger.kernel.org, linux-acpi@vger.kernel.org,
+	linux-gpio@vger.kernel.org, asahi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, linux-hwmon@vger.kernel.org,
+	linux-iio@vger.kernel.org, linux-leds@vger.kernel.org,
+	mfd@lists.linux.dev, platform-driver-x86@vger.kernel.org,
+	linux-pm@vger.kernel.org, linux-rtc@vger.kernel.org,
+	linux-watchdog@vger.kernel.org, linux-integrity@vger.kernel.org,
+	keyrings@vger.kernel.org, linux-security-module@vger.kernel.org
+Subject: Re: [PATCH 02/14] platform/x86: add backend for macsmc in intel macs
+Message-ID: <axLL5X8wA-DULZgY@ashevche-desk.local>
 References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
- <20261204131619.5059-8-atharvatiwarilinuxdev@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 14:16:25 +0000
+ <20261204131619.5059-3-atharvatiwarilinuxdev@gmail.com>
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -76,155 +114,174 @@ List-Subscribe: <mailto:keyrings+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204131619.5059-3-atharvatiwarilinuxdev@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [Medium] rtc: macsmc: shift underflow and UB on invalid CLKR in
-  macsmc_rtc_probe()
-- [Medium] rtc: macsmc: valid timestamps rejected with -EAGAIN in
-  macsmc_rtc_read_clkl()
-- [Medium] rtc: macsmc: unthrottled CLKL retries amplify SMC timeouts to
-  160+ seconds
-- [Low] rtc: macsmc: inconsistent CLKR and key logging in
-  macsmc_rtc_probe()
-- [Low] rtc: macsmc: undocumented CLKL protocol, magic values, and
-  force_clkm param
---
+On Fri, Dec 04, 2026 at 08:12:42AM -0500, Atharva Tiwari wrote:
+> Add a backend that talks to the SMC on Intel Macs over ACPI.
+> It supports the old I/O port interface, and also MMIO and
+> interrupt-driven completion, which applesmc doesn't have.
+> If an interrupt is missed it falls back to polling.
+> 
+> This is the base that lets the macsmc drivers replace
+> applesmc.
 
-commit 6ab7cff8bec4fb4d17c73d18ad219c5e9e888129
-Author: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+...
 
-> rtc: add support for x86 macs in macsmc-rtc
->
-> Make macsmc-rtc work on Intel Macs. The ACPI RTC doesn't
-> work correctly on T2 Macs, so the clock from the SMC is
-> used instead.
->
-> On these machines the time offset is kept in the SMC instead
-> of NVMEM, and the clock rate is read from the SMC too.
->
-> Tested-by: Aditya Garg <aditya.garg@linux.dev>
-> Signed-off-by: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+> +#include <linux/acpi.h>
+> +#include <linux/bits.h>
 
-[Severity: Low]
-This isn't a bug, but the commit message does not explain the new CLKL
-latch/poll protocol or the force_clkm module parameter.  Documenting why CL=
-KL
-is needed over CLKM and what its magic values (0xffffffffffffULL, 0x7fff, 5,
-6) mean in the changelog and comments would help maintainability.
+> +#include <linux/byteorder/generic.h>
 
-Also, the CLKL/CLKM read logic is duplicated in macsmc_rtc_get_time() and
-macsmc_rtc_set_time(), and macsmc_rtc_probe() splits the rtc->smc->is_acpi
-check across two adjacent if blocks.
+Wrong, the asm/byteorder.h has to be used.
 
-> diff --git a/drivers/rtc/rtc-macsmc.c b/drivers/rtc/rtc-macsmc.c
-> index 8fe8830669569..900a46339f72f 100644
-> --- a/drivers/rtc/rtc-macsmc.c
-> +++ b/drivers/rtc/rtc-macsmc.c
+> +#include <linux/cleanup.h>
+> +#include <linux/compiler.h>
+> +#include <linux/completion.h>
+> +#include <linux/device.h>
+> +#include <linux/devm-helpers.h>
+> +#include <linux/interrupt.h>
+> +#include <linux/io.h>
 
-[ ... ]
+> +#include <linux/ioport.h>
 
-> +static int macsmc_rtc_read_clkl(struct macsmc_rtc *rtc, u64 *ctr)
+> +#include <linux/iopoll.h>
+
+With this, io.h is not required.
+
+> +#include <linux/kfifo.h>
+> +#include <linux/mfd/macsmc.h>
+> +#include <linux/module.h>
+> +#include <linux/mutex.h>
+> +#include <linux/platform_device.h>
+> +#include <linux/pm.h>
+> +#include <linux/reboot.h>
+> +#include <linux/spinlock.h>
+> +#include <linux/time.h>
+> +#include <linux/types.h>
+> +#include <linux/unaligned.h>
+> +#include <linux/workqueue.h>
+
+...
+
+> +#define SMC_TIMEOUT_MS			1000
+
+Why not (1 * MSEC_PER_SEC) here ?
+
+...
+
+> +struct apple_smc_acpi {
+> +	struct device *dev;
+> +
+> +	u8 __iomem *iomem_base;
+> +	u32 iomem_base_addr, iomem_base_size;
+> +	bool is_mmio;
+> +
+> +	u16 port_base;
+> +	bool has_port;
+> +
+> +	int irq;
+
+> +	bool has_interrupt;
+
+Why? Isn't non-positive value means no interrupt?
+
+> +	bool interrupt_enabled;
+
+Why? Isn't IRQ core provides something for this?
+
+> +	struct completion cmd_done;
+> +
+> +	struct blocking_notifier_head event_handlers;
+> +	struct work_struct shutdown_work;
+> +	struct work_struct notifier_work;
+> +
+> +	DECLARE_KFIFO(event_fifo, u8, 64);
+> +	/* Protects event_fifo, shared between the IRQ handler and notifier_work */
+> +	spinlock_t event_lock;
+> +};
+> +
+> +
+
+Why double blank line?
+
+> +static int apple_smc_acpi_port_wait(struct apple_smc_acpi *smc, u8 val, u8 mask)
 > +{
-> +	u64 request =3D 0xffffffffffffULL;
-> +	u64 response =3D 0;
-> +	int i, j, ret;
+> +	u8 status;
+> +	int ret;
 > +
-> +	for (i =3D 0; i < 4; i++) {
-> +		for (j =3D 0; j < 40; j++) {
-> +			ret =3D apple_smc_write(rtc->smc, SMC_KEY(CLKL), &request, RTC_BYTES);
-> +			if (ret =3D=3D RTC_BYTES)
-> +				break;
-> +		}
-> +		if (ret !=3D RTC_BYTES)
-> +			continue;
+> +	if (smc->interrupt_enabled) {
+> +		reinit_completion(&smc->cmd_done);
+> +		if (wait_for_completion_timeout(&smc->cmd_done,
+> +					msecs_to_jiffies(SMC_TIMEOUT_MS)) > 0)
+> +			return 0;
 > +
-> +		msleep(20);
+> +		smc->interrupt_enabled = 0;
+> +		dev_dbg(smc->dev, "mmio/wait: interrupt missed, reverting to polling\n");
+> +	}
 > +
-> +		for (j =3D 0; j < 20; j++) {
-> +			ret =3D apple_smc_read(rtc->smc, SMC_KEY(CLKL), &response, RTC_BYTES);
-
-[Severity: Medium]
-Can these retry loops block for 160+ seconds when the SMC is unresponsive?
-
-The outer and inner loops perform up to 160 apple_smc_write() attempts with
-no delay, backoff, timeout bailout, or signal check, followed by msleep(20)
-and up to 80 apple_smc_read() attempts.  In macsmc-acpi.c, SMC_TIMEOUT_MS is
-1000 ms, so timed-out CLKL transactions amplify into multi-minute stalls.
-
-Because RTC callers hold rtc->ops_lock and every SMC transaction takes the
-shared smc->mutex, a stall exceeds the hung-task timeout and blocks sibling
-SMC subdevices as well as boot, suspend/resume, and sysfs RTC readers.  Even
-on healthy hardware, msleep(20) adds at least 20 ms to every CLKL access.
-
-> +			if (ret =3D=3D RTC_BYTES) {
-> +				if ((response & 0x7fff) =3D=3D 5 || (response & 0x7fff) =3D=3D 6)
-> +					return -EAGAIN;
+> +	ret = read_poll_timeout(inb, status, (status & mask) == val,
+> +				USEC_PER_MSEC, SMC_TIMEOUT_MS * USEC_PER_MSEC,
+> +				false, smc->port_base + SMC_IO_CMD_PORT);
+> +	if (ret)
+> +		dev_dbg(smc->dev, "port/wait: timeout value:%u, mask:%u\n", val, mask);
 > +
-> +				if (response !=3D 0xffffffffffffULL) {
-> +					*ctr =3D response;
-> +					return RTC_BYTES;
-> +				}
-> +			}
+> +	return ret;
+> +}
 
-[Severity: Medium]
-Will masking response with 0x7fff reject valid timestamps with -EAGAIN?
+...
 
-The lower 15 bits of the 48-bit counter are the sub-second ticks at 32768 H=
-z,
-so any valid counter value whose low 15 bits equal 5 or 6 (twice every seco=
-nd)
-aborts immediately.  Neither macsmc_rtc_read_clkl() nor RTC core callers su=
-ch
-as rtc_hctosys() retry on -EAGAIN, causing sporadic RTC read/write failures.
+> +static int apple_smc_acpi_port_write_key(struct apple_smc_acpi *smc, smc_key key)
+> +{
+> +	int i;
+> +
+> +	for (i = 3; i >= 0; i--) {
+> +		if (apple_smc_acpi_port_write_byte(smc, (key >> (i * 8)) & 0xff))
+> +			return -EIO;
+> +	}
 
-[ ... ]
+Missing blank line.
 
-> @@ -102,18 +171,40 @@ static int macsmc_rtc_probe(struct platform_device =
-*pdev)
+> +	return 0;
 
-[ ... ]
+This should use proper __be32 type instead.
 
-> +	if (rtc->smc->is_acpi) {
-> +		ret =3D apple_smc_read_u32(rtc->smc, SMC_KEY(CLKR), &clkr);
-> +		if (ret < 0 || clkr =3D=3D 0xFFFFFFFF)
-> +			rtc->shift =3D RTC_SEC_SHIFT;
-> +		else
-> +			rtc->shift =3D ffs(clkr) - 1;
+> +}
+> +
+> +static int apple_smc_acpi_port_valid(struct apple_smc_acpi *smc)
+> +{
+> +	int ret;
 
-[Severity: Medium]
-Can an invalid CLKR value underflow rtc->shift and cause shift-out-of-bounds
-undefined behavior?
+> +	ret = apple_smc_acpi_port_wait(smc, 0, SMC_IO_STATUS_BUSY);
+> +	if (!ret)
 
-If firmware returns clkr =3D=3D 0, ffs(0) - 1 wraps uint8_t rtc->shift to 2=
-55.
-That makes the 64-bit shifts for range_min/range_max in macsmc_rtc_probe()
-(by 271 bits) and the shifts in macsmc_rtc_get_time() and
-macsmc_rtc_set_time() (by 255 bits) undefined behavior.
+Huh?! This is way non-standard. Don't do that.
+This is a semantic mistake.
 
-Any non-power-of-two clkr also silently computes the wrong shift.  Checking
-ret < 0 || !is_power_of_2(clkr) rejects 0, 0xFFFFFFFF, and non-powers of two
-while keeping rtc->shift in 0..31.
+> +		return ret;
+> +
+> +	ret = apple_smc_acpi_port_write_cmd(smc, SMC_MSG_READ_KEY);
+> +	if (ret)
+> +		return ret;
+> +
+> +	return apple_smc_acpi_port_wait(smc, 0, SMC_IO_STATUS_BUSY);
+> +}
 
-[ ... ]
+...
 
-> +	dev_info(&pdev->dev, "%u clock, using %s key\n", (clkr !=3D 0xFFFFFFFF)=
- ? clkr : 32768,
-> +				rtc->async_rtc ? "CLKL" : "CLKM");
+> +static const struct acpi_device_id apple_smc_acpi_ids[] = {
+> +	{"APP0001", 0},
+> +	{}
+> +};
 
-[Severity: Low]
-Can this dev_info() log a bogus clock rate or the wrong key?
+Where have you been last half a year?
 
-If apple_smc_acpi_port_read() fails partway through reading CLKR, it has
-already written partial bytes into clkr before returning -EIO, so clkr is no
-longer 0xFFFFFFFF even though rtc->shift fell back to RTC_SEC_SHIFT.  Using
-1U << rtc->shift avoids printing that corrupted value.
+-- 
+With Best Regards,
+Andy Shevchenko
 
-Also, rtc->async_rtc ? "CLKL" : "CLKM" ignores force_clkm, so with
-force_clkm=3D1 on a CLKL system probe logs "using CLKL key" while get/set_t=
-ime
-actually use CLKM.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204131619.5059=
--1-atharvatiwarilinuxdev@gmail.com?part=3D7
