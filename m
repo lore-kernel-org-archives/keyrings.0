@@ -1,90 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796390679;
-	b=d5S12KKEQHRBMKFIFW+iL1ucJnSL+TgbrQc1B/k0nmzTOcZfMIQ9N4gpQu6ac4v6HVF9
-	 42P7ff61m37P5YvCVfHWt4lzdbWLhEGWIwBE1ueqomiWConvXxlUlEufJDL1xHYxxsml8
-	 ni7OedWL+uMk5QJ4PtJLKynfQIIYRfboD+CZC8jsvVa3JA3H/FXgDNvnhKHJNvR1JhS6N
-	 mFDZ/ii7fXje360D/Edfk2NFBuzwI9Ow5L+HvRuFKRaqiGlQbNbGJrH/VCt5ePX2J7SXT
-	 HFnpaXbHW4hu1/izsZjEf76zMkMTPqmeBnqYwOs9nx/2R5H1wRfB0EEaQSvSEFnQZDQ==
+	t=1796390707;
+	b=wqAwzjDJx/GVZkxeJfwjkH7MY5Ld8Ba5ks78SlAuZOjkLphNuayL9FYcU7/PIuCoEB7Y
+	 nhcOEWOCDee6KqyJSX5LSacafgAHs9qwGe0PQOoLrWNwKrM1k6Rf91FBa8d/hdQL0Ynfw
+	 Mjclkx2UNUSLf/cUJqFdf+K6yWAA9CgIk8DG3nWOx28jLg5+Exde/M8qiygWdX38s69kl
+	 l9MrSvymjC5YPklfMeLU1sa8yjjSHhIara2/KtGgvCk8HxKt4s02EY0SDc5kzFJdNBEDM
+	 3t0X+Q//7Svumgf6NImLkbVToVaHRhk/1HSXhX9hMRUbYYSeOjH4OOiZ1VLupM86fAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796390679;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796390707;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Hol7vYNIb5liaLpk6ZmvKdplhfvUvkGOLPJ/g7MXOfY=;
-	b=jjdsBpM7oVV+KVpkot4tph4RiNYv1179X8rjNKPs7gtII2ab22XPoxvOuut5tcLd9yO8
-	 miyMCDwODWOj+j0jRgtecSxBKcyr15CTtKkU37b+M6xgoYBg+UorBPoPPfhfzt/LHAgZp
-	 urefAGs9mUTs86+xwo3SUjDiAYHqTQsQm6kacp3gMOTAWxop5H594rvqYNR6Nx1+mNJ1H
-	 T62+YZZ+hQul5I+WposUcdj7SwZXLCACAjMg6dvHG5DZ0Sokl+2xY1BbvmrwBAzGdaTx3
-	 EXeMO/E4NWCdnDmX2Y0gnHaFJ/6FpbzPv/8fIoPjoiZ7+Y6oEfNV7G7kXvXOMEvjPXA==
+	bh=O2cEnQEeUxfdaHNoHTL+V8CQ+1m8Ci56bGz6i+IWhVw=;
+	b=MQk8VEY/SDy1WveDhMCCIsCDB7U6MTPVLzn9Zlf4GmBmrRqCJDpb9PnyBfil9qRpg+to
+	 d18LECPsTTOvXTUqXHa2EvT4+5C/cMg9OHwXxhP3w+okQx9HzgMc1OPFCX0zoDJvDwp4A
+	 BKCU6KqwF2+96aCAGnlpryuPAbs7d9Zh0iCpzn132cUxbotCBdC33jATslzJb6aZ8DfU3
+	 tjwJemZDoubiowFQ3W5bvqfNZNKckqc2XHLRwgvT6fIHhK3ylWNCx/nw/SBEgowJpIT+I
+	 a96EfLrwmx+A4Blrm78RDzHXSaUa7FScbFno5wPAGO/a5erkL5MJY9UUw4JzAlIs87Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nkKFArn9;
-	arc=none smtp.remote-ip=74.125.82.179
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QupLIuYN;
+	arc=none smtp.remote-ip=74.125.82.169
+Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74C03606A689
-	for <keyrings@vger.kernel.org>; Fri,  4 Dec 2026 13:24:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74C03606A689
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F51D606A332
+	for <keyrings@vger.kernel.org>; Fri,  4 Dec 2026 13:25:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F51D606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nkKFArn9
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-386ab9ab619so1502494eec.1
-        for <keyrings@vger.kernel.org>; Fri, 04 Dec 2026 05:24:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QupLIuYN
+Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-385c497bf94so2056760eec.1
+        for <keyrings@vger.kernel.org>; Fri, 04 Dec 2026 05:25:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796390676; x=1796995476; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796390706; x=1796995506; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Hol7vYNIb5liaLpk6ZmvKdplhfvUvkGOLPJ/g7MXOfY=;
-        b=nkKFArn9cfcAyzXyhxOaSNM82H4cfE4s7o/vXH/HGPkEeMn8QJMIK6ue1OIMPr1AAj
-         H2ZVKq93YUjAWdE8IscaQkCpK7EIOGn6Pw6cJ4a3h84CaMQFj9VkWKqhoIewIZ/r0ZkB
-         5OVx0R8Kwku5neC5w5+o2W9HHCOUyHIIWHCHtt9P3S8tWDLaTwOOyc82O/iL1pr6rojd
-         g6UO6uE/XIqFGxeca/oiKSXTjvVKs2h6j02eJqQKF7URlFW9ZTwXVQ+dOWgkKfJUTrK7
-         huHbpMpUSCFuvHk+4XssrH7fcQKgXfCLu5ngC7WwYWQqaaWSe3xv8HV3rAvx/nZT8ORn
-         eRqw==
+        bh=O2cEnQEeUxfdaHNoHTL+V8CQ+1m8Ci56bGz6i+IWhVw=;
+        b=QupLIuYN6M+iw4b94Qip0luGhSfD4nPN5RnWO+r9p+JIJ8NCMjczxVJTOqIURspX2w
+         MM/HTFL/mZ1DyaaUtQPWzDX7+FQb0l1OpGqC5tqQHvEHRnnbJRhStuJXXGaw8fuFAX+9
+         bg+8DhD+MBp6YFCLx3h/rrrd95xunuYqocFXecxkkxk9GWVnVHJKjpJ6gOjK0G0Q1fBD
+         PA/Ls8u9m/gbjsP+imIqf+aUh9ajHxur97LpLqsGRZeE78ibS18xRLHvCh/w68JKDy5q
+         yO8g/pJ1M5RecBtXeW1iz/EHKX8ZEE2J/0FIukm/wNbi+ddYdrwMqfzzm3JrjY4CJYO7
+         EDAA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796390676; x=1796995476;
+        d=1e100.net; s=20260707; t=1796390706; x=1796995506;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Hol7vYNIb5liaLpk6ZmvKdplhfvUvkGOLPJ/g7MXOfY=;
-        b=nTBDVdxI1NbVfG5qraMoEWPja1acbcivj9k0BaFgKJOvKjrjcNJrseI769ng+YeZmX
-         9usYk3ZDerUo/WjghXHZvEqhSbqaInwtPIlRkyLc34YAbTb7I6hRIhmYpPeKoRNu2yGr
-         ZlPAr3zfYnRW7S4zQ0tVymu6PZ8zYz7SBb0GttQogf3i6G1lcHtzGocZ/9ArF3MZKt0f
-         f/2rFbwXBjWLub8rmp11uIu/fL/+Wt6J74fQTRtNCsVbyBbHMWjmU0rc3g4wVvRYavvV
-         liyKqCiG6Z5nWC7v1JBOl/TcHzCywQKoMTkqun1S5CRBKRl09HZ6l4oi8B7QFBJwBso5
-         jJYg==
-X-Forwarded-Encrypted: i=1; AL+hErHv0ruOxFNQI8jdmMJQtJ2qijR3wEpxSo5wSz35bRCtSol+wq8Y43tTYQ/UUH22kKc5GLeAglo1vw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHU06SZ47nhteRXPuQlq7rf4fwukDBqBcy+H0RQfswO8ROf85Ai
-	fBNLC6q2uBRGcaykdLHZ4Ii0TmOMuEW6LMztbmtcyBbEWi/uMQ/H2E8=
-X-Gm-Gg: AZFdTZfPC6WYOI6w4SmLZZrJKgACln/LedDahg07MeSwbXWqCF32UVqu1LLpZ5QpiAG
-	ihDtrN5IPfkVslt3ppHU9YZraZ/XYD6DiQmtrSEIhDQkhLJMrFCdRlNY24N5mcqmwdcEs4YEK4Q
-	xQrvAnviUEaf3VY8GNucEt6c/yuzTO31U0qtVIQstkoxXhWO5QiZjQh5EtV1NF4PXkjGiwwozW4
-	KRUMwiBOmMtCc3lbGTuFkSxdP+RW/WZJvP8rT09GeHzhcmpP7yscmeiwTgQNXu9HAXfoZ60lrri
-	hqOhVUXPA5IFxkjilKL4zL91QXTOQnXI5YeXEckRGdnR5YW9UO8BdiDJT6bL3uYfV8aFiKKN3mJ
-	LYZf6jDOjbXA5bw8HCeN0ESlPTuCxjmjGtEWtYsZZDArmSKyo4YyoFspeinrmCpc9ZvGFZPe/P/
-	c9wh0SN4v+HtLj/KedOWW1GeibqCfUjQ58IA22SoohnUQXeac/hV+0R+4JH6d78SUJjDD2OjR9/
-	YO6i1lLhly+L3LR78QG5wlmco/S4nAUU1sz4hBu5A65zcCBeIFNm2ICyiNIhLCbMp3kkoPdlp2r
-	3Tmga6OGCtEUMljOrYlWOLLLVDkiVAT6Q1W5Z7I0AYBBYC+vG5iZveuranpOCA==
-X-Received: by 2002:a05:7300:cf0f:b0:387:4e5c:397d with SMTP id 5a478bee46e88-387520afa0emr2070881eec.11.1796390675827;
-        Fri, 04 Dec 2026 05:24:35 -0800 (PST)
+        bh=O2cEnQEeUxfdaHNoHTL+V8CQ+1m8Ci56bGz6i+IWhVw=;
+        b=Z2QVgumxbqnVR36pWVtxnqc6xMWJJflzjT+UUhCkM2cSoIB813GVe2Lti93KGAeVEo
+         +E8VbMRSl/KQs8AveNo3ZmFxD825YyyVN+V+Nvi0x2RUSs7CN3mdH/4r+vwZLvJtHGWA
+         nm7YFvPwPef9d3S3jGTBBq47lxdCMMxogXHw6Sv3aqtrSc+7EqK9xl8mf/Xzyc6m4pa9
+         caaZ2HrU9PV730cS8gyON6EuTnkYnI10s0mUdJ42yfaz7LD/ja6/yoYGWviAUrhlM11M
+         KQt/LyjKNifa7HpI9/Ktv4Iz/wLo4vIMfLMIZtew/H2ngSwP6p0kvM0exMQT1a7dX1bR
+         wunQ==
+X-Forwarded-Encrypted: i=1; AL+hErE0Gak77MdNsa1KtDf1ONt/6J2lPl5DVU2JUF/bDAONP5vdzyjehMdZKYVNseLWCGpQqJQIrwD+qw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFmqd2oRLbS5yFvN0LnetSvKzTvBDuhA8khDKSdDh8fELwDiHAL
+	g73v3vB1WckyBa/Mej8sUJ52h/7KTym0DzlLvHrQkxag+CBIvzG4thM=
+X-Gm-Gg: AZFdTZflORIFw1KnlqVkBPFIl+258S0RcFCTM1IbmqAetWscu42kptzNFPSLVpN0AOr
+	8gIdjym0G9qfAPwSZTBiecvzKqWAGukXsnoifRRkxHcdYJe8zfIPiK9GvqqOLLH5Yi1RvZkfclj
+	yHcLq86s0DbqhWVuVuVV81SI3eTVOPr9MZafZ+Uasz9fl//CmGsgdBvZhiFQ+K7rkz5nQ3kUh5p
+	sK+Qf+Gzt1JL3ILDQxGKoQEgdR5JxFb2e/K07wKh/qzaqjgLT/bFPD0kKj2djOJOaDPVlJItlAC
+	rwbdkSm7w3xgmAWmZLaxRmVCWSfilGndkJFKax92Gm6jFQYdIyAn7y3SNThk3vatwl3/zXRmLvW
+	w3+nRxsjb3rTy+b1k7SUHyXYgQSt2ojMzp1ygxnBXpV91meXuY8jmL6/Ajwd9hrGddho4FwqTa2
+	3fmx9KyIYMuEy5DDnTaRnC1SFc9aabb4ez2lTe5wDxEeSVD8JxQ15myVeeKkHhPs/MTuHSQ79pX
+	oQSMbsaVepkRULl4/VgXM2DZpib14jTGaS++LwCHixpJc4vXbVMKhA3hznIpe4Z9cJd5vZo7wr4
+	+XdWI/MLzYcCwYS7i6wiRtQU+NhUQGfv4AdQCPaNzQ6zWLsH5irDfeNOHAbZJw==
+X-Received: by 2002:a05:693c:880f:10b0:384:bc32:fe6b with SMTP id 5a478bee46e88-387521699aemr1999446eec.13.1796390705312;
+        Fri, 04 Dec 2026 05:25:05 -0800 (PST)
 Received: from at-Standard-PC-Q35-ICH9-2009 ([27.60.19.167])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e1c55sm7152700eec.16.2026.12.04.05.24.19
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e1c55sm7152700eec.16.2026.12.04.05.24.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 05:24:35 -0800 (PST)
+        Fri, 04 Dec 2026 05:25:04 -0800 (PST)
 From: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
 To: 
 Cc: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>,
 	Ihor Odainyi <pv4k@odayny.com>,
 	Antoine Sidem <sidemantoine@gmail.com>,
 	Aditya Garg <aditya.garg@linux.dev>,
-	Andre Eikmeyer <dev@deq.rocks>,
 	Bjorn Helgaas <bhelgaas@google.com>,
 	Thomas Gleixner <tglx@kernel.org>,
 	Ingo Molnar <mingo@redhat.com>,
@@ -137,9 +136,9 @@ Cc: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>,
 	linux-integrity@vger.kernel.org,
 	keyrings@vger.kernel.org,
 	linux-security-module@vger.kernel.org
-Subject: [PATCH 13/14] hwmon: add support for x86 macs in macsmc-hwmon
-Date: Fri,  4 Dec 2026 08:12:53 -0500
-Message-ID: <20261204131619.5059-14-atharvatiwarilinuxdev@gmail.com>
+Subject: [PATCH 14/14] mfd/macsmc: add ioctl to access smc keys
+Date: Fri,  4 Dec 2026 08:12:54 -0500
+Message-ID: <20261204131619.5059-15-atharvatiwarilinuxdev@gmail.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
 References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
@@ -154,1039 +153,413 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Make macsmc-hwmon work on Intel Macs, as a replacement for
-the hwmon part of applesmc.
+Add a /dev/smc device so userspace can talk to the SMC
+directly. Some keys that need to be written aren't handled by
+any driver, or affect several drivers at once, so they
+can't be exposed cleanly through the kernel interfaces.
 
-Sensors now have readable names instead of raw keys like
-TA0P. It also adds power, current and voltage sensors that
-applesmc doesn't provide, and supports fan control on newer
-machines aswell.
+Keys already managed by kernel drivers can't be written this
+way, to avoid conflicts.
 
 Tested-by: Ihor Odainyi <pv4k@odayny.com>
 Tested-by: Antoine Sidem <sidemantoine@gmail.com>
 Tested-by: Aditya Garg <aditya.garg@linux.dev>
-Co-developed-by: Andre Eikmeyer <dev@deq.rocks>
-Signed-off-by: Andre Eikmeyer <dev@deq.rocks>
 Signed-off-by: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
 ---
- drivers/hwmon/Kconfig        |   5 +-
- drivers/hwmon/macsmc-hwmon.c | 842 ++++++++++++++++++++++++++++++++++-
- 2 files changed, 827 insertions(+), 20 deletions(-)
+ drivers/mfd/macsmc-core.c   | 140 ++++++++++++++++++++++++++++++++++++
+ include/linux/mfd/macsmc.h  |  61 ++--------------
+ include/uapi/linux/macsmc.h | 119 ++++++++++++++++++++++++++++++
+ 3 files changed, 264 insertions(+), 56 deletions(-)
+ create mode 100644 include/uapi/linux/macsmc.h
 
-diff --git a/drivers/hwmon/Kconfig b/drivers/hwmon/Kconfig
-index 91ca7031c..4d0bb87ff 100644
---- a/drivers/hwmon/Kconfig
-+++ b/drivers/hwmon/Kconfig
-@@ -1244,13 +1244,12 @@ config SENSORS_LTQ_CPUTEMP
- 	  sensor inside your CPU.
- 
- config SENSORS_MACSMC_HWMON
--	tristate "Apple SMC (Apple Silicon)"
-+	tristate "Apple SMC Hardware monitoring"
- 	depends on MFD_MACSMC_CORE
- 	help
- 	  This driver enables hwmon support for current, power, temperature,
- 	  and voltage sensors, as well as fan speed reporting and control
--	  on Apple Silicon devices. Say Y here if you have an Apple Silicon
--	  device.
-+	  on Apple devices. Say Y here if you have an Apple device.
- 
- 	  This driver can also be built as a module. If so, the module will
- 	  be called macsmc-hwmon.
-diff --git a/drivers/hwmon/macsmc-hwmon.c b/drivers/hwmon/macsmc-hwmon.c
-index 14b68cf8c..d531eb412 100644
---- a/drivers/hwmon/macsmc-hwmon.c
-+++ b/drivers/hwmon/macsmc-hwmon.c
-@@ -2,7 +2,7 @@
- /*
-  * Apple SMC hwmon driver for Apple Silicon platforms
-  *
-- * The System Management Controller on Apple Silicon devices is responsible for
-+ * The System Management Controller on Apple Silicon And Intel Macs is responsible for
-  * measuring data from sensors across the SoC and machine. These include power,
-  * temperature, voltage and current sensors. Some "sensors" actually expose
-  * derived values. An example of this is the key PHPC, which is an estimate
-@@ -18,6 +18,11 @@
-  * Originally based on a concept by Jean-Francois Bortolotti <jeff@borto.fr>
-  *
-  * Copyright The Asahi Linux Contributors
-+ *
-+ * Copyright (C) 2026 Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
-+ *
-+ * Old macs fan control based on smcFanControl:
-+ * Copyright (C) 2006 Hendrik Holtmann <holtmann@mac.com>
-  */
+diff --git a/drivers/mfd/macsmc-core.c b/drivers/mfd/macsmc-core.c
+index bc4200f57..a53df6f6c 100644
+--- a/drivers/mfd/macsmc-core.c
++++ b/drivers/mfd/macsmc-core.c
+@@ -6,10 +6,13 @@
  
  #include <linux/bitfield.h>
-@@ -47,7 +52,7 @@ MODULE_PARM_DESC(fan_control,
- struct macsmc_hwmon_sensor {
- 	struct apple_smc_key_info info;
- 	smc_key macsmc_key;
--	char label[MAX_LABEL_LENGTH];
-+	char *label;
- 	u32 attrs;
- };
+ #include <linux/device.h>
++#include <linux/fs.h>
+ #include <linux/mfd/core.h>
+ #include <linux/mfd/macsmc.h>
++#include <linux/miscdevice.h>
+ #include <linux/mutex.h>
+ #include <linux/spinlock.h>
++#include <linux/uaccess.h>
  
-@@ -71,7 +76,8 @@ struct macsmc_hwmon_sensors {
- struct macsmc_hwmon_fans {
- 	struct hwmon_channel_info channel_info;
- 	struct macsmc_hwmon_fan *fans;
--	u32 count;
-+	u8 count;
-+	bool has_old_manual;
- };
- 
- struct macsmc_hwmon {
-@@ -553,8 +559,8 @@ static int macsmc_hwmon_write_f32(struct apple_smc *smc, smc_key key, long value
- 			val <<= 23 - exp;
- 
- 		fval = FIELD_PREP(FLT_SIGN_MASK, neg) |
--		       FIELD_PREP(FLT_EXP_MASK, exp + FLT_EXP_BIAS) |
--		       FIELD_PREP(FLT_MANT_MASK, val & FLT_MANT_MASK);
-+			FIELD_PREP(FLT_EXP_MASK, exp + FLT_EXP_BIAS) |
-+			FIELD_PREP(FLT_MANT_MASK, val & FLT_MANT_MASK);
- 	}
- 
- 	return apple_smc_write_u32(smc, key, fval);
-@@ -599,6 +605,25 @@ static int macsmc_hwmon_read_fan(struct macsmc_hwmon *hwmon, u32 attr, int chan,
- 	}
+ static const struct mfd_cell apple_smc_rtkit_devs[] = {
+ 	MFD_CELL_NAME("macsmc-input"),
+@@ -112,6 +115,129 @@ static void apple_smc_disable_notifications(void *data)
+ 	smc->be->disable_notifications(smc->be_cookie);
  }
  
-+static int macsmc_hwmon_write_old_fan_manual(struct macsmc_hwmon *hwmon, u8 val, int channel)
++static long apple_smc_fops_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
 +{
-+	int ret;
-+	u16 buf;
-+
-+	ret = apple_smc_read_u16(hwmon->smc, __SMC_KEY('F', 'S', '!', ' '), &buf);
-+	if (ret)
-+		return ret;
-+
-+	buf = be16_to_cpu(buf);
-+
-+	if (val)
-+		buf |= BIT(channel);
-+	else
-+		buf &= ~BIT(channel);
-+
-+	return apple_smc_write_u16(hwmon->smc, __SMC_KEY('F', 'S', '!', ' '), cpu_to_be16(buf));
-+}
-+
- static int macsmc_hwmon_write_fan(struct device *dev, u32 attr, int channel,
- 				  long val)
- {
-@@ -606,7 +631,8 @@ static int macsmc_hwmon_write_fan(struct device *dev, u32 attr, int channel,
- 	long min, max;
- 	int ret;
- 
--	if (!fan_control || hwmon->fan.fans[channel].mode.macsmc_key == 0)
-+	if (!fan_control || (hwmon->fan.fans[channel].mode.macsmc_key == 0 &&
-+				!hwmon->fan.has_old_manual))
- 		return -EOPNOTSUPP;
- 
- 	/*
-@@ -625,7 +651,10 @@ static int macsmc_hwmon_write_fan(struct device *dev, u32 attr, int channel,
- 	if (val >= min && val <= max) {
- 		if (!hwmon->fan.fans[channel].manual) {
- 			/* Write 1 to mode key for manual control */
--			ret = macsmc_hwmon_write_key(hwmon->smc,
-+			if (hwmon->fan.has_old_manual)
-+				ret = macsmc_hwmon_write_old_fan_manual(hwmon, 1, channel);
-+			else
-+				ret = macsmc_hwmon_write_key(hwmon->smc,
- 						     &hwmon->fan.fans[channel].mode, 1);
- 			if (ret < 0)
- 				return ret;
-@@ -636,7 +665,10 @@ static int macsmc_hwmon_write_fan(struct device *dev, u32 attr, int channel,
- 					      &hwmon->fan.fans[channel].set, val);
- 	} else if (!val) {
- 		if (hwmon->fan.fans[channel].manual) {
--			ret = macsmc_hwmon_write_key(hwmon->smc,
-+			if (hwmon->fan.has_old_manual)
-+				ret = macsmc_hwmon_write_old_fan_manual(hwmon, 0, channel);
-+			else
-+				ret = macsmc_hwmon_write_key(hwmon->smc,
- 						     &hwmon->fan.fans[channel].mode, 0);
- 			if (ret < 0)
- 				return ret;
-@@ -697,10 +729,11 @@ static int macsmc_hwmon_write(struct device *dev, enum hwmon_sensor_types type,
- }
- 
- static umode_t macsmc_hwmon_fan_is_visible(const struct macsmc_hwmon_fan *fan,
--					   u32 attr)
-+					   u32 attr, bool has_old_manual)
- {
- 	if (fan->attrs & BIT(attr)) {
--		if (attr == hwmon_fan_target && fan_control && fan->mode.macsmc_key)
-+		if (attr == hwmon_fan_target && fan_control &&
-+				(fan->mode.macsmc_key || has_old_manual))
- 			return 0644;
- 
- 		return 0444;
-@@ -710,8 +743,8 @@ static umode_t macsmc_hwmon_fan_is_visible(const struct macsmc_hwmon_fan *fan,
- }
- 
- static umode_t macsmc_hwmon_is_visible(const void *data,
--				       enum hwmon_sensor_types type, u32 attr,
--				       int channel)
-+					enum hwmon_sensor_types type, u32 attr,
-+					int channel)
- {
- 	const struct macsmc_hwmon *hwmon = data;
- 	struct macsmc_hwmon_sensor *sensor;
-@@ -730,7 +763,8 @@ static umode_t macsmc_hwmon_is_visible(const void *data,
- 		sensor = &hwmon->temp.sensors[channel];
- 		break;
- 	case hwmon_fan:
--		return macsmc_hwmon_fan_is_visible(&hwmon->fan.fans[channel], attr);
-+		return macsmc_hwmon_fan_is_visible(&hwmon->fan.fans[channel],
-+				attr, hwmon->fan.has_old_manual);
- 	default:
- 		return 0;
- 	}
-@@ -800,6 +834,602 @@ static int macsmc_hwmon_create_sensor(struct device *dev, struct apple_smc *smc,
- 	return 0;
- }
- 
-+struct macsmc_sensor_desc {
-+	char *name;
-+	smc_key key;
-+};
-+
-+/*
-+ * Key's name taken from:
-+ * https://github.com/kaiT2en/KaiT2en-Fedora/blob/main/apps/t2-smc-control/src/main.rs
-+ * https://github.com/acidanthera/VirtualSMC/tree/master/Docs/
-+ */
-+
-+static const struct macsmc_sensor_desc temp_sensors[] = {
-+	{ "Ambient 2 Raw Temperature (TA1p)", SMC_KEY(TA1p) },
-+	{ "Ambient 3 Raw Temperature (TA2p)", SMC_KEY(TA2p) },
-+	{ "Ambient Cooked Temperature (TA0P)", SMC_KEY(TA0P) },
-+	{ "Ambient Cooked Temperature 1 (TA1P)", SMC_KEY(TA1P) },
-+	{ "Ambient Cooked Temperature 2 (TA2P)", SMC_KEY(TA2P) },
-+	{ "Ambient Raw Temperature (TA0p)", SMC_KEY(TA0p) },
-+	{ "Ambient Virtual Temperature (TA0V)", SMC_KEY(TA0V) },
-+	{ "Audio L Temperature (TaLC)", SMC_KEY(TaLC) },
-+	{ "Audio R Temperature (TaRC)", SMC_KEY(TaRC) },
-+	{ "Backlight Controller Proximity Cooked Temperature (Tb0P)", SMC_KEY(Tb0P) },
-+	{ "Backlight Controller Proximity Raw Temperature (Tb0p)", SMC_KEY(Tb0p) },
-+	{ "Battery Ambient Temperature (TB3T)", SMC_KEY(TB3T) },
-+	{ "Battery Temperature (TB0T)", SMC_KEY(TB0T) },
-+	{ "Battery Temperature, Same As TB0T (TBXT)", SMC_KEY(TBXT) },
-+	{ "Battery TS1 Temperature (TB1T)", SMC_KEY(TB1T) },
-+	{ "Battery TS2 Temperature (TB2T)", SMC_KEY(TB2T) },
-+	{ "Charger Proximity Temperature (TCHP)", SMC_KEY(TCHP) },
-+	{ "CPU 1 Heatsink Alt. Temperature (TCAH)", SMC_KEY(TCAH) },
-+	{ "CPU 1 Heatsink Temperature (TC0H)", SMC_KEY(TC0H) },
-+	{ "CPU 1 Package Temperature (TCAD)", SMC_KEY(TCAD) },
-+	{ "CPU 2 Diode Filtered Temperature (TC1F)", SMC_KEY(TC1F) },
-+	{ "CPU 2 Diode Virtual Temperature (TC1E)", SMC_KEY(TC1E) },
-+	{ "CPU 2 Heatsink Alt. Temperature (TCBH)", SMC_KEY(TCBH) },
-+	{ "CPU 2 Heatsink Temperature (TC1H)", SMC_KEY(TC1H) },
-+	{ "CPU 2 Package Alt. Temperature (TCBD)", SMC_KEY(TCBD) },
-+	{ "CPU 2 Package Temperature (TC1D)", SMC_KEY(TC1D) },
-+	{ "CPU 2 Proximity Raw Temperature (TC1p)", SMC_KEY(TC1p) },
-+	{ "CPU Core 0 Absolute Raw Temperature PECI (TC0c)", SMC_KEY(TC0c) },
-+	{ "CPU Core 1 Absolute Cooked Temperature PECI (TC1C)", SMC_KEY(TC1C) },
-+	{ "CPU Core 1 Absolute Raw Temperature PECI (TC1c)", SMC_KEY(TC1c) },
-+	{ "CPU Core 2 Absolute Cooked Temperature PECI (TC2C)", SMC_KEY(TC2C) },
-+	{ "CPU Core 2 Absolute Raw Temperature PECI (TC2c)", SMC_KEY(TC2c) },
-+	{ "CPU Core 3 Absolute Cooked Temperature PECI (TC3C)", SMC_KEY(TC3C) },
-+	{ "CPU Core 3 Absolute Raw Temperature PECI (TC3c)", SMC_KEY(TC3c) },
-+	{ "CPU Core 3 Temperature PECI (TC4C)", SMC_KEY(TC4C) },
-+	{ "CPU Core 4 Absolute Raw Temperature PECI (TC4c)", SMC_KEY(TC4c) },
-+	{ "CPU Core 5 Absolute Raw Temperature PECI (TC5c)", SMC_KEY(TC5c) },
-+	{ "CPU Core 6 Absolute Raw Temperature PECI (TC6c)", SMC_KEY(TC6c) },
-+	{ "CPU Core 7 Absolute Raw Temperature PECI (TC7c)", SMC_KEY(TC7c) },
-+	{ "CPU Core 8 Absolute Raw Temperature PECI (TC8c)", SMC_KEY(TC8c) },
-+	{ "CPU Core 9 Absolute Raw Temperature PECI (TC9c)", SMC_KEY(TC9c) },
-+	{ "CPU Core PECI Temperature (TC0C)", SMC_KEY(TC0C) },
-+	{ "CPU Die Raw Temperature (TC0d)", SMC_KEY(TC0d) },
-+	{ "CPU Die Temperature (TC0D)", SMC_KEY(TC0D) },
-+	{ "CPU eDRAM Hot Indicator PECI (TCMc)", SMC_KEY(TCMc) },
-+	{ "CPU Gfx Core Absolute Cooked Temperature PECI (TCGC)", SMC_KEY(TCGC) },
-+	{ "CPU Gfx Core Absolute Raw Temperature PECI (TCGc)", SMC_KEY(TCGc) },
-+	{ "CPU Heatpipe Temperature (Th0H)", SMC_KEY(Th0H) },
-+	{ "CPU Max Package Core Absolute Cooked Temperature PECI (TCXC)", SMC_KEY(TCXC) },
-+	{ "CPU Max Package Core Absolute Raw Temperature PECI (TCXc)", SMC_KEY(TCXc) },
-+	{ "CPU Max Package Core Relative Cooked Temperature PECI (TCXR)", SMC_KEY(TCXR) },
-+	{ "CPU Max Package Core Relative Raw Temperature PECI (TCXr)", SMC_KEY(TCXr) },
-+	{ "CPU PECI Die Filtered And Adjusted Temperature (TC0F)", SMC_KEY(TC0F) },
-+	{ "CPU PECI Die Filtered Temperature (TC0E)", SMC_KEY(TC0E) },
-+	{ "CPU PECI Die Temperature Adjustment (TC0G)", SMC_KEY(TC0G) },
-+	{ "CPU PECI Die Temperature Filter Coeff (TCFC)", SMC_KEY(TCFC) },
-+	{ "CPU PECI Die Temperature Max Error (TC0J)", SMC_KEY(TC0J) },
-+	{ "CPU PECI Die Temperature Trend (TC0T)", SMC_KEY(TC0T) },
-+	{ "CPU PECI Die Temperature Trend (TCTD)", SMC_KEY(TCTD) },
-+	{ "CPU Proximity Raw Temperature (TC0p)", SMC_KEY(TC0p) },
-+	{ "CPU Proximity Temperature (TC0P)", SMC_KEY(TC0P) },
-+	{ "CPU Relative To ProcHot 1 (TCAC)", SMC_KEY(TCAC) },
-+	{ "CPU Relative To ProcHot 2 (TCBC)", SMC_KEY(TCBC) },
-+	{ "CPU System Agent Core Absolute Cooked Temperature PECI (TCSC)", SMC_KEY(TCSC) },
-+	{ "CPU System Agent Core Absolute Raw Temperature PECI (TCSc)", SMC_KEY(TCSc) },
-+	{ "CPU System Agent Core Temperature PECI (TCSA)", SMC_KEY(TCSA) },
-+	{ "CPU VR Proximity Cooked Temperature (TC1P)", SMC_KEY(TC1P) },
-+	{ "DCIn Air Flow Adjusted Temperature (TaSP)", SMC_KEY(TaSP) },
-+	{ "DCIn Air Flow Temperature (Ta0P)", SMC_KEY(Ta0P) },
-+	{ "DIMM 0 PECI Cooked Temperature (TM0D)", SMC_KEY(TM0D) },
-+	{ "DIMM 0 Proximity Raw Temperature (TM0p)", SMC_KEY(TM0p) },
-+	{ "DIMM 1 PECI Cooked Temperature (TM1D)", SMC_KEY(TM1D) },
-+	{ "DIMM 1 Proximity Cooked Temperature (TM1P)", SMC_KEY(TM1P) },
-+	{ "DIMM 1 Proximity Raw Temperature (TM1p)", SMC_KEY(TM1p) },
-+	{ "DIMM 2 PECI Cooked Temperature (TM2D)", SMC_KEY(TM2D) },
-+	{ "DIMM 2 Proximity Cooked Temperature (TM2P)", SMC_KEY(TM2P) },
-+	{ "DIMM 2 Proximity Raw Temperature (TM2p)", SMC_KEY(TM2p) },
-+	{ "DIMM 3 PECI Cooked Temperature (TM3D)", SMC_KEY(TM3D) },
-+	{ "DIMM 3 Proximity Cooked Temperature (TM3P)", SMC_KEY(TM3P) },
-+	{ "DIMM 3 Proximity Raw Temperature (TM3p)", SMC_KEY(TM3p) },
-+	{ "DIMM Bandwidth Estimate (TMBS)", SMC_KEY(TMBS) },
-+	{ "DIMM Max Cooked Temperature (TMXD)", SMC_KEY(TMXD) },
-+	{ "DIMM Proximity Max Cooked Temperature (TMXP)", SMC_KEY(TMXP) },
-+	{ "DIMM Virtual Temperature (TM0V)", SMC_KEY(TM0V) },
-+	{ "DIMM Virtual Temperature For 2x DIMM Slot 1+2 Or 2+3 Config (TM2b)", SMC_KEY(TM2b) },
-+	{ "DIMM Virtual Temperature For 2x DIMM Slot 1+2+3+4 Config (TM1a)", SMC_KEY(TM1a) },
-+	{ "DIMM Virtual Temperature For 2x DIMM Slot 1+3 Config (TM2a)", SMC_KEY(TM2a) },
-+	{ "DIMM Virtual Temperature For 2x DIMM Slot 1+4 Or 2+4 Config (TM2c)", SMC_KEY(TM2c) },
-+	{ "DIMM Virtual Temperature For 2x DIMM Slot 3+4 Config (TM2d)", SMC_KEY(TM2d) },
-+	{ "DIMM Virtual Temperature For 3x DIMM Slot 1+2+3 Config (TM3d)", SMC_KEY(TM3d) },
-+	{ "DIMM Virtual Temperature For 3x DIMM Slot 1+2+4 Config (TM3c)", SMC_KEY(TM3c) },
-+	{ "DIMM Virtual Temperature For 3x DIMM Slot 1+3+4 Config (TM3b)", SMC_KEY(TM3b) },
-+	{ "DIMM Virtual Temperature For 3x DIMM Slot 2+3+4 Config (TM3a)", SMC_KEY(TM3a) },
-+	{ "DIMM Virtual Temperature For 4x DIMM Slot 1+2+3+4 Config (TM4a)", SMC_KEY(TM4a) },
-+	{ "Drive 0 Backup Virtual DRAM Temperature (TH0V)", SMC_KEY(TH0V) },
-+	{ "Drive 0 OOBv1 Mapped Temperature (TH0O)", SMC_KEY(TH0O) },
-+	{ "Drive 0 OOBv1 Raw Bit-Mapped Temperature (TH0o)", SMC_KEY(TH0o) },
-+	{ "Drive 0 OOBv3 Absolute Cooked Temperature A (TH0A)", SMC_KEY(TH0A) },
-+	{ "Drive 0 OOBv3 Absolute Cooked Temperature B (TH0B)", SMC_KEY(TH0B) },
-+	{ "Drive 0 OOBv3 Absolute Cooked Temperature C (TH0C)", SMC_KEY(TH0C) },
-+	{ "Drive 0 OOBv3 Absolute Raw Temperature A (TH0a)", SMC_KEY(TH0a) },
-+	{ "Drive 0 OOBv3 Absolute Raw Temperature B (TH0b)", SMC_KEY(TH0b) },
-+	{ "Drive 0 OOBv3 Absolute Raw Temperature C (TH0c)", SMC_KEY(TH0c) },
-+	{ "Drive 0 OOBv3 Raw Temperature Max (TH0x)", SMC_KEY(TH0x) },
-+	{ "Drive 0 OOBv3 Relative Cooked Temperature Max (TH0R)", SMC_KEY(TH0R) },
-+	{ "Drive 0 OOBv3 Relative Filtered Temperature Max (TH0F)", SMC_KEY(TH0F) },
-+	{ "Drive 0 Temperature Sensor Existence Used For TM0V (TH0e)", SMC_KEY(TH0e) },
-+	{ "Drive 1 OOBv1 Filtered Temperature (TH1P)", SMC_KEY(TH1P) },
-+	{ "Drive 1 OOBv1 Mapped Temperature (TH1O)", SMC_KEY(TH1O) },
-+	{ "Drive 1 OOBv1 Raw Bit-Mapped Temperature (TH1o)", SMC_KEY(TH1o) },
-+	{ "Drive 1 OOBv3 Absolute Cooked Temperature A (TH1A)", SMC_KEY(TH1A) },
-+	{ "Drive 1 OOBv3 Absolute Cooked Temperature B (TH1B)", SMC_KEY(TH1B) },
-+	{ "Drive 1 OOBv3 Absolute Cooked Temperature C (TH1C)", SMC_KEY(TH1C) },
-+	{ "Drive 1 OOBv3 Absolute Raw Temperature A (TH1a)", SMC_KEY(TH1a) },
-+	{ "Drive 1 OOBv3 Absolute Raw Temperature B (TH1b)", SMC_KEY(TH1b) },
-+	{ "Drive 1 OOBv3 Absolute Raw Temperature C (TH1c)", SMC_KEY(TH1c) },
-+	{ "Drive 1 OOBv3 Relative Cooked Temperature Max (TH1R)", SMC_KEY(TH1R) },
-+	{ "Drive 1 OOBv3 Relative Filtered Temperature Max (TH1F)", SMC_KEY(TH1F) },
-+	{ "EMC1428 Internal Diode Raw Temperature (Tm0p)", SMC_KEY(Tm0p) },
-+	{ "Expansion Slots Temperature (TS0C)", SMC_KEY(TS0C) },
-+	{ "Fan 0 Synthetic Temperature (TF0S)", SMC_KEY(TF0S) },
-+	{ "Fan Target Temperature (TTF0)", SMC_KEY(TTF0) },
-+	{ "Filtered Power Supply 1 Proximity Temperature (TpFP)", SMC_KEY(TpFP) },
-+	{ "Filtered Vent Proximity Temperature (TVFP)", SMC_KEY(TVFP) },
-+	{ "Fin Stack Temperature (THFH)", SMC_KEY(THFH) },
-+	{ "GFX 0 Memory Temperature (TG0M)", SMC_KEY(TG0M) },
-+	{ "GPU 0 Die Cooked Temperature (TG0D)", SMC_KEY(TG0D) },
-+	{ "GPU 0 Die Filtered And Adjusted Temperature (TG0F)", SMC_KEY(TG0F) },
-+	{ "GPU 0 Die Filtered Temperature (TG0E)", SMC_KEY(TG0E) },
-+	{ "GPU 0 Die Raw Temperature (TG0d)", SMC_KEY(TG0d) },
-+	{ "GPU 0 Die Temperature Max Error (TG0J)", SMC_KEY(TG0J) },
-+	{ "GPU 0 Die Temperature Trend (TG0T)", SMC_KEY(TG0T) },
-+	{ "GPU 0 Proximity Cooked Temperature (TG0P)", SMC_KEY(TG0P) },
-+	{ "GPU 0 Proximity Raw Temperature (TG0p)", SMC_KEY(TG0p) },
-+	{ "GPU AMD Die Digital Temperature (TGDD)", SMC_KEY(TGDD) },
-+	{ "GPU B VR Proximity Cooked Temperature (TG5P)", SMC_KEY(TG5P) },
-+	{ "GPU B VRAM Proximity Cooked Temperature (TG4P)", SMC_KEY(TG4P) },
-+	{ "GPU Die Analog Temperature (TGDF)", SMC_KEY(TGDF) },
-+	{ "GPU Digital Die Filtered Temperature (TG1F)", SMC_KEY(TG1F) },
-+	{ "GPU Digital Die Raw Temperature Without Offset (TG1d)", SMC_KEY(TG1d) },
-+	{ "GPU Digital Die Temperature (TG1D)", SMC_KEY(TG1D) },
-+	{ "GPU FB VR Proximity 3 Cooked Temperature (TG3P)", SMC_KEY(TG3P) },
-+	{ "GPU FB VR Proximity 3 Raw Temperature (TG3p)", SMC_KEY(TG3p) },
-+	{ "GPU GDDR5 Proximity 1 Cooked Temperature (TG1P)", SMC_KEY(TG1P) },
-+	{ "GPU GDDR5 Proximity 1 Raw Temperature (TG1p)", SMC_KEY(TG1p) },
-+	{ "GPU VR Proximity 2 Cooked Temperature (TG2P)", SMC_KEY(TG2P) },
-+	{ "GPU VR Proximity 2 Raw Temperature (TG2p)", SMC_KEY(TG2p) },
-+	{ "GPU VR Temperature (TGVP)", SMC_KEY(TGVP) },
-+	{ "GFX 1 Memory Temperature (TJ0M)", SMC_KEY(TJ0M) },
-+	{ "GPU 1 Die Cooked Temperature (TJ0D)", SMC_KEY(TJ0D) },
-+	{ "GPU 1 Die Filtered And Adjusted Temperature (TJ0F)", SMC_KEY(TJ0F) },
-+	{ "GPU 1 Die Filtered Temperature (TJ0E)", SMC_KEY(TJ0E) },
-+	{ "GPU 1 Die Raw Temperature (TJ0d)", SMC_KEY(TJ0d) },
-+	{ "GPU 1 Die Temperature Max Error (TJ0J)", SMC_KEY(TJ0J) },
-+	{ "GPU 1 Die Temperature Trend (TJ0T)", SMC_KEY(TJ0T) },
-+	{ "GPU 1 Proximity Cooked Temperature (TJ0P)", SMC_KEY(TJ0P) },
-+	{ "GPU 1 Proximity Raw Temperature (TJ0p)", SMC_KEY(TJ0p) },
-+	{ "GPU 1 AMD Die Digital Temperature (TJDD)", SMC_KEY(TJDD) },
-+	{ "GPU 1 VR Proximity Cooked Temperature (TJ5P)", SMC_KEY(TJ5P) },
-+	{ "GPU 1 VRAM Proximity Cooked Temperature (TJ4P)", SMC_KEY(TJ4P) },
-+	{ "GPU 1 Die Analog Temperature (TJDF)", SMC_KEY(TJDF) },
-+	{ "GPU 1 Digital Die Filtered Temperature (TJ1F)", SMC_KEY(TJ1F) },
-+	{ "GPU 1 Digital Die Raw Temperature Without Offset (TJ1d)", SMC_KEY(TJ1d) },
-+	{ "GPU 1 Digital Die Temperature (TJ1D)", SMC_KEY(TJ1D) },
-+	{ "GPU 1 FB VR Proximity 3 Cooked Temperature (TJ3P)", SMC_KEY(TJ3P) },
-+	{ "GPU 1 FB VR Proximity 3 Raw Temperature (TJ3p)", SMC_KEY(TJ3p) },
-+	{ "GPU 1 GDDR5 Proximity 1 Cooked Temperature (TJ1P)", SMC_KEY(TJ1P) },
-+	{ "GPU 1 GDDR5 Proximity 1 Raw Temperature (TJ1p)", SMC_KEY(TJ1p) },
-+	{ "GPU 1 VR Proximity 2 Cooked Temperature (TJ2P)", SMC_KEY(TJ2P) },
-+	{ "GPU 1 VR Proximity 2 Raw Temperature (TJ2p)", SMC_KEY(TJ2p) },
-+	{ "GPU 1 VR Temperature (TJVP)", SMC_KEY(TJVP) },
-+	{ "HDD Bay 3 Temperature (TH2P)", SMC_KEY(TH2P) },
-+	{ "HDD Bay 4 Temperature (TH3P)", SMC_KEY(TH3P) },
-+	{ "HDD Proximity Temperature (TH0P)", SMC_KEY(TH0P) },
-+	{ "Heat Pipe Temperature (TG0H)", SMC_KEY(TG0H) },
-+	{ "Heat Pipe Temperature 2 (TG1H)", SMC_KEY(TG1H) },
-+	{ "Heat Spreader Proximity Temperature (Th0P)", SMC_KEY(Th0P) },
-+	{ "High Speed I/O Proximity 0 Temperature (TI0P)", SMC_KEY(TI0P) },
-+	{ "High Speed I/O Proximity 1 Temperature (TI1P)", SMC_KEY(TI1P) },
-+	{ "LCD Filtered Center Front-Of-Screen Temperature Feeding TL1V (TL1v)", SMC_KEY(TL1v) },
-+	{ "LCD Filtered Center Front-Of-Screen Temperature For Color Compensation (TL1V)", SMC_KEY(TL1V) },
-+	{ "LCD Filtered Front-Of-Screen Hotspot Virtual Temperature (TL0V)", SMC_KEY(TL0V) },
-+	{ "LCD IR Target Hotspot Calculated Temperature (TL2p)", SMC_KEY(TL2p) },
-+	{ "LCD IR Temperature Sensor Die Raw Temperature (TL3p)", SMC_KEY(TL3p) },
-+	{ "LCD TCON Proximity Cooked Temperature (TL1P)", SMC_KEY(TL1P) },
-+	{ "LCD TCON Proximity Raw Temperature (TL1p)", SMC_KEY(TL1p) },
-+	{ "LCD Unfiltered Front-Of-Screen Cooked Temperature (TL0P)", SMC_KEY(TL0P) },
-+	{ "LCD Unfiltered Front-Of-Screen Raw Temperature (TL0p)", SMC_KEY(TL0p) },
-+	{ "Left Fin Stack Temperature (Th2H)", SMC_KEY(Th2H) },
-+	{ "Max PECI Reported Temperature (TCMX)", SMC_KEY(TCMX) },
-+	{ "MCH Diode Temperature (TN0C)", SMC_KEY(TN0C) },
-+	{ "MCH Heatsink Temperature (TN0H)", SMC_KEY(TN0H) },
-+	{ "MCP Die 2 Temperature (TN1D)", SMC_KEY(TN1D) },
-+	{ "MCP Die Temperature (TN0D)", SMC_KEY(TN0D) },
-+	{ "MCP Proximity Temperature (TN0P)", SMC_KEY(TN0P) },
-+	{ "Mem Bank B1 Temperature (TM8P)", SMC_KEY(TM8P) },
-+	{ "Mem Bank B2 Temperature (TM9P)", SMC_KEY(TM9P) },
-+	{ "Mem Module A2 Temperature (TM1S)", SMC_KEY(TM1S) },
-+	{ "Mem Module A3 Temperature (TM2S)", SMC_KEY(TM2S) },
-+	{ "Mem Module A4 Temperature (TM3S)", SMC_KEY(TM3S) },
-+	{ "Mem Module B1 Temperature (TM8S)", SMC_KEY(TM8S) },
-+	{ "Mem Module B2 Temperature (TM9S)", SMC_KEY(TM9S) },
-+	{ "Memory Controller/Integrated Graphics PECI Temperature (TMCD)", SMC_KEY(TMCD) },
-+	{ "Memory Proximity Temperature (TM0P)", SMC_KEY(TM0P) },
-+	{ "MLB Bottom Side Temperature (Tm1P)", SMC_KEY(Tm1P) },
-+	{ "MLB Proximity 0 Cooked Temperature (Tm0P)", SMC_KEY(Tm0P) },
-+	{ "MLB Proximity 1 Raw Temperature (Tm1p)", SMC_KEY(Tm1p) },
-+	{ "MLB Proximity 2 Cooked Temperature (Tm2P)", SMC_KEY(Tm2P) },
-+	{ "MLB Proximity 2 Raw Temperature (Tm2p)", SMC_KEY(Tm2p) },
-+	{ "MLB Proximity Temperature (TMLB)", SMC_KEY(TMLB) },
-+	{ "MLB Temperature (Tp0P)", SMC_KEY(Tp0P) },
-+	{ "NAND Temperature (Th0N)", SMC_KEY(Th0N) },
-+	{ "Northbridge 2 Temperature (TN1P)", SMC_KEY(TN1P) },
-+	{ "Optical Drive Temperature (TO0P)", SMC_KEY(TO0P) },
-+	{ "Palm Rest Temperature (Ts0P)", SMC_KEY(Ts0P) },
-+	{ "Palm Rest Temperature 2 (Ts1P)", SMC_KEY(Ts1P) },
-+	{ "PCH Die Cooked Temperature (TPCD)", SMC_KEY(TPCD) },
-+	{ "PCH Digital Die Raw Temperature (TPCd)", SMC_KEY(TPCd) },
-+	{ "PCH Diode Temperature (TP0D)", SMC_KEY(TP0D) },
-+	{ "PCH Proximity Temperature (TP0P)", SMC_KEY(TP0P) },
-+	{ "PCI Slot 1 Pos 1 Temperature (TA0S)", SMC_KEY(TA0S) },
-+	{ "PCI Slot 1 Pos 2 Temperature (TA1S)", SMC_KEY(TA1S) },
-+	{ "PCI Slot 2 Pos 1 Temperature (TA2S)", SMC_KEY(TA2S) },
-+	{ "PCI Slot 2 Pos 2 Temperature (TA3S)", SMC_KEY(TA3S) },
-+	{ "Power Supply 1 Alt. Temperature (Tp0C)", SMC_KEY(Tp0C) },
-+	{ "Power Supply 2 Alt. Temperature (Tp1C)", SMC_KEY(Tp1C) },
-+	{ "Power Supply 3 Temperature (Tp2P)", SMC_KEY(Tp2P) },
-+	{ "Power Supply 4 Temperature (Tp3P)", SMC_KEY(Tp3P) },
-+	{ "Power Supply 5 Temperature (Tp4P)", SMC_KEY(Tp4P) },
-+	{ "Power Supply 6 Temperature (Tp5P)", SMC_KEY(Tp5P) },
-+	{ "Power Supply T2 Secondary Heatsink Cooked Temperature (Tp2H)", SMC_KEY(Tp2H) },
-+	{ "Power Supply T2 Secondary Heatsink Filtered Temperature (Tp2F)", SMC_KEY(Tp2F) },
-+	{ "Power Supply T2 Secondary Heatsink Raw Temperature (Tp2h)", SMC_KEY(Tp2h) },
-+	{ "PSU Secondary Heatsink Diode Cooked Temperature (Tp0T)", SMC_KEY(Tp0T) },
-+	{ "Right Fin Stack Temperature (Th1H)", SMC_KEY(Th1H) },
-+	{ "RIO Temperature (Th0R)", SMC_KEY(Th0R) },
-+	{ "S2 Camera Proximity Temperature (TS2P)", SMC_KEY(TS2P) },
-+	{ "Secondary Power Supply Proximity Temperature (Tp1P)", SMC_KEY(Tp1P) },
-+	{ "Skin 0 Raw Temperature (TS0p)", SMC_KEY(TS0p) },
-+	{ "Skin 0 Virtual Temperature (TS0V)", SMC_KEY(TS0V) },
-+	{ "Speaker Proximity 2 Temperature (TS1P)", SMC_KEY(TS1P) },
-+	{ "Speaker Proximity Temperature (TS0P)", SMC_KEY(TS0P) },
-+	{ "Speaker Remote 2 Temperature (TS1D)", SMC_KEY(TS1D) },
-+	{ "Speaker Remote Temperature (TS0D)", SMC_KEY(TS0D) },
-+	{ "SSD 0 OOBv3 Cooked Temperature Max (TH0X)", SMC_KEY(TH0X) },
-+	{ "SSD 1 OOBv3 Cooked Temperature Max (TH1X)", SMC_KEY(TH1X) },
-+	{ "Synthetic Bottom Skin Temperature (Ts0S)", SMC_KEY(Ts0S) },
-+	{ "Synthetic DIMM Estimate (TM0S)", SMC_KEY(TM0S) },
-+	{ "Synthetic Top Skin Temperature (Ts1S)", SMC_KEY(Ts1S) },
-+	{ "TBT Proximity Raw Temperature (TI0p)", SMC_KEY(TI0p) },
-+	{ "TBT Thermal Diode Raw Temperature (Te0t)", SMC_KEY(Te0t) },
-+	{ "TBT Thermal Diode Temperature (Te0T)", SMC_KEY(Te0T) },
-+	{ "Thermal Trap Hysteresis (TsTH)", SMC_KEY(TsTH) },
-+	{ "Thermal Trap Threshold (TsTP)", SMC_KEY(TsTP) },
-+	{ "Thermal Warning Hysteresis (TsHS)", SMC_KEY(TsHS) },
-+	{ "Thermal Warning Threshold (TsWS)", SMC_KEY(TsWS) },
-+	{ "Thunderbolt Die Temperature (THSP)", SMC_KEY(THSP) },
-+	{ "Thunderbolt L Temperature (TTLD)", SMC_KEY(TTLD) },
-+	{ "Thunderbolt Proximity Cooked Temperature (TI0T)", SMC_KEY(TI0T) },
-+	{ "Thunderbolt R Temperature (TTRD)", SMC_KEY(TTRD) },
-+	{ "Touchpad Temperature (Ts2S)", SMC_KEY(Ts2S) },
-+	{ "Vent Proximity Temperature (TV0P)", SMC_KEY(TV0P) },
-+	{ "WiFi Proximity Raw Temperature (TW0p)", SMC_KEY(TW0p) },
-+	{ "Wireless Proximity Temperature (TW0P)", SMC_KEY(TW0P) },
-+};
-+
-+static const struct macsmc_sensor_desc power_sensors[] = {
-+	{ "12 V Rail (Pp0R)", SMC_KEY(Pp0R) },
-+	{ "2nd GPU Plimit (MSTi)", SMC_KEY(MSTi) },
-+	{ "3.3V In S0 Power (PR3C)", SMC_KEY(PR3C) },
-+	{ "3.3V S0 Power (PR0C)", SMC_KEY(PR0C) },
-+	{ "3.3V S3 Power (PR1C)", SMC_KEY(PR1C) },
-+	{ "3.3V S5 Power (PR5C)", SMC_KEY(PR5C) },
-+	{ "5V Lowside Power (P50R)", SMC_KEY(P50R) },
-+	{ "A8 Load-Side Rail (PA8C)", SMC_KEY(PA8C) },
-+	{ "Audio ScratchPad Register (MST1)", SMC_KEY(MST1) },
-+	{ "Audio ScratchPad2 Register (MST2)", SMC_KEY(MST2) },
-+	{ "Average Main Chipset Power (Pc0R)", SMC_KEY(Pc0R) },
-+	{ "Battery Rail (PB0R)", SMC_KEY(PB0R) },
-+	{ "Battery Rail (PBLC)", SMC_KEY(PBLC) },
-+	{ "BL Rail 12 V (PBLR)", SMC_KEY(PBLR) },
-+	{ "Chipset IMon Power (PCS1)", SMC_KEY(PCS1) },
-+	{ "Chipset Lowside Power (PCS0)", SMC_KEY(PCS0) },
-+	{ "CPU 1V5 Power (PD1R)", SMC_KEY(PD1R) },
-+	{ "CPU Core (PCAC)", SMC_KEY(PCAC) },
-+	{ "CPU Core 1 (PC0C)", SMC_KEY(PC0C) },
-+	{ "CPU Core 2 (PC1C)", SMC_KEY(PC1C) },
-+	{ "CPU Core 3 (PC2C)", SMC_KEY(PC2C) },
-+	{ "CPU Core 4 (PC3C)", SMC_KEY(PC3C) },
-+	{ "CPU Core 5 (PC4C)", SMC_KEY(PC4C) },
-+	{ "CPU Core 6 (PC5C)", SMC_KEY(PC5C) },
-+	{ "CPU Core 7 (PC6C)", SMC_KEY(PC6C) },
-+	{ "CPU Core 8 (PC7C)", SMC_KEY(PC7C) },
-+	{ "CPU Core IMON (PCAM)", SMC_KEY(PCAM) },
-+	{ "CPU Cores (PCPC)", SMC_KEY(PCPC) },
-+	{ "CPU DRAM (PCPD)", SMC_KEY(PCPD) },
-+	{ "CPU GFX (PCPG)", SMC_KEY(PCPG) },
-+	{ "CPU High-Side Average (PC0R)", SMC_KEY(PC0R) },
-+	{ "CPU I/O High-Side (PC0I)", SMC_KEY(PC0I) },
-+	{ "CPU I/O High-Side 2 (PC0M)", SMC_KEY(PC0M) },
-+	{ "CPU I/O Load-Side Rail (PCIC)", SMC_KEY(PCIC) },
-+	{ "CPU Integrated GPU (PC0G)", SMC_KEY(PC0G) },
-+	{ "CPU Package Total PECI (PCPT)", SMC_KEY(PCPT) },
-+	{ "CPU Package Total Power SMC (PCPR)", SMC_KEY(PCPR) },
-+	{ "CPU Package Total Power SMC Load Sensors (PCLT)", SMC_KEY(PCLT) },
-+	{ "CPU Plimit (MSTc)", SMC_KEY(MSTc) },
-+	{ "CPU Rail (PC1R)", SMC_KEY(PC1R) },
-+	{ "CPU Raw Package (PC0c)", SMC_KEY(PC0c) },
-+	{ "CPU S0 Rail (PC5R)", SMC_KEY(PC5R) },
-+	{ "CPU System Agent (PC0S)", SMC_KEY(PC0S) },
-+	{ "CPU Total (PCPL)", SMC_KEY(PCPL) },
-+	{ "CPU Total (PCTR)", SMC_KEY(PCTR) },
-+	{ "CPU VccEDRAM (PCEC)", SMC_KEY(PCEC) },
-+	{ "CPU VCCSA (PCSC)", SMC_KEY(PCSC) },
-+	{ "CT Load-Side Rail (PCTC)", SMC_KEY(PCTC) },
-+	{ "DC-In MLB S5 Rail (PD5R)", SMC_KEY(PD5R) },
-+	{ "DC-In MLB Total (PDMR)", SMC_KEY(PDMR) },
-+	{ "DDR (PM1C)", SMC_KEY(PM1C) },
-+	{ "DDR Power 1.8V CPU (PM2C)", SMC_KEY(PM2C) },
-+	{ "DDR S3 Power (PM3C)", SMC_KEY(PM3C) },
-+	{ "DIMM Load-Side Power Per Fan RPM Squared (PM0f)", SMC_KEY(PM0f) },
-+	{ "Discrete BMON On Battery Power (PB1R)", SMC_KEY(PB1R) },
-+	{ "Drive 0 (PH0R)", SMC_KEY(PH0R) },
-+	{ "Drive 0 Filtered Total Power (PH0F)", SMC_KEY(PH0F) },
-+	{ "Drive 1 (PH1R)", SMC_KEY(PH1R) },
-+	{ "Drive 1 Filtered Power (PH1F)", SMC_KEY(PH1F) },
-+	{ "Drive 2 Power (PH2R)", SMC_KEY(PH2R) },
-+	{ "External GPU 1.05 V (PG2C)", SMC_KEY(PG2C) },
-+	{ "External GPU 1.35 V (PG3C)", SMC_KEY(PG3C) },
-+	{ "External GPU 1.8 V (PG1C)", SMC_KEY(PG1C) },
-+	{ "External GPU Rail 4 (PG4C)", SMC_KEY(PG4C) },
-+	{ "F3 Load-Side Rail (PF3C)", SMC_KEY(PF3C) },
-+	{ "Forced Idle Limit (MSTf)", SMC_KEY(MSTf) },
-+	{ "GFX B Total Power (PG1R)", SMC_KEY(PG1R) },
-+	{ "GPU (PG0C)", SMC_KEY(PG0C) },
-+	{ "GPU 0 Rail (PG0R)", SMC_KEY(PG0R) },
-+	{ "GPU 2 Rail (PG2R)", SMC_KEY(PG2R) },
-+	{ "GPU A VDDCI Low Side Power (PG0S)", SMC_KEY(PG0S) },
-+	{ "GPU Aux Input-Side Power (PG1A)", SMC_KEY(PG1A) },
-+	{ "GPU Aux Load-Side Power (PG0A)", SMC_KEY(PG0A) },
-+	{ "GPU B VDDCI Low Side Power (PG1S)", SMC_KEY(PG1S) },
-+	{ "GPU Frame Buffer Input-Side Power (PG0F)", SMC_KEY(PG0F) },
-+	{ "GPU Frame Buffer Input-Side Power (PG1F)", SMC_KEY(PG1F) },
-+	{ "GPU Mem Ctl Load-Side Power (PG0M)", SMC_KEY(PG0M) },
-+	{ "GPU Package Total Power SMC (PGPR)", SMC_KEY(PGPR) },
-+	{ "GPU Plimit (MSTg)", SMC_KEY(MSTg) },
-+	{ "GPU Total (PGTR)", SMC_KEY(PGTR) },
-+	{ "GPU Uncore High-Side Power (PG0U)", SMC_KEY(PG0U) },
-+	{ "GPU VDDCI Load-Side Power (PG0I)", SMC_KEY(PG0I) },
-+	{ "GPU VRAM Load-Side Power (PG0V)", SMC_KEY(PG0V) },
-+	{ "Heatpipe (PHPC)", SMC_KEY(PHPC) },
-+	{ "HP Power Target (PTHC)", SMC_KEY(PTHC) },
-+	{ "HP Power Throttle (MSLT)", SMC_KEY(MSLT) },
-+	{ "I/O Board Total Power (PI0R)", SMC_KEY(PI0R) },
-+	{ "Intel GPU IMON (PCGC)", SMC_KEY(PCGC) },
-+	{ "Intel GPU IMON 2 (PCGM)", SMC_KEY(PCGM) },
-+	{ "LCD Panel (PLDC)", SMC_KEY(PLDC) },
-+	{ "Left Thunderbolt/I/O Rail (POLR)", SMC_KEY(POLR) },
-+	{ "Left USB-C Load-Side Rail (PULC)", SMC_KEY(PULC) },
-+	{ "Main 3.3 V Rail (PH02)", SMC_KEY(PH02) },
-+	{ "Main 5 V Rail (PH05)", SMC_KEY(PH05) },
-+	{ "MC Load-Side Rail (PMCC)", SMC_KEY(PMCC) },
-+	{ "MCH (PN0C)", SMC_KEY(PN0C) },
-+	{ "MCP Memory Power (PN1C)", SMC_KEY(PN1C) },
-+	{ "MCP VCore Power (PN0R)", SMC_KEY(PN0R) },
-+	{ "MEM Plimit (MSTm)", SMC_KEY(MSTm) },
-+	{ "Memory Average (PM0C)", SMC_KEY(PM0C) },
-+	{ "Memory Power (PZDM)", SMC_KEY(PZDM) },
-+	{ "Memory Rail (PM0R)", SMC_KEY(PM0R) },
-+	{ "Memory Total Power (PMTR)", SMC_KEY(PMTR) },
-+	{ "Misc. Rail (PO0R)", SMC_KEY(PO0R) },
-+	{ "ODD Power (PZOD)", SMC_KEY(PZOD) },
-+	{ "Other 3.3V High Side Power (PO3R)", SMC_KEY(PO3R) },
-+	{ "Other 5 V High-Side (PO5R)", SMC_KEY(PO5R) },
-+	{ "PBus (PP0R)", SMC_KEY(PP0R) },
-+	{ "PBus Battery Discharge (PPBR)", SMC_KEY(PPBR) },
-+	{ "PCH Core Power (PSBC)", SMC_KEY(PSBC) },
-+	{ "PCH Rail (PN1R)", SMC_KEY(PN1R) },
-+	{ "Power Supply Filter Coefficient (PD0K)", SMC_KEY(PD0K) },
-+	{ "Power Supply Filtered Power (PD0E)", SMC_KEY(PD0E) },
-+	{ "Power Supply Max Error Filtered Output (PD0J)", SMC_KEY(PD0J) },
-+	{ "Power Supply Power Filtered Then Adjusted (PD0F)", SMC_KEY(PD0F) },
-+	{ "Power Supply Power Trend (PD0D)", SMC_KEY(PD0D) },
-+	{ "Power Zone AP (PZAP)", SMC_KEY(PZAP) },
-+	{ "Power Zone Backlight (PZBL)", SMC_KEY(PZBL) },
-+	{ "Power Zone Storage (PZHD)", SMC_KEY(PZHD) },
-+	{ "Right Thunderbolt/I/O Rail (PORR)", SMC_KEY(PORR) },
-+	{ "Right USB-C Load-Side Rail (PURC)", SMC_KEY(PURC) },
-+	{ "S0 5.0V Power (PR0R)", SMC_KEY(PR0R) },
-+	{ "S1 Load-Side Rail (PS1C)", SMC_KEY(PS1C) },
-+	{ "S2 Camera Power (PCMC)", SMC_KEY(PCMC) },
-+	{ "S2 Camera Power (PS2C)", SMC_KEY(PS2C) },
-+	{ "S3 3.30V Power (PR1R)", SMC_KEY(PR1R) },
-+	{ "S3 5.0V Power (PR2R)", SMC_KEY(PR2R) },
-+	{ "S5 3.30V Power (PR3R)", SMC_KEY(PR3R) },
-+	{ "SL Rail 3.3 V (PSLC)", SMC_KEY(PSLC) },
-+	{ "SSD 3.3 V Load-Side Rail 0 (PH0C)", SMC_KEY(PH0C) },
-+	{ "SSD 3.3 V Load-Side Rail 1 (PH1C)", SMC_KEY(PH1C) },
-+	{ "SSD Power (PHDC)", SMC_KEY(PHDC) },
-+	{ "SSD Power (PSDC)", SMC_KEY(PSDC) },
-+	{ "System Total, 1 s Delayed (PSTR)", SMC_KEY(PSTR) },
-+	{ "T101 Accuator Power (PTPC)", SMC_KEY(PTPC) },
-+	{ "T25 Track Pad Power (PTPR)", SMC_KEY(PTPR) },
-+	{ "Thunderbolt Power (PHSC)", SMC_KEY(PHSC) },
-+	{ "Thunderbolt Power (PHSP)", SMC_KEY(PHSP) },
-+	{ "WiFi (PAPC)", SMC_KEY(PAPC) },
-+	{ "Wifi Load-Side Power (PW0R)", SMC_KEY(PW0R) },
-+	{ "Heatpipe Average (PZ0G)", SMC_KEY(PZ0G) },
-+	{ "Heatpipe Average Target (PZ0E)", SMC_KEY(PZ0E) },
-+	{ "Heatpipe Filtered (PZ0F)", SMC_KEY(PZ0F) },
-+	{ "Heatpipe Throttle (PZ0T)", SMC_KEY(PZ0T) },
-+	{ "CPU Average (PZ1G)", SMC_KEY(PZ1G) },
-+	{ "CPU Filtered (PZ1F)", SMC_KEY(PZ1F) },
-+	{ "CPU Target (PZ1E)", SMC_KEY(PZ1E) },
-+	{ "CPU Throttle (PZ1T)", SMC_KEY(PZ1T) },
-+	{ "dGPU Average (PZ2G)", SMC_KEY(PZ2G) },
-+	{ "dGPU Filtered (PZ2F)", SMC_KEY(PZ2F) },
-+	{ "dGPU Target (PZ2E)", SMC_KEY(PZ2E) },
-+	{ "dGPU Throttle (PZ2T)", SMC_KEY(PZ2T) },
-+	{ "Batt aux Average (PZ3G)", SMC_KEY(PZ3G) },
-+	{ "Batt aux Filtered (PZ3F)", SMC_KEY(PZ3F) },
-+	{ "Batt aux Target (PZ3E)", SMC_KEY(PZ3E) },
-+	{ "Batt aux Throttle (PZ3T)", SMC_KEY(PZ3T) },
-+	{ "Battery Average (PZ4G)", SMC_KEY(PZ4G) },
-+	{ "Battery Filtered (PZ4F)", SMC_KEY(PZ4F) },
-+	{ "Battery Target (PZ4E)", SMC_KEY(PZ4E) },
-+	{ "Battery Throttle (PZ4T)", SMC_KEY(PZ4T) },
-+	{ "Zone 5 Abstract Throttle (PZ5T)", SMC_KEY(PZ5T) },
-+	{ "Zone 5 Average Power (PZ5G)", SMC_KEY(PZ5G) },
-+	{ "Zone 5 Filtered Power (PZ5F)", SMC_KEY(PZ5F) },
-+	{ "Zone 5 Target Power (PZ5E)", SMC_KEY(PZ5E) },
-+};
-+
-+static const struct macsmc_sensor_desc current_sensors[] = {
-+	{ "3.3V S0 Current (IR0C)", SMC_KEY(IR0C) },
-+	{ "3.3V S0 Current (IR3C)", SMC_KEY(IR3C) },
-+	{ "5.0V S0 Current (IR5C)", SMC_KEY(IR5C) },
-+	{ "5V Lowside Current (I50R)", SMC_KEY(I50R) },
-+	{ "Airport Current (IZOP)", SMC_KEY(IZOP) },
-+	{ "Backlight Current (IBLC)", SMC_KEY(IBLC) },
-+	{ "Battery Current (IBAC)", SMC_KEY(IBAC) },
-+	{ "Battery Current Discrete (IP0R)", SMC_KEY(IP0R) },
-+	{ "Battery Discharge Current MLB (IB0R)", SMC_KEY(IB0R) },
-+	{ "Camera S2 Current (ICMC)", SMC_KEY(ICMC) },
-+	{ "CPU 1V5 Current (ID1R)", SMC_KEY(ID1R) },
-+	{ "CPU And MEM Current (IM0C)", SMC_KEY(IM0C) },
-+	{ "CPU AXG Low-Side Current (IC0G)", SMC_KEY(IC0G) },
-+	{ "CPU Core Current (IC0C)", SMC_KEY(IC0C) },
-+	{ "CPU Core Current (ICS0)", SMC_KEY(ICS0) },
-+	{ "CPU Current From CPU IMON (ICS1)", SMC_KEY(ICS1) },
-+	{ "CPU DDR Current (IC3C)", SMC_KEY(IC3C) },
-+	{ "CPU DDR Current (IM1C)", SMC_KEY(IM1C) },
-+	{ "CPU High Side Current (IC0R)", SMC_KEY(IC0R) },
-+	{ "CPU High Side Current From EMC1704 (IC1R)", SMC_KEY(IC1R) },
-+	{ "CPU I/O High-Side Current (IC0I)", SMC_KEY(IC0I) },
-+	{ "CPU Mem Low-Side Current (IC0M)", SMC_KEY(IC0M) },
-+	{ "CPU Riser 12V High Side Current (ICTR)", SMC_KEY(ICTR) },
-+	{ "CPU VCCIO Current (IC1C)", SMC_KEY(IC1C) },
-+	{ "CPU VCCSA Current (IC2C)", SMC_KEY(IC2C) },
-+	{ "CPU VSA Low Side Current (IC0S)", SMC_KEY(IC0S) },
-+	{ "CSreg Current (Ic0R)", SMC_KEY(Ic0R) },
-+	{ "DDR S3 Current (IM3C)", SMC_KEY(IM3C) },
-+	{ "DIMM Current (IZDM)", SMC_KEY(IZDM) },
-+	{ "DIMM Load-Side Current (IM0R)", SMC_KEY(IM0R) },
-+	{ "Discrete Battery Current (IPB1)", SMC_KEY(IPB1) },
-+	{ "Drive 0 12V Load-Side Current (IH02)", SMC_KEY(IH02) },
-+	{ "Drive 0 5V Load-Side Current (IH05)", SMC_KEY(IH05) },
-+	{ "Drive 1 3.3V Load-Side Current (IH1R)", SMC_KEY(IH1R) },
-+	{ "Ext GPU 1.05V Current (IG2C)", SMC_KEY(IG2C) },
-+	{ "Ext GPU 1.35V Current (IG3C)", SMC_KEY(IG3C) },
-+	{ "Ext GPU High Side Current (IG0R)", SMC_KEY(IG0R) },
-+	{ "GFX B Riser 12V High Side Current (IG1R)", SMC_KEY(IG1R) },
-+	{ "GFX Vcore Current (IN0R)", SMC_KEY(IN0R) },
-+	{ "GPU A VDDCI Low Side Current (IG0S)", SMC_KEY(IG0S) },
-+	{ "GPU Aux Input-Side Current (IG1A)", SMC_KEY(IG1A) },
-+	{ "GPU B VDDCI Low Side Current (IG1S)", SMC_KEY(IG1S) },
-+	{ "GPU Core Current (IG0C)", SMC_KEY(IG0C) },
-+	{ "GPU Core Input-Side Current (IG1C)", SMC_KEY(IG1C) },
-+	{ "GPU FB High-Side Current (IG0F)", SMC_KEY(IG0F) },
-+	{ "GPU FB Input-Side Current (IG1F)", SMC_KEY(IG1F) },
-+	{ "GPU Uncore High-Side Current (IG0U)", SMC_KEY(IG0U) },
-+	{ "GPU VDDCI Load-Side Current (IG0I)", SMC_KEY(IG0I) },
-+	{ "HDD Current (IZHD)", SMC_KEY(IZHD) },
-+	{ "I/O Board 12V High Side Current (II0R)", SMC_KEY(II0R) },
-+	{ "Internal GFX Core Current (IN0C)", SMC_KEY(IN0C) },
-+	{ "LCD Backlight Current (IZBL)", SMC_KEY(IZBL) },
-+	{ "LCD Panel Current (ILDC)", SMC_KEY(ILDC) },
-+	{ "LPDDR Current 1.8V (IM2C)", SMC_KEY(IM2C) },
-+	{ "MCP DDR Current (IN1C)", SMC_KEY(IN1C) },
-+	{ "Memory 1V5 High Side Current (IMTR)", SMC_KEY(IMTR) },
-+	{ "ODD Current (IODC)", SMC_KEY(IODC) },
-+	{ "ODD Current (IZOD)", SMC_KEY(IZOD) },
-+	{ "Other 3.3V High Side Current (IO3R)", SMC_KEY(IO3R) },
-+	{ "Other 5V High Side Current (IO5R)", SMC_KEY(IO5R) },
-+	{ "Other High Side Current (IO0R)", SMC_KEY(IO0R) },
-+	{ "Other High Side Current (IR1C)", SMC_KEY(IR1C) },
-+	{ "PBus On Battery Current (IPBR)", SMC_KEY(IPBR) },
-+	{ "PCH 1V05 Current (IN1R)", SMC_KEY(IN1R) },
-+	{ "PCH Core Current (ISBC)", SMC_KEY(ISBC) },
-+	{ "PCH/GPU/TBT 1.05V High-Side Current (IR1R)", SMC_KEY(IR1R) },
-+	{ "Power Supply 12V Current Dynamic Filter Coeff (ID2L)", SMC_KEY(ID2L) },
-+	{ "Power Supply 12V Current Filter Input (ID2I)", SMC_KEY(ID2I) },
-+	{ "Power Supply 12V Current Filtered (ID2E)", SMC_KEY(ID2E) },
-+	{ "Power Supply 12V Current Filtered And Adjusted (ID2F)", SMC_KEY(ID2F) },
-+	{ "Power Supply 12V Current Max Error (ID2J)", SMC_KEY(ID2J) },
-+	{ "Power Supply 12V Current Trend (ID2T)", SMC_KEY(ID2T) },
-+	{ "S2 Camera Current (IS2C)", SMC_KEY(IS2C) },
-+	{ "S3 5.0V Current (IR2C)", SMC_KEY(IR2C) },
-+	{ "SSD 3V3 Low Side Current (IH0R)", SMC_KEY(IH0R) },
-+	{ "SSD Current (IHDC)", SMC_KEY(IHDC) },
-+	{ "SSD Current (ISDC)", SMC_KEY(ISDC) },
-+	{ "Thunderbolt Current (IHSC)", SMC_KEY(IHSC) },
-+	{ "Thunderbolt Current (IHSP)", SMC_KEY(IHSP) },
-+	{ "Trackpad Actuator Current (ITPC)", SMC_KEY(ITPC) },
-+	{ "Wifi Load-Side Current (IW0R)", SMC_KEY(IW0R) },
-+	{ "WLAN Current (IZAP)", SMC_KEY(IZAP) },
-+	{ "WLAN Lowside Current (IAPC)", SMC_KEY(IAPC) },
-+};
-+
-+static const struct macsmc_sensor_desc voltage_sensors[] = {
-+	{ "1.05V To CPU/PCH Lowside Voltage (VC1C)", SMC_KEY(VC1C) },
-+	{ "1.2V To CPU/MEM Lowside Voltage (VM0C)", SMC_KEY(VM0C) },
-+	{ "1.8V S3 Lowside Voltage (VM1C)", SMC_KEY(VM1C) },
-+	{ "3.3V Load-Side Voltage (VR3R)", SMC_KEY(VR3R) },
-+	{ "5V Lowside Voltage (V50R)", SMC_KEY(V50R) },
-+	{ "ACC Voltage (VACC)", SMC_KEY(VACC) },
-+	{ "ACDC Cooked Voltage (Vp0C)", SMC_KEY(Vp0C) },
-+	{ "Backlight Output Voltage (VBLC)", SMC_KEY(VBLC) },
-+	{ "Backlight Voltage (VZBL)", SMC_KEY(VZBL) },
-+	{ "CPU AXG Low-Side Voltage (VC0G)", SMC_KEY(VC0G) },
-+	{ "CPU Core Voltage (VC0C)", SMC_KEY(VC0C) },
-+	{ "CPU Core Voltage (VCS0)", SMC_KEY(VCS0) },
-+	{ "CPU High Side Voltage From EMC1704 (VC1R)", SMC_KEY(VC1R) },
-+	{ "CPU Mem Load-Side Voltage (VC0M)", SMC_KEY(VC0M) },
-+	{ "CPU Ripple Voltage (VCRC)", SMC_KEY(VCRC) },
-+	{ "CPU Ripple Voltage (VCRP)", SMC_KEY(VCRP) },
-+	{ "CPU VCCSA Voltage (VC2C)", SMC_KEY(VC2C) },
-+	{ "CPU VSA Low Side Voltage (VC0S)", SMC_KEY(VC0S) },
-+	{ "DIMM Load-Side Voltage (VM0R)", SMC_KEY(VM0R) },
-+	{ "Drive 0 5V Load-Side Voltage (VH05)", SMC_KEY(VH05) },
-+	{ "FIVR CPU Supply Voltage (VCFR)", SMC_KEY(VCFR) },
-+	{ "GFX Vcore Voltage (VN0R)", SMC_KEY(VN0R) },
-+	{ "GPU A VDDCI Low Side Voltage (VG0S)", SMC_KEY(VG0S) },
-+	{ "GPU B VDDCI Low Side Voltage (VG1S)", SMC_KEY(VG1S) },
-+	{ "GPU Core Input-Side Voltage (VG1C)", SMC_KEY(VG1C) },
-+	{ "GPU Core Voltage (VG0C)", SMC_KEY(VG0C) },
-+	{ "GPU Frame Buffer Input-Side Voltage (VG0F)", SMC_KEY(VG0F) },
-+	{ "GPU Frame Buffer Input-Side Voltage (VG1F)", SMC_KEY(VG1F) },
-+	{ "GPU Uncore High-Side Voltage (VG0U)", SMC_KEY(VG0U) },
-+	{ "GPU VDDCI Load-Side Voltage (VG0I)", SMC_KEY(VG0I) },
-+	{ "LCD IR Temp Sensor Voltage Raw Register (VL3t)", SMC_KEY(VL3t) },
-+	{ "MCP Core Voltage (VN0C)", SMC_KEY(VN0C) },
-+	{ "MCP Memory Voltage (VN1C)", SMC_KEY(VN1C) },
-+	{ "Memory Voltage (VZDM)", SMC_KEY(VZDM) },
-+	{ "ODD Voltage (VODC)", SMC_KEY(VODC) },
-+	{ "ODD Voltage (VZOD)", SMC_KEY(VZOD) },
-+	{ "PBus Rail Voltage (VP0R)", SMC_KEY(VP0R) },
-+	{ "PCH Low-Side Voltage (VN1R)", SMC_KEY(VN1R) },
-+	{ "PCH/GPU/TBT Load-Side Voltage (VR1R)", SMC_KEY(VR1R) },
-+	{ "PSU Cooked Temperature As Voltage (VP0T)", SMC_KEY(VP0T) },
-+	{ "SD Card Voltage (VSDC)", SMC_KEY(VSDC) },
-+	{ "SSD 3.3V Low-Side Voltage (VH1R)", SMC_KEY(VH1R) },
-+	{ "SSD 3V3 Low Side Voltage (VH0R)", SMC_KEY(VH0R) },
-+	{ "SSD Voltage (VZHD)", SMC_KEY(VZHD) },
-+	{ "T101 Accuator Voltage (VTPC)", SMC_KEY(VTPC) },
-+	{ "WIFI Voltage (VZAP)", SMC_KEY(VZAP) },
-+	{ "Wireless Voltage (VAPC)", SMC_KEY(VAPC) },
-+};
-+
-+static int macsmc_hwmon_create_sensor_acpi(struct apple_smc *smc,
-+		struct macsmc_hwmon_sensor *sensor, smc_key key, char *name, u32 attrs)
-+{
++	struct apple_smc *smc = file->private_data;
++	void __user *argp = (void __user *)arg;
 +	int ret;
 +
-+	ret = apple_smc_get_key_info(smc, key, &sensor->info);
-+	if (ret)
-+		return ret;
++	switch (cmd) {
++	case IOCTL_SMC_READ: {
++		struct ioctl_smc_rw_payload payload;
++		struct apple_smc_key_info info;
 +
-+	sensor->macsmc_key = key;
-+	sensor->label = name;
-+	sensor->attrs = attrs;
++		if (copy_from_user(&payload, argp, sizeof(payload)))
++			return -EFAULT;
 +
-+	return 0;
-+}
- /*
-  * Fan data is exposed by the SMC as multiple sensors.
-  *
-@@ -871,6 +1501,57 @@ static int macsmc_hwmon_create_fan(struct device *dev, struct apple_smc *smc,
- 	return 0;
- }
- 
-+static int macsmc_hwmon_create_fan_acpi(struct apple_smc *smc,
-+					struct macsmc_hwmon_fan *fan, int num)
-+{
-+	const char num_char = num + '0';
-+	int ret;
-+
-+	ret = macsmc_hwmon_create_sensor_acpi(smc, &fan->now,
-+			__SMC_KEY('F', num_char, 'A', 'c'), NULL, 0);
-+	if (ret)
-+		return ret;
-+
-+	if (apple_smc_key_exists(smc, __SMC_KEY('F', num_char, 'I', 'D'))) {
-+		char buf[17];
-+
-+		ret = apple_smc_read(smc, __SMC_KEY('F', num_char, 'I', 'D'), buf, 16);
++		ret = apple_smc_get_key_info(smc, payload.key, &info);
 +		if (ret < 0)
 +			return ret;
 +
-+		buf[16] = '\0';
-+		snprintf(fan->label, sizeof(fan->label), "%s", buf + 4);
-+	} else
-+		snprintf(fan->label, sizeof(fan->label), "Fan %d", num);
++		if (payload.size != info.size)
++			return -EINVAL;
 +
-+	ret = macsmc_hwmon_create_sensor_acpi(smc, &fan->min,
-+			__SMC_KEY('F', num_char, 'M', 'n'), NULL, 0);
-+	if (ret)
-+		return ret;
++		if (payload.size > 32 || !(info.flags & APPLE_SMC_READABLE))
++			return -EINVAL;
 +
-+	ret = macsmc_hwmon_create_sensor_acpi(smc, &fan->max,
-+			__SMC_KEY('F', num_char, 'M', 'x'), NULL, 0);
-+	if (ret)
-+		return ret;
-+
-+	ret = macsmc_hwmon_create_sensor_acpi(smc, &fan->set,
-+			__SMC_KEY('F', num_char, 'T', 'g'), NULL, 0);
-+	if (ret)
-+		return ret;
-+
-+	if (apple_smc_key_exists(smc, __SMC_KEY('F', num_char, 'M', 'd'))) {
-+		ret = macsmc_hwmon_create_sensor_acpi(smc, &fan->mode,
-+				__SMC_KEY('F', num_char, 'M', 'd'), NULL, 0);
-+		if (ret)
++		ret = apple_smc_read(smc, payload.key, payload.buf, payload.size);
++		if (ret < 0)
 +			return ret;
-+	}
 +
-+	fan->attrs = HWMON_F_INPUT | HWMON_F_LABEL | HWMON_F_MIN | HWMON_F_MAX | HWMON_F_TARGET;
-+	fan->manual = false;
-+
-+	return 0;
-+}
-+
- static int macsmc_hwmon_populate_sensors(struct macsmc_hwmon *hwmon,
- 					 struct device_node *hwmon_node)
- {
-@@ -907,7 +1588,7 @@ static int macsmc_hwmon_populate_sensors(struct macsmc_hwmon *hwmon,
- 
- 	if (n_fan) {
- 		hwmon->fan.fans = devm_kcalloc(hwmon->dev, n_fan,
--					       sizeof(struct macsmc_hwmon_fan), GFP_KERNEL);
-+						sizeof(struct macsmc_hwmon_fan), GFP_KERNEL);
- 		if (!hwmon->fan.fans)
- 			return -ENOMEM;
- 
-@@ -990,6 +1671,103 @@ static int macsmc_hwmon_populate_sensors(struct macsmc_hwmon *hwmon,
- 	return 0;
- }
- 
-+static int macsmc_hwmon_register_sensors_acpi(
-+	struct macsmc_hwmon *hwmon,
-+	struct macsmc_hwmon_sensors *sensors,
-+	const struct macsmc_sensor_desc *descs,
-+	size_t num_descs,
-+	u32 attrs)
-+{
-+	size_t count = 0;
-+	size_t i;
-+	int ret;
-+
-+	for (i = 0; i < num_descs; i++) {
-+		if (apple_smc_key_exists(hwmon->smc, descs[i].key))
-+			count++;
-+	}
-+
-+	if (!count)
++		if (copy_to_user(argp, &payload, sizeof(payload)))
++			return -EFAULT;
 +		return 0;
++	}
++	case IOCTL_SMC_WRITE: {
++		struct ioctl_smc_rw_payload payload;
++		struct apple_smc_key_info info;
 +
-+	sensors->sensors = devm_kcalloc(hwmon->dev, count,
-+					sizeof(*sensors->sensors),
-+					GFP_KERNEL);
-+	if (!sensors->sensors)
-+		return -ENOMEM;
++		if (copy_from_user(&payload, argp, sizeof(payload)))
++			return -EFAULT;
 +
-+	sensors->count = 0;
-+
-+	for (i = 0; i < num_descs; i++) {
-+		if (!apple_smc_key_exists(hwmon->smc, descs[i].key))
-+			continue;
-+
-+		ret = macsmc_hwmon_create_sensor_acpi(hwmon->smc,
-+						&sensors->sensors[sensors->count],
-+						descs[i].key,
-+						descs[i].name,
-+						attrs);
-+		if (ret)
++		ret = apple_smc_get_key_info(smc, payload.key, &info);
++		if (ret < 0)
 +			return ret;
 +
-+		sensors->count++;
-+	}
++		if (payload.size != info.size)
++			return -EINVAL;
 +
-+	return 0;
-+}
++		if (payload.size > 32)
++			return -EINVAL;
 +
-+static int macsmc_hwmon_populate_sensors_acpi(struct macsmc_hwmon *hwmon)
-+{
-+	int ret, i;
-+	u8 count;
-+
-+	ret = apple_smc_read_u8(hwmon->smc, SMC_KEY(FNum), &count);
-+	if (count && !ret) {
-+		hwmon->fan.fans = devm_kcalloc(hwmon->dev, count,
-+				sizeof(struct macsmc_hwmon_fan), GFP_KERNEL);
-+		if (!hwmon->fan.fans)
-+			return -ENOMEM;
-+
-+		hwmon->fan.count = count;
-+		hwmon->fan.has_old_manual = apple_smc_key_exists(hwmon->smc,
-+				__SMC_KEY('F', 'S', '!', ' '));
-+
-+		for (i = 0; i < hwmon->fan.count; i++) {
-+			ret = macsmc_hwmon_create_fan_acpi(hwmon->smc, &hwmon->fan.fans[i], i);
-+			if (ret)
-+				return ret;
++		switch (payload.key) {
++		case __SMC_KEY('H', 'E', '0', 'N'):
++		case __SMC_KEY('H', 'E', '2', 'N'):
++		case __SMC_KEY('H', 'I', '0', 'N'):
++		case __SMC_KEY('M', 'S', 'T', 'S'):
++		case __SMC_KEY('M', 'S', 'P', 'C'):
++		case __SMC_KEY('Q', 'E', 'N', 'A'):
++			break;
++		default:
++			return -EPERM;
 +		}
++
++		ret = apple_smc_write(smc, payload.key, payload.buf, payload.size);
++		if (ret < 0)
++			return ret;
++
++		return 0;
 +	}
-+	ret = macsmc_hwmon_register_sensors_acpi(hwmon, &hwmon->temp,
-+						temp_sensors,
-+						ARRAY_SIZE(temp_sensors),
-+						HWMON_T_INPUT | HWMON_T_LABEL);
-+	if (ret)
-+		return ret;
++	case IOCTL_SMC_GET_KEY_INDEX: {
++		struct ioctl_smc_index_payload payload;
 +
-+	ret = macsmc_hwmon_register_sensors_acpi(hwmon, &hwmon->power,
-+						power_sensors,
-+						ARRAY_SIZE(power_sensors),
-+						HWMON_P_INPUT | HWMON_P_LABEL);
-+	if (ret)
-+		return ret;
++		if (copy_from_user(&payload, argp, sizeof(payload)))
++			return -EFAULT;
 +
-+	ret = macsmc_hwmon_register_sensors_acpi(hwmon, &hwmon->curr,
-+						current_sensors,
-+						ARRAY_SIZE(current_sensors),
-+						HWMON_C_INPUT | HWMON_C_LABEL);
-+	if (ret)
-+		return ret;
++		ret = apple_smc_get_key_by_index(smc, payload.index, &payload.key);
++		if (ret < 0)
++			return ret;
 +
-+	ret = macsmc_hwmon_register_sensors_acpi(hwmon, &hwmon->volt,
-+						voltage_sensors,
-+						ARRAY_SIZE(voltage_sensors),
-+						HWMON_I_INPUT | HWMON_I_LABEL);
-+	if (ret)
-+		return ret;
++		if (copy_to_user(argp, &payload, sizeof(payload)))
++			return -EFAULT;
 +
-+	return 0;
++		return 0;
++	}
++	case IOCTL_SMC_GET_KEY_INFO: {
++		struct ioctl_smc_info_payload payload;
++
++		if (copy_from_user(&payload, argp, sizeof(payload)))
++			return -EFAULT;
++
++		ret = apple_smc_get_key_info(smc, payload.key, &payload.info);
++		if (ret < 0)
++			return ret;
++
++		if (copy_to_user(argp, &payload, sizeof(payload)))
++			return -EFAULT;
++
++		return 0;
++	}
++	default:
++		return -EINVAL;
++	}
 +}
- /* Create NULL-terminated config arrays */
- static void macsmc_hwmon_populate_configs(u32 *configs, const struct macsmc_hwmon_sensors *sensors)
- {
-@@ -1090,9 +1868,9 @@ static int macsmc_hwmon_probe(struct platform_device *pdev)
- 	/*
- 	 * The MFD driver will try to probe us unconditionally. Some devices
- 	 * with the SMC do not have hwmon capabilities. Only probe if we have
--	 * a hwmon node.
-+	 * a hwmon node or the machine is a intel mac.
- 	 */
--	if (!pdev->dev.of_node)
-+	if (!pdev->dev.of_node && !smc->is_acpi)
- 		return -ENODEV;
- 
- 	hwmon = devm_kzalloc(&pdev->dev, sizeof(*hwmon),
-@@ -1102,8 +1880,12 @@ static int macsmc_hwmon_probe(struct platform_device *pdev)
- 
- 	hwmon->dev = &pdev->dev;
- 	hwmon->smc = smc;
-+	platform_set_drvdata(pdev, hwmon);
- 
--	ret = macsmc_hwmon_populate_sensors(hwmon, hwmon->dev->of_node);
-+	if (hwmon->smc->is_acpi)
-+		ret = macsmc_hwmon_populate_sensors_acpi(hwmon);
-+	else
-+		ret = macsmc_hwmon_populate_sensors(hwmon, hwmon->dev->of_node);
- 	if (ret) {
- 		dev_err(hwmon->dev, "Could not parse sensors\n");
- 		return ret;
-@@ -1142,6 +1924,30 @@ static int macsmc_hwmon_probe(struct platform_device *pdev)
- 	return 0;
- }
- 
-+static int macsmc_hwmon_resume(struct platform_device *pdev)
++
++static int apple_smc_fops_open(struct inode *inode, struct file *file)
 +{
-+	struct macsmc_hwmon *hwmon = dev_get_drvdata(&pdev->dev);
++	struct miscdevice *misc = file->private_data;
 +
-+	if (hwmon->smc->is_acpi && !hwmon->fan.has_old_manual) {
-+		int idx;
-+		int ret;
-+
-+		for (idx = 0; idx < hwmon->fan.count; idx++)
-+			if (hwmon->fan.fans[idx].manual) {
-+				ret = macsmc_hwmon_write_key(hwmon->smc,
-+						&hwmon->fan.fans[idx].mode, 1);
-+				if (ret < 0) {
-+					dev_warn(&pdev->dev,
-+						"Unable to reenable fan manual, disabling\n");
-+					hwmon->fan.fans[idx].manual = false;
-+				}
-+			}
-+
-+	}
-+
++	file->private_data = container_of(misc, struct apple_smc, miscdev);
 +	return 0;
 +}
 +
- static const struct of_device_id macsmc_hwmon_of_table[] = {
- 	{ .compatible = "apple,smc-hwmon" },
- 	{}
-@@ -1150,6 +1956,7 @@ MODULE_DEVICE_TABLE(of, macsmc_hwmon_of_table);
++static const struct file_operations apple_smc_fops = {
++	.owner		= THIS_MODULE,
++	.open		= apple_smc_fops_open,
++	.unlocked_ioctl	= apple_smc_fops_ioctl,
++	.compat_ioctl	= compat_ptr_ioctl,
++	.llseek		= noop_llseek,
++};
++
++static void apple_smc_misc_unregister(void *data)
++{
++	misc_deregister(data);
++}
++
+ int apple_smc_probe(struct device *dev, const struct apple_smc_backend_ops *ops,
+ 		void *cookie, struct blocking_notifier_head *event_handlers, bool is_acpi)
+ {
+@@ -150,6 +276,20 @@ int apple_smc_probe(struct device *dev, const struct apple_smc_backend_ops *ops,
+ 	if (ret)
+ 		return ret;
  
- static struct platform_driver macsmc_hwmon_driver = {
- 	.probe = macsmc_hwmon_probe,
-+	.resume = macsmc_hwmon_resume,
- 	.driver = {
- 		.name = "macsmc-hwmon",
- 		.of_match_table = macsmc_hwmon_of_table,
-@@ -1160,3 +1967,4 @@ module_platform_driver(macsmc_hwmon_driver);
- MODULE_DESCRIPTION("Apple Silicon SMC hwmon driver");
- MODULE_AUTHOR("James Calligeros <jcalligeros99@gmail.com>");
- MODULE_LICENSE("Dual MIT/GPL");
-+MODULE_ALIAS("platform:macsmc-hwmon");
++	smc->miscdev.minor = MISC_DYNAMIC_MINOR;
++	smc->miscdev.name = "smc";
++	smc->miscdev.fops = &apple_smc_fops;
++	smc->miscdev.parent = dev;
++	smc->miscdev.mode = 0600;
++
++	ret = misc_register(&smc->miscdev);
++	if (ret)
++		return ret;
++
++	ret = devm_add_action_or_reset(dev, apple_smc_misc_unregister, &smc->miscdev);
++	if (ret)
++		return ret;
++
+ 	if (smc->is_acpi) {
+ 		ret = devm_mfd_add_devices(dev, -1, apple_smc_acpi_common,
+ 			ARRAY_SIZE(apple_smc_acpi_common), NULL, 0, NULL);
+diff --git a/include/linux/mfd/macsmc.h b/include/linux/mfd/macsmc.h
+index cdd040f0c..a09dc6396 100644
+--- a/include/linux/mfd/macsmc.h
++++ b/include/linux/mfd/macsmc.h
+@@ -8,44 +8,9 @@
+ #ifndef _LINUX_MFD_MACSMC_H
+ #define _LINUX_MFD_MACSMC_H
+ 
++#include <linux/miscdevice.h>
+ #include <linux/soc/apple/rtkit.h>
+-
+-/**
+- * typedef smc_key - Alias for u32 to be used for SMC keys
+- *
+- * SMC keys are 32bit integers containing packed ASCII characters in natural
+- * integer order, i.e. 0xAABBCCDD, which represent the FourCC ABCD.
+- * The SMC driver is designed with this assumption and ensures the right
+- * endianness is used when these are stored to memory and sent to or received
+- * from the actual SMC firmware (which can be done in either shared memory or
+- * as 64bit mailbox message on Apple Silicon).
+- * Internally, SMC stores these keys in a table sorted lexicographically and
+- * allows resolving an index into this table to the corresponding SMC key.
+- * Thus, storing keys as u32 is very convenient as it allows to e.g. use
+- * normal comparison operators which directly map to the natural order used
+- * by SMC firmware.
+- *
+- * This simple type alias is introduced to allow easy recognition of SMC key
+- * variables and arguments.
+- */
+-typedef u32 smc_key;
+-
+-/**
+- * SMC_KEY - Convert FourCC SMC keys in source code to smc_key
+- *
+- * This macro can be used to easily define FourCC SMC keys in source code
+- * and convert these to u32 / smc_key, e.g. SMC_KEY(NTAP) will expand to
+- * 0x4e544150.
+- *
+- * @s: FourCC SMC key to be converted
+- */
+-#define SMC_KEY(s) (smc_key)(_SMC_KEY(#s))
+-#define _SMC_KEY(s) (((s)[0] << 24) | ((s)[1] << 16) | ((s)[2] << 8) | (s)[3])
+-#define __SMC_KEY(a, b, c, d) (((u32)(a) << 24) | ((u32)(b) << 16) | ((u32)(c) << 8) | ((u32)(d)))
+-
+-#define APPLE_SMC_READABLE BIT(7)
+-#define APPLE_SMC_WRITABLE BIT(6)
+-#define APPLE_SMC_FUNCTION BIT(4)
++#include <uapi/linux/macsmc.h>
+ 
+ #define SMC_MSG_READ_KEY                0x10
+ #define SMC_MSG_WRITE_KEY               0x11
+@@ -66,25 +31,6 @@ typedef u32 smc_key;
+ #define SMC_INT_SMS_SHOCK               0x6F
+ #define SMC_INT_PLIMIT_CHANGED          0x80
+ 
+-/**
+- * struct apple_smc_key_info - Information for a SMC key as returned by SMC
+- * @type_code: FourCC code indicating the type for this key.
+- *             Known types:
+- *              ch8*: ASCII string
+- *              flag: Boolean, 1 or 0
+- *              flt: 32-bit single-precision IEEE 754 float
+- *              hex: Binary data
+- *              ioft: 64bit Unsigned fixed-point intger (48.16)
+- *              {si,ui}{8,16,32,64}: Signed/Unsigned 8-/16-/32-/64-bit integer
+- * @size: Size of the buffer associated with this key
+- * @flags: Bitfield encoding flags (APPLE_SMC_{READABLE,WRITABLE,FUNCTION})
+- */
+-struct apple_smc_key_info {
+-	u32 type_code;
+-	u8 size;
+-	u8 flags;
+-};
+-
+ /**
+  * enum apple_smc_boot_stage - SMC boot stage
+  * @APPLE_SMC_BOOTING: SMC is booting
+@@ -136,6 +82,7 @@ struct apple_smc_backend_ops {
+  * @is_acpi: Is the backend ACPI based
+  * @mutex: Mutex for non-atomic mode
+  * @lock: Spinlock for atomic mode
++ * @miscdev: Misc Device struct for ioctl ops
+  */
+ struct apple_smc {
+ 	struct device *dev;
+@@ -152,6 +99,8 @@ struct apple_smc {
+ 
+ 	struct mutex mutex;
+ 	spinlock_t lock;
++
++	struct miscdevice miscdev;
+ };
+ 
+ /**
+diff --git a/include/uapi/linux/macsmc.h b/include/uapi/linux/macsmc.h
+new file mode 100644
+index 000000000..ef784539d
+--- /dev/null
++++ b/include/uapi/linux/macsmc.h
+@@ -0,0 +1,119 @@
++/* SPDX-License-Identifier: GPL-2.0-only OR MIT WITH Linux-syscall-note */
++/*
++ * Apple SMC Public Interface
++ *
++ * Copyright (C) 2026 Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
++ */
++
++#ifndef _UAPI_MACSMC_H
++#define _UAPI_MACSMC_H
++
++#include <linux/ioctl.h>
++#include <linux/types.h>
++
++/**
++ * typedef smc_key - Alias for u32 to be used for SMC keys
++ *
++ * SMC keys are 32bit integers containing packed ASCII characters in natural
++ * integer order, i.e. 0xAABBCCDD, which represent the FourCC ABCD.
++ * The SMC driver is designed with this assumption and ensures the right
++ * endianness is used when these are stored to memory and sent to or received
++ * from the actual SMC firmware (which can be done in either shared memory or
++ * as 64bit mailbox message on Apple Silicon).
++ * Internally, SMC stores these keys in a table sorted lexicographically and
++ * allows resolving an index into this table to the corresponding SMC key.
++ * Thus, storing keys as u32 is very convenient as it allows to e.g. use
++ * normal comparison operators which directly map to the natural order used
++ * by SMC firmware.
++ *
++ * This simple type alias is introduced to allow easy recognition of SMC key
++ * variables and arguments.
++ */
++typedef __u32 smc_key;
++
++/**
++ * SMC_KEY - Convert FourCC SMC keys in source code to smc_key
++ *
++ * This macro can be used to easily define FourCC SMC keys in source code
++ * and convert these to u32 / smc_key, e.g. SMC_KEY(NTAP) will expand to
++ * 0x4e544150.
++ *
++ * @s: FourCC SMC key to be converted
++ */
++#define SMC_KEY(s) ((smc_key)(_SMC_KEY(#s)))
++#define _SMC_KEY(s) (((s)[0] << 24) | ((s)[1] << 16) | ((s)[2] << 8) | (s)[3])
++#define __SMC_KEY(a, b, c, d) (((__u32)(a) << 24) | ((__u32)(b) << 16) | ((__u32)(c) << 8) | ((__u32)(d)))
++
++#define APPLE_SMC_READABLE		BIT(7)
++#define APPLE_SMC_WRITABLE		BIT(6)
++#define APPLE_SMC_FUNCTION		BIT(4)
++#define APPLE_SMC_CONST		BIT(3)
++#define APPLE_SMC_ATOMIC		BIT(2)
++#define APPLE_SMC_PRIVATE_READ		BIT(1)
++#define APPLE_SMC_PRIVATE_WRITE		BIT(0)
++
++/**
++ * struct apple_smc_key_info - Information for a SMC key as returned by SMC
++ * @type_code: FourCC code indicating the type for this key.
++ *      Known types:
++ *       ch8*: ASCII string
++ *       flag: Boolean, 1 or 0
++ *       flt: 32-bit single-precision IEEE 754 float
++ *       hex: Binary data
++ *       ioft: 64bit Unsigned fixed-point intger (48.16)
++ *       {si,ui}{8,16,32,64}: Signed/Unsigned 8-/16-/32-/64-bit integer
++ * @size: Size of the buffer associated with this key
++ * @flags: Bitfield encoding flags (APPLE_SMC_{READABLE,WRITABLE,FUNCTION,
++ *       CONST,ATOMIC,PRIVATE_READ,PRIVATE_WRITE})
++ */
++struct apple_smc_key_info {
++	__u32 type_code;
++	__u8 size;
++	__u8 flags;
++};
++
++/**
++ * struct ioctl_smc_rw_payload - argument for IOCTL_SMC_READ and IOCTL_SMC_WRITE
++ * @key: SMC key to access. Input.
++ * @size: Size of the key's data in bytes. Input. It must match the size the
++ *	SMC reports for @key (see IOCTL_SMC_GET_KEY_INFO) and cannot exceed
++ *	the size of @buf.
++ * @buf: Key data. For IOCTL_SMC_READ this is filled in by the kernel with the
++ *	value read from @key. For IOCTL_SMC_WRITE it holds the value to write to
++ *	@key.
++ */
++struct ioctl_smc_rw_payload {
++	smc_key key;
++	__u32 size;
++	__u8 buf[32];
++};
++
++/**
++ * struct ioctl_smc_index_payload - argument for IOCTL_SMC_GET_KEY_INDEX
++ * @index: Position in the SMC's key table. Input.
++ * @key: Key stored at @index. Filled in by the kernel.
++ *
++ * Calling this with increasing @index values lists every key the SMC exposes.
++ */
++struct ioctl_smc_index_payload {
++	__u16 index;
++	smc_key key;
++};
++
++/**
++ * struct ioctl_smc_info_payload - argument for IOCTL_SMC_GET_KEY_INFO
++ * @key: SMC key to look up. Input.
++ * @info: Size, type code and flags of @key. Filled in by the kernel.
++ */
++struct ioctl_smc_info_payload {
++	smc_key key;
++	struct apple_smc_key_info info;
++};
++
++#define APPLE_SMC_MAGIC 'S'
++#define IOCTL_SMC_READ    _IOWR(APPLE_SMC_MAGIC, 1, struct ioctl_smc_rw_payload)
++#define IOCTL_SMC_WRITE   _IOW(APPLE_SMC_MAGIC, 2, struct ioctl_smc_rw_payload)
++#define IOCTL_SMC_GET_KEY_INDEX  _IOWR(APPLE_SMC_MAGIC, 3, struct ioctl_smc_index_payload)
++#define IOCTL_SMC_GET_KEY_INFO   _IOWR(APPLE_SMC_MAGIC, 4, struct ioctl_smc_info_payload)
++
++#endif /* _UAPI_MACSMC_H */
 -- 
 2.55.0
 
