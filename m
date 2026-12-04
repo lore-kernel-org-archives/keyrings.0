@@ -1,54 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.214
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796396230;
-	b=fX6XWumdh81nKYvolxj+2/J7FDmrtfI789wNarz6jnk+jT8+TaqR+lwZFdfQ65NKvN27
-	 P8FNpGHVVwclI3v5f5jA8jGDUoYauQK/8jBsqZLPMWG4tO0u1IX8ZE3SeOqjE5Aa2GjlD
-	 5hhKNuJE+expvbNRyJLRkaTkSAtMrmou/wNVf3+hS0tRL1Ktbp9WSdrUkfAYSMaBR2eVL
-	 ksygmk/geESmKZ7xMtNGy8h5wXKitiJyoYvx0JjysSUY6kmzM4nUUZyRl5x77vKI3r7L4
-	 YvKJHF68aLLM9nHToQWipoTw397MklQJaJpc7mZwIaJVjeTUIeEXloU19lH7qm32nTw==
+	t=1796402755;
+	b=ZgAIPOzHEblaX3i78xVWkxmNo/y3P7DfOWLtfAR12R+GrmxizCZbvFe717vHQ/owPXsQ
+	 R3rStZ4bB6AAZTdlh0xMEwyv4BGl3/OKyO9KZp48bdkkJp2A4hCNWc4BhbE+HCHLz+QeN
+	 AiQ1Z2OPmNEDQ0GmE1U28TU3GLMqDQlInHRkqYPFm9Ex8UtNptpJVRkqWq2B5r3hgo4TL
+	 z9RJ49K9krleParliNKPTAyhT5w7txyYd9E/C1c0vcD6193dfEzOG3Oahi/XzZUP42pIm
+	 A9ccXW4ruoem/7g4oD9Q0OAsUzs1Pb9hnY9t0TI1DM8km1ZJkExM90fCDbNY8Gk6pgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796396230;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796402755;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=5qrttvcxnckYT6W/9+zd48NRVKEEHM3ZSzsPRiFEViA=;
-	b=do6VYGI/tzM2o3luS0T1Yp6WqbUyQ7kUrvGnOcGXWMQSm8eG/tL8BH/4cpVZmFhsUZj2
-	 WwPEVNtR+VLzZawQVT9mZyvcmP/nlkO9QsF0fFlGK53Iwn26NS9V8Hwenf0z4XUmoIUwv
-	 SkQPgCaapNfJiMRmGhKd9kkOeaDeZcd5c6eXB5HYJ5kvx29XnGq+8fPR45ytQMlVzkkMU
-	 vsdhSv/N79MN1DfHVDAXwyZixWBTcCgUe0Iw5WPtKOfuj6UKAE9tPkOh3OzqNg3jimXCT
-	 V1E8rlxAG79o33Hj66UgYMU6NZUDwkxX2Bw9l0BcvKamyjZ8n7YD0uM9cYJNv3xFO2Q==
+	bh=MW8qvPw9zl8vc+Pezycd3f9EIPvE653AK2g4Pmu6ZPA=;
+	b=tgqCZKaABsARqo7ZmmJcvgmg0egEZ7MClaWamljlxrbVG/6aO39i2UAKZNJOPTTTd3T7
+	 SR4OqXqYqnxX6jgb+MSRnfFfeqxpU5Dw/jcH4/q8/OlaIufnuorpmaxkjtJ8MIC3JgCXb
+	 28JxFCo1Z+VgB55h3QiM35P3a717N3fQEAvNcPAiuSV2v/tZFM5i8Hi6DChZIYzMHMk5E
+	 6gVfpgCPnqr1LSY3eoV7EfQyGoxTuMOYudg9CHtWY0YaBhiFPiWMnR7FtY6EWCXKJUL0X
+	 mbsUwnbOic8sQTtL/fRHvSPzRELF8Y6rS9uHLfP8HW1RJ7qmVb5M9OAmPaufNFAiWTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="uiWnPu6/";
-	arc=none smtp.remote-ip=95.215.58.214
-Received: from mta1.migadu.com (out-214.mta1.migadu.com [95.215.58.214])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j5TyWDZW;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4F40606A6A3
-	for <keyrings@vger.kernel.org>; Fri,  4 Dec 2026 14:57:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4F40606A6A3
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08D84606A322;
+	Fri,  4 Dec 2026 16:45:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=uiWnPu6/
-X-Envelope-To: keyrings@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=7wxoQOrcbYufVPrEZ3eLtNmHZ7sefa7dN5CF0Y6N3ZI=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796396224; v=1; x=1797001024;
- b=uiWnPu6/p9gJ3dwbqFi7Kp3sVIi3phw+YKTpHAF5h/y1ZLv58l5NYc2vFbP4T+qux2lzjHKm
- BkQQ0cDNps0g/9uIbC/af/n36qF4szCBakxPUMwAD1RyH56iFK2o7ExTm1MiJkAdHBMFyouC3YK
- MznQDLtvD4Ph8c+Fl80Yq9pA=
-X-Envelope-To: keyrings@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id fb8099c699a7548d;
-	Fri, 04 Dec 2026 14:57:04 +0000
-X-Mizu-Trace-ID: fb8099c699a7548d
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <185f1d2a-fdf8-44f5-95b4-148dade83930@linux.dev>
-Date: Fri, 4 Dec 2026 20:26:48 +0530
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j5TyWDZW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0AFBD1F000C2;
+	Fri,  4 Dec 2026 16:45:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796402754;
+	bh=MW8qvPw9zl8vc+Pezycd3f9EIPvE653AK2g4Pmu6ZPA=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=j5TyWDZWYLHELwIkHBCNBa4YYkd1SHW1mkA+ipGzs5votg/5OJO8kLKfaOj2vY0Ln
+	 3PCcqfNpm9vMhvdAjFJWcwn/YA7jeW/HlKFU8tGM11z4JDe99IihcOYg3daN96huAP
+	 EizPazCGI5dOHI5RjdKSq40VO9s+CWinw4FJCupHsNA7G5ifMxYWjya0hHu9IWBU3u
+	 IWPGXSc2NYf2JJ76hOXIcpv+iO+a3qFZLjLhS1SmZCiHKaDqvfo+gJxp52cHTAH9j3
+	 jF1+E8V3U5jtLtVX3paAPBQr3d5gdSOoFXWtelQpJ29o28zcJ2NxpgIV3qzEmHloij
+	 lSlAWSHaTs4zA==
+Message-ID: <a5825a4c-8a5a-46f8-b3be-1f59b35b416d@kernel.org>
+Date: Fri, 4 Dec 2026 17:45:41 +0100
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -59,17 +52,15 @@ List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 11/14] acpi: disable battery and adapter for x86 apple
- machines
-To: Andy Shevchenko <andriy.shevchenko@intel.com>,
- Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+Subject: Re: [PATCH 01/14] treewide: Add backend for macsmc
+To: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
 Cc: Ihor Odainyi <pv4k@odayny.com>, Antoine Sidem <sidemantoine@gmail.com>,
- Bjorn Helgaas <bhelgaas@google.com>, Thomas Gleixner <tglx@kernel.org>,
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
- Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
- "H. Peter Anvin" <hpa@zytor.com>, "Rafael J. Wysocki" <rafael@kernel.org>,
- Len Brown <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>,
- Bartosz Golaszewski <brgl@kernel.org>, Sven Peter <sven@kernel.org>,
+ Aditya Garg <aditya.garg@linux.dev>, Bjorn Helgaas <bhelgaas@google.com>,
+ Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+ Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
+ x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>,
+ "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>,
+ Linus Walleij <linusw@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>,
  Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>,
  Guenter Roeck <linux@roeck-us.net>, Jonathan Cameron <jic23@kernel.org>,
  David Lechner <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
@@ -95,47 +86,38 @@ Cc: Ihor Odainyi <pv4k@odayny.com>, Antoine Sidem <sidemantoine@gmail.com>,
  linux-integrity@vger.kernel.org, keyrings@vger.kernel.org,
  linux-security-module@vger.kernel.org
 References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
- <20261204131619.5059-12-atharvatiwarilinuxdev@gmail.com>
- <axLJYvPr8XmszLZg@ashevche-desk.local>
+ <20261204131619.5059-2-atharvatiwarilinuxdev@gmail.com>
 Content-Language: en-US
-From: Aditya Garg <aditya.garg@linux.dev>
-In-Reply-To: <axLJYvPr8XmszLZg@ashevche-desk.local>
-Content-Type: text/plain; charset=UTF-8
+From: Sven Peter <sven@kernel.org>
+In-Reply-To: <20261204131619.5059-2-atharvatiwarilinuxdev@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
 
 
-On 04-Dec-26 07:38 PM, Andy Shevchenko wrote:
-> On Fri, Dec 04, 2026 at 08:12:51AM -0500, Atharva Tiwari wrote:
->> When macsmc-power is enabled on an Intel Mac, skip acpi-sbs
->> and the ACPI battery and adapter drivers, since macsmc-power
->> now provides them. This avoids duplicate devices.
+On 04.12.26 14:12, Atharva Tiwari wrote:
+> Split the Apple SMC driver into a common core and a backend
+> that handles the actual communication. The existing RTKit
+> code moves to its own backend, and nothing changes for
+> Apple Silicon.
 > 
-> ...
+> This lets the same SMC drivers run on other kinds of
+> hardware, starting with Intel Macs, as a replacement for
+> applesmc.
 > 
->> +	if (IS_ENABLED(CONFIG_MACSMC_ACPI) &&
->> +			IS_ENABLED(CONFIG_MACSMC_POWER) && x86_apple_machine)
->> +		return -ENODEV;
-> 
-> 
-> This is a hack. And it's even indented wrongly.
+> Tested-by: Ihor Odainyi <pv4k@odayny.com>
+> Tested-by: Antoine Sidem <sidemantoine@gmail.com>
+> Tested-by: Aditya Garg <aditya.garg@linux.dev>
+> Signed-off-by: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+> ---
 
-Do you have a better idea to avoid using duplicate devices?
-> 
-> ...
-> 
->> @@ -664,7 +668,6 @@ static int acpi_sbs_probe(struct platform_device *pdev)
->>  					acpi_battery_add(sbs, id);
->>  		}
->>  	}
->> -
->>  	if (!sbs->manager_present)
->>  		acpi_battery_add(sbs, 0);
-> 
-> What the heck is this?
-> 
-> ...
-> 
-> Please, read what you is about to send,
-> 
+Why is this is a single patch? That makes review very hard and I'm 
+pretty sure there's no need for "treewide: " here. You probably want at 
+least few mfd patches that prepare the split, then one that moves the 
+rtkit stuff to soc/apple and then probably another patch to add the ACPI 
+specific stuff that's in this commit. And the gpio changes here probably 
+should be separate as well.
+
+
+Sven
 
