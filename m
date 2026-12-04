@@ -1,95 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796415844;
-	b=CiYYIyuCh9aa2lAqS6hZbB3ActjO3tknjQJRB7uF/dxrw4z1RxGlwc74DKjDz0LpHt4N
-	 eN717QCP0Fcomw7qS9BOFXcwQOsi7bVy9CsrVV7aZ4F6taJNhHvAc94kKVKnAfMwYe4lN
-	 P+Ym+nhqut1tfBkwHpHbtoFpup2bXdVNH1NjrvEC9ESPaRrHCS6YV45xksBAaQiiPSn+S
-	 SSRaiKWGnx8Zo2wGDEjDJXgO1GaODCesVZETBK7bs9iG0QL769/nL0HDW16nwVcIb9SRx
-	 MZYyzSKvHO6JmKx1C8oGHSkyJ4x/5nHr0nqO9QLFH3j+dDtknXmJM5pF5P8pS4zA4Pg==
+	t=1796422596;
+	b=ehndhWMKXaULGVhgg5RTIR7peOG5xrF6djzJmg+r0RITheGM8CPUGEg77fBjUjdFn6M4
+	 dztk7A85FZwAbkLyY2H1Au4VS75nA793Xfu2Jevezbi1paUmZHCFZa9c6vLNyR8M6YItg
+	 jcrFgPvXH/W7l8fT5LkKFmuI/Gv2Tb3YnXO/xTBZi/oAYuZQN9Ui6qYvY6LKXLdqKHMme
+	 PHY9JBoy20N+gCiq5O21T7Z6cH9lPROeME/uk9vKaF3jPyEPXxCoweQCSff9Fzap0mMva
+	 lGK/8kk3adYjq7yZ9L7AdsE9sa/Na1gFg2C0KAWnUdgz+XwdeOl+wkZpawfzvBOfnSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796415844;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=51whCyTa/65KuvCo+uRaLLNlrWKKpqNkIRuCFoT4+G0=;
-	b=r2WHy5qqw2ZAS9jaZ0bl2xlSKU+6tLNFv2amjH0SPT23y39np3VlIaXMp66UL1IxWzrP
-	 8wq6qMcaXeT6pR6YnbZKTNIbPDNBwVx6InF37IE+KkhdK3DIMIQcgOD9bOa1szAra/1sd
-	 3a/mxMz7lCj0gMmh1mkNWJEJhLipeLW25eLE3sGz/3pHwfdL4mx/vyrb31XTCv9wVizjp
-	 of7aZVhfL6xAcz8qSzL6KNIpMIcHEaFg7iNCPIGkQ5tX1jjagXUgbEGTBplRjSE5ExXPj
-	 enMqxzetQNjajolr+3MnA9PduXSOgGbiUnxa1sYweRTUR89hNju1jhdtZVgNPNt+V/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796422596;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=EYePW8hNrQeM9oaShPPgeqgrK0QbKqQb8hW/PJ30GWg=;
+	b=c5xuTQPeB+bWDnh1weyMcHvzrbc98p3WKPpRFy5rBnsMoa3G5zpHoFU8c5ZF6xWCsrAj
+	 rCYlVoexQEbgh1JPzUb4QTVV2mOLkc5vEpjIWmv1p/iTig7/sZElPIYuwxcLzDRKyUQOm
+	 Df2ugJ40MW/9AMHCsE7UovXvTpHt19i6wW1Vslz69WumnaEJh82FraaMdR0M83VtFKA+2
+	 my8ZCTZMZwVIKPRHit9fPUFv+C9TNDyQdjAvEtjSOu7BC7ciG5z+AFpQps5jHPoWCxfHL
+	 7AoLU9zR6AU+9iNn51MGT+C6sqgpeRosqNAIgg5qnUSlZeh6c4qwj40e2wu6kaZwy8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=h5zH57Xo;
-	arc=none smtp.remote-ip=192.198.163.10
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mmhwyGZc;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5307C606A32C;
-	Fri,  4 Dec 2026 20:24:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5307C606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 2B014606A322;
+	Fri,  4 Dec 2026 22:16:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=h5zH57Xo
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796415844; x=1827951844;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=51whCyTa/65KuvCo+uRaLLNlrWKKpqNkIRuCFoT4+G0=;
-  b=h5zH57XoRzbxe6Cs87YRg3/aoYhQnRLF5oiTkSVrE5D1K9Jy08isEaqM
-   Edz7zBjRTLuyB2LPjzzQF5AeFD28H95U1sUnF7W+Icb9FMKzX0roDCFAj
-   ExrYbkKwASWJZkYCHRCshoBZX6KDZ3V4mHi4ZbgiOAYbwcSfLbGdSLlmu
-   xAmBVfMoMcSc5wdA2bxI3hGrbKHBtlK9SK2NV8v7xBPr15nOJfxLzKu6i
-   vnwnuqVowgWSciwC9gtPtAroHkAq0Xa3inlRqS7tXTLHL13lWbPCAx++Y
-   YajySLLGApioo7ZRIKgPXxQD9blzemaHKMSmxNxOzqhEYAJtYIMoNcJAq
-   w==;
-X-CSE-ConnectionGUID: WGBVWasBTGKLywalrQEfMw==
-X-CSE-MsgGUID: rSeiO3lpTTSKN62nBWw9Yg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5293523"
-X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="5293523"
-Received: from fmviesa002.fm.intel.com ([10.60.135.142])
-  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 12:24:03 -0800
-X-CSE-ConnectionGUID: LJUu7G39TUa94pw6NujqVA==
-X-CSE-MsgGUID: 85YT5Rq0RW64O/8liq8jbw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="14421976"
-Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.10])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 12:23:51 -0800
-Date: Fri, 4 Dec 2026 22:23:49 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
-Cc: aditya.garg@linux.dev, alexandre.belloni@bootlin.com, andy@kernel.org,
-	asahi@lists.linux.dev, bhelgaas@google.com, bp@alien8.de,
-	brgl@kernel.org, dave.hansen@linux.intel.com, dlechner@baylibre.com,
-	dmitry.kasatkin@gmail.com, eric.snowberg@oracle.com,
-	griffin@kroah.com, hansg@kernel.org, hpa@zytor.com,
-	ilpo.jarvinen@linux.intel.com, j@jannau.net, jarkko@kernel.org,
-	jic23@kernel.org, jmorris@namei.org, keyrings@vger.kernel.org,
-	lee@kernel.org, lenb@kernel.org, linusw@kernel.org,
-	linux-acpi@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-gpio@vger.kernel.org, linux-hwmon@vger.kernel.org,
-	linux-iio@vger.kernel.org, linux-integrity@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-leds@vger.kernel.org,
-	linux-pci@vger.kernel.org, linux-pm@vger.kernel.org,
-	linux-rtc@vger.kernel.org, linux-security-module@vger.kernel.org,
-	linux-watchdog@vger.kernel.org, linux@roeck-us.net,
-	mfd@lists.linux.dev, mingo@redhat.com, neal@gompa.dev,
-	nuno.sa@analog.com, paul@paul-moore.com, pavel@kernel.org,
-	platform-driver-x86@vger.kernel.org, pv4k@odayny.com,
-	rafael@kernel.org, roberto.sassu@huawei.com, serge@hallyn.com,
-	sidemantoine@gmail.com, sre@kernel.org, sven@kernel.org,
-	tglx@kernel.org, wim@linux-watchdog.org, x86@kernel.org,
-	zohar@linux.ibm.com
-Subject: Re: [PATCH 02/14] platform/x86: add backend for macsmc in intel macs
-Message-ID: <axMhVQ8seOE1nIVD@ashevche-desk.local>
-References: <axLL5X8wA-DULZgY@ashevche-desk.local>
- <20261204195744.2906-1-atharvatiwarilinuxdev@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mmhwyGZc
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 13A501F0093B;
+	Fri,  4 Dec 2026 22:16:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796422595;
+	bh=EYePW8hNrQeM9oaShPPgeqgrK0QbKqQb8hW/PJ30GWg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=mmhwyGZcpsQNlseOSfxGSeRNlWbfiiXkXZLCiBnCwALFl5/AoHpbdR4E32qDcIRwi
+	 dFyReKVnwfGLZ2W0TOgdR1ZJ4YjZR0RlKwXpQ0R62uAzCQqzXXkbNu7NBNVuS4mtGI
+	 nWoCamVq+I1DN6b7OUmv/qsR2SSRFFgq1O4qNxnPd38ygxBOCRrZHY5mb5ObG+h+Cf
+	 313tWltEUrcoVAHMEZ3TiHVKCS7kTBbB0CI2cyWIbKnWbl7whfSaGJtfFXrwCoA+VH
+	 VsUZgC2cQuFlnCQA3oC+tx/SZCpbRZ30ZrwcSrj7znFDmYbtyG/swnJSJVxaS0Xxeb
+	 edEH0FtQQrcyw==
+Date: Sat, 5 Dec 2026 00:16:31 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Eric Biggers <ebiggers@kernel.org>
+Cc: keyrings@vger.kernel.org, dm-devel@lists.linux.dev,
+	linux-crypto@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	Ahmad Fatoum <a.fatoum@pengutronix.de>,
+	Alasdair Kergon <agk@redhat.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Benjamin Marzinski <bmarzins@redhat.com>,
+	David Gstir <david@sigma-star.at>,
+	David Howells <dhowells@redhat.com>,
+	David Laight <david.laight.linux@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Ignat Korchagin <ignat@linux.win>,
+	James Bottomley <James.Bottomley@hansenpartnership.com>,
+	James Morris <jmorris@namei.org>,
+	James Prestwood <prestwoj@gmail.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>,
+	Jonathan McDowell <noodles@meta.com>,
+	Lukas Wunner <lukas@wunner.de>,
+	Marek =?iso-8859-1?Q?Beh=FAn?= <kabel@kernel.org>,
+	Mike Snitzer <snitzer@kernel.org>,
+	Mikulas Patocka <mpatocka@redhat.com>,
+	Mimi Zohar <zohar@linux.ibm.com>, Paul Moore <paul@paul-moore.com>,
+	Peter Huewe <peterhuewe@gmx.de>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Sumit Garg <sumit.garg@kernel.org>
+Subject: Re: [PATCH v6 00/18] KEYS: trusted: asymmetric keys
+Message-ID: <axM7v0CW4PfgcrJB@kernel.org>
+References: <20261128215621.2253928-1-jarkko@kernel.org>
+ <20261129232320.GC2118@sol>
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -101,52 +87,51 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261204195744.2906-1-atharvatiwarilinuxdev@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+In-Reply-To: <20261129232320.GC2118@sol>
 
-On Fri, Dec 04, 2026 at 02:57:44PM -0500, Atharva Tiwari wrote:
-
-...
-
-> > > +	bool has_interrupt;
+On Sun, Nov 29, 2026 at 03:23:20PM -0800, Eric Biggers wrote:
+> On Sat, Nov 28, 2026 at 11:56:02PM +0200, Jarkko Sakkinen wrote:
+> > OVERVIEW
+> > ========
 > > 
-> > Why? Isn't non-positive value means no interrupt?
-
-> > > +	bool interrupt_enabled;
+> > Extend TPM 2.0 trusted keys to load ASN.1 TPMKey [1] asymmetric keys
+> > (OID_TPMLoadableKey, 2.23.133.10.1.3) for RSA (2048/3072/4096) and ECC
+> > (NIST P-256/P-384/P-521), and expose keyctl pkey-operations directly on
+> > key_type_trusted. In addition, extend TPMKey support to derive a
+> > transient TCG H-2 NIST P-256 primary key on the fly for 0x40 permanent
+> > hierarchy handles (such as TPM2_RH_OWNER).
 > > 
-> > Why? Isn't IRQ core provides something for this?
+> > This allows provisioning an asymmetric key whose private portion stays
+> > sealed to the TPM rather than sitting in plaintext on disk or in kernel
+> > memory, while letting privileged setup load the blob into a keyring and
+> > grant signing or decryption access via KEYCTL_PKEY_* without exposing
+> > /dev/tpm0, /dev/tpmrm0, or a userspace PKCS#11 stack. For example, a
+> > UEFI Secure Boot Machine Owner Key (MOK) used for local module signing
+> > can have its X.509 certificate enrolled into MokList while its private
+> > key is wrapped into an OID_TPMLoadableKey blob and shredded from disk;
+> > network daemons such as iwd can similarly authenticate with TPM-bound
+> > client keys.
 > 
-> Sorry if i was not clear, but basically
-> 
-> has_interrupt means that there is a interrupt line present in ACPI and
-> the driver should write to NTOK key.
-> 
-> interrupt_enabled means that interrupts are enabled (NTOK written successfully)
-> and interrupts can be used for reading and writing, thats why when a interrupt
-> is missed, the driver sets interrupt_enabled to 0:
+> Though patch 2 is nice, the feature patches 8-18 seem to add a lot of
+> unprivileged attack surface.  Unprivileged processes will be able to do
+> add_key("trusted", ...), then KEYCTL_PKEY_* to do expensive TPM
+> operations or attack the new ASN.1 and TPMT_PUBLIC parsers.
 
-Okay, so this is the state of the communication with the remote side.
+It's good to have this code and this was my annual update. I agree
+with you on that it could be that there is not enough weight.
 
-> +	if (smc->interrupt_enabled) {
-> +		if (wait_for_completion_timeout(&smc->cmd_done,
-> +					msecs_to_jiffies(SMC_TIMEOUT_MS)) > 0)
-> +			return 0;
-> +
-> +		smc->interrupt_enabled = 0;
-> +		dev_dbg(smc->dev, "mmio/wait: interrupt missed, reverting to polling\n");
-> +	}
-> 
-> interrupt_enabled is not used anywhere else except in the resume code.
-> 
-> I will remove the has_interrupt variable, because you said non-positive irq
-> means no interrupt.
+However, "KEYS: trusted: Allow ASN.1 TPM2 sealed data shorter than
+MIN_KEY_SIZE" is something that makes using and writing tools more
+difficult and is not such big deal to begin with.
 
-This is usual interpretation of a value in IRQ (that's why in many places in
-the code it's signed; where it's unsigned 0 means NOIRQ).
+Also, one thing that I would like to put in place, and which I've
+successfully implemented at least in Rust (I've made widely used
+Rust TPM2 protocol stack in the past), is to extend TPMKey loading
+to interpret TPM Command blob part.
 
--- 
-With Best Regards,
-Andy Shevchenko
+So what I'm suggesting is that maybe I'll do that and cherry
+pick those non-asymmetric related patches to that?
 
+It would be nice to be able to anchor keys in a robust manne.
 
+Br, Jarkko
