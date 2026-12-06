@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796597725;
-	b=IpGcTcJgGYIqcCV56vfvUlIILkgDYS9UK9agAPVl48kSCY8l/fnFMtRze7vS5Mh9zrhX
-	 NQZO6QsPX8BktzmcRzDJZiYGKB6BD7eznYisLTmvMG2LlUgCQIM4TGyQrSHk2txqTOk1F
-	 WyJZJ9ZMGLmg6t6q2JvjtJRsZYlui9TINFGIWTnlJxWMgiP4MaOlwk2CFZMCcWd5ANVZf
-	 NaB+Pe6nOGvfa70xZ5TasE4b4O803YCTj1z42YoBFXusZD6nURXHO+3Ljxv3jKAMbwQgt
-	 4lJO9INKR2PWolLBIZApDxUacQKiWLPNQLYzhBr5SAH4eEQiclZQ5Qy+KKy13XLlUtg==
+	t=1796598762;
+	b=xk0HejH0yI4Ez1yNkAggL+ft0KJyWELJ9vhx7Bgotc/99oemv6/cqW7YL+tsFZhLKdVf
+	 S0e/t0UGXzB2mrDnpuvn7QCzIATF9jSLisjW9z5qrWpMQIslXPiuUF4tMQgvwGComwgiN
+	 WVF3+55MpuKd3V3pJFfriSEfX9tuZALkZuNJc75ov3uZqtiHu8RfT1kyv+LqV/crH6c38
+	 wjUTxKUxNhRRgMVbS2h1h/Rd25DkXmeA0L0xem6/YpJRQphQ9jA+FNZO49IpOsbC+TYHJ
+	 eHXkVfoxKLVePPMGxa+ZCAnFdrdKI0SLxvBwH+pEipDlbzGZj5r/q7vGbAorDqQtEgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796597725;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796598762;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=Gs3/J126PN5Mc7TcA59KDy2zc61v3ymYgRa8gMqB15k=;
-	b=Mu3hZRuw5iJq6g5ClWXoixhN0g/JI7uVWvwjd69xc8gn6t2fPiChvtx+mlSCruf4hKnb
-	 kiVXD9TKFvcccmHdiLJFwrSajcTPZq38JzqcdsMbTfHM459N4qBAn45ltUMaWxD+qT4wM
-	 rPrYf2fn9qOt/AIx0ePXZ7vv/U8S3XZH8gqY3TlNDknMSfSC4rhnkC4925uLwqvk08qfZ
-	 JoUdFKUnXAy7eFiOemwYJd8xHqwPNrA/71xJ0nWPXI8vAe9GbOLkvNYmUgZ5BcALgjyQs
-	 kxITzBZUDK7GXOd1HYIs3r9W0f4rJkQsBc0es8V+rYygaVkoi7emprXGEWqOesOW7HA==
+	bh=EsIgpzWlmo8rgbL8n9J+AcPFKdmaKBSrI+fr5EuDZVM=;
+	b=txig55pZceaLmpBWHb/kfk3RJWUQ6nVdO6S3yeWqSoWCYvh8fzHwe7vwXvGa0UHdaWvL
+	 CSYSNJ5TbPdmWgTKnBnz1O5tbEVY5sfuV3sO8+6/UayVkWsnPN5eSWNR31XlPHlZoroZH
+	 hLsDWTxs4KpWHu73uV3WWLIfJ29y5Qg8ZP++T1dlPBS5vS5w5rS+Qwp/NhnEyjROMQmkL
+	 fXUP81Jjcq8z0AJIctA2j170qLx1gmLNi9cow5/0N53IwP2ylZ7UgYab7ZUPrCxOQgWeG
+	 PQkdeLafEQQJE+uiXJUAqNszdoDDmXUXsZJMpDvaGCKx4lu8D4kHfqA7iu4HaILIcEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I2oLdLhr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jk3WU6OM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3879F606A31F;
-	Sun,  6 Dec 2026 22:55:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C6D0606A31F;
+	Sun,  6 Dec 2026 23:12:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I2oLdLhr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC29E1F0092B;
-	Sun,  6 Dec 2026 22:55:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jk3WU6OM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F33D1F0092B;
+	Sun,  6 Dec 2026 23:12:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796597725;
-	bh=Gs3/J126PN5Mc7TcA59KDy2zc61v3ymYgRa8gMqB15k=;
+	s=k20260515; t=1796598762;
+	bh=EsIgpzWlmo8rgbL8n9J+AcPFKdmaKBSrI+fr5EuDZVM=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=I2oLdLhr/tePMgG1H5HaCGNYW1G53/NiRYb5MwE0rKJxjk+xoiO7nIPIdZL0WIAFQ
-	 +fVnIp6ifp+7eAm59mxM9ZzvgzoOcuDk1Q6SKXHRADD+ZI7LoMmArbhh9hOUV3hsGz
-	 jVSUE9HmjEYQk1bMrjiNcOIubRr1uAMk/3uURUHlH7fDT4/iX345pndsexf449EnBc
-	 6THA1EbgVDIWI+LFutZ9XWCcAEFGcYZbxRw8NPT3hTFkpN5zZvda97lgi0eLsufPU9
-	 iTtmg46CFCEShusje/STtR5XNVK1TPC1Juoeb8qkZi9vE1s0VTyef2FmjL2/IZ1Q3C
-	 mwZk46Ee7jCkw==
-Date: Sun, 6 Dec 2026 22:55:10 +0000
+	b=jk3WU6OM9o5/nutW6Nexi98tuQke6xXyjNqW/cATRWn6q7u9K/C5uvQLKeBYUoD9/
+	 Om2bgpyvYnaHPT6xlbpZofCbKHbkXqQCp4qDdnOiVNCQz2UGz8iqrFsD4pM+CVJP0m
+	 8PtSQ5+LiB4XwI8r8PqP5gRY6Qn/Hiw0CjxTqn6RPbAPBEv7M1p4MlzfP2SbEm3AsN
+	 IhZyaYJQinq9RPEASdWRD/4OgWLu60o4GWHP7xXQM3FcdnENAaxbxclKCDjkxLLS7f
+	 Aikyu6KYv+NxKY9krS58kdHplIgr5WXCV/24cFS8dLtpyrJ7J4ixJBhg+i+uyreeCL
+	 6tVL+yTdZuKoA==
+Date: Sun, 6 Dec 2026 23:12:29 +0000
 From: Jonathan Cameron <jic23@kernel.org>
 To: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
-Cc: Ihor Odainyi <pv4k@odayny.com>, Antoine Sidem <sidemantoine@gmail.com>,
- Bjorn Helgaas <bhelgaas@google.com>, Thomas Gleixner <tglx@kernel.org>,
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, Dave Hansen
+Cc: Aditya Garg <aditya.garg@linux.dev>, Bjorn Helgaas
+ <bhelgaas@google.com>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar
+ <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, Dave Hansen
  <dave.hansen@linux.intel.com>, x86@kernel.org, "H. Peter Anvin"
  <hpa@zytor.com>, "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown
  <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>, Bartosz Golaszewski
@@ -71,11 +71,11 @@ Cc: Ihor Odainyi <pv4k@odayny.com>, Antoine Sidem <sidemantoine@gmail.com>,
  linux-rtc@vger.kernel.org, linux-watchdog@vger.kernel.org,
  linux-integrity@vger.kernel.org, keyrings@vger.kernel.org,
  linux-security-module@vger.kernel.org
-Subject: Re: [PATCH 04/14] iio/light: add new driver for macsmc
-Message-ID: <20261206225510.5bda292a@jic23-hlaptop>
-In-Reply-To: <20261204131619.5059-5-atharvatiwarilinuxdev@gmail.com>
+Subject: Re: [PATCH 07/14] rtc: add support for x86 macs in macsmc-rtc
+Message-ID: <20261206231229.17e0a8b6@jic23-hlaptop>
+In-Reply-To: <20261204131619.5059-8-atharvatiwarilinuxdev@gmail.com>
 References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
-	<20261204131619.5059-5-atharvatiwarilinuxdev@gmail.com>
+	<20261204131619.5059-8-atharvatiwarilinuxdev@gmail.com>
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
@@ -89,92 +89,71 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Fri,  4 Dec 2026 08:12:44 -0500
+On Fri,  4 Dec 2026 08:12:47 -0500
 Atharva Tiwari <atharvatiwarilinuxdev@gmail.com> wrote:
 
-> Add a driver for the ambient light sensors, exposed through
-> the standard IIO interface with left and right channels.
+> Make macsmc-rtc work on Intel Macs. The ACPI RTC doesn't
+> work correctly on T2 Macs, so the clock from the SMC is
+> used instead.
 > 
-> This replaces the light sensor support in applesmc.
+> On these machines the time offset is kept in the SMC instead
+> of NVMEM, and the clock rate is read from the SMC too.
 > 
-> Tested-by: Ihor Odainyi <pv4k@odayny.com>
-> Tested-by: Antoine Sidem <sidemantoine@gmail.com>
+> Tested-by: Aditya Garg <aditya.garg@linux.dev>
 > Signed-off-by: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+
+One small comment below.
+
 > ---
-Hi,
+>  drivers/rtc/rtc-macsmc.c | 132 +++++++++++++++++++++++++++++++++------
+>  1 file changed, 112 insertions(+), 20 deletions(-)
+> 
+> diff --git a/drivers/rtc/rtc-macsmc.c b/drivers/rtc/rtc-macsmc.c
+> index 8fe883066..900a46339 100644
+> --- a/drivers/rtc/rtc-macsmc.c
+> +++ b/drivers/rtc/rtc-macsmc.c
 
-This had an RFC I think?  There should be a change log either
-here (always my preference as focused on individual patches!) or
-in the cover letter (which can work better if big changes spanning
-lots of the series).
-
-
-Otherwise this is looking good to me.  One suggestion inline
-that we might be able to generalize the notifier devm stuff so
-we don't need to keep open coding that!
-
-> diff --git a/drivers/iio/light/macsmc-light.c b/drivers/iio/light/macsmc-light.c
-> new file mode 100644
-> index 000000000..12d88035a
-> --- /dev/null
-> +++ b/drivers/iio/light/macsmc-light.c
-
-
-> +
-> +static void macsmc_light_unregister_notifier(void *data)
+> +static int macsmc_rtc_read_clkl(struct macsmc_rtc *rtc, u64 *ctr)
 > +{
-> +	struct macsmc_light *drv = data;
+> +	u64 request = 0xffffffffffffULL;
+> +	u64 response = 0;
+> +	int i, j, ret;
 > +
-> +	blocking_notifier_chain_unregister(drv->smc->event_handlers,
-> +					   &drv->nb);
+> +	for (i = 0; i < 4; i++) {
+FWIW it is now generally considered fine to do
+	for (unsigned int i = 0; i < 4; i++)
+in kernel code to keep the scope of index variables tighter.
 
-See below.  Feels like this driver alone justifies a general solution!
+> +		for (j = 0; j < 40; j++) {
 
+I'd do that here as well so it is clear this j is locally scoped.
+Ideally add any info you have on why 40 times.
+
+> +			ret = apple_smc_write(rtc->smc, SMC_KEY(CLKL), &request, RTC_BYTES);
+> +			if (ret == RTC_BYTES)
+> +				break;
+> +		}
+> +		if (ret != RTC_BYTES)
+> +			continue;
+> +
+> +		msleep(20);
+> +
+> +		for (j = 0; j < 20; j++) {
+> +			ret = apple_smc_read(rtc->smc, SMC_KEY(CLKL), &response, RTC_BYTES);
+> +			if (ret == RTC_BYTES) {
+> +				if ((response & 0x7fff) == 5 || (response & 0x7fff) == 6)
+> +					return -EAGAIN;
+> +
+> +				if (response != 0xffffffffffffULL) {
+> +					*ctr = response;
+> +					return RTC_BYTES;
+> +				}
+> +			}
+> +			fsleep(1000);
+> +		}
+> +	}
+> +
+> +	return -EIO;
 > +}
 
-> +
-> +static int macsmc_light_probe(struct platform_device *pdev)
-> +{
-> +	struct device *dev = &pdev->dev;
-> +	struct iio_dev *indio_dev;
-> +	struct macsmc_light *drv;
-> +	struct apple_smc_key_info info;
-> +	int ret;
-> +
-> +	indio_dev = devm_iio_device_alloc(dev, sizeof(*drv));
-> +	if (!indio_dev)
-> +		return -ENOMEM;
-> +
-> +	drv = iio_priv(indio_dev);
-> +	drv->smc = dev_get_drvdata(dev->parent);
-> +
-> +	ret = apple_smc_get_key_info(drv->smc, SMC_KEY(ALV0), &info);
-> +	if (ret < 0)
-> +		return -ENODEV;
-> +
-> +	if (info.size < 3 || info.size > 10)
-> +		return -ENODEV;
-> +
-> +	drv->size = info.size;
-> +	drv->single_sensor = info.size == 10;
-> +	drv->indio_dev = indio_dev;
-> +	drv->nb.notifier_call = macsmc_light_event;
-> +	ret = blocking_notifier_chain_register(drv->smc->event_handlers, &drv->nb);
-
-This turns up quite a bit with devm_ actions added to unregister it again.
-Can we perhaps consider a standard devm_blocking_notifier_chain_register().
-I would be a little more complex as it would need to allocate storage for
-the two pointers needed to unregister but not too hard and there
-are a lot of devres examples that do this to copy.
-
-If that's for some reason not acceptable outside this driver you could
-still have a local version.
-
-
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret = devm_add_action_or_reset(dev, macsmc_light_unregister_notifier, drv);
-> +	if (ret)
-> +		return ret;
 
