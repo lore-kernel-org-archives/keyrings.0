@@ -1,70 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796670373;
-	b=g7BpAFQOa6Asj/M037sEhXwzmxuqoOtl3aDwFjarfbVJN4nv5QBh3r9CfxPWkKSzGMHD
-	 pexKyWJdnmUpZzEcwrxOFbfJeOmJ6sWPhvU7RYnkYqYN1gq4IeKk5rF4thDHrDhZhEA6Y
-	 kAn1smsSRURszzI4qHQobf4Rl7qwbSUiRwzvEps7Dm+gPuU4KntLRwiTzgWJG2Cx9zOEy
-	 Bkjj30Hu+oaT+xjZvk2nX5+va/TcrOzyMdHHUWpvpMunWYiBTVfAD+K08SnSkjgXDM8kO
-	 +xIElWg0Dtjx1JjHE+UU4Y+6QOggn38estMbbkXOO9HwItEv2XH2zIujcwMD9Ilt51w==
+	t=1796670922;
+	b=SYHZGB0eyCbY4KYPTPM/1fgib8kCv9J2obwisltChVuWVsZk59nx8MXQVE/FyQV9la2d
+	 2AE6LwvZoNn77cyykFYITNNemu7cJPPQC9CZot6Y4mFuwH7048WPsl7eaGSc7ItiJ3IEo
+	 gmlVDaUllmeeLzxYaYEtHNVPl6Ww/sbdwOSyeUqUUhmJVcqklG0+sRHe0113aRrFdooBS
+	 QcQW/9TiMpiWSgtFun1qZNsj+mi5ZDa+JS1K881K6xHI8Gp76GJz1dSUg9kd8I6+HmNNW
+	 4dVLbVxASQkOOS/IW4Z4zHg2FWlfrxE0aynCGv/yasV8MyIOwbIkASixRJffLfFqL7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796670373;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=RaW0rrBrm2aHWmeZzbyMCZDohDYqFyX20i+tVyrSaEg=;
-	b=JiIWDnyW/UZzg8zfptVX8bPpa2r2I7d50eaR7jKhe4eusvQZg7md99RhfIyBEcDjrMDE
-	 dBE1NdJO90ZNeMGG8Dj4w3p/qeZe28e4aoZhldacdrrubhnlEAL9g4naSBh1UjVmbvERG
-	 kdAL30fWi9aHM9pfGkUvUCfYdzBJuft7mV2PTEWNeBPhqrkZpzCTo32zdRCBUWxz3DRrZ
-	 5Cz1KtivcbaLp7tSe9Z0uZtgudAZptNr5TCAAWSV0OQWy0t+UxDkMisvLpm10OsaTjQNr
-	 39k8IfA0Aq2cWCPpG1Wb0u3ynLi9CGzJdX/FD3ogLJG0xoezurVUap162wvMi7eLHXA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796670922;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Mime-Version:Content-Type:
+	 Date:Message-Id:From:To:Subject:Cc:References:In-Reply-To:
+	 X-Scanned-By;
+	bh=s7cXZyTzrE5UbfxPn8dGB9tEmtWxGzt/mL/z/vNPHP8=;
+	b=Nk0DmrULH7MBRRcQOHFXiybqF7vfTcgVAnPUHdb065glcqopj7oI+LD6IioVp/g++OR7
+	 KHp/NJhGlFhzwpVJN8Sy31+3AbC9dTNOW+ozNZDi+wJvVBcDUYURWmYyvq/Ri+akpiAAx
+	 9SdbD8Wnrm9iAe0daggPM7L/NFSWCiolXv9zaSQWx+47j3E3wESo9efm4C5yEQkPsaJIQ
+	 6A+3P3WMTuG19LV3peWLeUgw5VzxPnCSn+XizxMxRMNSgj/5e2/8r19wbQYb2bvY7Bxvh
+	 JAI9NaJeNffC66mgUDwfOKiC0l0voTNFZrp1CHPWf8FHvKMoiHK/wWvAs5lJIQZrNdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QojwTR5o;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=IIVTS1tN;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25F89606A31D;
-	Mon,  7 Dec 2026 19:06:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14967606A334
+	for <keyrings@vger.kernel.org>; Mon,  7 Dec 2026 19:15:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14967606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QojwTR5o
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7016B1F00936;
-	Mon,  7 Dec 2026 19:06:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796670372;
-	bh=RaW0rrBrm2aHWmeZzbyMCZDohDYqFyX20i+tVyrSaEg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=QojwTR5oiCanldBx0IyHJoBd8q0x4ZjQrmMkbrOm0IqejiuhmFNjXBcwo13e0uvVB
-	 76zbQhIFuTeZupYwEx1vqCg5L0wkVhDndq0OsxR2Xe2n5ZNo1AtA/FVL3NB+MHLw2e
-	 X37P36XxeOcRPH4h9pFo10GJ5OvtxPPvHvYMMPTxUqRLcn4dBrF95b6hpVTRW3XRpd
-	 UnNGlwQz9uK4h96f949R2B18vIiZryaqZBYW74tLTG4Pvf4UFXoTtzdP6l1X1YiQO3
-	 TgKZPfki+PyJ+rN6jK/Psamv7SgGpJKCw/9KYo3An+lxyScbQOGtrJoyC9+kN77X8O
-	 oo6OrgZMWcdUw==
-Message-ID: <sashiko-outbox-254821@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 08/14] tpm: Export tpm2_create_primary()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jarkko Sakkinen" <jarkko@kernel.org>, keyrings@vger.kernel.org
-Cc: linux-security-module@vger.kernel.org, "Alec Brown" <alec.r.brown@oracle.com>, "Alexandre
- Courbot" <acourbot@nvidia.com>, "Alice Ryhl" <aliceryhl@google.com>, "Andreas
- Hindborg" <a.hindborg@kernel.org>, "Benno Lossin" <lossin@kernel.org>,
- =?utf-8?b?QmrDtnJuIFJveSBCYXJvbg==?= <bjorn3_gh@protonmail.com>, "Boqun
- Feng" <boqun@kernel.org>, "Daniel Almeida" <daniel.almeida@collabora.com>, "Daniel
- P. Smith" <dpsmith@apertussolutions.com>, "Danilo Krummrich" <dakr@kernel.org>, "David
- Howells" <dhowells@redhat.com>, "Gary Guo" <gary@garyguo.net>, "James
- Bottomley" <James.Bottomley@HansenPartnership.com>, "James Morris" <jmorris@namei.org>, "Jason
- Gunthorpe" <jgg@ziepe.ca>, "Jonathan Corbet" <corbet@lwn.net>, "Miguel
- Ojeda" <ojeda@kernel.org>, "Mimi Zohar" <zohar@linux.ibm.com>,
- =?utf-8?b?T251ciDDlnprYW4=?= <work@onurozkan.dev>, "Paul Moore" <paul@paul-moore.com>, "Peter
- Huewe" <peterhuewe@gmx.de>, "Randy Dunlap" <rdunlap@infradead.org>, "Ross
- Philipson" <ross.philipson@gmail.com>, "Serge E. Hallyn" <serge@hallyn.com>, "Shuah
- Khan" <skhan@linuxfoundation.org>, "Tamir Duberstein" <tamird@kernel.org>, "Trevor
- Gross" <tmgross@umich.edu>
-In-Reply-To: <20261207163555.1045690-9-jarkko@kernel.org>
-References: <20261207163555.1045690-1-jarkko@kernel.org>
- <20261207163555.1045690-9-jarkko@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 19:06:11 +0000
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=IIVTS1tN
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796670921;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=s7cXZyTzrE5UbfxPn8dGB9tEmtWxGzt/mL/z/vNPHP8=;
+	b=IIVTS1tNNTAN8XYAa/Hv1UnquqTKvQ9pww+tfBl+o5et39vi1zpQYEtGA2UWMymeKoSbwL
+	8zkXChhNbmdPf34aSZMotQhcEIwiVMGoqcKdUsgjb7WM0s9cZI3VEalxMuq5YZRfsntjN/
+	67LgGPzVmCn8VZRkMTZJe3ZpshtX4EM=
+Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-494-rc64_aA2PG2mbCfFPBGXYw-1; Mon,
+ 7 Dec 2026 19:15:17 +0000
+X-MC-Unique: rc64_aA2PG2mbCfFPBGXYw-1
+X-Mimecast-MFC-AGG-ID: rc64_aA2PG2mbCfFPBGXYw_1796670915
+Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 35C63195398E;
+	Mon,  7 Dec 2026 19:15:15 +0000 (UTC)
+Received: from localhost (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 6B4E6300039F;
+	Mon,  7 Dec 2026 19:15:14 +0000 (UTC)
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -73,57 +67,168 @@ List-Subscribe: <mailto:keyrings+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
+Mime-Version: 1.0
+Content-Type: multipart/signed;
+ boundary=c734bac70aac591bcec182469ff9b6da20a7c9715a5f5b1af48cc851b998;
+ micalg=pgp-sha512; protocol="application/pgp-signature"
+Date: Mon, 07 Dec 2026 16:15:12 -0300
+Message-Id: <DNEQOMVKHU9J.37F7A8L1H5C5M@redhat.com>
+From: "Bruno Meneguele" <bmeneg@redhat.com>
+To: "Mimi Zohar" <zohar@linux.ibm.com>, <linux-integrity@vger.kernel.org>
+Subject: Re: [RFC PATCH 2/8] pkcs7: return the content digest from
+ pkcs7_get_digest()
+Cc: <linux-kernel@vger.kernel.org>, <keyrings@vger.kernel.org>,
+ <roberto.sassu@huawei.com>, <dhowells@redhat.com>, "Eric Biggers"
+ <ebiggers@kernel.org>, <bauerman@linux.ibm.com>, <stable@vger.kernel.org>,
+ <linux-crypto@vger.kernel.org>
+References: <20261127025912.1383750-1-bmeneg@redhat.com>
+ <20261127025912.1383750-3-bmeneg@redhat.com>
+ <109e508c5f422be4bcfe976b305ba8bb04ce081c.camel@linux.ibm.com>
+In-Reply-To: <109e508c5f422be4bcfe976b305ba8bb04ce081c.camel@linux.ibm.com>
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] tpm: tpm2_create_primary() kernel-doc omits exported API
-  contracts
+--c734bac70aac591bcec182469ff9b6da20a7c9715a5f5b1af48cc851b998
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8; format=Flowed
+
+On Mon Dec 7, 2026 at 12:02 PM -03, Mimi Zohar wrote:
+> [Cc: Eric Biggers, linux-crypto@vger.kernel.org]
+>
+> On Thu, 2026-11-26 at 23:59 -0300, Bruno Meneguele wrote:
+>> When generating an appended module signature with authenticated attribut=
+es,
+>> allowed only for ML-DSA with OpenSSL v3.x, pkcs7_digest() stores the fil=
+e
+>> content digest in sig->m and then check it against the messageDigest
+>> attribute, later on it overwrites sig->m with a copy of the whole
+>> attributes set, setting sig->m_size to its length and returning it to th=
+e
+>> caller.
+>>
+>> As consequence, a caller like IMA always fails on its binary blacklist
+>> check because it's, possibly, comparing a file digest (blacklisted diges=
+t)
+>> against the authenticated attributes data (computed and stored at sig->m=
+).
+>> On such case, return the messageDigest attribute instead.
+>>
+>> Fixes: f3eccecd782d ("pkcs7: Allow the signing algo to do whatever diges=
+tion it wants itself")
+>> Cc: stable@vger.kernel.org
+>> Signed-off-by: Bruno Meneguele <bmeneg@redhat.com>
+>
+> Thanks, Bruno.  This is the right fix.  It parallels IMA sigv3, where the
+> signature covers a structure containing the hash algorithm and the file d=
+ata
+> hash, and IMA includes that hash in the measurement list.  Here the signa=
+ture
+> covers the authenticated attributes, and messageDigest, with sig->hash_al=
+go, is
+> the file data hash.  It belongs in the d-modsig template field, not only =
+in the
+> blacklist check.  More on that in 5/8.
+>
+> Nits: "check" -> "checks", "As consequence" -> "As a consequence".  Also,=
+ sign-
+> file only generates authenticated attributes for ML-DSA with OpenSSL < 4,=
+ but
+> pkcs7_digest()'s handling of them isn't ML-DSA specific, so a short wordi=
+ng
+> change would avoid confusion.
+>
+> This leaves pure ML-DSA, without authenticated attributes.  The signature=
+ is
+> over the file data itself, so the PKCS#7 message contains no file data ha=
+sh, and
+> the parser sets hash_algo to "none".  As a result pkcs7_get_digest() has =
+no
+> digest to return, which IMA needs for both the blacklist check and the d-=
+modsig
+> template field.
+>
+
+I'm going to update the description to include the additional context.
+
+>> ---
+>>  crypto/asymmetric_keys/pkcs7_verify.c | 15 +++++++++++----
+>>  1 file changed, 11 insertions(+), 4 deletions(-)
+>>
+>> diff --git a/crypto/asymmetric_keys/pkcs7_verify.c b/crypto/asymmetric_k=
+eys/pkcs7_verify.c
+>> index 356570b6d6aa..db3f6d080ccf 100644
+>> --- a/crypto/asymmetric_keys/pkcs7_verify.c
+>> +++ b/crypto/asymmetric_keys/pkcs7_verify.c
+>> @@ -155,15 +155,22 @@ int pkcs7_get_digest(struct pkcs7_message *pkcs7, =
+const u8 **buf, u32 *len,
+>>  	ret =3D pkcs7_digest(pkcs7, sinfo);
+>>  	if (ret)
+>>  		return ret;
+>> -	if (!sinfo->sig->m_free) {
+>> +
+>> +	/* 'm' holds the digest or a copy of authattr, if the algorithm signs
+>> +	 * the data directly.
+>> +	 */
+>
+> This comment is confusing.  When there are authenticated attributes, sig-=
+>m no
+> longer holds the file data hash, but the signed attributes. The file data=
+ hash
+> is the messageDigest attribute, which is why it's returned directly.
+>
+> Please update the comment.
+>
+
+Sure.
+
+>> +	if (sinfo->authattrs) {
+>> +		*buf =3D sinfo->msgdigest;
+>> +		*len =3D sinfo->msgdigest_len;
+>> +	} else if (sinfo->sig->m_free) {
+>> +		*buf =3D sinfo->sig->m;
+>> +		*len =3D sinfo->sig->m_size;
+>> +	} else {
+>>  		pr_notice_once("%s: No digest available\n", __func__);
+>>  		return -EINVAL; /* TODO: MLDSA doesn't necessarily calculate an
+>>  				 * intermediate digest. */
+>
+> Eric, David: could you explain what this TODO is intended to address?
+>
+>>  	}
+>>
+>> -	*buf =3D sinfo->sig->m;
+>> -	*len =3D sinfo->sig->m_size;
+>> -
+>>  	i =3D match_string(hash_algo_name, HASH_ALGO__LAST,
+>>  			 sinfo->sig->hash_algo);
+>>  	if (i >=3D 0)
+>
+> thanks,
+>
+> Mimi
+
+
+
+
+
 --
+Bruno Meneguele
+PGP Key: http://bmeneg.com/pubkey.txt
 
-commit 0e119172333224de36e6358135dbdec3bd8c70ae
-Author: Jarkko Sakkinen <jarkko@kernel.org>
 
-tpm: Export tpm2_create_primary()
+--c734bac70aac591bcec182469ff9b6da20a7c9715a5f5b1af48cc851b998
+Content-Type: application/pgp-signature; name="signature.asc"
 
-This commit moves tpm2_create_primary() and tpm2_parse_create_primary()
-outside CONFIG_TCG_TPM2_HMAC, exports tpm2_create_primary(), and selects
-CRYPTO_LIB_SHA256 under CONFIG_TCG_TPM.
+-----BEGIN PGP SIGNATURE-----
 
-> diff --git a/drivers/char/tpm/tpm2-sessions.c b/drivers/char/tpm/tpm2-ses=
-sions.c
-> index 18d192735ca8f..89cf2665a9346 100644
-> --- a/drivers/char/tpm/tpm2-sessions.c
-> +++ b/drivers/char/tpm/tpm2-sessions.c
+iQFGBAABCgAwFiEEdWo6nTbnZdbDmXutYdRkFR+RokMFAmsXBcASHGJtZW5lZ0By
+ZWRoYXQuY29tAAoJEGHUZBUfkaJDQS4IALCTBj3hyQFGug/Vn1RWrnfAS0DI/hP1
+Lcih6bkPklm5JhPIcKDfLmu4sVq/di5dteJUvW6Ihi6GefANtFY1xgi5DUWJjn/J
+gziOO9oTg06Z1r2FrdW1mIKyxz0UikkkDIcjmZsfejb2GFveIGTYp7+DjKMsaSZ+
+ev9RepRydKE4UM2edwLr+Sazf0bA/ZhD5+eootKgd2Mk5DFyeObDnMr9DJimmktQ
+iUxJv+VjmrkM2jJ7fnQrIIuyfX/d2jN0S10HUj1G2f6ebBfCkbT56mfY0CKUmlbJ
+lEqllLcgTKXxslcPOxRaeR4EqX14A7lw2e4KINbcZMnStwDcxjF7vC4=
+=I9VU
+-----END PGP SIGNATURE-----
 
-[ ... ]
+--c734bac70aac591bcec182469ff9b6da20a7c9715a5f5b1af48cc851b998--
 
-> @@ -1334,8 +1381,8 @@ static int tpm2_parse_create_primary(struct tpm_chi=
-p *chip, struct tpm_buf *buf,
->   * * -errno	- A system error
->   * * TPM_RC	- A TPM error
->   */
-> -static int tpm2_create_primary(struct tpm_chip *chip, u32 hierarchy,
-> -			       u32 *handle, u8 *name)
-> +int tpm2_create_primary(struct tpm_chip *chip, u32 hierarchy, u32 *handl=
-e,
-> +			u8 *name)
->  {
->  	struct tpm_buf *template __free(kfree) =3D NULL;
->  	struct tpm_buf *buf __free(kfree) =3D NULL;
-
-[Severity: Low]
-Should the kernel-doc for tpm2_create_primary() document its caller
-contracts now that it is exported in include/linux/tpm.h?
-
-Unlike adjacent helpers such as tpm_pcr_read() and tpm_get_random(),
-tpm2_create_primary() calls tpm_transmit_cmd() directly and allocates with
-GFP_KERNEL, so callers must hold tpm_try_get_ops(chip) in sleepable
-context.
-
-It also leaves out that callers must flush a non-NULL returned handle with
-tpm2_flush_context() (a NULL handle is flushed internally), and that a
-non-NULL name buffer must hold at least TPM2_NULL_NAME_SIZE (34) bytes.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207163555.1045=
-690-1-jarkko@kernel.org?part=3D8
