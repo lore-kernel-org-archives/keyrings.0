@@ -1,49 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796732547;
-	b=syn51FdFuY4e2s0n9bazAZtkWat2ypmwWXAkbkH9rE6yajWNRHS5wx6IY3ILOZesgKB8
-	 YDmUk9ilSM64rQ0eKgjeOB/awr0sdt/KSeiWKmE+BffPVcJURxcmz0yqbinsj4xV6jJzn
-	 IVMCWQRWfqe1sgkclTJP3v3xP0a+KpshTrg7TroQwREBsMlauyRs8wva1zYH3mZho7dD9
-	 CtoP4/E10KBB9eoF58qX0G+k+VpI0JBnhKahHYLrnteORg+mxCvKERPQfKaHilf8ajW5W
-	 Kz64BSIH6PIrAAxuOcxn4/yJdBEPJjy5lRo2ybgNRwMUPoUHrtc4/Hx+nzCrhbU+oYg==
+	t=1796733631;
+	b=kdQnM6rlTLzR7HKqC23Vlv+UCO7cYEDfc7qg0H8PEr0jbhXKAIkagWT8yl+Ao9N3rWJe
+	 DU/34VvpH1Jq0+bYz4+YvoOIvslqIji8mk8W/7G7P3ollsqvF3pLBsQeOhlAgInp8h/FV
+	 Sg3fPRVGxLU9bNfmmm0q6yZpu/lENUB9ZvpZsSt0XahGqg61WBG/PL++OWBfBLp2G/KXp
+	 N1v5tZhjHTedQ6WgvZkhL2utB7Ddb5dGgmb121jQU4WXaZ8NPumokmA6b/ZUwDo+Cz5Aw
+	 pImSqYV2fByNuXqYs2dAPQR/wQLXfGWaHJHiz7k/sD4SFFeoUtXbBO3aSdT2zIx+TIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796732547;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=Bx/EzmtC/MiOhBmvLUWwpdFLirFtsngcsleHCB+RFb8=;
-	b=JXG1/dWMyFoZNjEd0s64N3pOLdq3+GIdhodwxoDFMyIePRc5ClgioUQtr69b73jdYjLS
-	 bPZI1Q+JTFFYWBfi1OcZPwUY/r90nw897YwhPief0QB/BOZC0zmM5XNAnKUNI2vPMEB6b
-	 nsXQwKA+lSdfwy2c2+6B9zKLlESlUlDpmOKG7O/u7lKL8W4aeiCy+bbkxt5Evu1DT18Qy
-	 sofdA3/H+YXvfID5gQ5b26AJgIZE7C29kS7xLmSnwE5Yu3bE9vYPdoguKTC0/oUwdxPiD
-	 EDqfbQwFh4Y+n2cM/rkwDsViYdNGJfPs4fKbWlBCjgTqHnxkkmTz9b69m9/F1RkiWwg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796733631;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=nzIgApFthVboch48GzXwZm+nT1iTF442QB6IppHbhNI=;
+	b=vmPQTVdEYKZ9GHDiL9ESAnN+wABY9tOtkDGO9m2MURchIIHlmvZ+5SgFdO1mRPasVK2A
+	 VxgDtQ5nMoFsMSWcXKkCbG9eNOy/K0FBZWL1r4NsTB25jFN576zW3dVXw+Vl3hm2AEfUA
+	 HqHYQBdUKZePqXRhzJdzccc7QFRGr0gG4r7UXj+d0PfE8qrN/AkZaHizSndCHVAHzdRMC
+	 +a8e1NQUGOIsgbgZXRw1rPOF1KigP7THifJ13Mm9fMSEqjx+oRplynjcCCzkf3JWjuPD8
+	 8U1SLgpR6CUzPWHim/rFV+uoMM9JT4WR2prezqoMfsMtcp+lT5EYbA1VNdPYhX/C3lw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SY74rJlD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KGRbS0i+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF7EE606A33B;
-	Tue,  8 Dec 2026 12:22:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3018606A31D
+	for <keyrings@vger.kernel.org>; Tue,  8 Dec 2026 12:40:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SY74rJlD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C93511F0092B;
-	Tue,  8 Dec 2026 12:22:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KGRbS0i+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB6E71F0092B;
+	Tue,  8 Dec 2026 12:40:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796732547;
-	bh=Bx/EzmtC/MiOhBmvLUWwpdFLirFtsngcsleHCB+RFb8=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=SY74rJlDAaZFmTOT6jPl5B9GIDh3XffP9NFs6fcN2ElndMEW3b5mMsiT78s4m13H5
-	 tYOzNKrxn9cyXpHHYGQFkEwqStApZnOElgbOwJfbWN83L9jhM2Ec56G5gQp4r+HaKa
-	 IATWgHeRBAjoz1Ydjbch4wX328SgsF+S3ywAGmftEceYRwkLJF9h3PtDEQkBHWTker
-	 EVhw6V3TC+oDZONX+TpsE2Jlh2Tpb3K70julCr53jg2AU/yLNgsye0Ts0Y09m0WJNe
-	 0OyFzmLUdl27qyIlNsjZBYHdYV22T50eJyluw1TPjohkeDuR0bOYwU9h98Nj+7/t6x
-	 szJtFvLW1sTmw==
-From: Hannes Reinecke <hare@kernel.org>
-Date: Tue, 08 Dec 2026 13:21:17 +0100
-Subject: [PATCH v8 15/15] nvmet-auth: do not allow to change
- pre-provisioned keys
+	s=k20260515; t=1796733630;
+	bh=nzIgApFthVboch48GzXwZm+nT1iTF442QB6IppHbhNI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=KGRbS0i+cbVOgk6XJN721xVWLwfDHBhdxjD18MAj72TUqV0k+RXgsb/WSWWQZRcZc
+	 QvWjt5y9VP5/29roiEVNjkH72MTGsEfQGzOyFrdbSHNCoet8Jx5pDqn5iAQIUKrT71
+	 a2jbo2lzjTC5WBc1SvDKVohEnf7lBEPITwY0Bf7qJEzKwDmBFYBRi5AsXN0jAN6fob
+	 vnPKaJbd5W8BUqIWJl/W2K27w8NOd81cQDRsrhlBbVj1a8tN22MPTOMJbhkZdP4oa7
+	 8XCqpAaNE5n66M9hhz5WdHeJ0W0lRVOKFrPlGvwopyKMSTMSDF1kX/FI2YeSEQIMcM
+	 0IeE0BcWpXLOQ==
+Message-ID: <sashiko-outbox-256484@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v8 06/15] nvme-keyring: add 'dhchap' key type
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Hannes Reinecke" <hare@kernel.org>, "Keith Busch" <kbusch@kernel.org>, "Jens
+ Axboe" <axboe@kernel.dk>, "Christoph Hellwig" <hch@lst.de>, "Sagi Grimberg" <sagi@grimberg.me>, "Hannes
+ Reinecke" <hare@suse.de>, "Chaitanya Kulkarni" <kch@nvidia.com>, "Eric
+ Biggers" <ebiggers@kernel.org>, "David Howells" <dhowells@redhat.com>, "Jarkko
+ Sakkinen" <jarkko@kernel.org>, "Jonathan Corbet" <corbet@lwn.net>, "Shuah
+ Khan" <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Kees
+ Cook" <kees@kernel.org>, "Gustavo A. R. Silva" <gustavoars@kernel.org>
+Cc: linux-nvme@lists.infradead.org, keyrings@vger.kernel.org
+In-Reply-To: <20261208-dhchap-keyring-v4-v8-6-78b559207d47@kernel.org>
+References: <20261208-dhchap-keyring-v4-v8-0-78b559207d47@kernel.org>
+ <20261208-dhchap-keyring-v4-v8-6-78b559207d47@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -53,102 +66,114 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-dhchap-keyring-v4-v8-15-78b559207d47@kernel.org>
-References: <20261208-dhchap-keyring-v4-v8-0-78b559207d47@kernel.org>
-In-Reply-To: <20261208-dhchap-keyring-v4-v8-0-78b559207d47@kernel.org>
-To: Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>, 
- Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>, 
- Hannes Reinecke <hare@suse.de>, Chaitanya Kulkarni <kch@nvidia.com>, 
- Eric Biggers <ebiggers@kernel.org>, David Howells <dhowells@redhat.com>, 
- Jarkko Sakkinen <jarkko@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
- Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>, 
- "Gustavo A. R. Silva" <gustavoars@kernel.org>
-Cc: linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org, 
- keyrings@vger.kernel.org, linux-doc@vger.kernel.org, 
- linux-hardening@vger.kernel.org, Hannes Reinecke <hare@kernel.org>
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796732478; l=2781;
- i=hare@kernel.org; s=20260619; h=from:subject:message-id;
- bh=WX530d43eVWH/mKSl4yi4+0bnzXvf2pABSCUzYVGSw4=;
- b=It0kBisz6Sa2UPZC5QCuCaN5qWDLxZQDqjWBUJcv2ejYU9/ohSV6622cjab2syF/T6o6t5JxS
- J8jNdfRgprDDeDZSS5A5t+v4RlCDXvFcKloLJ5UrU/8LC7C5kBOMdhp
-X-Developer-Key: i=hare@kernel.org; a=ed25519;
- pk=iekPF4ZZFva3sutm7d1ryPNR1G/WFfUgHaDB423JXho=
+Date: Tue, 08 Dec 2026 12:40:29 +0000
 
-Pre-provisioned keys can only be changed by updating the keys, the
-keys themselves cannot be rotated or removed while in use. So disallow
-key rotation when the original keys are pre-provisioned.
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [High] nvme-keyring: KEY_TYPE_NET_DOMAIN causes NULL deref when
+  CONFIG_NET=3Dn
+- [Medium] nvme-keyring: user_update() reserves raw datalen instead of
+  quotalen
+- [Medium] nvme-keyring: %lu format mismatch for size_t in
+  nvme_dhchap_psk_preparse()
+- [Low] nvme-keyring: wrong filename keytype-dhchap.c in MAINTAINERS
+- [Low] nvme-keyring: inverted kernel-doc for
+  nvme_dhchap_encoded_key_size()
+--
 
-Signed-off-by: Hannes Reinecke <hare@kernel.org>
----
- drivers/nvme/target/auth.c | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+commit b88b2e1c1f7c086a944cd0ad04cdf638773edeb2
+Author: Hannes Reinecke <hare@kernel.org>
 
-diff --git a/drivers/nvme/target/auth.c b/drivers/nvme/target/auth.c
-index 3ee2b887d4dd3b6bf55deda9d1c2bbc6c8bc9577..2a8dcb199aca618142f2c73064d6c6a506016f26 100644
---- a/drivers/nvme/target/auth.c
-+++ b/drivers/nvme/target/auth.c
-@@ -20,7 +20,7 @@
- #include "nvmet.h"
- 
- static int nvmet_auth_update_key(struct nvmet_host *host, bool set_ctrl,
--				 struct key *new_key, bool new_generated)
-+				 struct key *new_key, bool new_generated, bool force)
- {
- 	key_serial_t old_key_id = 0, new_key_id = key_serial(new_key);
- 	struct key *key = NULL;
-@@ -28,6 +28,8 @@ static int nvmet_auth_update_key(struct nvmet_host *host, bool set_ctrl,
- 
- 	if (set_ctrl) {
- 		if (host->dhchap_ctrl_key) {
-+			if (!host->dhchap_ctrl_key_generated && !force)
-+				return -EPERM;
- 			if (host->dhchap_ctrl_key == new_key_id) {
- 				if (new_key && new_generated)
- 					key_revoke(new_key);
-@@ -41,6 +43,8 @@ static int nvmet_auth_update_key(struct nvmet_host *host, bool set_ctrl,
- 		host->dhchap_ctrl_key_generated = new_generated;
- 	} else {
- 		if (host->dhchap_key) {
-+			if (!host->dhchap_key_generated && !force)
-+				return -EPERM;
- 			if (host->dhchap_key == new_key_id) {
- 				if (new_key && new_generated)
- 					key_revoke(new_key);
-@@ -73,8 +77,8 @@ static int nvmet_auth_update_key(struct nvmet_host *host, bool set_ctrl,
- 
- void nvmet_auth_clear_key(struct nvmet_host *host)
- {
--	nvmet_auth_update_key(host, false, NULL, false);
--	nvmet_auth_update_key(host, true, NULL, false);
-+	nvmet_auth_update_key(host, false, NULL, false, true);
-+	nvmet_auth_update_key(host, true, NULL, false, true);
- }
- 
- int nvmet_auth_set_key(struct nvmet_host *host, const char *secret,
-@@ -87,7 +91,8 @@ int nvmet_auth_set_key(struct nvmet_host *host, const char *secret,
- 
- 	if (!secret || !strlen(secret)) {
- 		down_write(&nvmet_config_sem);
--		ret = nvmet_auth_update_key(host, set_ctrl, NULL, false);
-+		ret = nvmet_auth_update_key(host, set_ctrl, NULL,
-+					    false, false);
- 		up_write(&nvmet_config_sem);
- 		return ret;
- 	}
-@@ -98,7 +103,7 @@ int nvmet_auth_set_key(struct nvmet_host *host, const char *secret,
- 		return PTR_ERR(key);
- 	}
- 	down_write(&nvmet_config_sem);
--	ret = nvmet_auth_update_key(host, set_ctrl, key, generated);
-+	ret = nvmet_auth_update_key(host, set_ctrl, key, generated, false);
- 	up_write(&nvmet_config_sem);
- 	key_put(key);
- 	return ret;
+nvme-keyring: add 'dhchap' key type
 
--- 
-2.51.0
+This commit adds a standalone 'dhchap' key type module for storing
+DH-HMAC-CHAP secret keys using a user-type compatible payload with a
+base64-encoded read callback.
 
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index c69ba4d35d7f3..7f46345640169 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -20052,6 +20052,7 @@ L:	linux-nvme@lists.infradead.org
+>  S:	Supported
+>  F:	drivers/nvme/common/auth.c
+>  F:	drivers/nvme/common/keyring.c
+> +F:	drivers/nvme/common/keytype-dhchap.c
+
+[Severity: Low]
+The file added by this patch is drivers/nvme/common/keytype_dhchap.c with
+an underscore rather than a hyphen, so this entry will not match it.
+
+> diff --git a/drivers/nvme/common/keytype_dhchap.c b/drivers/nvme/common/k=
+eytype_dhchap.c
+> new file mode 100644
+> index 0000000000000..8d00f2f754303
+> --- /dev/null
+> +++ b/drivers/nvme/common/keytype_dhchap.c
+
+[ ... ]
+
+> +	/* Limit the maximum size of a key to 1k to avoid overflow */
+> +	if (!prep->data || prep->datalen < 10 || prep->datalen > 1024) {
+> +		pr_debug("%s: Invalid key data length %lu",
+> +			 __func__, prep->datalen);
+> +		goto out_err;
+> +	}
+
+[Severity: Medium]
+Should %lu be %zu here?  prep->datalen has type size_t, so %lu triggers a
+-Wformat warning (and breaks CONFIG_WERROR=3Dy builds) on 32-bit
+architectures.  The format string is also missing a trailing newline.
+
+[ ... ]
+
+> +/**
+> + * nvme_dhchap_encoded_key_size - Size of the base64-encoded key
+> + * @size: size of the decoded key
+> + *
+> + * Returns the expected size of the key after base64 decoding
+> + * including 4 bytes of CRC.
+> + */
+> +static inline int nvme_dhchap_encoded_key_size(int size)
+
+[Severity: Low]
+This kernel-doc says "after base64 decoding", but
+nvme_dhchap_encoded_key_size() returns the size after base64 encoding.
+
+[ ... ]
+
+> +static struct key_type nvme_dhchap_psk_key_type =3D {
+> +	.name           =3D "dhchap",
+> +	.flags          =3D KEY_TYPE_NET_DOMAIN,
+
+[Severity: High]
+Can KEY_TYPE_NET_DOMAIN cause a NULL pointer dereference when CONFIG_NET
+is disabled?
+
+NVME_KEYTYPE_DHCHAP does not depend on NET, and init_nsproxy.net_ns is
+NULL when CONFIG_NET=3Dn.  Any add_key("dhchap", ...) then dereferences
+current->nsproxy->net_ns->key_domain in key_set_index_key() and oopses.
+Either depend on NET in Kconfig or gate the flag on IS_ENABLED(CONFIG_NET).
+
+> +	.preparse       =3D nvme_dhchap_psk_preparse,
+> +	.free_preparse  =3D user_free_preparse,
+> +	.instantiate    =3D generic_key_instantiate,
+> +	.update         =3D user_update,
+
+[Severity: Medium]
+Does pairing generic_key_instantiate() with user_update() overcharge key
+quota on update?
+
+nvme_dhchap_psk_preparse() sets prep->quotalen to the decoded payload
+size (38, 54, or 70 bytes) while prep->datalen stays at the raw input
+length (up to 1024 bytes).  generic_key_instantiate() reserves
+prep->quotalen, but user_update() reserves prep->datalen.
+
+Updating a key via keyctl(KEYCTL_UPDATE, ...) therefore inflates
+key->datalen and quota usage, and can fail with -EDQUOT when rotating a
+key in place near the quota limit.  A dedicated update callback reserving
+prep->quotalen would keep creation and update consistent.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-dhchap-key=
+ring-v4-v8-0-78b559207d47@kernel.org?part=3D6
