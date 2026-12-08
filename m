@@ -1,63 +1,132 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.144
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796733933;
-	b=1MWArqnK6vGz6R8iazM36ZaooWfhDgGNPVan8Vt0Ry+rJCKfEhYQ7304JaWfF8a+tGpG
-	 +5fQSnTcGFC9FTrs6K2jDqVTGHCTpflDmq4zZPFUCFCGqhayT/dcWG9gf5qF2UFw5YLXP
-	 oAOpL6rlCdZ7MfdX0L3AKc3ZiMu1Z2yjpfgGwOLWFKqB6k8UqpZ3nsBxTB+qOhLvy/gqD
-	 yeWncID82M/3UcT5/+F+RdF81KHE6yEcr8o5VsNXnkPmIIWGcHPGTgxftnzO+ls1epsm5
-	 p9tRXBOxFHjQszoL5YIhF3V1+HjkqxjQvey6tCNVj2zQSLf9B9OzO5KwV1NWZ3t1n/g==
+	t=1796733935;
+	b=g+PWxKS4PxPBHK8PCf0p/2gkqsy0jSX3P5vobGqosADMmhJGpI8ZBBG+e9rpe7WiPKOe
+	 nORVa6mhp7G4bwcesaipelzCoVKYZmM7qrZYUZeHVAqXW5kXCuJ+UeCTJxi9UPGl4UVuC
+	 rtyv59kpQAW4tl44oexdY8rbw6cZP9groxHFVDEYTC/Z8mnULRkIh78hMMyhRTzEOwkv0
+	 /EX9/rFuemtZMyjOTqd+WsQbIcIQ9NDpQmCRXR5SIQ3uuLmR7U6uaVOzL9C7L9+IsTvRN
+	 qNwkww3lOr3M0g+xK5+tBT3IVPLbpMplWEjs3deV9QfPTCdxnxCesmuZV9ajpKF827g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796733933;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=nVoE3BUn9nYJ0XWeqTlfSpx8cfHxAKSrNuH1lm57Q5g=;
-	b=QN4IdA1rNP8IeywdBwYwjXPWYcSCWwhguHnr+UnG8hyEcpqBC8lyxUnvJg00/rYCKVeG
-	 xpyoDs8O1J3rIoMFF1p/a8jSwZik8lhFIArfyLl7UvziZyd74QDG3I4bfK3MxUFUbVJZh
-	 uDnAUPVUErfCewKD1bHCUUy8xxUtkbe5a3YQWW9e0Kh2A9GvUaYx3dqnFYO8i2P2c2J3l
-	 VbypLf6QIz9EWwANpJHg0UkcL+jFKrcfTl/Kz5hCNaTb0cRv6IVpaJovz0lV5T5oTBu8N
-	 t3+wcrKUUgEck/gpJVj8KNoQsbnXub8g9NsQ1VpNuF10Et3lcRIdVTU5NQRCZXJ7fBw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796733935;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:Reply-To:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
+	bh=Ys2o0WC5ZNXY8bgV23id5GE9NSd3SqLSeIbgKR9o1zg=;
+	b=5iQJat/Yeh/JJiBBaSHyb2eZWOKfHrxuvTqgm3CKub1FOufiHp4Y2Bt5Nc/yFt0knG+G
+	 9nIe6qifVv2RQxO6mrzVF3wyVd4acN9pH2BeNDUQbuizhRiyi49k+xqkC7pkN9YrN3hcZ
+	 VqYTql3fcrB9nEUBYDJi0DIy5sSdnuOU+WG3X3++c4d7JFtct/wDiHcwxJ+2FKB4R4/tf
+	 BRR+Tt5Q5T2r+1q5DQnLwVA87uJAZQmsBwXEMmWZRx9XhXf/H4n3Li5C6aPgfjRysQAYe
+	 cfxYwHmY2p/nRC3FaAxO9mL5taBS4M7UNDbvXrzkpwdoz3fB7qdMaHYPCr6wEJz1b5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZNuFwvih;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=benboeckel.net;
+	spf=pass smtp.mailfrom=benboeckel.net;
+	dkim=pass header.d=benboeckel.net header.i=@benboeckel.net header.a=rsa-sha256 header.s=fm3 header.b=LqWoRCCa;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=m1jDqwJ4;
+	arc=none smtp.remote-ip=103.168.172.144
+Received: from fout-a1-smtp.messagingengine.com (fout-a1-smtp.messagingengine.com [103.168.172.144])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BFAF606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1897606A336
 	for <keyrings@vger.kernel.org>; Tue,  8 Dec 2026 12:45:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1897606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=benboeckel.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=benboeckel.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZNuFwvih
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 74ED61F0092B;
-	Tue,  8 Dec 2026 12:45:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796733933;
-	bh=nVoE3BUn9nYJ0XWeqTlfSpx8cfHxAKSrNuH1lm57Q5g=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ZNuFwvihhiHBwjSrV6XKJDADJYpjjJJmMKqXsek8CzKlITR7XRV8gGlVPSlT8OhUo
-	 dsg6Pul0HLqUgUKmlbiD3OOyRP+rFvZGAwdQOTpPyZ6P748zdCq33lWrC3KESeKx7s
-	 wyIwqG3rr/ByTTUUjmq60YnoisH0WzZ1SCDTlBjm1vWj7n36JIywqqIbr6bbZKtfMw
-	 K4GpDTuR0lmIuSS4aZX44V+5XfzLth5D+GZ209QV/s9fhzpzGCBkuzIG89E16y0lRP
-	 2/p/Zkzqx76OrjD9+IAQuPoMpvM4VOl4hmMn3KywcH69za/+XSGTx98BHIdLDOHbMi
-	 ujg6Nq4QlJS9w==
-Message-ID: <sashiko-outbox-256497@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 10/15] nvme: allow to pass in key description as
- dhchap secret
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Hannes Reinecke" <hare@kernel.org>, "Keith Busch" <kbusch@kernel.org>, "Jens
- Axboe" <axboe@kernel.dk>, "Christoph Hellwig" <hch@lst.de>, "Sagi Grimberg" <sagi@grimberg.me>, "Hannes
- Reinecke" <hare@suse.de>, "Chaitanya Kulkarni" <kch@nvidia.com>, "Eric
- Biggers" <ebiggers@kernel.org>, "David Howells" <dhowells@redhat.com>, "Jarkko
- Sakkinen" <jarkko@kernel.org>, "Jonathan Corbet" <corbet@lwn.net>, "Shuah
- Khan" <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Kees
- Cook" <kees@kernel.org>, "Gustavo A. R. Silva" <gustavoars@kernel.org>
-Cc: linux-nvme@lists.infradead.org, keyrings@vger.kernel.org
-In-Reply-To: <20261208-dhchap-keyring-v4-v8-10-78b559207d47@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=benboeckel.net header.i=@benboeckel.net header.a=rsa-sha256 header.s=fm3 header.b=LqWoRCCa;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=m1jDqwJ4
+Received: from phl-compute-09.internal (phl-compute-09.internal [10.202.2.49])
+	by mailfout.phl.internal (Postfix) with ESMTP id E44C5EC0180
+	for <keyrings@vger.kernel.org>; Tue,  8 Dec 2026 07:45:32 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-09.internal (MEProxy); Tue, 08 Dec 2026 07:45:32 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=benboeckel.net;
+	 h=cc:cc:content-type:content-type:date:date:from:from
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:reply-to:subject:subject:to:to; s=fm3; t=1796733932;
+	 x=1796820332; bh=Ys2o0WC5ZNXY8bgV23id5GE9NSd3SqLSeIbgKR9o1zg=; b=
+	LqWoRCCax26Ukj1ntm8TXiuurZThjrioYUFDJmiLTCMlcSCEzx0Lb79wZhhMoE7D
+	zidPRjUyhQF7HjC5NPHBfw/m+1grdWdaJEJr4vXwjezIfugJtHg6omAG690ZaKSa
+	lzZwAjLVSz/g5VE96OyZHkyNXIsMDEvdVIH3sGU43l36xitbMz+d9lYMaJILj+3Z
+	jTqpMDhLWLSXYHATxuIdNLnAfp8mfAkGlEagkYY/OA21qsitgp3uaFroNnXqK+fC
+	1/s4fsnKd+KqLlP+qByn89mDV/a77Y0dB0oeDTs6sT23/DJzo2+r8uWylJ7dojCO
+	ank6wzJcswUBZJKBe8bAiA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:reply-to:subject
+	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
+	fm1; t=1796733932; x=1796820332; bh=Ys2o0WC5ZNXY8bgV23id5GE9NSd3
+	SqLSeIbgKR9o1zg=; b=m1jDqwJ4SCfNokNPGfLeirxR9PAdy5FoR0ZtGROrh4p8
+	SRAiLg0++swZWl0Zh4JJcj+gsHPva8nIk3JsjtjZ77C+Iuo30eXjgWbt+r9aecXv
+	CYEeyRkuFkn/R+zJiy2IYv7MUJI5Qu/ngFFcBtPGNAy6uoYNCLLnfsu7L4NDd4Jv
+	wZfA4vkjt4OXfrNCz/k8ztDV3x0z6E9q5M2Cnd8+1yBgdQFeZRC29K7HLlCoZE7b
+	dJC0tqi6+L5Swk6TvLSfi6g4Pen5pN1kJ/9kHvjTIovKB5F2V9ToJ2RmZYPMlYDM
+	61HPpFaRGrDyQeiYHq8ximgT2oqJbEgCjqSUV7jWqA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=benboeckel.net a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796733932; d=benboeckel.net;
+	mf=PG1lQGJlbmJvZWNrZWwubmV0Pg==;
+	rt=PGtleXJpbmdzQHZnZXIua2VybmVsLm9yZz4=;
+	s=fm3:rsa-sha256:NcufRkRTuxFasApQUCqQuBZzofc/FZuQ7fSim4mmyvvidwF
+	BBLy8LWYMxBpC9GTOktcMSch0l8cHrR0Elyc6+3/PzBCci+qAlO6kjvjfA9o1opd
+	ZUAKheyRUDQIIJiNC7LSLWevANWIPwKiG0BHo0PgK7LE9QYZKjuoQlu4mwOR3Kdr
+	1czfhQJg5bJcS40YIpw8iyfBmCcV8wg2vpn65zjciqpuWIA2xuj0W0oIZGp1Et6H
+	ZnT4AIyMe2tC6GCwYa5mICdbqCu062Bmj2zlEQzWUSp4txj2DA7k6DlzFOToQxS9
+	Kk0w0auam5hsc9oNR1nPJ5AjpNniJCKKu0BU9WA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=14;
+	hn=cc,content-disposition,content-type,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,reply-to,subject,
+	to,user-agent;
+Message-Instance: m=1; h=sha256:dXPkcijacJW9JkLS5tiNgem4Xhi4zuH9xcBNZh8MXx0=:uI4hbETbhUYVegvYKrWAO4oqyFoayPEpnxxyvpq32z0=;
+X-ME-Sender: <xms:6_sXayPzvV1u1wDc7k7hH_JT8Zp0iHKe3Vm4DaMmGKUB9byiGfXzPQ>
+    <xme:6_sXa-qwAYySv6xm0v-Nq4swLikVRzuYoeuUQy6yBgb1PTJgfBKKYIQu23NBQNgtZ
+    ZaIfQx36Ed_lJ9To6Kp1RyMMspKbdFECQkYo7xp66DPbip8FG7OfCk>
+X-ME-Received: <xmr:6_sXazsmvuWVsuTg-0eNURASlnKw8LZ3IjSTi99RMIgHiMNqfZhTBixzZg>
+X-ME-Proxy-Cause: dmFkZTGa6L28tMcZQOBtr5F0QRSx69h3uGmwoh+mSety4XcFUXByFFosiB/I8ObsPeMhxk
+    R90pDujCcIt5yqF++o6f4h7bXWMQOFa5OjZNaPl34UixsMosCT8NzZjZQDKZz+c5PjOQzW
+    1EsFkTKXrrt9sVWPbxpEfYCTdAqwFqHAnAiUzAsKTnilZVk0oh1DiXZw6PUtPEcWlKXA6F
+    NrJgJuCc5nseuEpD6xsgy2uh+gm2JyJWeGJdQEFpDHWuj2m+XpNQsJe6dUx8ZSt5/aVAZy
+    TSFSttvV/EK4FlUBlXhV4u3Rt6EwzLV1XiN9ZTweJlB+64dWKf7saSiMCNX51KsBMtBaFm
+    mE9dumHB0yO/f1sRz38cWs/bYzbVeDSpj8nw1zrrjVGxlBYoGAajLeAv/WMDvdoJXDp2VK
+    Tglra+pcGlwt9AUsTygR+4F5xSVmgEiBhJjlUt+NA+J9fOj5zSdI/yQtNJzTorEx+BoSXB
+    7NdTvt/g6W0ulSLLc/od4VFH5+Yqk6eNnWkORmwxJT+LQVaTFk1sw7LQb5BOTHwvUCJRr8
+    b37804b8H+Uu/ooNTSCVqDjbFUD4VxvJHSAauI4/6niENyzTf2okgk5YK1ek/9VpL8lPTk
+    AS6jR+j+jSljKj33h7Q3imRJ+4O2yPClMfNypLv/Voy1ihOe5rvC1yrt4yXg
+X-ME-Proxy: <xmx:6_sXa65qfRpsGvzVE24dZA9u9mPDrH-qYMtLZ9C7Q9x_Mj3Zj6yGOg>
+    <xmx:6_sXa0R0tfuBJQZ8BIhoKmJqwcLmbKoOAD39frH6mHAGXowqrCP40g>
+    <xmx:6_sXa6mmIdhSqkkEgetRuhMa9kZ8dbmCu7vSv1BkgKLuo1r7BkqoHg>
+    <xmx:6_sXazJ9rRFRjRjGIPSsuEJyyYBkMTOSHRrcx53_Rl65UQgHCqhcHQ>
+    <xmx:7PsXaztYuZNEkQ67AL9q2hOgvqtQIzRa87wCWX6tmgIXSquYk1LvlQ0Y>
+Feedback-ID: iffc1478b:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
+ 8 Dec 2026 07:45:31 -0500 (EST)
+Date: Tue, 8 Dec 2026 07:45:28 -0500
+From: Ben Boeckel <me@benboeckel.net>
+To: Hannes Reinecke <hare@kernel.org>
+Cc: Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+	Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
+	Hannes Reinecke <hare@suse.de>, Chaitanya Kulkarni <kch@nvidia.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
+	linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
+	keyrings@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-hardening@vger.kernel.org
+Subject: Re: [PATCH v8 04/15] Documentation/security/keys: fixup function name
+Message-ID: <axf76J5TOIG0qR0b@rotor.dev.benboeckel.internal>
+Reply-To: list.lkml.keyrings@me.benboeckel.net
 References: <20261208-dhchap-keyring-v4-v8-0-78b559207d47@kernel.org>
- <20261208-dhchap-keyring-v4-v8-10-78b559207d47@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+ <20261208-dhchap-keyring-v4-v8-4-78b559207d47@kernel.org>
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -67,232 +136,33 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 12:45:32 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261208-dhchap-keyring-v4-v8-4-78b559207d47@kernel.org>
+User-Agent: Mutt/2.4.3 (2026-10-09)
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [High] nvmet-auth: unbalanced up_read() and unlocked key read in
-  configfs show
-- [High] nvmet-auth: ERR_PTR deref and stale lookup error in
-  nvmet_auth_update_key()
-- [Medium] nvme: nvme_dhchap_psk_lookup() disables recursive keyring
-  search
-- [Medium] nvme: nvme_auth_extract_key() masks lookup errors and warns
-  via create fallback
-- [Low] nvme: plaintext DH-HMAC-CHAP secrets logged via pr_debug()
-- [Low] nvme: ABI docs and commit message omit key description
-  sysfs/configfs changes
---
+On Tue, Dec 08, 2026 at 13:21:06 +0100, Hannes Reinecke wrote:
+> The function is called 'key_validate()', not 'validate_key()'.
+> 
+> Signed-off-by: Hannes Reinecke <hare@kernel.org>
+> ---
+>  Documentation/security/keys/core.rst | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/Documentation/security/keys/core.rst b/Documentation/security/keys/core.rst
+> index 37ed42382f1672a5c822e7a042b077ffb84c7abd..c0f69e93e0c5f0efe0ae2e7a45a3a40391346423 100644
+> --- a/Documentation/security/keys/core.rst
+> +++ b/Documentation/security/keys/core.rst
+> @@ -1306,7 +1306,7 @@ payload contents" for more information.
+>  
+>   *  To check the validity of a key, this function can be called::
+>  
+> -	int validate_key(struct key *key);
+> +	int key_validate(struct key *key);
+>  
+>      This checks that the key in question hasn't expired or and hasn't been
+>      revoked. Should the key be invalid, error EKEYEXPIRED or EKEYREVOKED will
 
-commit 52f867bbac82711689f1e1f98d93a43ce78c2abb
-Author: Hannes Reinecke <hare@kernel.org>
+Reviewed-by: Ben Boeckel <mathstuf@gmail.com>
 
-nvme: allow to pass in key description as dhchap secret
-
-This commit updates nvme_auth_extract_key() to look up a pre-populated
-DH-HMAC-CHAP key by description before falling back to generating a new
-key from raw secret data, and tracks whether a key was generated so that
-only generated keys are revoked on cleanup or replacement.
-
-> diff --git a/drivers/nvme/common/auth.c b/drivers/nvme/common/auth.c
-> index ce16e7bf0c0ed..15e72fe8868af 100644
-> --- a/drivers/nvme/common/auth.c
-> +++ b/drivers/nvme/common/auth.c
-
-[ ... ]
-
-> -struct key *nvme_auth_extract_key(const char *secret, size_t secret_len)
-> +struct key *nvme_auth_extract_key(const char *input, size_t input_len,
-> +				  bool *generated)
->  {
->  	struct key *key;
-> =20
-> -	key =3D nvme_dhchap_psk_create(secret, secret_len);
-> +	/* Check if @input is a key description */
-> +	key =3D nvme_dhchap_psk_lookup(input);
->  	if (!IS_ERR(key)) {
-> +		*generated =3D false;
-> +		return key;
-> +	}
-
-[Severity: Medium]
-Can nvme_dhchap_psk_lookup() find pre-populated keys stored in keyrings
-linked into .nvme?
-
-drivers/nvme/common/keytype_dhchap.c:nvme_dhchap_psk_lookup() {
-	...
-	keyref =3D keyring_search(make_key_ref(keyring, true),
-				&nvme_dhchap_psk_key_type,
-				identity, false);
-	...
-}
-
-With recurse set to false, keyring_search() does not set
-KEYRING_SEARCH_RECURSE and search_nested_keyrings() skips linked child
-keyrings.  Any key in a linked keyring misses lookup, falls through to
-nvme_dhchap_psk_create(), and fails with -EINVAL.
-
-[Severity: Low]
-Does calling nvme_dhchap_psk_lookup() on raw secrets expose plaintext
-DH-HMAC-CHAP keys to the kernel log when debug logging is enabled?
-
-nvme_dhchap_psk_lookup() prints identity verbatim in pr_debug() both
-before the search and on lookup failure, so every raw DHHC-1 secret is
-logged to dmesg.  (nvmf_parse_options() in drivers/nvme/host/fabrics.c
-similarly logs host_secret and ctrl_secret via pr_debug().)
-
-> +	/* Generate a key from @input data */
-> +	key =3D nvme_dhchap_psk_create(input, input_len);
-> +	if (!IS_ERR(key)) {
-> +		*generated =3D true;
->  		pr_debug("generated dhchap key %s\n",
->  			 key->description);
->  	}
-
-[Severity: Medium]
-Does falling back unconditionally to nvme_dhchap_psk_create() mask key
-lookup errors and emit misleading warnings?
-
-When a missing or revoked key description is passed,
-nvme_dhchap_psk_lookup() fails and nvme_dhchap_psk_create() tries to
-parse the description as raw DHHC-1 key data.  That logs a pr_warn()
-with a random UUID and returns -EINVAL instead of -ENOKEY or
--EKEYREVOKED.
-
-Disambiguating raw DHHC-1 secrets from key descriptions before falling
-back would preserve the lookup error and avoid unnecessary keyring
-searches for raw secrets.
-
-[ ... ]
-
-> diff --git a/drivers/nvme/host/sysfs.c b/drivers/nvme/host/sysfs.c
-> index 1dcf1bcb5d4c8..768e167cb283c 100644
-> --- a/drivers/nvme/host/sysfs.c
-> +++ b/drivers/nvme/host/sysfs.c
-> @@ -833,13 +833,14 @@ static ssize_t dhchap_secret_show(struct device *de=
-v,
->  	down_read(&key->sem);
->  	if (key_validate(key))
->  		count =3D sysfs_emit(buf, "<invalidated>\n");
-> -	else {
-> +	else if (ctrl->host_key_generated) {
->  		count =3D key->type->read(key, buf, PAGE_SIZE);
->  		if (count > 0) {
->  			buf[count] =3D '\n';
->  			count++;
->  		}
-> -	}
-> +	} else
-> +		count =3D sysfs_emit(buf, "%s\n", key->description);
->  	up_read(&key->sem);
-
-[Severity: Low]
-Should Documentation/ABI/stable/sysfs-nvme,
-Documentation/ABI/stable/configfs-nvmet, and the commit message be
-updated for this ABI change?
-
-Both sysfs (dhchap_secret, dhchap_ctrl_secret) and configfs (dhchap_key,
-dhchap_ctrl_key) now accept key descriptions on write and return
-key->description instead of raw key data on read for pre-populated keys,
-whereas the ABI docs still state that input must use the "DHHC-1:" format
-and the commit message does not mention the read-back change.
-
-[ ... ]
-
-> diff --git a/drivers/nvme/target/auth.c b/drivers/nvme/target/auth.c
-> index bc645cccdd5cd..3ee2b887d4dd3 100644
-> --- a/drivers/nvme/target/auth.c
-> +++ b/drivers/nvme/target/auth.c
-
-[ ... ]
-
-> @@ -55,40 +62,43 @@ static int nvmet_auth_update_key(struct nvmet_host *h=
-ost, bool set_ctrl,
->  			set_ctrl ? "ctrl" : "host", key_serial(key));
->  		return PTR_ERR(key);
->  	}
-> -	pr_debug("%s: revoke %s key %08x\n", __func__,
-> -		 set_ctrl ? "ctrl" : "host", key_serial(key));
-> -	key_revoke(key);
-> +	if (generated) {
-> +		pr_debug("%s: revoke %s key %08x\n", __func__,
-> +			 set_ctrl ? "ctrl" : "host", key_serial(key));
-> +		key_revoke(key);
-> +	}
->  	key_put(key);
->  	return 0;
->  }
-
-[Severity: High]
-Can key_serial(key) dereference an error pointer when key_lookup() fails
-here?
-
-struct nvmet_host stores only key_serial_t without holding a key
-reference, so old_key_id can be unlinked and garbage-collected before
-the host key is replaced or removed via rmdir.  key_lookup(old_key_id)
-then returns ERR_PTR(-ENOKEY), and key_serial(key) only guards against
-NULL (key ? key->serial : 0), causing a kernel oops.
-
-In addition, old_key_id is still looked up when generated is false, and
-returning PTR_ERR(key) reports an error to configfs after
-host->dhchap_key or host->dhchap_ctrl_key has already been overwritten.
-Checking (!old_key_id || !generated), logging old_key_id instead of
-key_serial(key), and returning 0 when an old generated key is already
-gone avoids both issues.
-
-[ ... ]
-
-> diff --git a/drivers/nvme/target/configfs.c b/drivers/nvme/target/configf=
-s.c
-> index c615c9a14b6c1..1e14a2a31d8a7 100644
-> --- a/drivers/nvme/target/configfs.c
-> +++ b/drivers/nvme/target/configfs.c
-> @@ -2247,13 +2247,15 @@ static ssize_t nvmet_host_dhchap_key_show(struct =
-config_item *item,
->  	} else {
->  		if (nvme_dhchap_validate_key(key))
->  			ret =3D sprintf(page, "<invalid>\n");
-> -		else {
-> +		else if (host->dhchap_key_generated) {
->  			ret =3D key->type->read(key, page, PAGE_SIZE);
->  			if (ret > 0) {
->  				page[ret] =3D '\n';
->  				ret++;
->  			}
-> -		}
-> +		} else
-> +			ret =3D scnprintf(page, PAGE_SIZE,
-> +					"%s\n", key->description);
->  		up_read(&key->sem);
->  		key_put(key);
->  	}
-
-[Severity: High]
-Does nvmet_host_dhchap_key_show() call key->type->read() without holding
-key->sem and then perform an unbalanced up_read(&key->sem)?
-
-key_lookup() does not lock key->sem, and nvme_dhchap_validate_key()
-releases it before returning:
-
-drivers/nvme/common/keytype_dhchap.c:nvme_dhchap_validate_key() {
-	...
-	down_read(&key->sem);
-	ret =3D key_validate(key);
-	if (!ret && key->type !=3D &nvme_dhchap_psk_key_type)
-		ret =3D -EKEYREJECTED;
-	up_read(&key->sem);
-	return ret;
-}
-
-Every read of a configured dhchap_key or dhchap_ctrl_key executes an
-unbalanced up_read(&key->sem), corrupting the rw_semaphore so later
-down_write(&key->sem) callers such as key_revoke() can hang permanently.
-For generated keys, key->type->read() also calls
-user_key_payload_locked(key) without key->sem held, racing with
-concurrent key revocation or updates.
-
-The same issue applies to nvmet_host_dhchap_ctrl_key_show().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-dhchap-key=
-ring-v4-v8-0-78b559207d47@kernel.org?part=3D10
+--Ben
