@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796733960;
-	b=0Qfn3HP9+nGg1AEhbcil+HXUqti9+dRAYDharKKSoayD3WHicSPmNKbkLjkXw8r6kUlQ
-	 RqGCGnItfNOYeq16S2/LzfguKIabBkg6rk8GVVkt619kN0u/VAelmT6KwUJSOnxdF+ZBj
-	 l61naCaLq8FEt9Yux1CrLmcwKmc56p9E7O755p5xVnJenPFur7qEwz/1OBUKHg9xQKGGD
-	 NeX1XHnha7dAjfy5647qtqf6/Sv3U3tmmKN2hGbVKzJfPmfNiq+tNZOgFL5j30D1cYH7C
-	 qygQWBaPlV0Xfj989Gt+uFjqDKlOZpURl6jpOuSr8FtJBImJqDGCjwO1TeAzYJeyr8Q==
+	t=1796733981;
+	b=4xApirlNuAu7Yt4gIjXu3dT2odawhxNYblRqkFxVVznFnPG60Xchz1B33jcvHiCJRvIO
+	 4Nc4ALU3eap3NgpzWeO+mdbnUaY1llIXuGb0p8No6ZM3jOEXfzfxtbk58Smh1581KpoRK
+	 cCq+xINyzxauWywBidgDj9ydCuBvFsWrNDdVIOoDXd8Bv/HD0NJLPNmsrdKEIsHgRqPPi
+	 A+BGoy1TMOt133bSqTECQh6U3s64ajS4MoXKTPMWqkFpRsBwRTecLWnk3KTePU7WPqrwI
+	 wXhHXXOyYvp6A1Zyo5jlUIqSEWiX+kIIBk0i0/Alymaer2NIL2O5GQKfe2xyuq5+tAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796733960;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796733981;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=j9PhDMDZmlYdCFOVIYnR08ScYfyykA7HIwtlJqZTlPA=;
-	b=CrUXU5o3bmotLQZqyy0MGo/o9p+j7HV9zTgKCcLsacrUHTqWBoMuKen01+OP/F9/wzOH
-	 oGP20e6pT0oemIi9QcTlLJcaI7q+M3BN5mXGTDIQUOE84W1MGzONZ3m7KsgEt8I4AN/ne
-	 xuxri0FJif2ZJSWHmQJcicWdG/f9bAdgBwwEueB5cIZuSjk3etwp8/5O/XT80lnE9XWiA
-	 NDRRNBd5dbM21UZkdlckYZvyGt38xjjHMEW+UuDQg4S8BXHAoT2rBss9sosdGLN7RTm69
-	 Et5456NXTsGF0AiceStC3n9HNPi9uJUO8xg3JG7Vy6OxYwQOWqCKz8X5D56T0hL4nFA==
+	bh=M1zD5ENRb2QRgfqNrxqriLA3K7Nri347DVmqgbheQcQ=;
+	b=z3gGOX0sMPcdsEd1mesHJniJ6zVmYAet4mb7qcCllBubZBtE5WNr9JcZ4snFSGp7uchz
+	 uvXzVOqEft1riECwytBExXS1cNz317Rl/5Fb8csopHnTkSrybT0Top5K1edIWuy50wQou
+	 YUIdavJfrbVRQO9o7bW94BavtOkWP4Gjq5j0/QJyKvWVTmQ+MvBdstE5qUryedZZC5j9F
+	 DO1l4cFSJd98W2ZhXHs0T5CzEHmbjrA2J9HZDD9AcohZEXceg8s0E+vLlmD+7fQmE+Ysn
+	 Na0J+zSjrq4cH9O0Z0sRJCV/0DjCgD9CNSy/K4NaURAokiVnuvqyhNfGbSSzfWmGmgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DZwuVH9W;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MVhT57pH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 503B9606A31D
-	for <keyrings@vger.kernel.org>; Tue,  8 Dec 2026 12:46:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 989D2606A31D
+	for <keyrings@vger.kernel.org>; Tue,  8 Dec 2026 12:46:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DZwuVH9W
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46F371F00936;
-	Tue,  8 Dec 2026 12:45:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MVhT57pH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C0FD1F0092B;
+	Tue,  8 Dec 2026 12:46:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796733960;
-	bh=j9PhDMDZmlYdCFOVIYnR08ScYfyykA7HIwtlJqZTlPA=;
+	s=k20260515; t=1796733981;
+	bh=M1zD5ENRb2QRgfqNrxqriLA3K7Nri347DVmqgbheQcQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=DZwuVH9WQO1P2lASyfcrvJ99dhQkHR0fsuL/z+X7Y2QGjljzNqEGt3jkvhiszY5at
-	 f5UXoOVbSuJvO1BgJ9UXWDKQVvn/jCklzhhv3F8DWQgKezhfCFGi+w91+xzkp9d++F
-	 ykOnQNs0pze6KG/+84xgXMSg/E/HYpsGCxtc4Dla6MhZ0V6rtkGDCcr1Eju69rxQTR
-	 3Ut1Bj/FVSI5jpkRbn/lHIv85l1wfIlwCAIuNjdthkRmdProNYygmCGd2+9CVVUkV0
-	 N2JtmED/XPpgeI19gBfcqAZK7ldJ67eB2LQ8LDH5NLQIjGh6Vz4PMtP3lZgemU0rr0
-	 pNXVMpqTfjerQ==
-Message-ID: <sashiko-outbox-256498@kernel.org>
+	b=MVhT57pHHseVGbqsLo3NSAwVZeKYk9Fuk6/ig2HAI24O22SQgeGkkgjn3x+JT2DcB
+	 07KkASnEbJeDubHASrU8tXVEJCKsUGB2MvIdnN0MVrkJsyoJIDZkD1UU1P/2IYjWVb
+	 Og1O0HQM5hyXczBTAXlOstSZ1gOVPKDfu0gLM1GEg7A6/APuAaqDTXXXobvuZKMSz9
+	 sxuuNJptTprJhlJaSeg8aURNB7dSNvcEwjDWG3l9DD4glvJRcA3nfsjpD4l7mQk2RU
+	 fYEdhAfqyMuXAqfstLPOiCVWvdy7sRyAv94+Ys3bjk882pusk1khJMrAdfp5cjL7Ac
+	 mj0BoDR1nWc5w==
+Message-ID: <sashiko-outbox-256499@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 03/15] nvme-keyring: drop nvme_tls_psk_revoked()
+Subject: Re: [PATCH v8 07/15] nvme-auth: switch to use 'struct key'
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Hannes Reinecke" <hare@kernel.org>, "Keith Busch" <kbusch@kernel.org>, "Jens
  Axboe" <axboe@kernel.dk>, "Christoph Hellwig" <hch@lst.de>, "Sagi Grimberg" <sagi@grimberg.me>, "Hannes
@@ -52,9 +52,9 @@ To: "Hannes Reinecke" <hare@kernel.org>, "Keith Busch" <kbusch@kernel.org>, "Jen
  Khan" <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Kees
  Cook" <kees@kernel.org>, "Gustavo A. R. Silva" <gustavoars@kernel.org>
 Cc: linux-nvme@lists.infradead.org, keyrings@vger.kernel.org
-In-Reply-To: <20261208-dhchap-keyring-v4-v8-3-78b559207d47@kernel.org>
+In-Reply-To: <20261208-dhchap-keyring-v4-v8-7-78b559207d47@kernel.org>
 References: <20261208-dhchap-keyring-v4-v8-0-78b559207d47@kernel.org>
- <20261208-dhchap-keyring-v4-v8-3-78b559207d47@kernel.org>
+ <20261208-dhchap-keyring-v4-v8-7-78b559207d47@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: keyrings@vger.kernel.org
@@ -66,75 +66,78 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 12:45:58 +0000
+Date: Tue, 08 Dec 2026 12:46:20 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] nvme-tcp: nvme_tcp_tls_done() breaks reconnect stop on
-  revoked/expired keys
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] nvme-auth: commit message claims dhchap key type and read
+  callback are new
+- [Low] nvme-keyring: missing key->sem locking docs on
+  nvme_dhchap_psk_hash()
 --
 
-commit ddbd293718c4f3f17c0923edea5838c583a741d3
+commit a4a5b5f8ae67d433412f10b5cf2c7cfa64ffa81f
 Author: Hannes Reinecke <hare@kernel.org>
 
-nvme-keyring: drop nvme_tls_psk_revoked()
+nvme-auth: switch to use 'struct key'
 
-This commit replaces nvme_tls_psk_revoked() and nvme_tls_key_lookup() with
-nvme_tls_psk_validate_key() using key_validate(), and updates callers to
-call key_lookup() followed by nvme_tls_psk_validate_key().
+This commit drops struct nvme_dhchap_key and converts the NVMe host and
+target authentication code to store and manage dhchap keys via struct key.
 
-> diff --git a/drivers/nvme/host/tcp.c b/drivers/nvme/host/tcp.c
-> index 62a594b8ab9bf..55710558b4ea7 100644
-> --- a/drivers/nvme/host/tcp.c
-> +++ b/drivers/nvme/host/tcp.c
+> This patch introduces a new key type 'dhchap' to store the DH-HMAC-CHAP
+> keys and modify handling functions to use 'struct key'.
+> The now unused 'struct nvme_dhchap_key' definitions are dropped.
+> The 'dhchap' keys are stored with a random UUID as description, and
+> a ->read callback is implemented to generated the encoded data string
+> as defined in the NVME base specification.
+
+[Severity: Low]
+Should this commit message be updated to match the changes in this patch?
+
+The dhchap key type and its ->read callback nvme_dhchap_psk_read() were
+already added in commit "nvme-keyring: add 'dhchap' key type".  This
+patch adds the create, lookup, and hash helpers, drops struct
+nvme_dhchap_key, and converts host and target auth to use struct key.
 
 [ ... ]
 
-> @@ -2037,18 +2038,26 @@ static void nvme_tcp_tls_done(void *data, int sta=
-tus, key_serial_t pskid)
->  		goto out_complete;
->  	}
-> =20
-> -	tls_key =3D nvme_tls_key_lookup(pskid);
-> +	tls_key =3D key_lookup(pskid);
->  	if (IS_ERR(tls_key)) {
-> -		dev_warn(ctrl->ctrl.device, "queue %d: Invalid key %x\n",
-> +		dev_warn(ctrl->ctrl.device, "queue %d: key %08x not found\n",
->  			 qid, pskid);
->  		queue->tls_err =3D -ENOKEY;
-> -	} else {
-> -		queue->tls_enabled =3D true;
-> -		if (qid =3D=3D 0)
-> -			ctrl->ctrl.tls_pskid =3D key_serial(tls_key);
-> +		goto out_complete;
-> +	}
-> +	ret =3D nvme_tls_psk_validate_key(tls_key);
-> +	if (ret) {
->  		key_put(tls_key);
-> -		queue->tls_err =3D 0;
-> +		dev_warn(ctrl->ctrl.device, "queue %d: key %08x invalid\n",
-> +			 qid, pskid);
-> +		queue->tls_err =3D ret;
-> +		goto out_complete;
->  	}
+> diff --git a/drivers/nvme/common/keytype_dhchap.c b/drivers/nvme/common/k=
+eytype_dhchap.c
+> index 8d00f2f754303..2f43517e38bc1 100644
+> --- a/drivers/nvme/common/keytype_dhchap.c
+> +++ b/drivers/nvme/common/keytype_dhchap.c
+> @@ -220,6 +220,51 @@ static struct key_type nvme_dhchap_psk_key_type =3D {
+>  	.read           =3D nvme_dhchap_psk_read,
+>  };
 
-[Severity: Medium]
-Can assigning ret directly to queue->tls_err prevent reconnect attempts from
-stopping on revoked or expired TLS PSKs?
+[ ... ]
 
-Previously, nvme_tcp_tls_done() mapped all lookup errors to -ENOKEY.  Now
-nvme_tls_psk_validate_key() calls key_validate(), which returns -EKEYREVOKED
-for revoked keys and -EKEYEXPIRED for expired keys.
+> +u8 nvme_dhchap_psk_hash(struct key *key)
+> +{
+> +	const struct user_key_payload *upayload;
+> +	u8 hmac;
+> +
+> +	if (!key)
+> +		return 0;
+> +	upayload =3D user_key_payload_locked(key);
+> +	hmac =3D upayload->data[upayload->datalen + 5];
+> +	return hmac;
+> +}
+> +EXPORT_SYMBOL_GPL(nvme_dhchap_psk_hash);
 
-When that error propagates to nvme_tcp_reconnect_or_remove(),
-nvmf_should_reconnect() only stops retries for -EKEYREJECTED and -ENOKEY, so
-the host keeps rescheduling reconnects instead of removing the controller.
+[Severity: Low]
+Should nvme_dhchap_psk_hash() document its locking and key-validation
+requirements, or carry a _locked suffix?
 
-Because nvme_tcp_consume_tls_record() returns -EKEYEXPIRED for TLS KeyUpdate
-records where reconnect is wanted, normalizing validation failures to -ENOK=
-EY
-in nvme_tcp_tls_done() would avoid conflating the two.
+Unlike nvme_dhchap_psk_lookup() and nvme_dhchap_psk_create(), this
+exported helper has no kernel-doc comment.  It calls
+user_key_payload_locked() (requiring key->sem) and dereferences
+upayload->data assuming an instantiated dhchap key.
+
+The unlocked debug calls in nvmet_setup_auth() are removed later in
+commit "nvmet-auth: parse dhchap key from configfs attribute", leaving
+nvme_auth_transform_key() as the only caller, which holds key->sem.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-dhchap-key=
-ring-v4-v8-0-78b559207d47@kernel.org?part=3D3
+ring-v4-v8-0-78b559207d47@kernel.org?part=3D7
