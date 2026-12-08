@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796734349;
-	b=JyvfJ5JAlRGIwq+JF94Un5GpQ32WAmNOvPxmUpW3DwiFNDJeNRtbEAi/7dhYb6abezO4
-	 FAMVxWn3Uw4f7Lm+6Ygug408cy0NylGpQ9IeuiriAATGqeuLf2VFSk0NYQexLwlp/7qDt
-	 j82QLVDhcS6N2mogtfm8rg8U0CFULWSNIGJ3jgUkRobMPaxP1sJ/I8qaX62hTVpN58pe0
-	 2QxHoDqGMKjYEQCx0ffsv8uqpSxIDlY6iSgZZhdNQiik3zIu62YVPkaB2V8TSo6jM//tv
-	 84CFpg/d9kiozfxcbrC0sItmW22M7RZVMwti9/5FAml7iK9TA6iESrgiYIR1gUqBcnQ==
+	t=1796734694;
+	b=VklICGLWAdnLDTXyBLmzYfcHxHdqYF2T0BDvQEnXLb+hWTRNF0QwJdkIcuiwCe7VrZZI
+	 LzqXf505NSl9otNmYx4XlMnmPdnErqpMV2tJ7mvr4pKKfwgmlXHendEc6OBFCDE3ej/MJ
+	 reCc9+GYwMCJqXbkrNR3HyMxcG5xLcUH0eCHfyNyBddiPwkyifOCtrTnuGODOz4d6orH0
+	 /NlIPPdZ9mqwKZ+JMeq82bwyLh83PznuTY2n4Dhx3ThJljeSdMmy2RRVAgOI1FYcNGgs3
+	 P6w47Zxw3XtQ3nsHtdNlTJ3h3jpgjzEbB2UrcpQezHCWDdTozndyCEL+x35unGarFdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796734349;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796734694;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=IuGckYbyJN5V1CytIexMjoKi1sN55vlAfNa4Fjdan1I=;
-	b=PVX8uB4htmPVuq1rBtCmnPu14OWDi8PiIBAvH2JIy3+ef0XKv/CyXjQCIwlBgRQembZ5
-	 R433s8ER2kt1PYYUoISUgbEgHbt5whm9PchlL+GhXAcV5EKC84Vrtx8jyzdM7uyt2lHZS
-	 yluCZtPCxp1ns+6yzjukqKUj4a53AwjD5jdtzQ+xkhkvQ0zkldKLTfgmztA2L1EgAy4xa
-	 RuK1kM8x9vmsZzmwcADN5JVP3Y6SDehB+Ghu85Z/DWIOC6afpQbElLaDBK5lLwR3eqfvv
-	 cLgvyQ2zqqvDau2mbAdWLu+cHTpLeakAInl1ih6+WzCZZxf+FNAiMcALpTP+xM5jf9g==
+	bh=Xj3cwZcbPW37x6vn8VunUhRhatV2xUh6XLpkii+OfZU=;
+	b=5Q83MboF5fwHC6Y1HhGDY1i7f1itl+IzJFL3fOWLQwxsx4chEL2fsy0+Y9oMgvG4lJbE
+	 2boJEukIo2hEW0Sx0WRpTSf3H9yPrzh0dTZRFZXRbIAcOxM6QTvgLetrwtNDB4y90RaWL
+	 Kc1G5/9vGIa6HdvPpEArNDxHrjhu5EfAuBvpFQCXfb5lD21NLPBvqLB+UF33A7SFSqVKn
+	 0/hILTeYWPrQ5vU7jfrUacjpdYmdRHIBxHJL6L9hLnls9mkxokpNf6iWlHntlGp2xNd90
+	 9wndoGroVxapl02r0YBBLxFNYmOXvhsDNrEJNTQfoRKqT6lIKb+eg/UMKVJHYoK9YFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nfppvUxb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZfpKm0js;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C493606A31D
-	for <keyrings@vger.kernel.org>; Tue,  8 Dec 2026 12:52:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10A60606A31D
+	for <keyrings@vger.kernel.org>; Tue,  8 Dec 2026 12:58:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nfppvUxb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 743571F0092B;
-	Tue,  8 Dec 2026 12:52:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZfpKm0js
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED30A1F0092B;
+	Tue,  8 Dec 2026 12:58:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796734349;
-	bh=IuGckYbyJN5V1CytIexMjoKi1sN55vlAfNa4Fjdan1I=;
+	s=k20260515; t=1796734693;
+	bh=Xj3cwZcbPW37x6vn8VunUhRhatV2xUh6XLpkii+OfZU=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=nfppvUxbzSFUqHaWE/WLR52K9yEhEOnK9QWfkQj++EWb8vsCBG6zMnh6Z1elRkOlD
-	 OsrsR9nxNct3JIMsYq+MVS+ce/SqyVa2Kw7hPrbkwIcY+b/Wl8mC8wCKczR5iX04pJ
-	 JuKkIGQHKEzr0JPBMohQ6793VKNlRG6k/MaiHyMTxN1a3iAJwxLHJWmC8CkDvHwDoc
-	 t8CsFRyodGqUjfHhoL48sLntyxqP3Y/qLm5kAoO6HIqnpuj40rvZ2G3P56ErFrgx+A
-	 F+0yV+4pR1Vm0L8bdbO9SGF1J/9Qe16G5554Ei5zn6g97OwNOLQ+GpdR+PGg7TFqIT
-	 VnFouJKit4eXg==
-Message-ID: <sashiko-outbox-256533@kernel.org>
+	b=ZfpKm0js1ROeI5xR1YFkjnYQ6b8SvW3MTBbn6OHM3YZKOvDa1aoqPD+smYeUBCUL3
+	 fSWP4dPownaOxq3Jh1ZfyJ6o31oERaSkSiTs1Zt6IUxWUVzEh+S+U2ViFs2U29bjVk
+	 0Rfy678IJyICX9ITanb1FH3A/HILJuReCILc65uZ8rTrG67WOmRK+P0JsqIZfFPJxi
+	 Ib+GVpncvGWEIx8Z1LGqAQcPJgvKzEQtQol0OozDu0ZOh4O9FrE5JpzycXazWB+6c5
+	 xKVLEj0EWzefuzY6PlH3WYCgPWR2A3aUWSuGze2H3Bq/HKtT+Px+S0/KAO5gCmRUDX
+	 yo7aSUt5Oosxw==
+Message-ID: <sashiko-outbox-256543@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 14/15] nvme-auth: allow to update pre-provisioned
- keys
+Subject: Re: [PATCH v8 15/15] nvmet-auth: do not allow to change
+ pre-provisioned keys
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Hannes Reinecke" <hare@kernel.org>, "Keith Busch" <kbusch@kernel.org>, "Jens
  Axboe" <axboe@kernel.dk>, "Christoph Hellwig" <hch@lst.de>, "Sagi Grimberg" <sagi@grimberg.me>, "Hannes
@@ -52,11 +52,10 @@ To: "Hannes Reinecke" <hare@kernel.org>, "Keith Busch" <kbusch@kernel.org>, "Jen
  Sakkinen" <jarkko@kernel.org>, "Jonathan Corbet" <corbet@lwn.net>, "Shuah
  Khan" <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Kees
  Cook" <kees@kernel.org>, "Gustavo A. R. Silva" <gustavoars@kernel.org>
-Cc: linux-nvme@lists.infradead.org, keyrings@vger.kernel.org, "Martin
- Belanger" <martin.nvme.dev@gmail.com>
-In-Reply-To: <20261208-dhchap-keyring-v4-v8-14-78b559207d47@kernel.org>
+Cc: linux-nvme@lists.infradead.org, keyrings@vger.kernel.org
+In-Reply-To: <20261208-dhchap-keyring-v4-v8-15-78b559207d47@kernel.org>
 References: <20261208-dhchap-keyring-v4-v8-0-78b559207d47@kernel.org>
- <20261208-dhchap-keyring-v4-v8-14-78b559207d47@kernel.org>
+ <20261208-dhchap-keyring-v4-v8-15-78b559207d47@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: keyrings@vger.kernel.org
@@ -68,58 +67,152 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 12:52:28 +0000
+Date: Tue, 08 Dec 2026 12:58:12 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 6 potential
 issues to consider:
-- [Medium] nvme-auth: key reference leak in nvme_auth_extract_key() on
-  validation failure
-- [Medium] nvme-auth: dhchap_*_secret_store() revokes active key when
-  old_key =3D=3D key
-- [Low] nvme-auth: commit message falsely claims to add dhchap key_type
-  .update
-- [Low] nvme-auth: dhchap_ctrl_secret_store() logs host key on
-  out_revoke path
+- [Critical] nvmet-auth: unbalanced up_read() and unlocked read in
+  dhchap key show
+- [High] nvmet-auth: ERR_PTR dereference via key_serial() in
+  nvmet_auth_update_key()
+- [Medium] nvmet-auth: leak of generated key on -EPERM in
+  nvmet_auth_update_key()
+- [Medium] nvmet-auth: nvmet_auth_update_key() rejects identical
+  pre-provisioned key
+- [Medium] nvme-auth: key refcount leak in nvme_auth_extract_key() on
+  invalid key
+- [Medium] nvmet-auth: nvmet_auth_update_key() blocks replacing dead
+  pre-provisioned keys
 --
 
-commit 88d99c27c3a8d0801e721b3392a34ea8a4d1fa3a
+commit a3fd1ec2ca77be695eeb94884122d5543046962d
 Author: Hannes Reinecke <hare@kernel.org>
 
-nvme-auth: allow to update pre-provisioned keys
+nvmet-auth: do not allow to change pre-provisioned keys
 
-This commit updates dhchap_secret_store() and dhchap_ctrl_secret_store()
-to reject replacing pre-populated keys via sysfs and to avoid revoking
-keys still referenced by fabric options.
+This commit adds a force parameter to nvmet_auth_update_key() so that
+replacing or clearing a pre-provisioned DH-HMAC-CHAP key fails with
+-EPERM unless forced by nvmet_auth_clear_key().
 
-> In order for this to work we need to disallow changing of
-> pre-provisioned keys from sysfs, and implement an .update callback
-> to the dhchap key type.
-
-[Severity: Low]
-Is the commit message accurate about implementing an .update callback?
-This patch only modifies drivers/nvme/host/sysfs.c; .update =3D user_update
-was already added to nvme_dhchap_psk_key_type in commit "nvme-keyring:
-add 'dhchap' key type".
-
-> diff --git a/drivers/nvme/host/sysfs.c b/drivers/nvme/host/sysfs.c
-> index 47e36e1f37c6e..d27bcc75392a2 100644
-> --- a/drivers/nvme/host/sysfs.c
-> +++ b/drivers/nvme/host/sysfs.c
+> diff --git a/drivers/nvme/target/auth.c b/drivers/nvme/target/auth.c
+> index 3ee2b887d4dd3..2a8dcb199aca6 100644
+> --- a/drivers/nvme/target/auth.c
+> +++ b/drivers/nvme/target/auth.c
 
 [ ... ]
 
-> @@ -873,16 +874,41 @@ static ssize_t dhchap_secret_store(struct device *d=
-ev,
+> @@ -28,6 +28,8 @@ static int nvmet_auth_update_key(struct nvmet_host *hos=
+t, bool set_ctrl,
+> =20
+>  	if (set_ctrl) {
+>  		if (host->dhchap_ctrl_key) {
+> +			if (!host->dhchap_ctrl_key_generated && !force)
+> +				return -EPERM;
+>  			if (host->dhchap_ctrl_key =3D=3D new_key_id) {
+>  				if (new_key && new_generated)
+>  					key_revoke(new_key);
+
+[Severity: Medium]
+Does this early -EPERM return (and the matching host->dhchap_key check
+below) leak new_key when it was newly generated?
+
+When userspace writes a raw DHHC-1 secret over a pre-provisioned key,
+nvmet_auth_set_key() calls nvme_auth_extract_key() ->
+nvme_dhchap_psk_create() first, which links a new key into nvme_keyring
+with KEY_ALLOC_NOT_IN_QUOTA and no expiry.  Returning -EPERM without
+calling key_revoke(new_key) leaves that key permanently linked in
+nvme_keyring after nvmet_auth_set_key() only calls key_put(key), leaking
+kernel memory and keyring entries until module unload.
+
+[Severity: Medium]
+Should the host->dhchap_ctrl_key =3D=3D new_key_id check (and the matching
+host->dhchap_key =3D=3D new_key_id check below) run before returning -EPERM?
+
+Right now, writing back the same pre-provisioned key description or serial
+to configfs fails with -EPERM instead of succeeding as a no-op, breaking
+idempotent configfs save/restore and making the identical-key check
+unreachable for pre-provisioned keys.  On the host side,
+dhchap_secret_store() only returns -EPERM when the serial differs.
+
+[ ... ]
+
+> @@ -73,8 +77,8 @@ static int nvmet_auth_update_key(struct nvmet_host *hos=
+t, bool set_ctrl,
+> =20
+>  void nvmet_auth_clear_key(struct nvmet_host *host)
+>  {
+> -	nvmet_auth_update_key(host, false, NULL, false);
+> -	nvmet_auth_update_key(host, true, NULL, false);
+> +	nvmet_auth_update_key(host, false, NULL, false, true);
+> +	nvmet_auth_update_key(host, true, NULL, false, true);
+>  }
+
+[Severity: High]
+Can nvmet_auth_clear_key() trigger an invalid pointer dereference in
+nvmet_auth_update_key() when a pre-provisioned key was already removed from
+the keyring?
+
+Because struct nvmet_host only stores key_serial_t without pinning the key,
+a pre-provisioned key can be unlinked and garbage-collected before
+nvmet_host_release() calls nvmet_auth_clear_key().  In
+nvmet_auth_update_key() (from commit "nvmet-auth: parse dhchap key from
+configfs attribute"), key_lookup(old_key_id) then returns ERR_PTR(-ENOKEY):
+
+drivers/nvme/target/auth.c:nvmet_auth_update_key() {
+    ...
+	key =3D key_lookup(old_key_id);
+	if (IS_ERR(key)) {
+		pr_warn("%s: failed to lookup old %s key %08x\n", __func__,
+			set_ctrl ? "ctrl" : "host", key_serial(key));
+		return PTR_ERR(key);
+	}
+    ...
+}
+
+key_serial(key) only checks for NULL and dereferences key->serial on the
+error pointer, causing a kernel oops.  Printing old_key_id instead (or
+skipping key_lookup() when generated is false) avoids this.
+
+> @@ -87,7 +91,8 @@ int nvmet_auth_set_key(struct nvmet_host *host, const c=
+har *secret,
+> =20
+>  	if (!secret || !strlen(secret)) {
+>  		down_write(&nvmet_config_sem);
+> -		ret =3D nvmet_auth_update_key(host, set_ctrl, NULL, false);
+> +		ret =3D nvmet_auth_update_key(host, set_ctrl, NULL,
+> +					    false, false);
+>  		up_write(&nvmet_config_sem);
+>  		return ret;
 >  	}
 
 [Severity: Medium]
-Does nvme_auth_extract_key() leak a struct key reference when a numeric
-key serial fails validation?
+Will passing force =3D false here (and in the replacement path below) leave
+an nvmet_host stuck if its pre-provisioned key is revoked, expired, or
+unlinked?
 
-In commit "nvme-auth: allow to specify the key by key serial",
-nvme_auth_extract_key() acquires a reference with key_lookup(), but
-overwrites key without calling key_put() if nvme_dhchap_validate_key()
-returns non-zero:
+Since nvmet_host does not pin struct key, an externally managed key can
+expire or be revoked or garbage-collected, after which keyctl update fails
+and configfs reports <invalid> or an empty string.  Because
+nvmet_auth_update_key() unconditionally returns -EPERM whenever
+dhchap_key_generated is false, administrators cannot clear or replace the
+dead key via configfs and must unlink the host from all subsystems and
+recreate its configfs directory to recover.
+
+> @@ -98,7 +103,7 @@ int nvmet_auth_set_key(struct nvmet_host *host, const =
+char *secret,
+>  		return PTR_ERR(key);
+>  	}
+>  	down_write(&nvmet_config_sem);
+> -	ret =3D nvmet_auth_update_key(host, set_ctrl, key, generated);
+> +	ret =3D nvmet_auth_update_key(host, set_ctrl, key, generated, false);
+>  	up_write(&nvmet_config_sem);
+>  	key_put(key);
+>  	return ret;
+
+[Severity: Medium]
+Does nvme_auth_extract_key() (called right above this hunk, added in commit
+"nvme-auth: allow to specify the key by key serial") leak a struct key
+reference when a numeric key serial fails validation?
 
 drivers/nvme/common/auth.c:nvme_auth_extract_key() {
     ...
@@ -137,98 +230,41 @@ drivers/nvme/common/auth.c:nvme_auth_extract_key() {
     ...
 }
 
-Writing a positive serial for any non-dhchap or revoked key to
-dhchap_secret or dhchap_ctrl_secret permanently pins that struct key and
-its payload in memory.
+When key_lookup() finds a non-dhchap or revoked key,
+nvme_dhchap_validate_key() fails and key is overwritten without calling
+key_put(key), preventing that key from ever being freed.
 
->  	mutex_lock(&ctrl->dhchap_auth_mutex);
->  	old_key =3D ctrl->host_key;
-> -	if (old_key && key_serial(old_key) =3D=3D key_serial(key)) {
-> -		dev_warn(ctrl->device, "using existing key %08x\n",
-> -			 key_serial(old_key));
-> -		old_key =3D key;
-> -	} else {
-> -		if (ctrl->host_key_generated) {
-> -			dev_dbg(ctrl->device, "revoke host key %08x\n",
-> -				key_serial(old_key));
-> -			key_revoke(old_key);
-> +	if (old_key) {
-> +		/*
-> +		 * Pre-populated keys cannot be changed; key rotation
-> +		 * has to be done via 'keyctl update'.
-> +		 */
-> +		if (!ctrl->host_key_generated) {
-> +			if (key_serial(old_key) !=3D key_serial(key)) {
-> +				dev_warn(ctrl->device, "cannot change pre-populated key %08x\n",
-> +					 key_serial(old_key));
-> +				mutex_unlock(&ctrl->dhchap_auth_mutex);
-> +				ret =3D -EPERM;
-> +				goto out_revoke;
-> +			}
-> +			old_key =3D key;
-> +		} else {
-> +			/*
-> +			 * And only revoke the key if it's not the configured
-> +			 * key, otherwise it might be used by other controller
-> +			 * instances (and will be revoked when freeing fabric
-> +			 * options anyway).
-> +			 */
-> +			if (key_serial(old_key) !=3D ctrl->opts->dhchap_key) {
-> +				dev_dbg(ctrl->device, "revoke host key %08x\n",
-> +					key_serial(old_key));
-> +				key_revoke(old_key);
-> +			}
-> +		}
-> +		if (old_key =3D=3D key) {
-> +			dev_warn(ctrl->device, "using existing key %08x\n",
-> +				 key_serial(old_key));
-> +			old_key =3D key;
-> +			key =3D NULL;
->  		}
-> +	}
+[Severity: Critical]
+Are nvmet_host_dhchap_key_show() and nvmet_host_dhchap_ctrl_key_show()
+(added in commit "nvmet-auth: parse dhchap key from configfs attribute")
+missing down_read(&key->sem) before reading the key and calling
+up_read(&key->sem)?
 
-[Severity: Medium]
-Can this revoke the active ctrl->host_key while keeping it installed?
+drivers/nvme/target/configfs.c:nvmet_host_dhchap_key_show() {
+    ...
+	if (IS_ERR(key)) {
+		page[0] =3D '\0';
+		ret =3D 0;
+	} else {
+		if (nvme_dhchap_validate_key(key))
+			ret =3D sprintf(page, "<invalid>\n");
+		else if (host->dhchap_key_generated) {
+			ret =3D key->type->read(key, page, PAGE_SIZE);
+    ...
+		up_read(&key->sem);
+		key_put(key);
+	}
+    ...
+}
 
-Suppose a controller connects with a raw secret (creating K1 in
-ctrl->opts->dhchap_key), rotates once via sysfs with a second raw secret
-(creating generated key K2 in ctrl->host_key), and then K2's serial or
-description is written back to dhchap_secret to re-authenticate.
-nvme_auth_extract_key() returns key =3D=3D old_key (K2), ctrl->host_key_gen=
-erated
-is true, and key_serial(old_key) !=3D ctrl->opts->dhchap_key, so
-key_revoke(old_key) runs before the old_key =3D=3D key check.
-
-The immediately queued dhchap_auth_work (nvme_auth_transform_key() ->
-key_validate()) then fails with -EKEYREVOKED, and dhchap_ctrl_secret_store()
-has the same ordering issue.  Checking old_key =3D=3D key before the revoca=
-tion
-branch avoids revoking the active key.
-
-[ ... ]
-
-> @@ -975,6 +1036,15 @@ static ssize_t dhchap_ctrl_secret_store(struct devi=
-ce *dev,
->  	queue_work(nvme_wq, &ctrl->dhchap_auth_work);
->  	flush_work(&ctrl->dhchap_auth_work);
->  	return count;
-> +out_revoke:
-> +	if (generated) {
-> +		dev_dbg(ctrl->device, "revoke host key %08x\n",
-> +			key_serial(key));
-> +		key_revoke(key);
-> +	}
-> +	key_put(key);
-> +	kfree_sensitive(dhchap_secret);
-> +	return ret;
->  }
-
-[Severity: Low]
-This dev_dbg() message logs "revoke host key" instead of "revoke ctrl key".
-Factoring the duplicated key validation, revocation, and out_revoke logic
-between dhchap_secret_store() and dhchap_ctrl_secret_store() into a shared
-helper would also prevent this kind of copy-paste mismatch.
+nvme_dhchap_validate_key() acquires and releases key->sem internally, so
+both show callbacks run key->type->read() (which expects key->sem held via
+user_key_payload_locked()) unlocked and then execute an unbalanced
+up_read(&key->sem).  Because both configfs attributes use CONFIGFS_ATTR
+(mode 0644), any unprivileged local user can corrupt key->sem (deadlocking
+later key revocation or host teardown) or race with key updates to trigger
+a use-after-free.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-dhchap-key=
-ring-v4-v8-0-78b559207d47@kernel.org?part=3D14
+ring-v4-v8-0-78b559207d47@kernel.org?part=3D15
