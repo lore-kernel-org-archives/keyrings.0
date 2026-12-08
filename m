@@ -1,48 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796732530;
-	b=qWo+F5yEsv+YMUUBZmysr14NWPxbxMPIKsJioPuH91s6Vd44aZzJkocZ2L2/fZ90F3o6
-	 PpoVxXsMkStMe4jgKWGX5s6Y0eGS61JUI3mmjGs6QVUcot0l0nl0LXTsX18J0KvfwNF9A
-	 vc0anud47PXMARq/e3ar/Qltfwk+EhBgdLMe7lpy6tvR11/2Dka9GM5eN3mPLdy+omqLf
-	 w0+3MjHfja35jvuXlVEi3gh9QBeXKAqeV5e0JPkCIQed8PlQqi4vBVRlPOEmtyv89O9XG
-	 2PsPNMssh+rNvIiI/uWbsvL5C7H8bs7M4y9WRQo339UrnrwR0MDnieUboT8szQGffSg==
+	t=1796732535;
+	b=Ko7bwgTJ5pqwlyvT+rppjZjj1pXfAj8jdJ4RaQIiRaahDs/FXXGzLBPqP7IoUp4N2vmM
+	 D4FS3H85U/LZEYsAI3jAyAygZ7JchgxOTO7jaPudKV44QgjQJ7sKgQwujtYhayE/+mjIS
+	 7LJnNzyhWTdYPG8YHKdhkOz/roGUJewMQE+ATo+OVJlS6NYIhftBDejo43mIF8M2DyMDU
+	 T+eNuaBcYNfnJoyw4t/ho4/hWw+0bIWMlwe7U/SnmiabM7i2UpGCC8gp6SBIxPl02iElr
+	 X/FWcOa76ljCq0K2LD1v7bE42CDwWBvVSfa46lsJr+7p5GIPQjaZUx8V9YUd+fEKOTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796732530;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796732535;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=9QqXi/4aJ/VuedpT2NxhZp5IaNsj4GPfNQ3Vebica1U=;
-	b=PYZdrutEtC+jIbo8rn6s/aGlD490ra8osp6Q0sdUiRypKJ7RjspGJ83XOBV1v7exP+ec
-	 bsCyt8GCNqX5jORXxo5PIBkoFXgh7s8SJEVfxpkXJNzfwML7Ds2cWM9mP26LIgNaSUfhp
-	 yjcEs9KdRg6HLIztASySU1O68h/0HPDwoazXALqcLadz2u+5fsonFrTTIctfo1L9O0+05
-	 KNzEBew9zXP+3pW07+mAckC9uwbYbzUAUHHGEMvk83lpZP3Wbt/hRD4xsTMBGgmH2cVib
-	 N0nPJzFw7SxmButosrByFlO18ULwtiSEeteQc9g+CNRkV/EAabbknPLXPrAUyTMiO0A==
+	bh=5EGgG7iAHRsIkjXClnjf/Z7dYKAiqLutc88QvLWMVQw=;
+	b=AM9ymeTEcncwNrq2J3dLS/OCHbfOiNDNOPXvzUmBleSHgJ2JJvnML0HEZG9TQ0kojqqX
+	 OwO8QfApP/UwuCp8JK5VxCkvV0i1z1ZD7r5mWFPB0KbcQeJTNTRbj8NWw66+Ay/9Xz9eY
+	 ZuM5njhNwiBH0JjwOE1rUWKBEjMtrh6OX4xZQpGB3ZXQPGYEksF/b8eckSv0ty2qd7Qbj
+	 3ZAFLxxhUSQC3RunrW3j0qDx52zig/9cvQN3PzqGPbHY2efhIXx+cmIXyiR+pq4E+XZdX
+	 wY0KzqIm8wrQ7+0P8fVFN5dsd8+Rl+zgrPF9vNecqCeSNGzrDMyMrkUWnu+abHHspOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dZOLTrvB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LqY8ZIgu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5A26606A31D;
-	Tue,  8 Dec 2026 12:22:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17254606A333;
+	Tue,  8 Dec 2026 12:22:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dZOLTrvB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 843161F00936;
-	Tue,  8 Dec 2026 12:22:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LqY8ZIgu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C8EAD1F00A04;
+	Tue,  8 Dec 2026 12:22:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796732530;
-	bh=9QqXi/4aJ/VuedpT2NxhZp5IaNsj4GPfNQ3Vebica1U=;
+	s=k20260515; t=1796732534;
+	bh=5EGgG7iAHRsIkjXClnjf/Z7dYKAiqLutc88QvLWMVQw=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=dZOLTrvB/Mx18mohOovsn6VDB8cW9/ke58L6FxlQDs+BmM29EfrXP/k1dSfsr/ifp
-	 WvjZsxTKNKtrgTuMITvxoAQnBsn0xLWy0yzHCWBw73ky4yxU/g62+/eLn/BxMPSHZR
-	 IbrQtJA+m5awP573Qi5n3hLuyHJSZ9AF6KhrWjhfXGp+l0Qtb3MrcST8SYsptgjdoS
-	 xw2+L/d8B24ZcJtRwDMlwErVjLeN2+Ve3ajGbIE/rX+ke/ZDdT4B/0cJESg1lbo8qT
-	 fVYcyXzm2yL+Gbw0KXlnUbKm/cByYFRNaTCsPy7YpnlBS3utA0zMxA4XaabwsIov3L
-	 gVCt2qnRzh29w==
+	b=LqY8ZIguA0Hp9cqv2Z9vAxQNvBWYyztKr8ZAR0wtnT4JJLYmgHFvGUfoZumjgNlu0
+	 mm0V0PhhJpm/BlZe9PKKpBAx+rrajWCyas13T3OeVCEwS8i5IMIix1Y+Q2xD1qi/TG
+	 RfXz2/ebw4eUmtvp33ANlf6GXFe6UXKapMvpLf7fv0aFdXEWolJlCU8zgjabyoccsj
+	 AoSaGxeFUgYXR5Pz+EvLAXs7kfaOwJ6yhhxtO6m3/lne7ahX77elobqNxIZpZ/QJBN
+	 f1lwrcf91wu5mIgZxEWYI0O0FWDZko3O/V7RX/venFxIn/tiSYO/vafPgTjbaDvUzr
+	 xKy7E+OSYYltw==
 From: Hannes Reinecke <hare@kernel.org>
-Date: Tue, 08 Dec 2026 13:21:13 +0100
-Subject: [PATCH v8 11/15] nvme-auth: allow to specify the key by key serial
+Date: Tue, 08 Dec 2026 13:21:14 +0100
+Subject: [PATCH v8 12/15] nvme-auth: wait for authentication to finish when
+ changing keys
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -54,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-dhchap-keyring-v4-v8-11-78b559207d47@kernel.org>
+Message-Id: <20261208-dhchap-keyring-v4-v8-12-78b559207d47@kernel.org>
 References: <20261208-dhchap-keyring-v4-v8-0-78b559207d47@kernel.org>
 In-Reply-To: <20261208-dhchap-keyring-v4-v8-0-78b559207d47@kernel.org>
 To: Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>, 
@@ -69,55 +70,47 @@ Cc: linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
  keyrings@vger.kernel.org, linux-doc@vger.kernel.org, 
  linux-hardening@vger.kernel.org, Hannes Reinecke <hare@kernel.org>
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796732478; l=1472;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796732478; l=1263;
  i=hare@kernel.org; s=20260619; h=from:subject:message-id;
- bh=dtzcUaUIRIchiTUZybgg0znbNoFl5THxmmWzHiCVCKw=;
- b=gfaJHFXsjd+aP4NGEY1DDqoOJQohdxOrgNUJv7cbVmO6IGJHTTYmsql9kAyHFR1eYu0mA8AlH
- QLA8MhdABoGCRGwlHL6x3QZb+pZSDR2bAyHb99wNkwPBdU090bncCUw
+ bh=c8velmTJMi6sVtZcQdGfUuzVPDE5VCwUYSteY2iq4qY=;
+ b=y7DLFAKpMQ2wJkE1PtLBwC1SfsZkjuG0HPGls281pv/+MFVklvyqOFljC/5X7ggxBK5/RL/cH
+ S5+WwMsAmpGBZJBLqhZ+oGgViCFSC5fViJWyX7xFJxXqFtP85fPt6+3
 X-Developer-Key: i=hare@kernel.org; a=ed25519;
  pk=iekPF4ZZFva3sutm7d1ryPNR1G/WFfUgHaDB423JXho=
 
-Update nvme_auth_extract_key() to accept a key serial
-number in addition to the existing input formats.
+When changing DH-HMAC-CHAP keys in sysfs we need to wait for authentication
+to complete on all queues. Otherwise the user might change the keys while
+authentication is in progress, causing the authentication to fail and
+I/O to be interrupted.
 
 Signed-off-by: Hannes Reinecke <hare@kernel.org>
+Reviewed-by: Sagi Grimberg <sagi@grimberg.me>
 ---
- drivers/nvme/common/auth.c | 15 +++++++++++++--
- 1 file changed, 13 insertions(+), 2 deletions(-)
+ drivers/nvme/host/sysfs.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/nvme/common/auth.c b/drivers/nvme/common/auth.c
-index 15e72fe8868af5698809cd6634a1f1f1da11ca2d..1760182e1d120812d35f5d477292b5035f0e2796 100644
---- a/drivers/nvme/common/auth.c
-+++ b/drivers/nvme/common/auth.c
-@@ -148,7 +148,7 @@ EXPORT_SYMBOL_GPL(nvme_auth_hmac_hash_len);
-  * @generated: indicate whether a key has been generated
-  *
-  * Extracts or generates a key from @input.
-- * @input can either be a key description or raw key data; in
-+ * @input can be a key serial, a key description or raw key data; in
-  * the latter case a key is generated from @input and
-  * @generated is set to 'true'.
-  *
-@@ -158,7 +158,18 @@ struct key *nvme_auth_extract_key(const char *input, size_t input_len,
- 				  bool *generated)
- {
- 	struct key *key;
+diff --git a/drivers/nvme/host/sysfs.c b/drivers/nvme/host/sysfs.c
+index 768e167cb283c52e9b5f492c133972ce59edcf48..47e36e1f37c6e4ae9aae84d0b3ba2226ade39bc4 100644
+--- a/drivers/nvme/host/sysfs.c
++++ b/drivers/nvme/host/sysfs.c
+@@ -892,7 +892,7 @@ static ssize_t dhchap_secret_store(struct device *dev,
+ 	/* Start re-authentication */
+ 	dev_info(ctrl->device, "re-authenticating controller\n");
+ 	queue_work(nvme_wq, &ctrl->dhchap_auth_work);
 -
-+	key_serial_t key_serial;
-+
-+	/* Check if @input is a key serial */
-+	if (!kstrtos32(input, 0, &key_serial) && key_serial > 0) {
-+		key = key_lookup(key_serial);
-+		if (!IS_ERR(key)) {
-+			if (!nvme_dhchap_validate_key(key)) {
-+				*generated = false;
-+				return key;
-+			}
-+		}
-+	}
- 	/* Check if @input is a key description */
- 	key = nvme_dhchap_psk_lookup(input);
- 	if (!IS_ERR(key)) {
++	flush_work(&ctrl->dhchap_auth_work);
+ 	return count;
+ }
+ 
+@@ -973,7 +973,7 @@ static ssize_t dhchap_ctrl_secret_store(struct device *dev,
+ 	/* Start re-authentication */
+ 	dev_info(ctrl->device, "re-authenticating controller\n");
+ 	queue_work(nvme_wq, &ctrl->dhchap_auth_work);
+-
++	flush_work(&ctrl->dhchap_auth_work);
+ 	return count;
+ }
+ 
 
 -- 
 2.51.0
