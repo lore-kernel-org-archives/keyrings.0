@@ -1,108 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.37.111.173
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796831728;
-	b=JOEgEAkGQwMAWRMQvKj+B6xMeAJvqi/+nMLBKiouIVgw9jhi8ADboSZPAbbehiIWRCi9
-	 bHBDukqrx7XHKuxMk9bS+NqzWR6veSS9LS7Zd0pnOqbQX8AJOzz9bcFL+fpJZtaIsmmSc
-	 jDSfYEqkZLIwJiJkqHzVTm3+HSeKM95NqvTT0RSCMV9M93wDh/GiELPjZHbLvHFFb+cj7
-	 JCXKQjC190oAqVChhJEtToGafkXx4/XT0H3UuJvtsOVq5fVB11GDoGOoBErG1vig/9f8B
-	 IoY32cWrSCb+DH8lZDwlP3QyF6S+jOGvVYFrAxRughJ5zkjtaepfq9Q1SNrSHj5Q8yg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796831728;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Autocrypt:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=DNfS/mgiIycGPzaayAaDxhrXd+lKpiYguOhjzdQ8t24=;
-	b=zv2kngSgdhhTQ2N65SFerhz6Gc5PHvecBzasr87PVvE9c0VsXBVAsiXl6K0CzEC5Qiwo
-	 3S0Yqot59swyJeRbTDjGxMQZg6pSwD+txbjE1FP27iRuYT1zB+zAlQ2CKOeyiOkV92kje
-	 V01zowAJPBeelCftuh7qrXh7m8IdW0Hu5qHhF3WqTjwnOhr+d9vXeCWKNrlpgXjC5sfcA
-	 SoPckKUVDkb9bsdF+YBi0rVGrcAybC6f+TNr+Udr1CIXVhYSFW7GCDUov+poo5NqzThv3
-	 59CIDeqCNP9r/2BNAabc+b53uJ/LtGEFgNvNlmg5g7tnbhLcciBSA60RGuf31eAd43w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=HansenPartnership.com;
-	spf=pass smtp.mailfrom=HansenPartnership.com;
-	dkim=pass header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=HI5FP0Vp;
-	arc=none smtp.remote-ip=198.37.111.173
-Received: from lamorak.hansenpartnership.com (lamorak.hansenpartnership.com [198.37.111.173])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796845685;
+	b=4AM97OrNrQJu/F2Bh8rKjfvJs1D36PoLYSNZ4nJXTXiL5IcJSb0roo2oDyQX8176Ljof
+	 EWvr9ksMtB8lESJbMvAvAU7ZqsZhsOM+Wd31Rw0YFgTFExFv4Qkhm4xbuFZ9AkCuHzL0r
+	 X03YyuHU7WUaJTt3Oj7WX/iftAwIZmwHTJ+gY5sfY8rQStJnAyK8wmb2w0KL+x+OxDEhF
+	 vpruDan+O+d+kEtEVoIieMnsMjCxxO5TAI30KHIeV3nALfKrXdQvhNbfbzvO2Iah2+pk1
+	 uUg2wq9k/HLPs1UoLjft2eQ5FjR//8/eTERjr4AA10VsAyVTaLUJvQrj74DvSnxq9tg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796845685;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=fEmjYk9tnRMfJqI9c29VGXAECn5koHrehIDoDBuulCw=;
+	b=rC53A8CIp4QZ3W/InYv80OqeMjFZxeuI/Mh21EcZzX45Jmb9CbXI8J+Pasb10r597DXG
+	 CO/gw2WDVozejybIO4yIe0nNcnrc10GRAH9FaaLgKiExubGq9eoU8VWHC2zQPv/kISKvk
+	 46j8cNQcEs5gZPcDxGDoRhAwD+astHIE35b1orY2IF/iBSracEUyT32tB99soSqyKt2RR
+	 UwMbiCgh0AtgkpQh7NBCOIN7XCNxe2g8Mb/+N0FIgpENiL1BYuGaEiU4SJOUypiPzKJG6
+	 9Tr0YRZAjARJzjB2N6myVqwIZCgF5PBbMRi3nZEsmrqNeDTkEQZwA28wYjxX5vkgLOg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LvyrI4fO;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFB9E606A31A;
+	Wed,  9 Dec 2026 19:48:05 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LvyrI4fO
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796845685;
+	b=0dHdxakwp9+4hVB3JngcsL8Mxv27mZcskvCw35ZsF+r69Nj81iEoQH/pzYnxFOhx/iQy
+	 dci5AyLp/49hI+fZfz6dc0sfloPK3v1RsDo/sSFzlaE6BZFQgLj58j1A5HSTyURNnqBzh
+	 akeGtKSCIBXH2Tt849MG1RADZrL6+930saur652DkSEGabHfliCdH0WYIPCXIfwGPo8+T
+	 VPqhVyFLN62qrWrqfmWpUYq7yp+2lRcbTw4tAy+VjXjuYgrlmO5Kn7gwz2E+LF2QkjyfI
+	 HDtXvZumIVm+VV6D00CewkSIi5Sql/1oxyalg+PJ4nSXMyp8Vb4THyJdOpNXODzHtVQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796845685;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=fEmjYk9tnRMfJqI9c29VGXAECn5koHrehIDoDBuulCw=;
+	b=KSlJ9n0M5gE69GjeQmPK2qYWdk+x6hz7bbJ8OmVYwxB8vB2QFbdoA2SkAJURDGHD0o08
+	 8/PSzKpPEBttSP51u/goph7YL38YzSGIYshdBOCi3sl0CgCOXnkM9y0uVaTIgjkiafZZW
+	 5jpRiB9gbPSl/KSzL4cuQAJr88vJRnZYayJecMezKF0yC1m5pnXwd6r1e116tC5bqM+yh
+	 CZEgqmUHvFBMNOdGGapYs01qBojcVrsKmr5NnDH0x9S/MeJxWF+G8sSrSyaLUsAYzZiqj
+	 N8Rw5rB3AeooHlnKaLrWLZUjhR3cqXSKrDa2kxyPGg9kqsfKR//Wnr1XFZVs32ZK3vg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5547F606A31D;
-	Wed,  9 Dec 2026 15:55:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5547F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=HansenPartnership.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=HansenPartnership.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=HI5FP0Vp
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-	d=hansenpartnership.com; s=20151216; t=1796831724;
-	bh=1iBvEqhdIH0ALtBxXVmPHygokTUU1HCjc7sMyPL9zp8=;
-	h=Message-ID:Subject:From:To:Date:In-Reply-To:References:From;
-	b=HI5FP0VpJDcXnvm8Qss5SbUPFh2fg2KvDs0A8CfUAvFbJMTry+lwk5aC9mrzi7qKC
-	 fKqfyu/yFYGyiu3/6HLx0HoC3LhandffVsPkjD//Zyy6jOLQS9oOT0zKBNd91TFv8l
-	 wYXPTW5OioEj0ILkFfHD+5VxOszLXqTOIO33N2wA=
-Received: from lingrow.int.hansenpartnership.com (unknown [IPv6:2601:5c4:4300:d341::8309])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by lamorak.hansenpartnership.com (Postfix) with ESMTPSA id 018871C03C9;
-	Wed, 09 Dec 2026 10:55:23 -0500 (EST)
-Message-ID: <5d171ebce4e7ea33ec0d4a2719d7b6c3f16232be.camel@HansenPartnership.com>
-Subject: Re: [PATCH 00/14] KEYS: trusted: Embedded TPMKey policy
-From: James Bottomley <James.Bottomley@HansenPartnership.com>
-To: Eric Biggers <ebiggers@kernel.org>
-Cc: Jarkko Sakkinen <jarkko@kernel.org>, keyrings@vger.kernel.org, 
-	linux-doc@vger.kernel.org, linux-integrity@vger.kernel.org, 
-	linux-security-module@vger.kernel.org, rust-for-linux@vger.kernel.org, Alec
- Brown <alec.r.brown@oracle.com>, Alexandre Courbot <acourbot@nvidia.com>,
- Alice Ryhl	 <aliceryhl@google.com>, Andreas Hindborg
- <a.hindborg@kernel.org>, Benno Lossin	 <lossin@kernel.org>,
- =?ISO-8859-1?Q?Bj=F6rn?= Roy Baron	 <bjorn3_gh@protonmail.com>, Boqun Feng
- <boqun@kernel.org>, Daniel Almeida	 <daniel.almeida@collabora.com>, "Daniel
- P. Smith" <dpsmith@apertussolutions.com>,  Danilo Krummrich	
- <dakr@kernel.org>, David Howells <dhowells@redhat.com>, Gary Guo	
- <gary@garyguo.net>, James Morris <jmorris@namei.org>, Jason Gunthorpe	
- <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>, Miguel Ojeda
- <ojeda@kernel.org>,  Mimi Zohar <zohar@linux.ibm.com>, Onur
- =?ISO-8859-1?Q?=D6zkan?= <work@onurozkan.dev>, Paul Moore	
- <paul@paul-moore.com>, Peter Huewe <peterhuewe@gmx.de>, Randy Dunlap	
- <rdunlap@infradead.org>, Ross Philipson <ross.philipson@gmail.com>, "Serge
- E. Hallyn" <serge@hallyn.com>, Shuah Khan <skhan@linuxfoundation.org>,
- Tamir Duberstein	 <tamird@kernel.org>, Trevor Gross <tmgross@umich.edu>
-Date: Wed, 09 Dec 2026 10:55:23 -0500
-In-Reply-To: <20261209055715.GG2380@sol>
-References: <20261207163555.1045690-1-jarkko@kernel.org>
-	 <15917eba5c145f581c671aab9b553c862110f205.camel@HansenPartnership.com>
-	 <20261209055715.GG2380@sol>
-Autocrypt: addr=James.Bottomley@HansenPartnership.com;
- keydata=mQENBE58FlABCADPM714lRLxGmba4JFjkocqpj1/6/Cx+IXezcS22azZetzCXDpm2MfNE
- lecY3qkFjfnoffQiw5rrOO0/oRSATOh8+2fmJ6el7naRbDuh+i8lVESfdlkoqX57H5R8h/UTIp6gn
- 1mpNlxjQv6QSZbl551zQ1nmkSVRbA5TbEp4br5GZeJ58esmYDCBwxuFTsSsdzbOBNthLcudWpJZHU
- RfMc0ew24By1nldL9F37AktNcCipKpC2U0NtGlJjYPNSVXrCd1izxKmO7te7BLP+7B4DNj1VRnaf8
- X9+VIApCi/l4Kdx+ZR3aLTqSuNsIMmXUJ3T8JRl+ag7kby/KBp+0OpotABEBAAG0N0phbWVzIEJvd
- HRvbWxleSA8SmFtZXMuQm90dG9tbGV5QEhhbnNlblBhcnRuZXJzaGlwLmNvbT6JAVgEEwEIAEICGw
- MGCwkIBwMCBhUIAgkKCwQWAgMBAh4BAheAAhkBFiEE1WBuc8i0YnG+rZrfgUrkfCFIVNYFAml2ZBI
- FCS3GUMIACgkQgUrkfCFIVNZKjQf/deRzlXZClKxTC/Ee2yEPqqS7mm/INUA49KdQQ5oIhSxkUBy0
- 9J4qjMIo5F8ZFkFTqikBqeL35LKu7O7rn8WETfX8Bxvos3HUsl3jHo34DES4MUFIpoQPgtiLRGwLb
- K0cVCAArR2u2qj4ABmTRrs1I1kvdjEw6gatOuXtEe/j5O2fvfzTq9GBr0Q3n2IAsFXi4hLlx6VPE8
- tyWUZ8BWJKtih3JAeUiXFvASL3McV0rV9RnU0VbjEQEhSE7PMYhWpnDC9AyBb0lXJllQRvC3NSkUB
- 8KVQgNNxRPss0WE/nBoZ4dFA42jTyzTz8lNylxZoAWV7WJb3QxVg4oCodRVrxxrQhSmFtZXMgQm90
- dG9tbGV5IDxqZWpiQGtlcm5lbC5vcmc+iQFVBBMBCAA/AhsDBgsJCAcDAgYVCAIJCgsEFgIDAQIeA
- QIXgBYhBNVgbnPItGJxvq2a34FK5HwhSFTWBQJgS5mYBQkbNYS9AAoJEIFK5HwhSFTWBpwIAL5Bk3
- 5FB34U6iHmDzzgdCbxLTs43T/YQyJpcGIvopBvnI/fDY8oSG6Df64/O6B+1R+A8TDp6ZG5ysUWnCC
- 6GuIaEHemBYkitMPglR6+sGCMQY7O0mlsPvdssvKK1KI9Bno4VU6ogaF2qVzefSqg1Djmf/DcsxWP
- rI/jdJ8FB5AYR2rjIdDFc+zRdAJuavo1/anyY2wgpFh/3R8IOYAEfWV9nGgYkf9+tA4EIn1sxE0I3
- L5oW2N3mbyRrkzuBwO8ztMCwqEPk7moWzhokcZqMXiAIahaZdkashJC+s2X2RZSGCy+g+pvY5NN4B
- BVG5XwLgVBqbHMTcxE0fbmPqz+q6O0LEphbWVzIEJvdHRvbWxleSA8amVqYkBoYW5zZW5wYXJ0bmV
- yc2hpcC5jb20+iQFXBBMBCABBFiEE1WBuc8i0YnG+rZrfgUrkfCFIVNYFAmODZ5ACGwMFCRs1hL0F
- CwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4AACgkQgUrkfCFIVNZu0Af/TzvL2/NdgAcw9uN3x60H8
- jc4QUq14VpxcFEFEMpcj1morkX/G93V+56HBBaXZj+yK8PhxIA/SIz+sU7C/0YvKuvzakP8ZX/7WJ
- e32SOUtjfr/VTaqjIBzNj6OxLvZpmNbBw7s6DwhhNpHOWqJ/1ml+PtDRDV71IB58yVqQjp1xlNKVl
- ZppcJ5908EJzsFnRIVjiQiDSKoppqB2BCibBbrWcln7CiWMyOC/cco6SIn6twH+f7+aivJ3xGcOE2
- a9gBKF5rNi9TBoX9oyPmshv/TDmnohsVrH7AYXlGYfZTk15SWEiROh1QX8/uD9wl/gcIv5EDUpT/F
- L2jzOsA5663bw==
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2 
+	by smtp.kernel.org (Postfix) with ESMTPS id B00791F00A04;
+	Wed,  9 Dec 2026 19:48:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796845685;
+	bh=fEmjYk9tnRMfJqI9c29VGXAECn5koHrehIDoDBuulCw=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=LvyrI4fO03XG6zDtUabibX/BbuHv5F2qgzXmX0O/nHI5EGiXbXpnyMs5Yg/AAh79u
+	 4usdRJvN6wxdsmIXDgH0vvX+cynbn2UGuU0WHj9EWve/O9gC9yvP6Xh3roxghlihHz
+	 9mZP4gTWmK/mfRoI01Rt/rriDTpqauai0zcBH1PtTz38XBFjVfc6vMJN03FJbkhI47
+	 58t9Qg2u5xlOvQTgJWVlY0e+ZG9No/YW75+5uKgUdS3vwgYdRJvf0qY3Rvke4cKV4l
+	 aAHDX8Y1OAyXIMUL2wBxY9X6/o8spKh9YYtcHGL5XFSTngOgYaf38fIyZPSQ+qBRDY
+	 Dp/VZHRNdDyDg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 3F7B051B56;
+	Wed,  9 Dec 2026 19:48:04 +0000 (UTC)
+From: John Vrachnis via B4 Relay <devnull+john.al.vra.gmail.com@kernel.org>
+Date: Wed, 09 Dec 2026 21:48:03 +0200
+Subject: [PATCH RFC 1/2] crypto: asymmetric_keys/x509 - Use the obsolete
+ authorityKeyIdentifier
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -112,73 +83,195 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261209-x509-obsolete-akid-v1-1-508e015502b6@gmail.com>
+References: <20261209-x509-obsolete-akid-v1-0-508e015502b6@gmail.com>
+In-Reply-To: <20261209-x509-obsolete-akid-v1-0-508e015502b6@gmail.com>
+To: David Howells <dhowells@redhat.com>, Lukas Wunner <lukas@wunner.de>, 
+ Ignat Korchagin <ignat@linux.win>, Herbert Xu <herbert@gondor.apana.org.au>, 
+ "David S. Miller" <davem@davemloft.net>
+Cc: keyrings@vger.kernel.org, linux-crypto@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, John Vrachnis <john.al.vra@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796845683; l=5944;
+ i=john.al.vra@gmail.com; s=20261124; h=from:subject:message-id;
+ bh=YEDVDJ52SbejnhDGATiJ8aOotDteNzsGq9r4payq2gE=;
+ b=m2v2jX9U88Dj0Y4YaeEQ4TnH22yVyzvfLdBZCmIKTPwJyrDihZ2mbs6VkOZ2yj7wBTm06uvXt
+ EDhWghrUkW7AoCPIeIWMemXb5xWBPejDDnLCEIe1H9mP39rjCVS016E
+X-Developer-Key: i=john.al.vra@gmail.com; a=ed25519;
+ pk=dsOoK9BfFDyY0QBd5ot7lbyvsclTm7pCUIO6KCzcalc=
+X-Endpoint-Received: by B4 Relay for john.al.vra@gmail.com/20261124 with
+ auth_id=1629
+X-Original-From: John Vrachnis <john.al.vra@gmail.com>
+Reply-To: john.al.vra@gmail.com
+Content-Transfer-Encoding: 7bit
 
-On Tue, 2026-12-08 at 21:57 -0800, Eric Biggers wrote:
-> On Tue, Dec 08, 2026 at 09:54:26AM -0500, James Bottomley wrote:
-> > One of the benefits of looking at the history is that it shows the
-> > subtle regression that this series introduces: before this, a key
-> > could have any name algorithm the TPM allows; after this it must
-> > have a sha256 name algorithm or policy will fail.=C2=A0 The reason for
-> > this is that the hash algorithm for HMAC sessions doesn't depend on
-> > any property of the key, so it was fixed at sha256.=C2=A0 However, the
-> > hash algorithm for policy sessions has to match the name algorithm
-> > of the key for the policy to succeed.=C2=A0 The 2024 patch does this,
-> > but was based on the old shash forumulation which got replaced by
-> > the library based one by Eric Biggers.=C2=A0 However, the problem with
-> > the library implementation, as I noted at the time, is that it
-> > doesn't accept hash type as an input (hash is the function prefix),
-> > so, to fix this, you have to either to go back to shash for
-> > sessions or add the hash variable functions to lib.=C2=A0 I do have an
-> > updated patch that does the former, but I suspect the latter would
-> > be more acceptable to Eric.
->=20
-> drivers/char/tpm/tpm2-sessions.c has always used the SHA-256 library.
+From: John Vrachnis <john.al.vra@gmail.com>
 
-Yes, because it needs it for the HMAC and, as I said above, there's no
-influence the key has on this, so we're free to select any hash
-function.  Once we add policy sessions, the hash has to match the key
-name algorithm, which we currently don't restrict.
+Some firmware ships certificates in the UEFI db that name their signer
+only in the obsolete authorityKeyIdentifier extension, OID 2.5.29.1,
+from the X.509 v2 drafts, rather than in the RFC 5280 one (2.5.29.35).
+Two such certificates on a Gigabyte X670 AORUS ELITE AX (BIOS F42f)
+make every boot log:
 
-> Originally it had an open-coded HMAC layer on top because the
-> crypto_shash HMAC implementation was too hard to use.=C2=A0 I made it use
-> the HMAC-SHA256 library instead.=C2=A0 That may be what you're referring
-> to, but at no point has it used crypto_shash.
+  integrity: Loading X.509 certificate: UEFI:db
+  integrity: Problem loading X.509 certificate -22
+  integrity: Error adding keys to platform keyring UEFI:db
 
-The policy addition in one of the mentioned patches does that because
-it needs the variable hash:
+Both certificates have Subject == Issuer == "CN=GIGABYTE", no
+subjectKeyIdentifier and no 2.5.29.35 extension, and are signed by a
+different GIGABYTE key, which the 2.5.29.1 extension identifies:
 
-https://lore.kernel.org/linux-integrity/20240524130459.21510-3-James.Bottom=
-ley@HansenPartnership.com/
+  2.5.29.1: SEQUENCE {
+    [0] keyIdentifier  (16 bytes)
+    [1] certIssuer     Name: CN=GIGABYTE
+    [2] serialNumber
+  }
 
-> If you really need to support multiple algorithms, it can be done
-> straightforwardly by adding some helper functions to tpm2-sessions.c
-> that switch on an enum to dispatch to the different functions.=C2=A0
-> Unless you need a large number of algorithms (which you really
-> shouldn't; you should carefully choose what you are supporting) it
-> still tends to be simpler than using crypto_shash.
+The parser doesn't know 2.5.29.1, so x509_check_for_self_signed() sees
+a self-issued certificate with no AKID, takes it to be self-signed and
+verifies its signature against its own key.  That fails with -EINVAL,
+and the certificate is rejected.  The same certificate with a 2.5.29.35
+AKID naming the same key loads.
 
-We don't get a choice here.  It's whatever name algorithm the user has
-chosen for the trusted key they're trying to load.  The TCG allowed
-hashes (the ones they've defined algorithm number for) are
+Recognise 2.5.29.1 and, only when there is no 2.5.29.35 extension, use
+its keyIdentifier as auth_ids[1], as if it had come from 2.5.29.35.
+certIssuer in the old form is a Name rather than GeneralNames, so
+x509_akid_decoder can't parse the extension; take only the [0] field
+and ignore an extension that is malformed or lacks it, as before.
 
-sha1, sha256-192, sha256, sha384, sha512, sha3-256, sha3-384, sha3-512,
-sm3-256, shake256-192, shake256-256 and shake256-512
+This doesn't make signature checking any weaker.  A certificate
+whose 2.5.29.1 keyIdentifier names its own key is still verified as
+self-signed.  One that names another key is treated as not self-signed,
+as with 2.5.29.35, so keyrings that have a restriction only accept it
+if restrict_link_by_signature() finds that key in the trust keyring and
+verify_signature() succeeds.
 
-But the mandated TCG hashes (the ones a TPM must support) are only
+This patch was written with the help of an AI coding assistant (Claude
+Code with Claude Opus 5.5), which wrote the code and this description
+from the root-cause analysis and test plan I gave it, built and tested
+it under virtme-ng, and ran checkpatch and sparse.  I reviewed all of
+it.
 
-sha1 (now deprecated), sha256, sha384, sm3-256 (only in the Chinese
-market).
+Signed-off-by: John Vrachnis <john.al.vra@gmail.com>
+---
+ crypto/asymmetric_keys/x509_cert_parser.c | 67 +++++++++++++++++++++++++++++++
+ include/linux/oid_registry.h              |  1 +
+ 2 files changed, 68 insertions(+)
 
-> Note also that all the HMAC values are computed over short messages.
-> Re-expressing those as one-shot operations rather than incremental
-> ones would make that a bit easier and slightly more efficient as
-> well.
+diff --git a/crypto/asymmetric_keys/x509_cert_parser.c b/crypto/asymmetric_keys/x509_cert_parser.c
+index bfd10f019..aa497715b 100644
+--- a/crypto/asymmetric_keys/x509_cert_parser.c
++++ b/crypto/asymmetric_keys/x509_cert_parser.c
+@@ -36,6 +36,8 @@ struct x509_parse_context {
+ 	const void	*raw_akid;		/* Raw authorityKeyId in ASN.1 */
+ 	const void	*akid_raw_issuer;	/* Raw directoryName in authorityKeyId */
+ 	unsigned	akid_raw_issuer_size;
++	const u8	*raw_old_akid;		/* Raw obsolete authorityKeyId */
++	size_t		raw_old_akid_size;
+ };
+ 
+ /*
+@@ -55,6 +57,60 @@ void x509_free_certificate(struct x509_certificate *cert)
+ }
+ EXPORT_SYMBOL_GPL(x509_free_certificate);
+ 
++/*
++ * Take the keyIdentifier from the obsolete authorityKeyIdentifier extension
++ * (OID 2.5.29.1) of the X.509 v2 drafts, which some firmware vendors still
++ * use instead of the RFC 5280 one:
++ *
++ *	SEQUENCE {
++ *		keyIdentifier		[0] IMPLICIT OCTET STRING OPTIONAL,
++ *		certIssuer		[1] Name OPTIONAL,
++ *		certSerialNumber	[2] IMPLICIT INTEGER OPTIONAL
++ *	}
++ *
++ * certIssuer is a Name, not GeneralNames, so x509_akid_decoder can't parse
++ * it.  Only the keyIdentifier is used.  If the extension is malformed or has
++ * no keyIdentifier, ignore it, as we did before it was recognised.
++ */
++static int x509_note_old_akid(struct x509_parse_context *ctx)
++{
++	const u8 *v = ctx->raw_old_akid;
++	size_t vlen = ctx->raw_old_akid_size;
++	struct asymmetric_key_id *kid;
++	size_t hdr, len;
++
++	if (vlen < 2 || v[0] != (ASN1_CONS_BIT | ASN1_SEQ))
++		return 0;
++	if (v[1] < 0x80) {
++		hdr = 2;
++		len = v[1];
++	} else if (v[1] == 0x81 && vlen >= 3) {
++		hdr = 3;
++		len = v[2];
++	} else if (v[1] == 0x82 && vlen >= 4) {
++		hdr = 4;
++		len = (v[2] << 8) | v[3];
++	} else {
++		return 0;
++	}
++	if (len != vlen - hdr)
++		return 0;
++	v += hdr;
++	vlen -= hdr;
++
++	/* [0] IMPLICIT OCTET STRING, short form length */
++	if (vlen < 2 || v[0] != (ASN1_CONT << 6) ||
++	    v[1] == 0 || v[1] >= 0x80 || v[1] > vlen - 2)
++		return 0;
++
++	kid = asymmetric_key_generate_id(v + 2, v[1], "", 0);
++	if (IS_ERR(kid))
++		return PTR_ERR(kid);
++	pr_debug("obsolete authkeyid %*phN\n", kid->len, kid->data);
++	ctx->cert->sig->auth_ids[1] = kid;
++	return 0;
++}
++
+ /*
+  * Parse an X.509 certificate
+  */
+@@ -96,6 +152,10 @@ struct x509_certificate *x509_cert_parse(const void *data, size_t datalen)
+ 			pr_warn("Couldn't decode AuthKeyIdentifier\n");
+ 			return ERR_PTR(ret);
+ 		}
++	} else if (ctx->raw_old_akid) {
++		ret = x509_note_old_akid(ctx);
++		if (ret < 0)
++			return ERR_PTR(ret);
+ 	}
+ 
+ 	cert->pub->key = kmemdup(ctx->key, ctx->key_size, GFP_KERNEL);
+@@ -631,6 +691,13 @@ int x509_process_extension(void *context, size_t hdrlen,
+ 		return 0;
+ 	}
+ 
++	if (ctx->last_oid == OID_authorityKeyIdentifierObsolete) {
++		/* Only used if there is no authorityKeyIdentifier */
++		ctx->raw_old_akid = v;
++		ctx->raw_old_akid_size = vlen;
++		return 0;
++	}
++
+ 	if (ctx->last_oid == OID_basicConstraints) {
+ 		/*
+ 		 * Get hold of the basicConstraints
+diff --git a/include/linux/oid_registry.h b/include/linux/oid_registry.h
+index ebce40285..83b03e51d 100644
+--- a/include/linux/oid_registry.h
++++ b/include/linux/oid_registry.h
+@@ -91,6 +91,7 @@ enum OID {
+ 	OID_generationalQualifier,	/* 2.5.4.44 */
+ 
+ 	/* Certificate extension IDs */
++	OID_authorityKeyIdentifierObsolete,	/* 2.5.29.1 */
+ 	OID_subjectKeyIdentifier,	/* 2.5.29.14 */
+ 	OID_keyUsage,			/* 2.5.29.15 */
+ 	OID_subjectAltName,		/* 2.5.29.17 */
 
-So basically allocate a fixed message buffer of max size and copy into
-it before doing a one shot HMAC over it and freeing?  Yes, we can do
-that because our longest HMAC sequence is roughly 4x the hash size (so
-a 256 byte buffer for sha512).
+-- 
+2.56.1
 
-Regards,
 
-James
