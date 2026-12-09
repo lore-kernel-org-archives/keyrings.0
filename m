@@ -1,58 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796793006;
-	b=pywb+nW4MZuQq7/NXmKXv/bDmzFY6cXCdNyoVGRXECg9/MDDITdLOKdWnJsy3yC2LCxu
-	 OT2IRfTnWmkC66nF71b1htfmXw/SdXncg2vWA0qZtQps8l/XeUdodf7Byq5xaaRnpW8yJ
-	 ZyESYDuIqXR7P2FqA+AFaNC2ceKf8btzGqqpvTzVSnGtiCTsYN6qsLAWHBLEGQEgZkyna
-	 gMP4k8z48QRy4arHbbS7Udwwcl6i6Zd/DwUjEkD+ycib8rMXzz3eJEKF2pHamRuooxHAu
-	 fxtqMKstX23PROSc9moUBi2f4n9JKp5XJPwb9wOks4gYns9as4vgucy7kEfuf8ll/aQ==
+	t=1796793643;
+	b=csj48MllnvEOtMvWJZjmgO7Ns1tWc1Uz0VXfzZbjF4jJmfhx6JnQB4ie7gX3Bi3/xypv
+	 blxNv41EeNjO25AptP3ubdnKwPtq2lk8hWUZYE18onJhfiQrp83S2oObKBXPBD8VudbFM
+	 nn3L1wVDa0a91uKw4zfjsj6rw1Ud8iOiTWYBJtlt/Tik2rdvaCxlWkgDHr3BZMhFKh/ot
+	 QlPdSzxKqQDfHtTqPUR2OZR22DPGknq6WiIffHc0V8R324yKAdK427C/u0TQIJvlccIXy
+	 rkcxeRikZussaxMIU2TnTt3IXuMGtLAqYUnlDpmDt8+tpig8iIaBVLUW4cHd9DMFMmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796793006;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=uyZUWlTljdzBCoSn7HF9CM/3lCqXzTGtZSIa0AJL/r0=;
-	b=UERzEx1vUNW+DRVi/CAjOQoeJGDxRwqaDt28rIO0aGAnir6TC4RyJKe9N8InyEXObHm/
-	 7mR+/t2fnKXDEhtzZozJ+S0A3dLVHDOq7dlLBHRUKLZ1UVVowsQkDF63lAuO2X2GsQEMF
-	 jYoXAqIQ1omFSAngbUpbc+HuY77G3eVLnTM76cvcDeN3oI3qW3tNlkDD2qNY5jdcnvgk/
-	 XBYBJ8Xu609qbRP/py6WTcldA9yvBk9U1MaY8e9czH9Fw9p9bH903uDj7XkeOGd+kZ8Ik
-	 +g39k3BtshS/qMnBwV1Kqog7cYcWy+MXkspJi+Pspdp3VwRsBbGAlAgYJ+2CaWh9Kww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796793643;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=quBh8rnX2cpqWphyuiUw0iF2ce5KZIiWGzqSX5dTe+o=;
+	b=RxKOcHdJ8JWK/Qz+7YgiTu0sbkv8mUaqGqtwjUWQ+cXmND7HMN8Kfy2EUiyJvl+6piZD
+	 +bFAvurRLZ73gs9hWvYHbI5iJstDNbvgIaBNHofMb/0Ob23mhsmFraRXzz3D5HysCueLn
+	 GuBfpL5btbDxTbPDmRXSEdeW7Z9jzPCBFtzS2JxOZ0mYZBqB19djMqD2Ei70TZbccbyGH
+	 Kmy59l/9kJW9efnbkA4zeZjIE/M5zNDfaJN5F65rjVed6f/9dj6uerTrC9kipSFrF1NcT
+	 /MoQbla7pMeyz9iBiq5B8dy3ivt5ot2jzdwhtMzACyQw06CjtYdI3i9viJpSCcYYeCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rw7iRbif;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bzI+YLah;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 277EA606A320;
-	Wed,  9 Dec 2026 05:10:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B72F606A6AF;
+	Wed,  9 Dec 2026 05:20:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rw7iRbif
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B3E9F1F00936;
-	Wed,  9 Dec 2026 05:10:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bzI+YLah
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 63C5D1F00936;
+	Wed,  9 Dec 2026 05:20:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796793006;
-	bh=uyZUWlTljdzBCoSn7HF9CM/3lCqXzTGtZSIa0AJL/r0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Rw7iRbifKRpvCDppw4LFDs/FOQoYv/eyEiwdWGNYhwMygQoNsz5LgZ5xHjJOlKloa
-	 obP8fN6mq7MdEZGDXs++aGa84X4yOv36lgnFzYJZdM2SHbQ2s2Yk7grgejaRt8lOVS
-	 SNRqhr4weprkGj1gBijlBytyVMykQ77dGdI/cJBGxoccQSb/R7fWcsxPm/uzZD30Vz
-	 Q1/sjt/8nOxFbhpA2blIJgQiUAC9/XKFuabyxBAE4SD7eV2Ea22qJAutXNfRKZSxYE
-	 grIlUJlP9vNeUGuwINsc2byyCTIVdign3AGqTQGkAAsj4zjPnOZNoAYpcUQgd7MHEg
-	 U7DedUOAsOaIw==
-Date: Tue, 8 Dec 2026 21:10:04 -0800
-From: Eric Biggers <ebiggers@kernel.org>
-To: Mimi Zohar <zohar@linux.ibm.com>
-Cc: Bruno Meneguele <bmeneg@redhat.com>, linux-integrity@vger.kernel.org,
-	linux-kernel@vger.kernel.org, keyrings@vger.kernel.org,
-	roberto.sassu@huawei.com, dhowells@redhat.com,
-	bauerman@linux.ibm.com, stable@vger.kernel.org,
-	linux-crypto@vger.kernel.org
-Subject: Re: [RFC PATCH 2/8] pkcs7: return the content digest from
- pkcs7_get_digest()
-Message-ID: <20261209051004.GF2380@sol>
-References: <20261127025912.1383750-1-bmeneg@redhat.com>
- <20261127025912.1383750-3-bmeneg@redhat.com>
- <109e508c5f422be4bcfe976b305ba8bb04ce081c.camel@linux.ibm.com>
+	s=k20260515; t=1796793643;
+	bh=quBh8rnX2cpqWphyuiUw0iF2ce5KZIiWGzqSX5dTe+o=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=bzI+YLahQ+Ej2PTiclcweGEEDLsk+0EZuE+jhU2TX7xoArgyrD30Jn3aAXaOQC32D
+	 v5QTbNZBrsaq27VzGv8H0yCl0pKhOkwdqw6TZKiWhCkowGhdIO3pngUtMtK+5qAIzF
+	 lTCrdHBsZe0eiTpOPEc9b3Ncf6SickmtDyTW7ZNyDY5OhlmlfbXG8c4b3sCAC8wbAA
+	 kZsQrLy5V4CvEKI2TTGekFLi3D7dI+fLLKUxweDztAT1K66KIeIU+sZg8/tj8u4xtW
+	 2Tg/Z+wEIYC+AgAsddVyhg5K4RODx1+pKV/kLdH0HaB1vG+2TCIToH8Cj04Bhu948u
+	 vm0kh70kqWxGw==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59B5D3808236;
+	Wed,  9 Dec 2026 05:20:43 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -62,145 +53,45 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <109e508c5f422be4bcfe976b305ba8bb04ce081c.camel@linux.ibm.com>
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net] keys, dns: Limit the payload dump in
+ dns_resolver_preparse()
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179679364189.1636849.14597177507992215514.git-patchwork-notify@kernel.org>
+Date: Wed, 09 Dec 2026 05:20:41 +0000
+References: <20261202123156.764901-1-x-professor@outlook.com>
+In-Reply-To: <20261202123156.764901-1-x-professor@outlook.com>
+To: Yingjie Wang <x-professor@outlook.com>
+Cc: dhowells@redhat.com, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, jarkko@kernel.org,
+ keyrings@vger.kernel.org, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
 
-On Mon, Dec 07, 2026 at 10:02:20AM -0500, Mimi Zohar wrote:
-> [Cc: Eric Biggers, linux-crypto@vger.kernel.org]
+Hello:
+
+This patch was applied to netdev/net-next.git (main)
+by Willem de Bruijn <willemb@google.com>:
+
+On Wed, 2 Dec 2026 12:31:59 +0000 you wrote:
+> With the dns_resolver "debug" module parameter set,
+> dns_resolver_preparse() prints the whole key payload, using datalen as
+> the "%*.*s" precision.  add_key() accepts payloads of up to 1MiB - 1
+> bytes, but vsnprintf() limits the precision to 32767, so a larger
+> payload hits:
 > 
-> On Thu, 2026-11-26 at 23:59 -0300, Bruno Meneguele wrote:
-> > When generating an appended module signature with authenticated attributes,
-> > allowed only for ML-DSA with OpenSSL v3.x, pkcs7_digest() stores the file
-> > content digest in sig->m and then check it against the messageDigest
-> > attribute, later on it overwrites sig->m with a copy of the whole
-> > attributes set, setting sig->m_size to its length and returning it to the
-> > caller.
-> > 
-> > As consequence, a caller like IMA always fails on its binary blacklist
-> > check because it's, possibly, comparing a file digest (blacklisted digest)
-> > against the authenticated attributes data (computed and stored at sig->m).
-> > On such case, return the messageDigest attribute instead.
-> > 
-> > Fixes: f3eccecd782d ("pkcs7: Allow the signing algo to do whatever digestion it wants itself")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Bruno Meneguele <bmeneg@redhat.com>
+>   precision 32768 too large
+>   WARNING: lib/vsprintf.c:2659 at vsnprintf+0x1019/0x12a0, CPU#0: repro/284
 > 
-> Thanks, Bruno.  This is the right fix.  It parallels IMA sigv3, where the
-> signature covers a structure containing the hash algorithm and the file data
-> hash, and IMA includes that hash in the measurement list.  Here the signature
-> covers the authenticated attributes, and messageDigest, with sig->hash_algo, is
-> the file data hash.  It belongs in the d-modsig template field, not only in the
-> blacklist check.  More on that in 5/8.
-> 
-> Nits: "check" -> "checks", "As consequence" -> "As a consequence".  Also, sign-
-> file only generates authenticated attributes for ML-DSA with OpenSSL < 4, but
-> pkcs7_digest()'s handling of them isn't ML-DSA specific, so a short wording
-> change would avoid confusion.
-> 
-> This leaves pure ML-DSA, without authenticated attributes.  The signature is
-> over the file data itself, so the PKCS#7 message contains no file data hash, and
-> the parser sets hash_algo to "none".  As a result pkcs7_get_digest() has no
-> digest to return, which IMA needs for both the blacklist check and the d-modsig
-> template field.
-> 
-> > ---
-> >  crypto/asymmetric_keys/pkcs7_verify.c | 15 +++++++++++----
-> >  1 file changed, 11 insertions(+), 4 deletions(-)
-> > 
-> > diff --git a/crypto/asymmetric_keys/pkcs7_verify.c b/crypto/asymmetric_keys/pkcs7_verify.c
-> > index 356570b6d6aa..db3f6d080ccf 100644
-> > --- a/crypto/asymmetric_keys/pkcs7_verify.c
-> > +++ b/crypto/asymmetric_keys/pkcs7_verify.c
-> > @@ -155,15 +155,22 @@ int pkcs7_get_digest(struct pkcs7_message *pkcs7, const u8 **buf, u32 *len,
-> >  	ret = pkcs7_digest(pkcs7, sinfo);
-> >  	if (ret)
-> >  		return ret;
-> > -	if (!sinfo->sig->m_free) {
-> > +
-> > +	/* 'm' holds the digest or a copy of authattr, if the algorithm signs
-> > +	 * the data directly.
-> > +	 */
-> 
-> This comment is confusing.  When there are authenticated attributes, sig->m no
-> longer holds the file data hash, but the signed attributes. The file data hash
-> is the messageDigest attribute, which is why it's returned directly.
-> 
-> Please update the comment.
-> 
-> > +	if (sinfo->authattrs) {
-> > +		*buf = sinfo->msgdigest;
-> > +		*len = sinfo->msgdigest_len;
-> > +	} else if (sinfo->sig->m_free) {
-> > +		*buf = sinfo->sig->m;
-> > +		*len = sinfo->sig->m_size;
-> > +	} else {
-> >  		pr_notice_once("%s: No digest available\n", __func__);
-> >  		return -EINVAL; /* TODO: MLDSA doesn't necessarily calculate an
-> >  				 * intermediate digest. */
-> 
-> Eric, David: could you explain what this TODO is intended to address?
-> 
-> >  	}
-> >  
-> > -	*buf = sinfo->sig->m;
-> > -	*len = sinfo->sig->m_size;
-> > -
-> >  	i = match_string(hash_algo_name, HASH_ALGO__LAST,
-> >  			 sinfo->sig->hash_algo);
-> >  	if (i >= 0)
-> 
+> [...]
 
-I've been telling people not to implement or use PKCS#7, which is an
-unnecessary layer of complexity on top of the actual signature
-verification.  Then it gets done anyway, it causes problems, and the
-questions/issues go to me.  So it's a little frustrating.  Most of the
-problems this patchset is fighting are self-inflicted by PKCS#7.
+Here is the summary with links:
+  - [net] keys, dns: Limit the payload dump in dns_resolver_preparse()
+    https://git.kernel.org/netdev/net-next/c/72b2808b4db9
 
-Anyway, it looks like the (previously undocumented) function
-pkcs7_get_digest() is intended to return a digest of the signed content
-using the digest algorithm the signer used.  Only IMA uses it.
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
-But that concept is ill-formed for modern algorithms like pure ML-DSA
-whose interface simply takes an arbitrary-length message directly.
-
-So, that is presumably what that TODO was trying to say and what the
--EINVAL was for.  I don't know why it was phrased as a TODO.
-
-Can we take a step back and consider why IMA even wants to get these
-digests in the first place?
-
-The first use case seems to be the blacklist check.  That's broken: the
-algorithm used needs to match the one that the blacklist uses (e.g.
-SHA-256 for UEFI dbx/MokListXRT), otherwise the blacklist doesn't work.
-
-So for the blacklist, IMA should just hash the stripped data itself
-using the algorithm the blacklist uses, rather than relying on whatever
-algorithm the signer chose (or none at all for pure ML-DSA).
-
-The only other use case seems to be putting a d-modsig entry in the
-measurement list so a remote verifier can validate modsig without having
-the file.
-
-With pure ML-DSA (without authattrs), that fundamentally isn't possible
-from a content hash, since ML-DSA signs the raw message directly via mu
-= SHAKE256(tr || M'), where tr depends on the signer's public key (which
-the kernel might not have at measurement time).
-
-If remote verification of ML-DSA appended signatures from the
-measurement list is needed, the signature has to cover a small structure
-containing a content hash (i.e. authattrs / signedAttrs, or IMA sigv3).
-
-Otherwise, you should just decide which hash algorithm you want in the
-measurement list and compute it directly in IMA (or leave the d-modsig
-entry empty for pure ML-DSA rather than inventing "mldsa65:").
-
-Also, even for legacy hash-based signers where d-modsig needs to match
-the signer's hash algorithm, IMA should just retrieve the hash algorithm
-(if any) from PKCS#7 and compute the hash itself, instead of assuming a
-hash can be extracted as a side effect of signature verification.
-
-Then pkcs7_get_digest() could just be deleted.  IMA is its only user.
-
-- Eric
 
