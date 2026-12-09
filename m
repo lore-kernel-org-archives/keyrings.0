@@ -1,104 +1,104 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796828448;
-	b=oBozyJ1PeyTKY3CSZv37nLwXpd4OUCAmcRGc3uU6VxFnAYlarLQP0BC7ImZVEvfvdgai
-	 2E0LsICXEjLp1EwxAGHhQw2zlJItOULMDZDoIInTKpytlJR3+2+fYuBzzSSJiK+n7Y0Pk
-	 X0MbIaUSvaKKx9puy4CYtdTld1SXJEAOHPs/akmcz9W3C4G9S5awSXRopt+ts7eZU3hGU
-	 KhsI7aNh8dV5KgRlKxTqMWOy3U39AUQPsy6UZFUInGdbrGAfAtVErR3yJnazQxEHX+L1L
-	 ZPMDaErCW/4p3f6y/z3KcFF9WGFfuVWugfCqsVTQ1R0Gv4Nta4u/8ZWh6XMjCRi2s/w==
+	t=1796828728;
+	b=hHc97rsgr2HQLTi9SywavgL79S2VyUKveWdn2B2PY/L9QHdrI4SKV9dWyPAVf6ePZryF
+	 k9ac8/VkGKQaj7cMgTvxey+byM4FDhl/Lt9VZyh5FJBrXO79HKFY6CZ6RbEfRYBYD7OnN
+	 GCEExbBUj+tLzVH9D5r+UTmF8b3e+V7KkaZ7Oa/wWfTTSeapjiQrB6o3eBO2wdIsMC1ub
+	 ck7EjEpJ6D3KR0Nmk7JRY5SvKipk5F6HWnqjLBjcyKSXu9iX62GIoOHh6aTL0q152X8g1
+	 oZFz8/ZCS8u+g2ads3S5Lfb65X7n0DbThom2USoQasstxoDLNe97uV/6PbCmUTQsEcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796828448;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796828728;
 	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
 	 DKIM-Signature:Received:Received:Message-ID:Date:MIME-Version:
 	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding:X-Spamd-Result:X-Rspamd-Server:
 	 X-Rspamd-Action:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Rspamd-Queue-Id;
-	bh=yDH36nP3mNrdmfjAGSMn15qh46HHBqPihSkbGI32MX8=;
-	b=Qqazw80TqmP9luNLm1RrPbl1dN9k5j4FB2BtynIT7XmO8lUw4G1M6/phhtJ8hI5X+kkQ
-	 MIp1/7LGsLqSJM4hL/ojlb7QPRxkF0xjFDLeJ8JquGEB2Qw64pDpnfnYRyrHyfQZifY04
-	 RGHsMEQFoJpHteZUDGynRuwqaZviyHMTBaKmjDdqtID1T0RnT+TbPr7lRkci3A1rLfs85
-	 ufux6nD/ff4zC4DOqFrgVl+eNUp/pq4k2oJ81kmTgxh1O3y2NXWISgPtIkDjS4psBUh1b
-	 g0ZiQKnRA2UlM7ovDyEEOq2UROshSh8u8v8HXLpJgrTEYW9GCosE27WHx/RfgcY2l3A==
+	bh=0CYVNZAgt9uYvZzLtCP9/zWVl6GJD8SKY6wr3t7zh7Y=;
+	b=hz/cgDh2AED1Tt8F76nS5Oj1ovFMvK10uQYuEViNPd3MxHB52akVZxSE+dg78/PVeKX9
+	 Cf0Xz6fwuEDl+BsDkCPmO5tA39aG/fBd/UfNlhLC2yd4sPyA6TtyyLsS07SypJKHbrQ9+
+	 yPFTTF6kgaMfaOu1uwq1xPoPv34R5bKeaGmMD1q4H3GoM05uIlvHu/K8vooe8z4X3DiCM
+	 3rIKy4UqdJc7YNrlQXu1Qr2XSM5MFCcIMUhrslrj78FWiy+xBDimO96rrhuIyUlWiTQhs
+	 00vQhrmk3VsZe4e4xQfg8RIi0ZchVtzWqJ8Fypx8Pe2zBU8vvP3M8pHe8N4pOJ/px3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=suse.de;
 	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=XPkVr3Ej;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=I2qhH8zI;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=JZWzwo3M;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=S5A42V89;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=SCEzJVaT;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=rFftjJMU;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=kpyl8Qwb;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=g4JKiHDV;
 	arc=none smtp.remote-ip=195.135.223.131
 Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F36C1606A32F
-	for <keyrings@vger.kernel.org>; Wed,  9 Dec 2026 15:00:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F36C1606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13C73606A31D
+	for <keyrings@vger.kernel.org>; Wed,  9 Dec 2026 15:05:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13C73606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=XPkVr3Ej;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=I2qhH8zI;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=JZWzwo3M;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=S5A42V89
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=SCEzJVaT;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=rFftjJMU;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=kpyl8Qwb;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=g4JKiHDV
 Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id E7B781F7E5;
-	Wed,  9 Dec 2026 15:00:44 +0000 (UTC)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 1B6E01FBBF;
+	Wed,  9 Dec 2026 15:05:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796828446; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	t=1796828725; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=yDH36nP3mNrdmfjAGSMn15qh46HHBqPihSkbGI32MX8=;
-	b=XPkVr3EjfqEZ4IiM0L9Eqf0Vxyn5Z/MGIAY2TA4FOX+Uoqe0Hyvj2qfoidadOkK3Dz8ybL
-	b8GBzbRgmtlN7CUoGMJG4hfFLgM4u49GHoQuCx9xBI//MSCc/PSYIE10Kbo+aZSl/PJUsF
-	etHdAM3oWPDriRhg1tV3RnjS2/DlR0s=
+	bh=0CYVNZAgt9uYvZzLtCP9/zWVl6GJD8SKY6wr3t7zh7Y=;
+	b=SCEzJVaT7D2UE3sN+7Qf3bAa87Ae6GlHwmMwkyqQylfRdLVobj2Mh97J/kYDSv/HEHeuHw
+	VaoaCpk33h8n47nARQ1fP0qK9A0oFehu9wG4mRvi2YP24XbJlY43mWXPHnGoLYt9Li+qQW
+	xdfU+/f2WYmmQJEC7wLqgtBRj/oNGcc=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796828446;
+	s=susede2_ed25519; t=1796828725;
 	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=yDH36nP3mNrdmfjAGSMn15qh46HHBqPihSkbGI32MX8=;
-	b=I2qhH8zIUDq3nvkXXhJECL6c04sqNivHgW6m2r83WbLCcWWJOkj02vlcMXMMu4QGV8hSHS
-	8fysRy5AAeFjGqDA==
+	bh=0CYVNZAgt9uYvZzLtCP9/zWVl6GJD8SKY6wr3t7zh7Y=;
+	b=rFftjJMUnKZewrqk5DVmbobFUc+BB1oqIbJrgae9eSArgmoWLdznwi2WzImDT2TlZw35qN
+	3EBO2NZkoYJ9v0AA==
 Authentication-Results: smtp-out2.suse.de;
-	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=JZWzwo3M;
-	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=S5A42V89
+	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=kpyl8Qwb;
+	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=g4JKiHDV
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796828444; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	t=1796828724; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=yDH36nP3mNrdmfjAGSMn15qh46HHBqPihSkbGI32MX8=;
-	b=JZWzwo3Mw2x5eIWbgcotXWhUK0glcdZAyIAKwa89eJblBpQtZ0neZVW+221/u4N10Xts+O
-	lvhbmUIUlRLePVBojK+HFYJQzfgdHS6u4p2fQyW51jeLZfjZjHNZ/iWV+F56sfxW5B7bL9
-	blzs+SbucjszkUR0D9jnzjVRsUX29kE=
+	bh=0CYVNZAgt9uYvZzLtCP9/zWVl6GJD8SKY6wr3t7zh7Y=;
+	b=kpyl8Qwbja3SKRWjLlGTw1TvAryyVfpW71KcVYPx2Y69vgfdVhYSAuJ9noz8PKh91mAgNz
+	uXp2mf0c0SVA8564U0cNtN235ZVBmD1MT/s64dGf4XbDJbjZ0AQjBO43ta9sfhFrD4krx3
+	xmTihNu1wZx/a1Yqjumg7Asb4iIfEQQ=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796828444;
+	s=susede2_ed25519; t=1796828724;
 	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=yDH36nP3mNrdmfjAGSMn15qh46HHBqPihSkbGI32MX8=;
-	b=S5A42V89UbEnYoWcK5/u8C/tQgb0q7ZgsQmpljNUBRZbn07fUA4LwRAg1D+EcciytthRLx
-	cJr1iqGgbDp5mdAA==
+	bh=0CYVNZAgt9uYvZzLtCP9/zWVl6GJD8SKY6wr3t7zh7Y=;
+	b=g4JKiHDVfeVj8XYVrIYyjGMEMIwg9kCH3n2zZT34CdjSOC5VeCoNI3Ja/NN8etLuQ+rAqz
+	G5A28njDpkktMiCw==
 Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 7AA74134AB;
-	Wed,  9 Dec 2026 15:00:44 +0000 (UTC)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id B31A4134AB;
+	Wed,  9 Dec 2026 15:05:23 +0000 (UTC)
 Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
 	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id 2cF5FRxtGWvHYgAAD6G6ig
-	(envelope-from <hare@suse.de>); Wed, 09 Dec 2026 15:00:44 +0000
-Message-ID: <3c8f55ac-9d2e-4949-951b-e1acf5999d0b@suse.de>
-Date: Wed, 9 Dec 2026 16:00:44 +0100
+	id 95fnGTNuGWvwZgAAD6G6ig
+	(envelope-from <hare@suse.de>); Wed, 09 Dec 2026 15:05:23 +0000
+Message-ID: <63e8b4c9-3c94-44f9-8ff1-eab73fc7e0ba@suse.de>
+Date: Wed, 9 Dec 2026 16:05:23 +0100
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -109,7 +109,8 @@ List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 13/15] nvme-fabrics: allow to pass in keyring by name
+Subject: Re: [PATCH v8 15/15] nvmet-auth: do not allow to change
+ pre-provisioned keys
 To: sashiko-reviews@lists.linux.dev, Hannes Reinecke <hare@kernel.org>,
  Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
  Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
@@ -120,11 +121,11 @@ To: sashiko-reviews@lists.linux.dev, Hannes Reinecke <hare@kernel.org>,
  "Gustavo A. R. Silva" <gustavoars@kernel.org>
 Cc: linux-nvme@lists.infradead.org, keyrings@vger.kernel.org
 References: <20261208-dhchap-keyring-v4-v8-0-78b559207d47@kernel.org>
- <20261208-dhchap-keyring-v4-v8-13-78b559207d47@kernel.org>
- <sashiko-outbox-256555@kernel.org>
+ <20261208-dhchap-keyring-v4-v8-15-78b559207d47@kernel.org>
+ <sashiko-outbox-256543@kernel.org>
 Content-Language: en-US
 From: Hannes Reinecke <hare@suse.de>
-In-Reply-To: <sashiko-outbox-256555@kernel.org>
+In-Reply-To: <sashiko-outbox-256543@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 X-Spamd-Result: default: False [-13.50 / 50.00];
@@ -157,186 +158,211 @@ X-Rspamd-Action: no action
 X-Spam-Flag: NO
 X-Spam-Score: -13.50
 X-Spam-Level: 
-X-Rspamd-Queue-Id: E7B781F7E5
+X-Rspamd-Queue-Id: 1B6E01FBBF
 
 On 12/8/26 1:58 PM, sashiko-bot@kernel.org wrote:
 > Thank you for your contribution! Sashiko AI review found 6 potential
 > issues to consider:
-> - [High] nvme-fabrics: built-in fabrics calls modular
->    nvme_validate_keyring()
-> - [Medium] nvme-fabrics: match_int() accepts trailing non-digits on
->    keyring=%s
-> - [Medium] nvme-fabrics: request_key() cannot resolve built-in .nvme
->    keyring by name
-> - [Medium] nvme-fabrics: opt_tokens replaces keyring=%d and drops
->    NVME_TCP_TLS guard
-> - [Medium] nvme-keyring: nvme_validate_keyring() omits key_is_positive()
->    check
-> - [Low] nvme-fabrics: nvmf_parse_options() masks request_key() errors as
->    -EINVAL
+> - [Critical] nvmet-auth: unbalanced up_read() and unlocked read in
+>    dhchap key show
+> - [High] nvmet-auth: ERR_PTR dereference via key_serial() in
+>    nvmet_auth_update_key()
+> - [Medium] nvmet-auth: leak of generated key on -EPERM in
+>    nvmet_auth_update_key()
+> - [Medium] nvmet-auth: nvmet_auth_update_key() rejects identical
+>    pre-provisioned key
+> - [Medium] nvme-auth: key refcount leak in nvme_auth_extract_key() on
+>    invalid key
+> - [Medium] nvmet-auth: nvmet_auth_update_key() blocks replacing dead
+>    pre-provisioned keys
 > --
 > 
-> commit 9d5ffedd9f699454bee5d76e4d3ecc45a98bec36
+> commit a3fd1ec2ca77be695eeb94884122d5543046962d
 > Author: Hannes Reinecke <hare@kernel.org>
 > 
-> nvme-fabrics: allow to pass in keyring by name
+> nvmet-auth: do not allow to change pre-provisioned keys
 > 
-> This commit adds nvme_validate_keyring() and updates nvmf_parse_options() to
-> accept a keyring name via request_key() in addition to a numeric serial,
-> moving NVMF_OPT_KEYRING from CONFIG_NVME_TCP_TLS to CONFIG_NVME_KEYRING.
+> This commit adds a force parameter to nvmet_auth_update_key() so that
+> replacing or clearing a pre-provisioned DH-HMAC-CHAP key fails with
+> -EPERM unless forced by nvmet_auth_clear_key().
 > 
->> diff --git a/drivers/nvme/common/keyring.c b/drivers/nvme/common/keyring.c
->> index 7b6d6bb0c18e9..e1d55eec5107e 100644
->> --- a/drivers/nvme/common/keyring.c
->> +++ b/drivers/nvme/common/keyring.c
->> @@ -216,6 +216,21 @@ struct key *nvme_dhchap_psk_create(const char *data, size_t data_len)
->>   }
->>   EXPORT_SYMBOL_GPL(nvme_dhchap_psk_create);
+>> diff --git a/drivers/nvme/target/auth.c b/drivers/nvme/target/auth.c
+>> index 3ee2b887d4dd3..2a8dcb199aca6 100644
+>> --- a/drivers/nvme/target/auth.c
+>> +++ b/drivers/nvme/target/auth.c
+> 
+> [ ... ]
+> 
+>> @@ -28,6 +28,8 @@ static int nvmet_auth_update_key(struct nvmet_host *host, bool set_ctrl,
 >>   
->> +int nvme_validate_keyring(struct key *key)
->> +{
->> +	int ret;
->> +
->> +	if (!key)
->> +		return -ENOKEY;
->> +	down_read(&key->sem);
->> +	ret = key_validate(key);
->> +	if (!ret && key->type != &key_type_keyring)
->> +		ret = -EKEYREJECTED;
->> +	up_read(&key->sem);
->> +	return ret;
->> +}
->> +EXPORT_SYMBOL_GPL(nvme_validate_keyring);
+>>   	if (set_ctrl) {
+>>   		if (host->dhchap_ctrl_key) {
+>> +			if (!host->dhchap_ctrl_key_generated && !force)
+>> +				return -EPERM;
+>>   			if (host->dhchap_ctrl_key == new_key_id) {
+>>   				if (new_key && new_generated)
+>>   					key_revoke(new_key);
 > 
 > [Severity: Medium]
-> Can nvme_validate_keyring() accept a KEY_IS_UNINSTANTIATED keyring?
+> Does this early -EPERM return (and the matching host->dhchap_key check
+> below) leak new_key when it was newly generated?
 > 
-> nvmf_parse_keyring() calls key_lookup() directly rather than
-> lookup_user_key(), and key_validate() only checks flags and expiry without
-> verifying key_is_positive(key).  Because key_alloc() publishes the keyring
-> in key_serial_tree before keyring_instantiate() runs, a concurrent caller
-> can store an uninstantiated keyring in opts->keyring:
+> When userspace writes a raw DHHC-1 secret over a pre-provisioned key,
+> nvmet_auth_set_key() calls nvme_auth_extract_key() ->
+> nvme_dhchap_psk_create() first, which links a new key into nvme_keyring
+> with KEY_ALLOC_NOT_IN_QUOTA and no expiry.  Returning -EPERM without
+> calling key_revoke(new_key) leaves that key permanently linked in
+> nvme_keyring after nvmet_auth_set_key() only calls key_put(key), leaking
+> kernel memory and keyring entries until module unload.
 > 
-> CPU0                              CPU1
-> keyring_alloc() / sys_add_key()
->    key_alloc()
->    key_alloc_serial()
->                                    nvmf_parse_keyring()
->                                      key_lookup()
->                                      nvme_validate_keyring()
->                                    nvme_tls_psk_refresh()
->                                      key_create_or_update()
->    keyring_instantiate()
->      assoc_array_init()  <-- races and overwrites keyring->keys.root
-> 
-> If instantiation instead fails, key_gc_unused_keys() skips
-> keyring_destroy() for non-positive keys, permanently leaking the inserted
-> assoc_array nodes and linked PSK keys.  Checking key_is_positive(key) here
-> would prevent both outcomes.
-> 
-Fixed with the next version.
+Already fixed with previous patches.
 
->> diff --git a/drivers/nvme/host/fabrics.c b/drivers/nvme/host/fabrics.c
->> index 0dd7e5fd0711e..a7023c429718b 100644
->> --- a/drivers/nvme/host/fabrics.c
->> +++ b/drivers/nvme/host/fabrics.c
->> @@ -684,6 +684,24 @@ static struct key *nvmf_parse_key(int key_id)
->>   	return key;
->>   }
+> [Severity: Medium]
+> Should the host->dhchap_ctrl_key == new_key_id check (and the matching
+> host->dhchap_key == new_key_id check below) run before returning -EPERM?
+> 
+> Right now, writing back the same pre-provisioned key description or serial
+> to configfs fails with -EPERM instead of succeeding as a no-op, breaking
+> idempotent configfs save/restore and making the identical-key check
+> unreachable for pre-provisioned keys.  On the host side,
+> dhchap_secret_store() only returns -EPERM when the serial differs.
+> 
+> [ ... ]
+> 
+>> @@ -73,8 +77,8 @@ static int nvmet_auth_update_key(struct nvmet_host *host, bool set_ctrl,
 >>   
->> +#if IS_ENABLED(CONFIG_NVME_KEYRING)
->> +static struct key *nvmf_parse_keyring(int keyring_id)
->> +{
->> +	struct key *key;
->> +	int ret;
->> +
->> +	key = key_lookup(keyring_id);
->> +	if (IS_ERR(key))
->> +		return ERR_CAST(key);
->> +	ret = nvme_validate_keyring(key);
->> +	if (ret) {
->> +		key_put(key);
->> +		return ERR_PTR(ret);
->> +	}
->> +	return key;
->> +}
->> +#endif
+>>   void nvmet_auth_clear_key(struct nvmet_host *host)
+>>   {
+>> -	nvmet_auth_update_key(host, false, NULL, false);
+>> -	nvmet_auth_update_key(host, true, NULL, false);
+>> +	nvmet_auth_update_key(host, false, NULL, false, true);
+>> +	nvmet_auth_update_key(host, true, NULL, false, true);
+>>   }
 > 
 > [Severity: High]
-> Will vmlinux fail to link when CONFIG_NVME_FABRICS=y and
-> CONFIG_NVME_KEYRING=m?
+> Can nvmet_auth_clear_key() trigger an invalid pointer dereference in
+> nvmet_auth_update_key() when a pre-provisioned key was already removed from
+> the keyring?
 > 
-> NVME_FABRICS only selects NVME_KEYRING if NVME_TCP_TLS is enabled.  With
-> CONFIG_NVME_FABRICS=y, CONFIG_NVME_TCP_TLS=n, CONFIG_NVME_TARGET=m, and
-> CONFIG_NVME_TARGET_AUTH=y, Kconfig sets CONFIG_NVME_KEYRING=m while
-> IS_ENABLED(CONFIG_NVME_KEYRING) evaluates to true in both fabrics.c and
-> include/linux/nvme-keyring.h, leaving built-in fabrics.o with an undefined
-> reference to modular nvme_validate_keyring().
+> Because struct nvmet_host only stores key_serial_t without pinning the key,
+> a pre-provisioned key can be unlinked and garbage-collected before
+> nvmet_host_release() calls nvmet_auth_clear_key().  In
+> nvmet_auth_update_key() (from commit "nvmet-auth: parse dhchap key from
+> configfs attribute"), key_lookup(old_key_id) then returns ERR_PTR(-ENOKEY):
 > 
-> Using IS_REACHABLE(CONFIG_NVME_KEYRING) or selecting NVME_KEYRING from
-> NVME_FABRICS in Kconfig avoids the link failure.
+> drivers/nvme/target/auth.c:nvmet_auth_update_key() {
+>      ...
+> 	key = key_lookup(old_key_id);
+> 	if (IS_ERR(key)) {
+> 		pr_warn("%s: failed to lookup old %s key %08x\n", __func__,
+> 			set_ctrl ? "ctrl" : "host", key_serial(key));
+> 		return PTR_ERR(key);
+> 	}
+>      ...
+> }
 > 
-Fixed with the next version.
+> key_serial(key) only checks for NULL and dereferences key->serial on the
+> error pointer, causing a kernel oops.  Printing old_key_id instead (or
+> skipping key_lookup() when generated is false) avoids this.
+> 
+Fixed with previous patches.
 
->> @@ -705,8 +723,10 @@ static const match_table_t opt_tokens = {
->>   	{ NVMF_OPT_NR_WRITE_QUEUES,	"nr_write_queues=%d"	},
->>   	{ NVMF_OPT_NR_POLL_QUEUES,	"nr_poll_queues=%d"	},
->>   	{ NVMF_OPT_TOS,			"tos=%d"		},
->> +#if IS_ENABLED(CONFIG_NVME_KEYRING)
->> +	{ NVMF_OPT_KEYRING,		"keyring=%s"		},
->> +#endif
->>   #ifdef CONFIG_NVME_TCP_TLS
->> -	{ NVMF_OPT_KEYRING,		"keyring=%d"		},
->>   	{ NVMF_OPT_TLS_KEY,		"tls_key=%d"		},
->>   #endif
+>> @@ -87,7 +91,8 @@ int nvmet_auth_set_key(struct nvmet_host *host, const char *secret,
+>>   
+>>   	if (!secret || !strlen(secret)) {
+>>   		down_write(&nvmet_config_sem);
+>> -		ret = nvmet_auth_update_key(host, set_ctrl, NULL, false);
+>> +		ret = nvmet_auth_update_key(host, set_ctrl, NULL,
+>> +					    false, false);
+>>   		up_write(&nvmet_config_sem);
+>>   		return ret;
+>>   	}
 > 
 > [Severity: Medium]
-> Does replacing "keyring=%d" with "keyring=%s" break userspace option
-> discovery on /dev/nvme-fabrics?
+> Will passing force = false here (and in the replacement path below) leave
+> an nvmet_host stuck if its pre-provisioned key is revoked, expired, or
+> unlinked?
 > 
-> __nvmf_concat_opt_tokens() emits each opt_tokens pattern verbatim, so
-> tools checking /dev/nvme-fabrics for "keyring=%d" will no longer match
-> even though integer serial numbers are still accepted.
+> Since nvmet_host does not pin struct key, an externally managed key can
+> expire or be revoked or garbage-collected, after which keyctl update fails
+> and configfs reports <invalid> or an empty string.  Because
+> nvmet_auth_update_key() unconditionally returns -EPERM whenever
+> dhchap_key_generated is false, administrators cannot clear or replace the
+> dead key via configfs and must unlink the host from all subsystems and
+> recreate its configfs directory to recover.
 > 
-Userspace will be fixed up.
+That is by design. pre-provisioned keys will not be removed from 
+configfs. But I'll check the return code here.
 
-> In addition, moving NVMF_OPT_KEYRING out of CONFIG_NVME_TCP_TLS advertises
-> "keyring=%s" when CONFIG_NVME_TCP_TLS=n even though every consumer of
-> ctrl->opts->keyring still requires CONFIG_NVME_TCP_TLS (DH-HMAC-CHAP
-> hardcodes nvme_keyring_id()).  Because nvme_tcp_transport.allowed_opts
-> unconditionally includes NVMF_OPT_KEYRING while NVMF_ALLOWED_OPTS omits
-> it, TCP silently accepts and ignores keyring= when TLS is disabled while
-> other transports reject it.
-> 
-Kconfig selection has been fixed with updates to a previous patch.
-
->> @@ -1001,17 +1021,28 @@ static int nvmf_parse_options(struct nvmf_ctrl_options *opts,
->>   			opts->tos = token;
->>   			break;
->>   		case NVMF_OPT_KEYRING:
->> -			if (match_int(args, &key_id) || key_id <= 0) {
->> -				ret = -EINVAL;
->> +#if IS_ENABLED(CONFIG_NVME_KEYRING)
->> +			p = match_strdup(args);
->> +			if (!p) {
->> +				ret = -ENOMEM;
->>   				goto out;
->>   			}
->> -			key = nvmf_parse_key(key_id);
->> +			key = request_key(&key_type_keyring, p, NULL);
+>> @@ -98,7 +103,7 @@ int nvmet_auth_set_key(struct nvmet_host *host, const char *secret,
+>>   		return PTR_ERR(key);
+>>   	}
+>>   	down_write(&nvmet_config_sem);
+>> -	ret = nvmet_auth_update_key(host, set_ctrl, key, generated);
+>> +	ret = nvmet_auth_update_key(host, set_ctrl, key, generated, false);
+>>   	up_write(&nvmet_config_sem);
+>>   	key_put(key);
+>>   	return ret;
 > 
 > [Severity: Medium]
-> Can request_key() resolve the built-in ".nvme" keyring by name?
+> Does nvme_auth_extract_key() (called right above this hunk, added in commit
+> "nvme-auth: allow to specify the key by key serial") leak a struct key
+> reference when a numeric key serial fails validation?
 > 
-> nvme_keyring_init() creates ".nvme" with a NULL destination keyring, and
-> keyring_publish_name() skips names starting with '.', so it is not linked
-> into any process or session keyring searched by request_key().  Passing
-> keyring=.nvme (the exact name reported by tls_keyring_show() in sysfs),
-> or a custom keyring linked only into ".nvme", fails unless userspace first
-> links it into its session keyring by serial number.
+> drivers/nvme/common/auth.c:nvme_auth_extract_key() {
+>      ...
+> 	if (!kstrtos32(input, 0, &key_serial) && key_serial > 0) {
+> 		key = key_lookup(key_serial);
+> 		if (!IS_ERR(key)) {
+> 			if (!nvme_dhchap_validate_key(key)) {
+> 				*generated = false;
+> 				return key;
+> 			}
+> 		}
+> 	}
+> 	/* Check if @input is a key description */
+> 	key = nvme_dhchap_psk_lookup(input);
+>      ...
+> }
 > 
-Hmm. I'll have think on whether we should keep this patch, or maybe 
-removing it altogether.
+> When key_lookup() finds a non-dhchap or revoked key,
+> nvme_dhchap_validate_key() fails and key is overwritten without calling
+> key_put(key), preventing that key from ever being freed.
+> 
+Already fixed with an earlier patch.
+
+> [Severity: Critical]
+> Are nvmet_host_dhchap_key_show() and nvmet_host_dhchap_ctrl_key_show()
+> (added in commit "nvmet-auth: parse dhchap key from configfs attribute")
+> missing down_read(&key->sem) before reading the key and calling
+> up_read(&key->sem)?
+> 
+> drivers/nvme/target/configfs.c:nvmet_host_dhchap_key_show() {
+>      ...
+> 	if (IS_ERR(key)) {
+> 		page[0] = '\0';
+> 		ret = 0;
+> 	} else {
+> 		if (nvme_dhchap_validate_key(key))
+> 			ret = sprintf(page, "<invalid>\n");
+> 		else if (host->dhchap_key_generated) {
+> 			ret = key->type->read(key, page, PAGE_SIZE);
+>      ...
+> 		up_read(&key->sem);
+> 		key_put(key);
+> 	}
+>      ...
+> }
+> 
+> nvme_dhchap_validate_key() acquires and releases key->sem internally, so
+> both show callbacks run key->type->read() (which expects key->sem held via
+> user_key_payload_locked()) unlocked and then execute an unbalanced
+> up_read(&key->sem).  Because both configfs attributes use CONFIGFS_ATTR
+> (mode 0644), any unprivileged local user can corrupt key->sem (deadlocking
+> later key revocation or host teardown) or race with key updates to trigger
+> a use-after-free.
+> 
+Already fixed with an earlier patch.
 
 Cheers,
 
