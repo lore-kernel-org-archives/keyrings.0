@@ -1,79 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796845685;
-	b=lqmBByrnSbv/XR3Y3h8t+13ZhqvGWjcOhkMUGojwmVBZf2rBVuCFGpgiD0PMmfVDQjFJ
-	 JkKOzqp76wTfmAhcE9yE86fnoHL7DpXK/AhL7APJFjQ3t/eJlQYouOM4AY03CxEroYcr2
-	 FXm71q3eVrvNZHW8pEeFqcXpbeSwo+o6GV83kvZQF/1+ku07X4ESCmXdRy4VKPgOIZ3BO
-	 gImXec7o5WXt+uoAnpMIqxvax2UQSv6z1SOt0F3TnNubFIj0R5VL19GgC9eNUa44vbe0Q
-	 3ew4hx7FTgfy7veeCfrh/kQZrIKWAgR7FGKtwJAzblVTRJr1IMdMbMB5nRRI31FRH6w==
+	t=1796845686;
+	b=y9mTXNyutneJ8I+WFtgehnFvK3kvxxyqNc46U4QejFhtq4Ev4bJAPQOp9xHENuibrjRk
+	 zwngE5LrAKfM5B3b+RU17g6rCakP53M/hOvGY7HRRpHaz7Uz2S+6vqR3amRD/i6wgrI7z
+	 DCKLOxYNGGtz6Dvklvusn4GHa8Z0PjcFTCMtZzk3VkfOzF7rzdtYA7f27QnUGmTiiqKk4
+	 0iDwcDhw7X/jvbpymgs+ZXp/HYL+Ub6nPvmpblLmcSAvdbIBDEs5A4/5r6F5Z+9e04q20
+	 BtsLQPhAJizHeGSaJ3PlphSQlsp9lTfy0/3wAP57vbdwE5QBR1mc5P6KO4wYR1UkS4w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796845685;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Mh+R8TcJJjInNVZhJvqqvoyLWW8tjo/Z+lvA1V+suMs=;
-	b=u8IE11ekC/VaBnn5J3VuZWyiNGIJ+eLZ7Mb3Wr6B3JiVe5UEk9MkeNwwCHLT9lm3t5ul
-	 V5n8EPtucSLLJoxGij8wlyXf1+5k9i7YSwZ2FMRtw1dFAsMxRg1baAogijI/4ydDc2/3v
-	 clxwf5q3VZfYtnQ7MIs9sumV2NIGOlcpND2+JFhbdU5lc8h/Hx7+uoeyxeuS+hvPCfYQ9
-	 nHJfZOnLcevxe44wngmnmWMPbTOOs5V1auAdRoNn83k4QA1Fb3jZ2eRz9L9ylCY5XRLL2
-	 ZKK4kdgaZSkVFwBLohn02YNeJtdMMcaQ81M6d2Z0KxG2PMFStxNaiFiqzO8ZJ+PJHDg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796845686;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=FXuBgW+fp85YRM9c9H5LAkNJ0W0XqYoxGK54fd3T5tA=;
+	b=3L+paabyHBWwI8ZlWEcpCJ7LRxEveOWH3eroIewgzayQqqza5Yu4ureeIuciHszNHLAI
+	 plxnsdX1g4z9IwzYbxQVXgae4DPRQ6d7PbTK3SgdKS5VzV4iQQFoeFbXaZdC3tKD5H8tP
+	 HFDp7M0ChW5rHFIVvPQJ0BoDb+QWAXut+GnxLztLb4riUVxkTR817A5Kaa87iC282gs+O
+	 UhgxtxljggdTbTnLgq4O5q50i8JzVUayahUTSfx0uqcwsXN+tIxs92SvWQLJ/bONeO3AX
+	 GX2Nn/iO1u6kMmS6Xz8U/eEaLB30HE3uYXQDHiwOSJUsQ6YiUgwUI93Tvq2vWPAmoHQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TTjpkn9q;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gcz8CpWz;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC433606A31D;
-	Wed,  9 Dec 2026 19:48:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5487606A339;
+	Wed,  9 Dec 2026 19:48:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TTjpkn9q
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gcz8CpWz
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796845685;
-	b=pUGcYSCfYcKUyGFH6aI+XsUKVeefHq341Pl4/ST4AoB/fcQlZ7MaVE7tLdI1YvqP/3kt
-	 vlm9XvUPGGuKFNf19WjybsGUxxM5GnZzJqq9hvova8s8W5ssu4sEeB7lcHjpODqqRC+X8
-	 JiI3795te81WB6ip0MHlpxg1H6YBtBrnFCmETO9kXorbfNElE25RtIxYT3r54FjE5ToOb
-	 HBGs66YitK0zUwCFiT3TzVrUK9QbJYfvIQaGJ9eUPVMVGUcn7opTU9zC9oxDKQjIZk2ql
-	 yeQst5b5AAk5QmwrM4F4/P5ov7eS2GhyMnHTRAPyHc9Vys2UHavs2DmW1Tf+nPoRrlw==
+	t=1796845686;
+	b=N7Q3tvdzV1eFEFQokC1+G1KGRjq6wRY1Z8tRqzTyjX8r9ojmBeiHYN0DEemG/Wo3Q3cf
+	 NSztulGQsEMxJZqOCcs4JbQvQp8tfMYk0zAFP/ki/cA8Sgy6pRRdnoEshRLLA6Hu66Rt9
+	 PokWsx+rm/GynNgRrAQRoCjdwwe+2U+xnYCe4Y3xXxSv/7OxqxnRNYORG8LBZVbdYyyLT
+	 Kv1iPzjNQEq8wKePv/EU6ETdk2eT3sEaCIshqtDuJz3suJgiNUHu/JM5blThTxiCgFq1n
+	 1yC3OLOeRYLdtWPkCWVU7JGt/i7/X8CjWBY2D7WLvzIIM3usoNQ0mIPI/sEues9KEWQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796845685;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Mh+R8TcJJjInNVZhJvqqvoyLWW8tjo/Z+lvA1V+suMs=;
-	b=CR+D0tCFUJmPmxRVeHLsTKIsmfpIyxM8fWR5u7V7csRZfzmof2OTtfQpXM1yQJpfkyS1
-	 0hYK4FQWcH3HNQKX/1t2qm8Kb2oNupZAYn/H8J2Io4u0UH1r1k3xj5+/mS9i+/WT1K/f8
-	 Gp7pqnw6QLoPJlorbwrRr3x6fxWhwnRmK4AV4NFNImXmApTdKhrWUeNelp4LEn23/EpWc
-	 oIERJUx+lDtJjo4zUmq+bDLHjyRWINE5y4DHpY8lA9grrS9mjG3PnrQQdCcAXTRwk4KLl
-	 Nx680wrtM6jzqiJE1JEV1eH3RtGPN8Gwg7Mc8xLEQnXQGsjmvKbXFRzeB6MTArI/hEw==
+	c=relaxed/relaxed; t=1796845686;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=FXuBgW+fp85YRM9c9H5LAkNJ0W0XqYoxGK54fd3T5tA=;
+	b=2xUlm72Ep7liVnWyWETleNVdHcxuuPVgw64pl0Tph4SP6d34VbFUazgOpmn4zOUHRCVA
+	 IUAobxONWWyLSSg5lNySZ6TtFCOq/F8XwxFk48YGdpnjDwGvhO+kQJJwBnC/horWXVqA3
+	 haD3z8uls8/ytWTjkg9VxOTBU0jdEYqoj3WC44CxxzMBJRnxHZV9T31t13sslhx3H0aPQ
+	 LyN2M/GthhvGTRGqxrSMBTrtUOUped0Py2KVHLNKZxWtHJNUIyF5IaxnGbWFN81Hlp7yh
+	 qJbKN6pDfdvl1Iby5Ub41JgcWECqpsZNOs4HEeCNbp5bERU4DKDXYHK/LkFqHRm97sQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id DDA981F00A06;
+	by smtp.kernel.org (Postfix) with ESMTPS id 708FD1F00936;
 	Wed,  9 Dec 2026 19:48:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796845685;
-	bh=Mh+R8TcJJjInNVZhJvqqvoyLWW8tjo/Z+lvA1V+suMs=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=TTjpkn9qOLGbe65VcvLG5kHayHMW685uHniXxGJOPketT8L3qjBnUmb70AlKpVaDU
-	 xSiznCyAV/nms8Y/UO8vuKmz+39KwRlUMN1RVvfwEE57e0bwN/nvaCnyr/SMc7zd82
-	 cMlkCyK4hZa9PhuPG5jR3vrSzZTWEM85OE9Max7fPCadh2W2wA/xDdsAK/SmaS3DKh
-	 Ali3UkFeAJhu4jiRmXeZ1XW5wRfTFqump6cZrBjvgkw6pPNYTOKSe3B/nuG8CM26Il
-	 e0FJMdPi8vA0fe69cK8RmdcBGrNsQd4tPsrGXyplfmQOKC6Zsy2vL5QCs02VB92dob
-	 gHCak8ZoQcjUQ==
+	s=k20260515; t=1796845686;
+	bh=FXuBgW+fp85YRM9c9H5LAkNJ0W0XqYoxGK54fd3T5tA=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=Gcz8CpWz6X+dSFyt12EU9HZ4WYnyTfQqeYRvAWlMWhpY7vjCqkr0ivl+G56l8v6Kz
+	 rlb354NEgaPuzuKNhhxiOY7Ks4XSXUCNxWTa4zmpjTUyfPTwM4FxRoZpXJboJ8uJlp
+	 1/cAX4ISbsF5KZ094ob2dUPvuSc8nXgbztwDbXL6k1eyZVBoRkUahZ4MJHWbEUREYl
+	 FWsDKd7LeqYZmBNfgYSJ0/Ro3qOy3p/CDXEOUHuA1ySbxxtinoQ/dYmdYG7LDa3zeu
+	 2v4KLG/vhNeaWMu57F8vFLn/nt9K8SkY8zSSRlr/IUXd7kDMcKraijaqLC6Nz/Olo7
+	 /8gKAqsI2t15A==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6C58151B5E;
-	Wed,  9 Dec 2026 19:48:04 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id C836B51B5A;
+	Wed,  9 Dec 2026 19:48:03 +0000 (UTC)
 From: John Vrachnis via B4 Relay <devnull+john.al.vra.gmail.com@kernel.org>
-Date: Wed, 09 Dec 2026 21:48:04 +0200
-Subject: [PATCH RFC 2/2] crypto: asymmetric_keys/x509 - Test the obsolete
- authorityKeyIdentifier
+Subject: [PATCH RFC 0/2] crypto: asymmetric_keys/x509 - Accept certs that
+ use the obsolete AKID (2.5.29.1)
+Date: Wed, 09 Dec 2026 21:48:02 +0200
+Message-Id: <20261209-x509-obsolete-akid-v1-0-508e015502b6@gmail.com>
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -84,250 +85,248 @@ List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261209-x509-obsolete-akid-v1-2-508e015502b6@gmail.com>
-References: <20261209-x509-obsolete-akid-v1-0-508e015502b6@gmail.com>
-In-Reply-To: <20261209-x509-obsolete-akid-v1-0-508e015502b6@gmail.com>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MQQrCMBAF0KsMf92BmWhFsxU8gFtxUZNRB6Upi
+ Uih9O6C7wBvQbPq1hBpQbWvNy8jImlHSM9hfBh7RiQECTvVsOW5lwOXWytv+xgPL8+cRLJK0n4
+ fNugIU7W7z//0gvPpiOu6/gAxq35eaQAAAA==
+X-Change-ID: 20261124-x509-obsolete-akid-c00d10c15823
 To: David Howells <dhowells@redhat.com>, Lukas Wunner <lukas@wunner.de>, 
  Ignat Korchagin <ignat@linux.win>, Herbert Xu <herbert@gondor.apana.org.au>, 
  "David S. Miller" <davem@davemloft.net>
 Cc: keyrings@vger.kernel.org, linux-crypto@vger.kernel.org, 
  linux-kernel@vger.kernel.org, John Vrachnis <john.al.vra@gmail.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796845683; l=8180;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796845683; l=11380;
  i=john.al.vra@gmail.com; s=20261124; h=from:subject:message-id;
- bh=pQ8JjW8grE20UgbrCTPs8BTA4HYo3K/tdAuRJQ/xdKk=;
- b=ZH4+CQ9Se3tRvBVtanCisZ/z8zV5rGxDPAdfDN5Q5nWd2D6qh4ZZw8lnQPmVQjSminmie0Qrl
- 15iw3xsD05qDn9T3jh74iDVWMHHm4NoMhZZu7LjBlGt0/IWdihe2GVt
+ bh=ro7SaMGCcAp92jX5Uje4iGGM49zbw8jiaOgYf8JvC5Y=;
+ b=nw4KHCDHfwaDZYNiFTzPqh6RR6D+ZottQvoJwXAMs6WfYLL0gilDCZ0Hx+MjqeDQvotLmvH1d
+ XGObmuoCpwEA7vL8pMuW7AAq2eI+mPs8giIaR8mxdkYohLLA7S7vqbF
 X-Developer-Key: i=john.al.vra@gmail.com; a=ed25519;
  pk=dsOoK9BfFDyY0QBd5ot7lbyvsclTm7pCUIO6KCzcalc=
 X-Endpoint-Received: by B4 Relay for john.al.vra@gmail.com/20261124 with
  auth_id=1629
 X-Original-From: John Vrachnis <john.al.vra@gmail.com>
 Reply-To: john.al.vra@gmail.com
-Content-Transfer-Encoding: 7bit
 
-From: John Vrachnis <john.al.vra@gmail.com>
+On a Gigabyte X670 AORUS ELITE AX (BIOS F42f), every boot logs, twice:
 
-Add KUnit cases for certificates that name their signer in the obsolete
-authorityKeyIdentifier extension (OID 2.5.29.1).  They use the same name
-for Subject and Issuer, so without a usable AKID the parser checks the
-dummy signature as a self-signature and fails.
+  integrity: Loading X.509 certificate: UEFI:db
+  integrity: Problem loading X.509 certificate -22
+  integrity: Error adding keys to platform keyring UEFI:db
 
-Check that the keyIdentifier of a 2.5.29.1 extension, with or without
-the certIssuer field, becomes auth_ids[1] and the certificate is not
-taken to be self-signed; that a malformed one is ignored; and that a
-2.5.29.35 extension takes precedence over it in either order.
+Users of other Gigabyte boards on other distributions report the same
+pair of errors.  The db holds seven certificates.  The five Microsoft
+ones load; the two "CN=GIGABYTE" ones don't:
 
-This patch was written with the help of an AI coding assistant (Claude
-Code with Claude Opus 5.5) and reviewed by me.
+                 cert6                       cert7
+  Subject        CN=GIGABYTE                 CN=GIGABYTE
+  Issuer         CN=GIGABYTE                 CN=GIGABYTE
+  Serial         34cc1b4e...                 negative (-77759bf8...)
+  Validity       2022-09-30 .. 2027-09-30    2023-09-05 .. 2053-09-05
+  Key / sig      RSA-2048 / 4096-bit sig     RSA-4096 / 2048-bit sig
+  Extensions     basicConstraints CA:TRUE,   2.5.29.1 only
+                 2.5.29.1
+  SKID           none                        none
+  2.5.29.35      none                        none
+  2.5.29.1 [0]   6b4a8aec403b7d31...         654b668a864d76e8...
+  2.5.29.1 [1]   Name CN=GIGABYTE            Name CN=GIGABYTE
+  2.5.29.1 [2]   62841e21...                 7fd057df...
 
-Signed-off-by: John Vrachnis <john.al.vra@gmail.com>
+Both are self-issued but not self-signed: a different GIGABYTE key
+signed them, and only the obsolete X.509 v2 draft authorityKeyIdentifier
+extension (2.5.29.1) says which.  The parser doesn't know that OID, so
+x509_check_for_self_signed() treats them as self-signed, verifies the
+signature with the certificate's own key and fails.  The error is
+-EINVAL; in my tests a same-size wrong key gave -EINVAL too, so the
+mismatched key and signature sizes are not what causes it.  Linux needs
+neither certificate to boot.  The cost is the error messages, and the
+vendor's db keys are missing from the platform keyring.
+
+Patch 1 recognises 2.5.29.1 and, only when there is no 2.5.29.35, uses
+its [0] keyIdentifier as auth_ids[1].  Patch 2 adds KUnit cases.
+
+Design notes:
+
+ - x509_akid_decoder can't be reused: in 2.5.29.1, [1] holds a Name,
+   not GeneralNames.  I tried it: cert6 and cert7 then fail with
+   -EBADMSG instead of -EINVAL.  Patch 1 takes only [0] and parses it by
+   hand, as x509_process_extension() already does for SKID, keyUsage
+   and basicConstraints.
+
+ - 2.5.29.1 is only looked at after the main decode, if no 2.5.29.35
+   was seen.  So 2.5.29.35 wins whichever order the extensions come in.
+
+ - A malformed 2.5.29.1, or one without [0], is ignored as it is today,
+   so no certificate that loads now is rejected.
+
+Does this make anything less strict?  For parsing, yes, in a narrow
+case: a self-issued certificate whose 2.5.29.1 names another key now
+parses without a signature check.  That is what a 2.5.29.35 AKID
+already gets today, and what any certificate with Issuer != Subject
+gets.  The self-signature check at parse time does not decide trust.
+Where trust is decided, nothing changes:
+
+ - restrict_link_by_signature() (builtin, secondary, and
+   key_or_keyring restrictions) finds the signer in the trust keyring
+   by auth_ids and calls verify_signature().  An auth_ids[1] from
+   2.5.29.1 only lets the right signer be found; the signature must
+   still verify.
+
+ - pkcs7_validate_trust_one() also ends in verify_signature() against a
+   trusted key.
+
+ - A certificate whose 2.5.29.1 keyIdentifier equals its own SKID is
+   still checked as self-signed, and still rejected if that signature
+   is bad.
+
+ - restrict_link_by_ca() checks no signatures and already accepts any
+   CA certificate with Issuer != Subject.  The platform keyring has no
+   restriction.
+
+Testing, in virtme-ng (x86_64, cryptodev-2.6 master at 04cd6899a7
+plus these patches, KEYS, ASYMMETRIC_KEY_TYPE, X509_CERTIFICATE_PARSER,
+SYSTEM_TRUSTED_KEYRING, RSA, SHA256, KUnit).  Python
+(python3-cryptography) generated 36 certificates, loaded with
+"keyctl padd asymmetric" into an unrestricted session keyring, a keyring
+restricted with key_or_keyring:<ring holding a test CA>, and one
+restricted with builtin_trusted.  The real db certificates were loaded
+too.
+
+  case                                             before    after
+  ---------------------------------------------------------------------
+  self-issued, other key, no AKID (2 variants)     EINVAL    EINVAL
+  + 2.5.29.1 naming signer (3 variants)            EINVAL    loads
+  + 2.5.29.35 naming signer                        loads     loads
+  self-signed                                      loads     loads
+  self-signed + 2.5.29.1 naming itself             loads     loads
+  2.5.29.1 claims "self", bad signature            EINVAL    EINVAL
+  both AKIDs, 2.5.29.35 -> signer (both orders)    loads     loads
+  both AKIDs, 2.5.29.35 -> self, bad sig (both)    EINVAL    EINVAL
+  self-signed + malformed 2.5.29.1 (5 variants)    loads     loads
+  self-issued, other key, empty 2.5.29.1           EINVAL    EINVAL
+  Issuer != Subject, forged sig, no AKID           loads     loads
+  restricted: 2.5.29.1 cert signed by trusted CA   EINVAL    loads
+  restricted: 2.5.29.1 names CA, forged sig        EINVAL    EINVAL
+  restricted: 2.5.29.1 names unknown key           rejected  ENOKEY
+  restricted: 2.5.29.35 signed by CA / forged      loads/EINVAL (same)
+  restricted: self-signed, w/ and w/o 2.5.29.1     rejected  rejected
+  builtin_trusted: CA-signed / forged / self       rejected  ENOKEY
+  real cert5 (Microsoft PCA 2011)                  loads     loads
+  real cert6 (GIGABYTE)                            EINVAL    loads
+  real cert7 (GIGABYTE)                            EINVAL    loads
+
+The errno for a bad RSA signature varies with the random test keys
+(EINVAL or EBADMSG).  Only load/reject is asserted.  KUnit x509_parser:
+9/9 pass with both patches.  With only patch 2, x509_old_akid and
+x509_old_akid_kid_only fail as expected.
+
+checkpatch --strict: clean apart from one CamelCase CHECK, which
+follows the existing OID_* naming.  W=1 C=1 (sparse) and smatch on
+crypto/asymmetric_keys/: no warnings.
+
+Boot path: QEMU with OVMF (Secure Boot build) in Setup Mode, with the
+db variable set to a byte-for-byte dump of the board's db.  Without the
+patch, load_uefi_certs() logs the same "Problem loading X.509
+certificate -22" / "Error adding keys to platform keyring UEFI:db" pair
+twice.  With it, all seven certificates end up in .platform.
+
+Fuzzing: 1500 certificates with a random 2.5.29.1 value (well formed,
+non-minimal and long-form lengths, truncated, wrong tags, oversized or
+empty keyIdentifier, trailing bytes, junk), in four shapes: self-signed;
+self-issued by another key with and without SKID; and with a 2.5.29.35
+as well.  A Python copy of the parsing rules predicts each result.  All
+1500 matched before and after the patch (217 change, as predicted),
+with KASAN, UBSAN, lockdep, PROVE_RCU, DEBUG_PAGEALLOC, SLUB_DEBUG_ON
+and DEBUG_OBJECTS enabled; no reports, and kmemleak found no leaks.
+
+Trusted keyrings, module signing and PKCS#7: a kernel with a test CA
+("Test Vendor") built in via CONFIG_SYSTEM_TRUSTED_KEYS, booted with
+module.sig_enforce=1.  The intermediates are self-issued "Test Vendor"
+certificates with their own key, like the GIGABYTE ones.  For each, a
+PKCS#7 message signed by a leaf certificate, with the intermediate
+embedded in the message, was checked with the pkcs7_test key type
+against the builtin keyring; then the intermediate was added to
+.secondary_trusted_keys; then a module signed with its key was loaded:
+
+  intermediate                  PKCS#7 chain   secondary add   module
+                                before/after   before/after    before/after
+  2.5.29.1 -> CA, signed by CA  rej / ok       rej / ok        rej / ok
+  2.5.29.1 -> CA, forged        rej / rej      rej / rej       rej / rej
+  no AKID, signed by CA         rej / rej      rej / rej       rej / rej
+  2.5.29.35 -> CA (control)     ok  / ok       ok  / ok        ok  / ok
+
+An unsigned module was refused in every run.  The patched kernel
+rejects the forged intermediate when it checks the signature, not
+while parsing.
+
+The parser was also built as a module (x509_key_parser, public_key and
+oid_registry all =m): the KUnit suite, the 39 cases and the fuzz set
+pass, across two load/unload cycles.
+
+KUnit x509_parser also passes 9/9 under QEMU on i386, 32-bit ARM
+(clang) and big-endian s390 (clang).  W=1 builds are clean with clang
+for x86_64, arm64, s390 and big-endian ppc64, with gcc for i386, with
+the KUnit test as a module, and for allnoconfig.
+
+Not tested: real hardware (no test kernel was installed on the affected
+machine).  On big-endian, only the KUnit cases were run.
+
+Other X.509 code doesn't take 2.5.29.1 either: OpenSSL 3 treats the
+2.5.29.1 intermediate above as a self-signed root ("self-signed
+certificate in certificate chain"), and chains the 2.5.29.35 one.
+
+Prior art: Lee, Chun-Yi's "X.509: Add messages for obsolete OIDs" in
+2019 [1][2], for Acer db certificates that failed with -EBADMSG and used
+both 2.5.29.1 and the obsolete sha1WithRSASignature OID.  It went the
+other way: it logged a message and returned -ENOPKG for 2.5.29.1 (which
+it called subjectKeyIdentifier), so such certificates would always be
+rejected.  Mimi Zohar gave a Reviewed-by; there was no further reply
+after a ping in July 2019, and it was not merged.  I found no code
+handling 2.5.29.1 in the current tree.
+
+[1] https://lore.kernel.org/all/20190322062738.19852-1-jlee@suse.com/
+[2] https://lore.kernel.org/all/20190502041202.30753-1-jlee@suse.com/
+
+There is no Fixes: tag.  2.5.29.1 has never been supported, so no
+single commit introduced this.
+
+Questions for the maintainers:
+
+ 1. Do you want this at all?  Or should certificates that only use the
+    obsolete OID stay rejected, with the fix left to firmware vendors?
+    The X.509 v2 draft extension was superseded long ago, but such
+    certificates seem to be shipping in current firmware.
+
+ 2. If you want it: is taking only [0] enough?  [1] + [2] could also
+    fill auth_ids[0], at the cost of more parsing code.
+
+ 3. Should it go to stable, given that the effect is only log noise and
+    missing platform keys?
+
+AI disclosure: this series was written with the help of an AI coding
+assistant (Claude Code, model Claude Opus 5.5).  I gave it my root-cause
+analysis and the facts about the certificates, and asked it to write a
+generator for test certificates and a keyctl runner, find the tree and
+maintainers, implement the smallest fix, test it under virtme-ng before
+and after, run checkpatch/sparse/smatch, and draft this letter.  It
+wrote the code, tests and text.  I reviewed all of it and can answer
+for it.  The test scripts are available on request.
+
 ---
+John Vrachnis (2):
+      crypto: asymmetric_keys/x509 - Use the obsolete authorityKeyIdentifier
+      crypto: asymmetric_keys/x509 - Test the obsolete authorityKeyIdentifier
+
+ crypto/asymmetric_keys/x509_cert_parser.c |  67 ++++++++++++++
  crypto/asymmetric_keys/x509_parser_test.c | 149 +++++++++++++++++++++++++++++-
- 1 file changed, 144 insertions(+), 5 deletions(-)
+ include/linux/oid_registry.h              |   1 +
+ 3 files changed, 212 insertions(+), 5 deletions(-)
+---
+base-commit: 04cd6899aaaeeab82afb97e58eb8619fde35b47d
+change-id: 20261124-x509-obsolete-akid-c00d10c15823
 
-diff --git a/crypto/asymmetric_keys/x509_parser_test.c b/crypto/asymmetric_keys/x509_parser_test.c
-index c005b6fe6..72c5ec8fb 100644
---- a/crypto/asymmetric_keys/x509_parser_test.c
-+++ b/crypto/asymmetric_keys/x509_parser_test.c
-@@ -5,7 +5,8 @@
-  * The cases build a minimal certificate in memory, vary the Subject or Issuer
-  * name, and call x509_cert_parse().  The key and signature are dummies, so
-  * Issuer and Subject must differ or the parser tries to verify the signature
-- * as a self-signed certificate.
-+ * as a self-signed certificate.  The authorityKeyIdentifier cases use the same
-+ * name for both, so a failed self-signature check shows up as a parse error.
-  */
- #include <kunit/test.h>
- #include <linux/cleanup.h>
-@@ -70,17 +71,19 @@ static u8 *put_raw(u8 *out, const u8 *val, size_t len)
- 	return out + len;
- }
- 
--static struct x509_certificate *parse_cert(struct kunit *test,
--					   const u8 *issuer, size_t issuer_len,
--					   const u8 *subject, size_t subject_len)
-+static struct x509_certificate *parse_cert_ext(struct kunit *test,
-+					       const u8 *issuer, size_t issuer_len,
-+					       const u8 *subject, size_t subject_len,
-+					       const u8 *exts, size_t exts_len)
- {
- 	/* The parsed certificate keeps pointers into this buffer. */
- 	u8 *cert = kunit_kzalloc(test, 256, GFP_KERNEL);
--	u8 tbs[160], body[256], *p = tbs, *q = body;
-+	u8 tbs[200], body[256], ext_seq[96], *p = tbs, *q = body;
- 
- 	KUNIT_ASSERT_NOT_NULL(test, cert);
- 	/* Keep tbs[] and body[] large enough for the fixed parts plus the names. */
- 	KUNIT_ASSERT_LE(test, issuer_len + subject_len, 64);
-+	KUNIT_ASSERT_LE(test, exts_len, 80);
- 
- 	p = put_raw(p, cert_version, sizeof(cert_version));
- 	p = put_raw(p, cert_serial, sizeof(cert_serial));
-@@ -89,6 +92,12 @@ static struct x509_certificate *parse_cert(struct kunit *test,
- 	p = put_raw(p, cert_validity, sizeof(cert_validity));
- 	p = put_raw(p, subject, subject_len);
- 	p = put_raw(p, cert_spki, sizeof(cert_spki));
-+	if (exts_len) {
-+		/* extensions [3] EXPLICIT SEQUENCE OF Extension */
-+		u8 *e = put_tlv(ext_seq, 0x30, exts, exts_len);
-+
-+		p = put_tlv(p, 0xa3, ext_seq, e - ext_seq);
-+	}
- 
- 	q = put_tlv(q, 0x30, tbs, p - tbs);
- 	q = put_raw(q, cert_sig_algo, sizeof(cert_sig_algo));
-@@ -98,6 +107,14 @@ static struct x509_certificate *parse_cert(struct kunit *test,
- 	return x509_cert_parse(cert, p - cert);
- }
- 
-+static struct x509_certificate *parse_cert(struct kunit *test,
-+					   const u8 *issuer, size_t issuer_len,
-+					   const u8 *subject, size_t subject_len)
-+{
-+	return parse_cert_ext(test, issuer, issuer_len, subject, subject_len,
-+			      NULL, 0);
-+}
-+
- /* RFC 5280 allows an empty Subject, so the certificate must parse. */
- static void x509_empty_subject(struct kunit *test)
- {
-@@ -141,11 +158,133 @@ static void x509_empty_issuer(struct kunit *test)
- 	KUNIT_EXPECT_EQ(test, PTR_ERR_OR_ZERO(cert), -EBADMSG);
- }
- 
-+/*
-+ * Extensions for the authorityKeyIdentifier cases.  The obsolete form
-+ * (2.5.29.1) is SEQUENCE { [0] keyIdentifier, [1] Name, [2] serial }.
-+ */
-+static const u8 kid_old[] = { 0xde, 0xad, 0xbe, 0xef };
-+static const u8 kid_new[] = { 0xca, 0xfe, 0xba, 0xbe };
-+
-+static const u8 ext_old_akid[] = {
-+	0x30, 0x1f, 0x06, 0x03, 0x55, 0x1d, 0x01, 0x04, 0x18,
-+	0x30, 0x16,
-+	0x80, 0x04, 0xde, 0xad, 0xbe, 0xef,
-+	0xa1, 0x0e,
-+	0x30, 0x0c, 0x31, 0x0a, 0x30, 0x08, 0x06, 0x03, 0x55, 0x04, 0x03,
-+	0x0c, 0x01, 0x78
-+};
-+
-+static const u8 ext_old_akid_kid_only[] = {
-+	0x30, 0x0f, 0x06, 0x03, 0x55, 0x1d, 0x01, 0x04, 0x08,
-+	0x30, 0x06, 0x80, 0x04, 0xde, 0xad, 0xbe, 0xef
-+};
-+
-+/* The SEQUENCE length is one more than its contents. */
-+static const u8 ext_old_akid_bad_len[] = {
-+	0x30, 0x0f, 0x06, 0x03, 0x55, 0x1d, 0x01, 0x04, 0x08,
-+	0x30, 0x07, 0x80, 0x04, 0xde, 0xad, 0xbe, 0xef
-+};
-+
-+static const u8 ext_new_akid[] = {
-+	0x30, 0x0f, 0x06, 0x03, 0x55, 0x1d, 0x23, 0x04, 0x08,
-+	0x30, 0x06, 0x80, 0x04, 0xca, 0xfe, 0xba, 0xbe
-+};
-+
-+static void expect_auth_id1(struct kunit *test, struct x509_certificate *cert,
-+			    const u8 *kid, size_t kid_len)
-+{
-+	const struct asymmetric_key_id *id;
-+
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, cert);
-+	id = cert->sig->auth_ids[1];
-+	KUNIT_ASSERT_NOT_NULL(test, id);
-+	KUNIT_EXPECT_EQ(test, id->len, kid_len);
-+	KUNIT_EXPECT_MEMEQ(test, id->data, kid, kid_len);
-+	KUNIT_EXPECT_FALSE(test, cert->self_signed);
-+}
-+
-+/*
-+ * Control: Subject == Issuer and no AKID, so the dummy signature is checked
-+ * against the certificate's own dummy key and the parse fails.
-+ */
-+static void x509_self_issued_no_akid(struct kunit *test)
-+{
-+	struct x509_certificate *cert __free(x509_free_certificate) =
-+		parse_cert(test, name_cn, sizeof(name_cn),
-+			   name_cn, sizeof(name_cn));
-+
-+	KUNIT_EXPECT_TRUE(test, IS_ERR(cert));
-+}
-+
-+/* An obsolete AKID naming another key: not self-signed, no signature check. */
-+static void x509_old_akid(struct kunit *test)
-+{
-+	struct x509_certificate *cert __free(x509_free_certificate) =
-+		parse_cert_ext(test, name_cn, sizeof(name_cn),
-+			       name_cn, sizeof(name_cn),
-+			       ext_old_akid, sizeof(ext_old_akid));
-+
-+	expect_auth_id1(test, cert, kid_old, sizeof(kid_old));
-+}
-+
-+static void x509_old_akid_kid_only(struct kunit *test)
-+{
-+	struct x509_certificate *cert __free(x509_free_certificate) =
-+		parse_cert_ext(test, name_cn, sizeof(name_cn),
-+			       name_cn, sizeof(name_cn),
-+			       ext_old_akid_kid_only,
-+			       sizeof(ext_old_akid_kid_only));
-+
-+	expect_auth_id1(test, cert, kid_old, sizeof(kid_old));
-+}
-+
-+/* A malformed obsolete AKID is ignored, so this fails like the control. */
-+static void x509_old_akid_bad_len(struct kunit *test)
-+{
-+	struct x509_certificate *cert __free(x509_free_certificate) =
-+		parse_cert_ext(test, name_cn, sizeof(name_cn),
-+			       name_cn, sizeof(name_cn),
-+			       ext_old_akid_bad_len,
-+			       sizeof(ext_old_akid_bad_len));
-+
-+	KUNIT_EXPECT_TRUE(test, IS_ERR(cert));
-+}
-+
-+/* With both forms present, 2.5.29.35 wins whichever comes first. */
-+static void x509_old_and_new_akid(struct kunit *test)
-+{
-+	u8 exts[sizeof(ext_old_akid) + sizeof(ext_new_akid)];
-+	int i;
-+
-+	for (i = 0; i < 2; i++) {
-+		struct x509_certificate *cert __free(x509_free_certificate) = NULL;
-+
-+		if (i == 0) {
-+			memcpy(exts, ext_old_akid, sizeof(ext_old_akid));
-+			memcpy(exts + sizeof(ext_old_akid), ext_new_akid,
-+			       sizeof(ext_new_akid));
-+		} else {
-+			memcpy(exts, ext_new_akid, sizeof(ext_new_akid));
-+			memcpy(exts + sizeof(ext_new_akid), ext_old_akid,
-+			       sizeof(ext_old_akid));
-+		}
-+		cert = parse_cert_ext(test, name_cn, sizeof(name_cn),
-+				      name_cn, sizeof(name_cn),
-+				      exts, sizeof(exts));
-+		expect_auth_id1(test, cert, kid_new, sizeof(kid_new));
-+	}
-+}
-+
- static struct kunit_case x509_parser_cases[] = {
- 	KUNIT_CASE(x509_empty_subject),
- 	KUNIT_CASE(x509_named_subject),
- 	KUNIT_CASE(x509_subject_not_a_set),
- 	KUNIT_CASE(x509_empty_issuer),
-+	KUNIT_CASE(x509_self_issued_no_akid),
-+	KUNIT_CASE(x509_old_akid),
-+	KUNIT_CASE(x509_old_akid_kid_only),
-+	KUNIT_CASE(x509_old_akid_bad_len),
-+	KUNIT_CASE(x509_old_and_new_akid),
- 	{}
- };
- 
-
+Best regards,
 -- 
-2.56.1
+John Vrachnis <john.al.vra@gmail.com>
 
 
