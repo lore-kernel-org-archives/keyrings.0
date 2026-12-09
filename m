@@ -1,104 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.37.111.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796828728;
-	b=hHc97rsgr2HQLTi9SywavgL79S2VyUKveWdn2B2PY/L9QHdrI4SKV9dWyPAVf6ePZryF
-	 k9ac8/VkGKQaj7cMgTvxey+byM4FDhl/Lt9VZyh5FJBrXO79HKFY6CZ6RbEfRYBYD7OnN
-	 GCEExbBUj+tLzVH9D5r+UTmF8b3e+V7KkaZ7Oa/wWfTTSeapjiQrB6o3eBO2wdIsMC1ub
-	 ck7EjEpJ6D3KR0Nmk7JRY5SvKipk5F6HWnqjLBjcyKSXu9iX62GIoOHh6aTL0q152X8g1
-	 oZFz8/ZCS8u+g2ads3S5Lfb65X7n0DbThom2USoQasstxoDLNe97uV/6PbCmUTQsEcw==
+	t=1796831728;
+	b=JOEgEAkGQwMAWRMQvKj+B6xMeAJvqi/+nMLBKiouIVgw9jhi8ADboSZPAbbehiIWRCi9
+	 bHBDukqrx7XHKuxMk9bS+NqzWR6veSS9LS7Zd0pnOqbQX8AJOzz9bcFL+fpJZtaIsmmSc
+	 jDSfYEqkZLIwJiJkqHzVTm3+HSeKM95NqvTT0RSCMV9M93wDh/GiELPjZHbLvHFFb+cj7
+	 JCXKQjC190oAqVChhJEtToGafkXx4/XT0H3UuJvtsOVq5fVB11GDoGOoBErG1vig/9f8B
+	 IoY32cWrSCb+DH8lZDwlP3QyF6S+jOGvVYFrAxRughJ5zkjtaepfq9Q1SNrSHj5Q8yg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796828728;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Spamd-Result:X-Rspamd-Server:
-	 X-Rspamd-Action:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Rspamd-Queue-Id;
-	bh=0CYVNZAgt9uYvZzLtCP9/zWVl6GJD8SKY6wr3t7zh7Y=;
-	b=hz/cgDh2AED1Tt8F76nS5Oj1ovFMvK10uQYuEViNPd3MxHB52akVZxSE+dg78/PVeKX9
-	 Cf0Xz6fwuEDl+BsDkCPmO5tA39aG/fBd/UfNlhLC2yd4sPyA6TtyyLsS07SypJKHbrQ9+
-	 yPFTTF6kgaMfaOu1uwq1xPoPv34R5bKeaGmMD1q4H3GoM05uIlvHu/K8vooe8z4X3DiCM
-	 3rIKy4UqdJc7YNrlQXu1Qr2XSM5MFCcIMUhrslrj78FWiy+xBDimO96rrhuIyUlWiTQhs
-	 00vQhrmk3VsZe4e4xQfg8RIi0ZchVtzWqJ8Fypx8Pe2zBU8vvP3M8pHe8N4pOJ/px3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796831728;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Autocrypt:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=DNfS/mgiIycGPzaayAaDxhrXd+lKpiYguOhjzdQ8t24=;
+	b=zv2kngSgdhhTQ2N65SFerhz6Gc5PHvecBzasr87PVvE9c0VsXBVAsiXl6K0CzEC5Qiwo
+	 3S0Yqot59swyJeRbTDjGxMQZg6pSwD+txbjE1FP27iRuYT1zB+zAlQ2CKOeyiOkV92kje
+	 V01zowAJPBeelCftuh7qrXh7m8IdW0Hu5qHhF3WqTjwnOhr+d9vXeCWKNrlpgXjC5sfcA
+	 SoPckKUVDkb9bsdF+YBi0rVGrcAybC6f+TNr+Udr1CIXVhYSFW7GCDUov+poo5NqzThv3
+	 59CIDeqCNP9r/2BNAabc+b53uJ/LtGEFgNvNlmg5g7tnbhLcciBSA60RGuf31eAd43w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=SCEzJVaT;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=rFftjJMU;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=kpyl8Qwb;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=g4JKiHDV;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	dmarc=pass header.from=HansenPartnership.com;
+	spf=pass smtp.mailfrom=HansenPartnership.com;
+	dkim=pass header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=HI5FP0Vp;
+	arc=none smtp.remote-ip=198.37.111.173
+Received: from lamorak.hansenpartnership.com (lamorak.hansenpartnership.com [198.37.111.173])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13C73606A31D
-	for <keyrings@vger.kernel.org>; Wed,  9 Dec 2026 15:05:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13C73606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5547F606A31D;
+	Wed,  9 Dec 2026 15:55:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5547F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=HansenPartnership.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=HansenPartnership.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=SCEzJVaT;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=rFftjJMU;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=kpyl8Qwb;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=g4JKiHDV
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	dkim=pass (1024-bit key) header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=HI5FP0Vp
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	d=hansenpartnership.com; s=20151216; t=1796831724;
+	bh=1iBvEqhdIH0ALtBxXVmPHygokTUU1HCjc7sMyPL9zp8=;
+	h=Message-ID:Subject:From:To:Date:In-Reply-To:References:From;
+	b=HI5FP0VpJDcXnvm8Qss5SbUPFh2fg2KvDs0A8CfUAvFbJMTry+lwk5aC9mrzi7qKC
+	 fKqfyu/yFYGyiu3/6HLx0HoC3LhandffVsPkjD//Zyy6jOLQS9oOT0zKBNd91TFv8l
+	 wYXPTW5OioEj0ILkFfHD+5VxOszLXqTOIO33N2wA=
+Received: from lingrow.int.hansenpartnership.com (unknown [IPv6:2601:5c4:4300:d341::8309])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 1B6E01FBBF;
-	Wed,  9 Dec 2026 15:05:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796828725; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=0CYVNZAgt9uYvZzLtCP9/zWVl6GJD8SKY6wr3t7zh7Y=;
-	b=SCEzJVaT7D2UE3sN+7Qf3bAa87Ae6GlHwmMwkyqQylfRdLVobj2Mh97J/kYDSv/HEHeuHw
-	VaoaCpk33h8n47nARQ1fP0qK9A0oFehu9wG4mRvi2YP24XbJlY43mWXPHnGoLYt9Li+qQW
-	xdfU+/f2WYmmQJEC7wLqgtBRj/oNGcc=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796828725;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=0CYVNZAgt9uYvZzLtCP9/zWVl6GJD8SKY6wr3t7zh7Y=;
-	b=rFftjJMUnKZewrqk5DVmbobFUc+BB1oqIbJrgae9eSArgmoWLdznwi2WzImDT2TlZw35qN
-	3EBO2NZkoYJ9v0AA==
-Authentication-Results: smtp-out2.suse.de;
-	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=kpyl8Qwb;
-	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=g4JKiHDV
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796828724; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=0CYVNZAgt9uYvZzLtCP9/zWVl6GJD8SKY6wr3t7zh7Y=;
-	b=kpyl8Qwbja3SKRWjLlGTw1TvAryyVfpW71KcVYPx2Y69vgfdVhYSAuJ9noz8PKh91mAgNz
-	uXp2mf0c0SVA8564U0cNtN235ZVBmD1MT/s64dGf4XbDJbjZ0AQjBO43ta9sfhFrD4krx3
-	xmTihNu1wZx/a1Yqjumg7Asb4iIfEQQ=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796828724;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=0CYVNZAgt9uYvZzLtCP9/zWVl6GJD8SKY6wr3t7zh7Y=;
-	b=g4JKiHDVfeVj8XYVrIYyjGMEMIwg9kCH3n2zZT34CdjSOC5VeCoNI3Ja/NN8etLuQ+rAqz
-	G5A28njDpkktMiCw==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id B31A4134AB;
-	Wed,  9 Dec 2026 15:05:23 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id 95fnGTNuGWvwZgAAD6G6ig
-	(envelope-from <hare@suse.de>); Wed, 09 Dec 2026 15:05:23 +0000
-Message-ID: <63e8b4c9-3c94-44f9-8ff1-eab73fc7e0ba@suse.de>
-Date: Wed, 9 Dec 2026 16:05:23 +0100
+	by lamorak.hansenpartnership.com (Postfix) with ESMTPSA id 018871C03C9;
+	Wed, 09 Dec 2026 10:55:23 -0500 (EST)
+Message-ID: <5d171ebce4e7ea33ec0d4a2719d7b6c3f16232be.camel@HansenPartnership.com>
+Subject: Re: [PATCH 00/14] KEYS: trusted: Embedded TPMKey policy
+From: James Bottomley <James.Bottomley@HansenPartnership.com>
+To: Eric Biggers <ebiggers@kernel.org>
+Cc: Jarkko Sakkinen <jarkko@kernel.org>, keyrings@vger.kernel.org, 
+	linux-doc@vger.kernel.org, linux-integrity@vger.kernel.org, 
+	linux-security-module@vger.kernel.org, rust-for-linux@vger.kernel.org, Alec
+ Brown <alec.r.brown@oracle.com>, Alexandre Courbot <acourbot@nvidia.com>,
+ Alice Ryhl	 <aliceryhl@google.com>, Andreas Hindborg
+ <a.hindborg@kernel.org>, Benno Lossin	 <lossin@kernel.org>,
+ =?ISO-8859-1?Q?Bj=F6rn?= Roy Baron	 <bjorn3_gh@protonmail.com>, Boqun Feng
+ <boqun@kernel.org>, Daniel Almeida	 <daniel.almeida@collabora.com>, "Daniel
+ P. Smith" <dpsmith@apertussolutions.com>,  Danilo Krummrich	
+ <dakr@kernel.org>, David Howells <dhowells@redhat.com>, Gary Guo	
+ <gary@garyguo.net>, James Morris <jmorris@namei.org>, Jason Gunthorpe	
+ <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>, Miguel Ojeda
+ <ojeda@kernel.org>,  Mimi Zohar <zohar@linux.ibm.com>, Onur
+ =?ISO-8859-1?Q?=D6zkan?= <work@onurozkan.dev>, Paul Moore	
+ <paul@paul-moore.com>, Peter Huewe <peterhuewe@gmx.de>, Randy Dunlap	
+ <rdunlap@infradead.org>, Ross Philipson <ross.philipson@gmail.com>, "Serge
+ E. Hallyn" <serge@hallyn.com>, Shuah Khan <skhan@linuxfoundation.org>,
+ Tamir Duberstein	 <tamird@kernel.org>, Trevor Gross <tmgross@umich.edu>
+Date: Wed, 09 Dec 2026 10:55:23 -0500
+In-Reply-To: <20261209055715.GG2380@sol>
+References: <20261207163555.1045690-1-jarkko@kernel.org>
+	 <15917eba5c145f581c671aab9b553c862110f205.camel@HansenPartnership.com>
+	 <20261209055715.GG2380@sol>
+Autocrypt: addr=James.Bottomley@HansenPartnership.com;
+ keydata=mQENBE58FlABCADPM714lRLxGmba4JFjkocqpj1/6/Cx+IXezcS22azZetzCXDpm2MfNE
+ lecY3qkFjfnoffQiw5rrOO0/oRSATOh8+2fmJ6el7naRbDuh+i8lVESfdlkoqX57H5R8h/UTIp6gn
+ 1mpNlxjQv6QSZbl551zQ1nmkSVRbA5TbEp4br5GZeJ58esmYDCBwxuFTsSsdzbOBNthLcudWpJZHU
+ RfMc0ew24By1nldL9F37AktNcCipKpC2U0NtGlJjYPNSVXrCd1izxKmO7te7BLP+7B4DNj1VRnaf8
+ X9+VIApCi/l4Kdx+ZR3aLTqSuNsIMmXUJ3T8JRl+ag7kby/KBp+0OpotABEBAAG0N0phbWVzIEJvd
+ HRvbWxleSA8SmFtZXMuQm90dG9tbGV5QEhhbnNlblBhcnRuZXJzaGlwLmNvbT6JAVgEEwEIAEICGw
+ MGCwkIBwMCBhUIAgkKCwQWAgMBAh4BAheAAhkBFiEE1WBuc8i0YnG+rZrfgUrkfCFIVNYFAml2ZBI
+ FCS3GUMIACgkQgUrkfCFIVNZKjQf/deRzlXZClKxTC/Ee2yEPqqS7mm/INUA49KdQQ5oIhSxkUBy0
+ 9J4qjMIo5F8ZFkFTqikBqeL35LKu7O7rn8WETfX8Bxvos3HUsl3jHo34DES4MUFIpoQPgtiLRGwLb
+ K0cVCAArR2u2qj4ABmTRrs1I1kvdjEw6gatOuXtEe/j5O2fvfzTq9GBr0Q3n2IAsFXi4hLlx6VPE8
+ tyWUZ8BWJKtih3JAeUiXFvASL3McV0rV9RnU0VbjEQEhSE7PMYhWpnDC9AyBb0lXJllQRvC3NSkUB
+ 8KVQgNNxRPss0WE/nBoZ4dFA42jTyzTz8lNylxZoAWV7WJb3QxVg4oCodRVrxxrQhSmFtZXMgQm90
+ dG9tbGV5IDxqZWpiQGtlcm5lbC5vcmc+iQFVBBMBCAA/AhsDBgsJCAcDAgYVCAIJCgsEFgIDAQIeA
+ QIXgBYhBNVgbnPItGJxvq2a34FK5HwhSFTWBQJgS5mYBQkbNYS9AAoJEIFK5HwhSFTWBpwIAL5Bk3
+ 5FB34U6iHmDzzgdCbxLTs43T/YQyJpcGIvopBvnI/fDY8oSG6Df64/O6B+1R+A8TDp6ZG5ysUWnCC
+ 6GuIaEHemBYkitMPglR6+sGCMQY7O0mlsPvdssvKK1KI9Bno4VU6ogaF2qVzefSqg1Djmf/DcsxWP
+ rI/jdJ8FB5AYR2rjIdDFc+zRdAJuavo1/anyY2wgpFh/3R8IOYAEfWV9nGgYkf9+tA4EIn1sxE0I3
+ L5oW2N3mbyRrkzuBwO8ztMCwqEPk7moWzhokcZqMXiAIahaZdkashJC+s2X2RZSGCy+g+pvY5NN4B
+ BVG5XwLgVBqbHMTcxE0fbmPqz+q6O0LEphbWVzIEJvdHRvbWxleSA8amVqYkBoYW5zZW5wYXJ0bmV
+ yc2hpcC5jb20+iQFXBBMBCABBFiEE1WBuc8i0YnG+rZrfgUrkfCFIVNYFAmODZ5ACGwMFCRs1hL0F
+ CwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4AACgkQgUrkfCFIVNZu0Af/TzvL2/NdgAcw9uN3x60H8
+ jc4QUq14VpxcFEFEMpcj1morkX/G93V+56HBBaXZj+yK8PhxIA/SIz+sU7C/0YvKuvzakP8ZX/7WJ
+ e32SOUtjfr/VTaqjIBzNj6OxLvZpmNbBw7s6DwhhNpHOWqJ/1ml+PtDRDV71IB58yVqQjp1xlNKVl
+ ZppcJ5908EJzsFnRIVjiQiDSKoppqB2BCibBbrWcln7CiWMyOC/cco6SIn6twH+f7+aivJ3xGcOE2
+ a9gBKF5rNi9TBoX9oyPmshv/TDmnohsVrH7AYXlGYfZTk15SWEiROh1QX8/uD9wl/gcIv5EDUpT/F
+ L2jzOsA5663bw==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2 
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -108,267 +112,73 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 15/15] nvmet-auth: do not allow to change
- pre-provisioned keys
-To: sashiko-reviews@lists.linux.dev, Hannes Reinecke <hare@kernel.org>,
- Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
- Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
- Chaitanya Kulkarni <kch@nvidia.com>, Eric Biggers <ebiggers@kernel.org>,
- David Howells <dhowells@redhat.com>, Jarkko Sakkinen <jarkko@kernel.org>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
- "Gustavo A. R. Silva" <gustavoars@kernel.org>
-Cc: linux-nvme@lists.infradead.org, keyrings@vger.kernel.org
-References: <20261208-dhchap-keyring-v4-v8-0-78b559207d47@kernel.org>
- <20261208-dhchap-keyring-v4-v8-15-78b559207d47@kernel.org>
- <sashiko-outbox-256543@kernel.org>
-Content-Language: en-US
-From: Hannes Reinecke <hare@suse.de>
-In-Reply-To: <sashiko-outbox-256543@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Spamd-Result: default: False [-13.50 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	XM_UA_NO_VERSION(0.01)[];
-	MX_GOOD(-0.01)[];
-	RCPT_COUNT_TWELVE(0.00)[17];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	RCVD_TLS_ALL(0.00)[];
-	TO_DN_SOME(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	MID_RHS_MATCH_FROM(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo,suse.de:email,suse.de:dkim];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	DKIM_TRACE(0.00)[suse.de:+]
-X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
-X-Rspamd-Action: no action
-X-Spam-Flag: NO
-X-Spam-Score: -13.50
-X-Spam-Level: 
-X-Rspamd-Queue-Id: 1B6E01FBBF
 
-On 12/8/26 1:58 PM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 6 potential
-> issues to consider:
-> - [Critical] nvmet-auth: unbalanced up_read() and unlocked read in
->    dhchap key show
-> - [High] nvmet-auth: ERR_PTR dereference via key_serial() in
->    nvmet_auth_update_key()
-> - [Medium] nvmet-auth: leak of generated key on -EPERM in
->    nvmet_auth_update_key()
-> - [Medium] nvmet-auth: nvmet_auth_update_key() rejects identical
->    pre-provisioned key
-> - [Medium] nvme-auth: key refcount leak in nvme_auth_extract_key() on
->    invalid key
-> - [Medium] nvmet-auth: nvmet_auth_update_key() blocks replacing dead
->    pre-provisioned keys
-> --
-> 
-> commit a3fd1ec2ca77be695eeb94884122d5543046962d
-> Author: Hannes Reinecke <hare@kernel.org>
-> 
-> nvmet-auth: do not allow to change pre-provisioned keys
-> 
-> This commit adds a force parameter to nvmet_auth_update_key() so that
-> replacing or clearing a pre-provisioned DH-HMAC-CHAP key fails with
-> -EPERM unless forced by nvmet_auth_clear_key().
-> 
->> diff --git a/drivers/nvme/target/auth.c b/drivers/nvme/target/auth.c
->> index 3ee2b887d4dd3..2a8dcb199aca6 100644
->> --- a/drivers/nvme/target/auth.c
->> +++ b/drivers/nvme/target/auth.c
-> 
-> [ ... ]
-> 
->> @@ -28,6 +28,8 @@ static int nvmet_auth_update_key(struct nvmet_host *host, bool set_ctrl,
->>   
->>   	if (set_ctrl) {
->>   		if (host->dhchap_ctrl_key) {
->> +			if (!host->dhchap_ctrl_key_generated && !force)
->> +				return -EPERM;
->>   			if (host->dhchap_ctrl_key == new_key_id) {
->>   				if (new_key && new_generated)
->>   					key_revoke(new_key);
-> 
-> [Severity: Medium]
-> Does this early -EPERM return (and the matching host->dhchap_key check
-> below) leak new_key when it was newly generated?
-> 
-> When userspace writes a raw DHHC-1 secret over a pre-provisioned key,
-> nvmet_auth_set_key() calls nvme_auth_extract_key() ->
-> nvme_dhchap_psk_create() first, which links a new key into nvme_keyring
-> with KEY_ALLOC_NOT_IN_QUOTA and no expiry.  Returning -EPERM without
-> calling key_revoke(new_key) leaves that key permanently linked in
-> nvme_keyring after nvmet_auth_set_key() only calls key_put(key), leaking
-> kernel memory and keyring entries until module unload.
-> 
-Already fixed with previous patches.
+On Tue, 2026-12-08 at 21:57 -0800, Eric Biggers wrote:
+> On Tue, Dec 08, 2026 at 09:54:26AM -0500, James Bottomley wrote:
+> > One of the benefits of looking at the history is that it shows the
+> > subtle regression that this series introduces: before this, a key
+> > could have any name algorithm the TPM allows; after this it must
+> > have a sha256 name algorithm or policy will fail.=C2=A0 The reason for
+> > this is that the hash algorithm for HMAC sessions doesn't depend on
+> > any property of the key, so it was fixed at sha256.=C2=A0 However, the
+> > hash algorithm for policy sessions has to match the name algorithm
+> > of the key for the policy to succeed.=C2=A0 The 2024 patch does this,
+> > but was based on the old shash forumulation which got replaced by
+> > the library based one by Eric Biggers.=C2=A0 However, the problem with
+> > the library implementation, as I noted at the time, is that it
+> > doesn't accept hash type as an input (hash is the function prefix),
+> > so, to fix this, you have to either to go back to shash for
+> > sessions or add the hash variable functions to lib.=C2=A0 I do have an
+> > updated patch that does the former, but I suspect the latter would
+> > be more acceptable to Eric.
+>=20
+> drivers/char/tpm/tpm2-sessions.c has always used the SHA-256 library.
 
-> [Severity: Medium]
-> Should the host->dhchap_ctrl_key == new_key_id check (and the matching
-> host->dhchap_key == new_key_id check below) run before returning -EPERM?
-> 
-> Right now, writing back the same pre-provisioned key description or serial
-> to configfs fails with -EPERM instead of succeeding as a no-op, breaking
-> idempotent configfs save/restore and making the identical-key check
-> unreachable for pre-provisioned keys.  On the host side,
-> dhchap_secret_store() only returns -EPERM when the serial differs.
-> 
-> [ ... ]
-> 
->> @@ -73,8 +77,8 @@ static int nvmet_auth_update_key(struct nvmet_host *host, bool set_ctrl,
->>   
->>   void nvmet_auth_clear_key(struct nvmet_host *host)
->>   {
->> -	nvmet_auth_update_key(host, false, NULL, false);
->> -	nvmet_auth_update_key(host, true, NULL, false);
->> +	nvmet_auth_update_key(host, false, NULL, false, true);
->> +	nvmet_auth_update_key(host, true, NULL, false, true);
->>   }
-> 
-> [Severity: High]
-> Can nvmet_auth_clear_key() trigger an invalid pointer dereference in
-> nvmet_auth_update_key() when a pre-provisioned key was already removed from
-> the keyring?
-> 
-> Because struct nvmet_host only stores key_serial_t without pinning the key,
-> a pre-provisioned key can be unlinked and garbage-collected before
-> nvmet_host_release() calls nvmet_auth_clear_key().  In
-> nvmet_auth_update_key() (from commit "nvmet-auth: parse dhchap key from
-> configfs attribute"), key_lookup(old_key_id) then returns ERR_PTR(-ENOKEY):
-> 
-> drivers/nvme/target/auth.c:nvmet_auth_update_key() {
->      ...
-> 	key = key_lookup(old_key_id);
-> 	if (IS_ERR(key)) {
-> 		pr_warn("%s: failed to lookup old %s key %08x\n", __func__,
-> 			set_ctrl ? "ctrl" : "host", key_serial(key));
-> 		return PTR_ERR(key);
-> 	}
->      ...
-> }
-> 
-> key_serial(key) only checks for NULL and dereferences key->serial on the
-> error pointer, causing a kernel oops.  Printing old_key_id instead (or
-> skipping key_lookup() when generated is false) avoids this.
-> 
-Fixed with previous patches.
+Yes, because it needs it for the HMAC and, as I said above, there's no
+influence the key has on this, so we're free to select any hash
+function.  Once we add policy sessions, the hash has to match the key
+name algorithm, which we currently don't restrict.
 
->> @@ -87,7 +91,8 @@ int nvmet_auth_set_key(struct nvmet_host *host, const char *secret,
->>   
->>   	if (!secret || !strlen(secret)) {
->>   		down_write(&nvmet_config_sem);
->> -		ret = nvmet_auth_update_key(host, set_ctrl, NULL, false);
->> +		ret = nvmet_auth_update_key(host, set_ctrl, NULL,
->> +					    false, false);
->>   		up_write(&nvmet_config_sem);
->>   		return ret;
->>   	}
-> 
-> [Severity: Medium]
-> Will passing force = false here (and in the replacement path below) leave
-> an nvmet_host stuck if its pre-provisioned key is revoked, expired, or
-> unlinked?
-> 
-> Since nvmet_host does not pin struct key, an externally managed key can
-> expire or be revoked or garbage-collected, after which keyctl update fails
-> and configfs reports <invalid> or an empty string.  Because
-> nvmet_auth_update_key() unconditionally returns -EPERM whenever
-> dhchap_key_generated is false, administrators cannot clear or replace the
-> dead key via configfs and must unlink the host from all subsystems and
-> recreate its configfs directory to recover.
-> 
-That is by design. pre-provisioned keys will not be removed from 
-configfs. But I'll check the return code here.
+> Originally it had an open-coded HMAC layer on top because the
+> crypto_shash HMAC implementation was too hard to use.=C2=A0 I made it use
+> the HMAC-SHA256 library instead.=C2=A0 That may be what you're referring
+> to, but at no point has it used crypto_shash.
 
->> @@ -98,7 +103,7 @@ int nvmet_auth_set_key(struct nvmet_host *host, const char *secret,
->>   		return PTR_ERR(key);
->>   	}
->>   	down_write(&nvmet_config_sem);
->> -	ret = nvmet_auth_update_key(host, set_ctrl, key, generated);
->> +	ret = nvmet_auth_update_key(host, set_ctrl, key, generated, false);
->>   	up_write(&nvmet_config_sem);
->>   	key_put(key);
->>   	return ret;
-> 
-> [Severity: Medium]
-> Does nvme_auth_extract_key() (called right above this hunk, added in commit
-> "nvme-auth: allow to specify the key by key serial") leak a struct key
-> reference when a numeric key serial fails validation?
-> 
-> drivers/nvme/common/auth.c:nvme_auth_extract_key() {
->      ...
-> 	if (!kstrtos32(input, 0, &key_serial) && key_serial > 0) {
-> 		key = key_lookup(key_serial);
-> 		if (!IS_ERR(key)) {
-> 			if (!nvme_dhchap_validate_key(key)) {
-> 				*generated = false;
-> 				return key;
-> 			}
-> 		}
-> 	}
-> 	/* Check if @input is a key description */
-> 	key = nvme_dhchap_psk_lookup(input);
->      ...
-> }
-> 
-> When key_lookup() finds a non-dhchap or revoked key,
-> nvme_dhchap_validate_key() fails and key is overwritten without calling
-> key_put(key), preventing that key from ever being freed.
-> 
-Already fixed with an earlier patch.
+The policy addition in one of the mentioned patches does that because
+it needs the variable hash:
 
-> [Severity: Critical]
-> Are nvmet_host_dhchap_key_show() and nvmet_host_dhchap_ctrl_key_show()
-> (added in commit "nvmet-auth: parse dhchap key from configfs attribute")
-> missing down_read(&key->sem) before reading the key and calling
-> up_read(&key->sem)?
-> 
-> drivers/nvme/target/configfs.c:nvmet_host_dhchap_key_show() {
->      ...
-> 	if (IS_ERR(key)) {
-> 		page[0] = '\0';
-> 		ret = 0;
-> 	} else {
-> 		if (nvme_dhchap_validate_key(key))
-> 			ret = sprintf(page, "<invalid>\n");
-> 		else if (host->dhchap_key_generated) {
-> 			ret = key->type->read(key, page, PAGE_SIZE);
->      ...
-> 		up_read(&key->sem);
-> 		key_put(key);
-> 	}
->      ...
-> }
-> 
-> nvme_dhchap_validate_key() acquires and releases key->sem internally, so
-> both show callbacks run key->type->read() (which expects key->sem held via
-> user_key_payload_locked()) unlocked and then execute an unbalanced
-> up_read(&key->sem).  Because both configfs attributes use CONFIGFS_ATTR
-> (mode 0644), any unprivileged local user can corrupt key->sem (deadlocking
-> later key revocation or host teardown) or race with key updates to trigger
-> a use-after-free.
-> 
-Already fixed with an earlier patch.
+https://lore.kernel.org/linux-integrity/20240524130459.21510-3-James.Bottom=
+ley@HansenPartnership.com/
 
-Cheers,
+> If you really need to support multiple algorithms, it can be done
+> straightforwardly by adding some helper functions to tpm2-sessions.c
+> that switch on an enum to dispatch to the different functions.=C2=A0
+> Unless you need a large number of algorithms (which you really
+> shouldn't; you should carefully choose what you are supporting) it
+> still tends to be simpler than using crypto_shash.
 
-Hannes
--- 
-Dr. Hannes Reinecke                  Kernel Storage Architect
-hare@suse.de                                +49 911 74053 688
-SUSE Software Solutions GmbH, Frankenstr. 146, 90461 Nürnberg
-HRB 36809 (AG Nürnberg), GF: I. Totev, A. McDonald, W. Knoblich
+We don't get a choice here.  It's whatever name algorithm the user has
+chosen for the trusted key they're trying to load.  The TCG allowed
+hashes (the ones they've defined algorithm number for) are
+
+sha1, sha256-192, sha256, sha384, sha512, sha3-256, sha3-384, sha3-512,
+sm3-256, shake256-192, shake256-256 and shake256-512
+
+But the mandated TCG hashes (the ones a TPM must support) are only
+
+sha1 (now deprecated), sha256, sha384, sm3-256 (only in the Chinese
+market).
+
+> Note also that all the HMAC values are computed over short messages.
+> Re-expressing those as one-shot operations rather than incremental
+> ones would make that a bit easier and slightly more efficient as
+> well.
+
+So basically allocate a fixed message buffer of max size and copy into
+it before doing a one shot HMAC over it and freeing?  Yes, we can do
+that because our longest HMAC sequence is roughly 4x the hash size (so
+a 256 byte buffer for sha512).
+
+Regards,
+
+James
