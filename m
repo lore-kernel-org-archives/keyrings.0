@@ -1,102 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796811449;
-	b=kz1CTVB9nUqtGKWCQ79lAB18Zd79HG0CMF7ff7UJOyavq+F08pjRb94nDDsD10CGIkJc
-	 hZ41o48dVr70g7kYB7QwwvHpwFTZ2CpyGNPRBx/TbAPV8H4Ax/4IFrMcdALGGfOWydO9P
-	 VX+qu5qyxPPLk267kQ11QQz6xkL6vS59A8NA+P69UqgNq+6oCin6Vkd72Te2D6FSHNXCn
-	 SFEngQ5d5zDTAAjEhl7e9X0dUA7f+1jHpGdYjBVMa6N/87uDLC+QXpPfJ5sHUhaxB55rr
-	 4hOUUOB1RK14odqyk8R03KI9deUG+Sw3/uk5LBCgMPk0bKft6ItU5/BDOLqOOPbsBzA==
+	t=1796814187;
+	b=Q+qq/e0f5+wee21q1SMXWSGPdUplQzITWLtwXhUTc/0mIxUHRQyV1novbnJULqI6pvls
+	 Y95U/WRzL7fO4+hcwXg3+NKym0rkqo74htSBWwjazoWxEoVq/NGwPLcMkN5bcj5UQR0zr
+	 Odltp1PbSrTYA4cMkbG4CF1QwT8OeJ6Gtjg4S/nuWwRwipVrKsHzRimhHS1VCdnGoUjdf
+	 o2wjYuSwnlR0jav32ygETelCHHr55bMcK47fJZlzgey4skhkUTs2NQXJlwBNhp3Tctb7D
+	 Id22ymUUZijf8fMXltPvkcFOqTfZo/nbDCCLl/27SobMLzhbgZbfgbovdd6iCb61v+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796811449;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796814187;
 	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
 	 DKIM-Signature:Received:Received:Message-ID:Date:MIME-Version:
 	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Spamd-Result:X-Spam-Score:
-	 X-Spam-Level:X-Spam-Flag;
-	bh=Kh4WpH/x/EFOdqYu43QL/logSrTAMK5qtEs0oo2gvZA=;
-	b=3h0IrU328d/dITT9xx7zxxymbaOrYMDnng8NTopXaD662HYsjiUPPwEHUwPnEQUd3k+L
-	 p4iPiqpqo8jAJuzrrky340F7dSLfADPQCajb6NL3cB7GX55YxlEDJsK2U5kSuCCNJT1rw
-	 I1GIbtzBdaAM7jn23rXkpIENkDb5eLM3ra3it6RGkemLLDdJrE/k4QG1Tq34MO13ATd2T
-	 EpCss8ZxFXg38kaMIBV8i3lrz0ywZu8yrFGjxuZoc2qc/jmPNiPFPYd78Dul1bXZyEAVW
-	 zJHbsuyT+uijoqZ+fxUKt1enr8+4C0D/4/hffj4or/46Tj5tPm/hyD+9dZETl4LmaZg==
+	 Content-Type:Content-Transfer-Encoding:X-Spamd-Result:X-Rspamd-Server:
+	 X-Rspamd-Action:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
+	 X-Rspamd-Queue-Id;
+	bh=4I89MPVFqvyoVNDtzfCAaIqCzXCDTAbnXwDUh9Ze8T4=;
+	b=ozcFb+HIJDd5DO2HMHh3zg/U8ufEZQzRtdTgJR4zjjrfdjGso5BoavW8gRl0qSlIR280
+	 Pztmwxo7R5ZqmXsQijjuWgAnU4jqLBd4DpCzOKNHNFIcb8yzrcm4+ZyiuDgfu4qBFSVG4
+	 GMHQjov9ziIUOyctK1BQsns7FL1TO64Q8HqeYd/HGaZX4rkyGybCNFf57Q5HGqjzJcmKb
+	 Hhyi2x2rPF6z93BZ13ktXThLwR0IPU9+e6X+gH1d0MUke33g8iDBju4zZ4qQfJSk2jTGy
+	 SXV4GaufT5VypSICX42IninAVHXmJSXikpU35sjCiV7MerOPyIpdJpU1eCg0cPsF+lw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=suse.de;
 	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=ArtUbk+y;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=YI488vgE;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=j1HjlXf5;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="LxuLev/p";
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=IzwKc1le;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=X64pmAUn;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=IzwKc1le;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=X64pmAUn;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF170606A31D
-	for <keyrings@vger.kernel.org>; Wed,  9 Dec 2026 10:17:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF170606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66FC1606A31D
+	for <keyrings@vger.kernel.org>; Wed,  9 Dec 2026 11:03:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66FC1606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=ArtUbk+y;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=YI488vgE;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=j1HjlXf5;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=LxuLev/p
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=IzwKc1le;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=X64pmAUn;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=IzwKc1le;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=X64pmAUn
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id E8F092284D;
-	Wed,  9 Dec 2026 10:17:26 +0000 (UTC)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 731621FB3B;
+	Wed,  9 Dec 2026 11:03:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796811447; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	t=1796814183; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=Kh4WpH/x/EFOdqYu43QL/logSrTAMK5qtEs0oo2gvZA=;
-	b=ArtUbk+yhxcnDAYMJ723vAsVSaWbsbaqpd8JY2db8YmuuxZ/+/aXF0+DtIrFazywK66nJN
-	axeHMYHnkAS/UXTspb7svxKSwOiEUM/Lr874Ra6ewqYOEGiCJ/rAhQQUHMW4S7dCD8JhzU
-	6dT63AHR5Xv9ToUQkr7t75thZ2er4no=
+	bh=4I89MPVFqvyoVNDtzfCAaIqCzXCDTAbnXwDUh9Ze8T4=;
+	b=IzwKc1lex6fD1DTSypXhEWJAsC4GE3zZvNGljALCfRoYY41T0dvB1BUl5F0x3FZocHEupM
+	0QiKbTO2s8Al/AL2oHkXV08xzJNKj2xI3FgJdsvFNcH7eS8pfk9Rx5TN8rDkcoGyUsolfH
+	sdnno7WWaKFutlKtg/yhgq32etQXo0w=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796811447;
+	s=susede2_ed25519; t=1796814183;
 	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=Kh4WpH/x/EFOdqYu43QL/logSrTAMK5qtEs0oo2gvZA=;
-	b=YI488vgEm+agh2NK/5VAAjJ0QseCpplwKcko3Qgo3uvKRlbeY7CPecQ0BPC8gnzy2X4uWi
-	tnk8GYtYs7ciKCDA==
-Authentication-Results: smtp-out1.suse.de;
-	none
+	bh=4I89MPVFqvyoVNDtzfCAaIqCzXCDTAbnXwDUh9Ze8T4=;
+	b=X64pmAUno2BvFrk6al+j3JlfX0DWmUjXH3LftFx2ByUr3oWvbqq56EVGnNHgis0ePN0Pty
+	fabGf0IHkdzsLGBg==
+Authentication-Results: smtp-out2.suse.de;
+	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=IzwKc1le;
+	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=X64pmAUn
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796811446; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	t=1796814183; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=Kh4WpH/x/EFOdqYu43QL/logSrTAMK5qtEs0oo2gvZA=;
-	b=j1HjlXf5JH8tkNaOeFMl7btbz/OWOrzQpQklaNkgAswSAmfBhyMM2pZjlQU/8Dl8baOZcb
-	mc6dcAQt03aUy94UIDeDE6jhN4ii9Pn8eOoPJi7/ihN0R344VmYNLha98b0Z46s1/CsEuj
-	M0XM+zSevQLTYBz2dme0ZI0/9dR/jo4=
+	bh=4I89MPVFqvyoVNDtzfCAaIqCzXCDTAbnXwDUh9Ze8T4=;
+	b=IzwKc1lex6fD1DTSypXhEWJAsC4GE3zZvNGljALCfRoYY41T0dvB1BUl5F0x3FZocHEupM
+	0QiKbTO2s8Al/AL2oHkXV08xzJNKj2xI3FgJdsvFNcH7eS8pfk9Rx5TN8rDkcoGyUsolfH
+	sdnno7WWaKFutlKtg/yhgq32etQXo0w=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796811446;
+	s=susede2_ed25519; t=1796814183;
 	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=Kh4WpH/x/EFOdqYu43QL/logSrTAMK5qtEs0oo2gvZA=;
-	b=LxuLev/pThT7krRuodqmZwOJS7V6bKPIOJuKjcB5R16aZw6Ie0tVLPHVPfni3poNhdRxyi
-	Bn8pRH3r790KEUDA==
+	bh=4I89MPVFqvyoVNDtzfCAaIqCzXCDTAbnXwDUh9Ze8T4=;
+	b=X64pmAUno2BvFrk6al+j3JlfX0DWmUjXH3LftFx2ByUr3oWvbqq56EVGnNHgis0ePN0Pty
+	fabGf0IHkdzsLGBg==
 Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 79565134AB;
-	Wed,  9 Dec 2026 10:17:26 +0000 (UTC)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 20F93134C6;
+	Wed,  9 Dec 2026 11:03:03 +0000 (UTC)
 Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
 	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id YCz+ErYqGWtMEAAAD6G6ig
-	(envelope-from <hare@suse.de>); Wed, 09 Dec 2026 10:17:26 +0000
-Message-ID: <c71785c5-b31b-4c29-9d95-dca7771f543f@suse.de>
-Date: Wed, 9 Dec 2026 11:17:25 +0100
+	id GciNOmY1GWs0XQAAD6G6ig
+	(envelope-from <hare@suse.de>); Wed, 09 Dec 2026 11:03:03 +0000
+Message-ID: <1ae16dfd-1f0a-457d-a1e0-53788976ed51@suse.de>
+Date: Wed, 9 Dec 2026 12:03:02 +0100
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -107,7 +109,7 @@ List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 05/15] nvme-common: Separate out keytype 'psk'
+Subject: Re: [PATCH v8 06/15] nvme-keyring: add 'dhchap' key type
 To: sashiko-reviews@lists.linux.dev, Hannes Reinecke <hare@kernel.org>,
  Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
  Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
@@ -118,223 +120,162 @@ To: sashiko-reviews@lists.linux.dev, Hannes Reinecke <hare@kernel.org>,
  "Gustavo A. R. Silva" <gustavoars@kernel.org>
 Cc: linux-nvme@lists.infradead.org, keyrings@vger.kernel.org
 References: <20261208-dhchap-keyring-v4-v8-0-78b559207d47@kernel.org>
- <20261208-dhchap-keyring-v4-v8-5-78b559207d47@kernel.org>
- <sashiko-outbox-256488@kernel.org>
+ <20261208-dhchap-keyring-v4-v8-6-78b559207d47@kernel.org>
+ <sashiko-outbox-256484@kernel.org>
 Content-Language: en-US
 From: Hannes Reinecke <hare@suse.de>
-In-Reply-To: <sashiko-outbox-256488@kernel.org>
+In-Reply-To: <sashiko-outbox-256484@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-Spamd-Result: default: False [-13.29 / 50.00];
+X-Spamd-Result: default: False [-13.50 / 50.00];
 	SUSE_INTERNAL_BYPASS(-9.00)[];
 	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-0.999];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
 	NEURAL_HAM_SHORT(-0.20)[-1.000];
 	MIME_GOOD(-0.10)[text/plain];
 	XM_UA_NO_VERSION(0.01)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	RCPT_COUNT_TWELVE(0.00)[17];
-	ARC_NA(0.00)[];
-	MID_RHS_MATCH_FROM(0.00)[];
-	RCVD_TLS_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	MX_GOOD(-0.01)[];
 	FROM_HAS_DN(0.00)[];
-	TO_DN_SOME(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	ARC_NA(0.00)[];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	RCPT_COUNT_TWELVE(0.00)[17];
+	MIME_TRACE(0.00)[0:+];
 	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	RCVD_TLS_ALL(0.00)[];
+	DKIM_TRACE(0.00)[suse.de:+];
 	RCVD_COUNT_TWO(0.00)[2];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.de:email,infradead.org:email]
-X-Spam-Score: -13.29
-X-Spam-Level: 
+	FROM_EQ_ENVFROM(0.00)[];
+	TO_DN_SOME(0.00)[];
+	DNSWL_BLOCKED(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	MID_RHS_MATCH_FROM(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[infradead.org:email,imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo,suse.de:email,suse.de:dkim]
+X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
+X-Rspamd-Action: no action
 X-Spam-Flag: NO
+X-Spam-Score: -13.50
+X-Spam-Level: 
+X-Rspamd-Queue-Id: 731621FB3B
 
-On 12/8/26 1:42 PM, sashiko-bot@kernel.org wrote:
+On 12/8/26 1:40 PM, sashiko-bot@kernel.org wrote:
 > Thank you for your contribution! Sashiko AI review found 5 potential
 > issues to consider:
-> - [High] nvme-common: Kconfig inversion breaks vmlinux link with modular
->    keytype_psk
-> - [High] nvme: missing NVME_KEYTYPE_PSK select in NVME_FABRICS breaks
->    vmlinux link
-> - [High] nvmet: removing NVME_KEYRING select from NVME_TARGET breaks
->    vmlinux link
-> - [Low] nvme-common: MAINTAINERS typo keytype-psk.c and orphaned common
->    files
-> - [Low] nvme-common: unnecessary CRC32 select and unused headers in
->    keytype_psk.c
+> - [High] nvme-keyring: KEY_TYPE_NET_DOMAIN causes NULL deref when
+>    CONFIG_NET=n
+> - [Medium] nvme-keyring: user_update() reserves raw datalen instead of
+>    quotalen
+> - [Medium] nvme-keyring: %lu format mismatch for size_t in
+>    nvme_dhchap_psk_preparse()
+> - [Low] nvme-keyring: wrong filename keytype-dhchap.c in MAINTAINERS
+> - [Low] nvme-keyring: inverted kernel-doc for
+>    nvme_dhchap_encoded_key_size()
 > --
 > 
-> commit b8749bfec74772457bea0b029b516b4cf7a0ba04
+> commit b88b2e1c1f7c086a944cd0ad04cdf638773edeb2
 > Author: Hannes Reinecke <hare@kernel.org>
 > 
-> nvme-common: Separate out keytype 'psk'
+> nvme-keyring: add 'dhchap' key type
 > 
-> This commit moves the 'psk' keytype definition, lookup, and validation
-> helpers from drivers/nvme/common/keyring.c into a separate
-> drivers/nvme/common/keytype_psk.c module controlled by
-> CONFIG_NVME_KEYTYPE_PSK.
+> This commit adds a standalone 'dhchap' key type module for storing
+> DH-HMAC-CHAP secret keys using a user-type compatible payload with a
+> base64-encoded read callback.
 > 
 >> diff --git a/MAINTAINERS b/MAINTAINERS
->> index 93abbb315065d..c69ba4d35d7f3 100644
+>> index c69ba4d35d7f3..7f46345640169 100644
 >> --- a/MAINTAINERS
 >> +++ b/MAINTAINERS
->> @@ -20041,7 +20041,6 @@ F:	Documentation/ABI/stable/sysfs-nvme
->>   F:	Documentation/admin-guide/nvme-multipath.rst
->>   F:	Documentation/fault-injection/nvme-fault-injection.rst
->>   F:	Documentation/nvme/
->> -F:	drivers/nvme/common/
->>   F:	drivers/nvme/host/
->>   F:	include/linux/nvme-*.h
->>   F:	include/linux/nvme.h
->> @@ -20051,10 +20050,14 @@ NVM EXPRESS FABRICS AUTHENTICATION
->>   M:	Hannes Reinecke <hare@suse.de>
->>   L:	linux-nvme@lists.infradead.org
+>> @@ -20052,6 +20052,7 @@ L:	linux-nvme@lists.infradead.org
 >>   S:	Supported
->> +F:	drivers/nvme/common/auth.c
->> +F:	drivers/nvme/common/keyring.c
->> +F:	drivers/nvme/common/keytype-psk.c
->>   F:	drivers/nvme/host/auth.c
->>   F:	drivers/nvme/target/auth.c
->>   F:	drivers/nvme/target/fabrics-cmd-auth.c
->>   F:	include/linux/nvme-auth.h
->> +F:	include/linux/nvme-keyring.h
+>>   F:	drivers/nvme/common/auth.c
+>>   F:	drivers/nvme/common/keyring.c
+>> +F:	drivers/nvme/common/keytype-dhchap.c
 > 
 > [Severity: Low]
-> There is a typo in drivers/nvme/common/keytype-psk.c (the file created is
-> drivers/nvme/common/keytype_psk.c with an underscore), which breaks
-> scripts/get_maintainer.pl --self-test.
-> 
-> Removing F: drivers/nvme/common/ without matching the remaining files also
-> orphans Kconfig, Makefile, .kunitconfig, and tests/auth_kunit.c under
-> drivers/nvme/common/.
-> 
-Will be fixed up in the next round.
-
->> diff --git a/drivers/nvme/common/Kconfig b/drivers/nvme/common/Kconfig
->> index f1639db65fd38..6c93ecd984ba4 100644
->> --- a/drivers/nvme/common/Kconfig
->> +++ b/drivers/nvme/common/Kconfig
->> @@ -4,6 +4,12 @@ config NVME_KEYRING
->>          tristate
->>          select KEYS
->>   
->> +config NVME_KEYTYPE_PSK
->> +       tristate
->> +       select KEYS
->> +       select CRC32
->> +       select NVME_KEYRING
->> +
-> 
-> [Severity: High]
-> Does this select direction allow CONFIG_NVME_KEYRING=y with
-> CONFIG_NVME_KEYTYPE_PSK=m, breaking the vmlinux link?
-> 
-> nvme_tls_psk_default() in drivers/nvme/common/keyring.c calls
-> nvme_tls_psk_lookup() under IS_ENABLED(CONFIG_NVME_KEYTYPE_PSK), while
-> keytype_psk.c calls no symbols from keyring.c.
-> 
-> With CONFIG_BLK_DEV_NVME=y, CONFIG_NVME_HOST_AUTH=y (forcing
-> CONFIG_NVME_KEYRING=y), CONFIG_NVME_TCP=m, and CONFIG_NVME_TCP_TLS=y,
-> CONFIG_NVME_KEYTYPE_PSK evaluates to m.  Built-in keyring.o then fails
-> to link vmlinux with an undefined reference to nvme_tls_psk_lookup().
-> 
-> [ ... ]
-> 
-Kconfig selection will be fixed in the next round.
-
->> diff --git a/drivers/nvme/common/keytype_psk.c b/drivers/nvme/common/keytype_psk.c
->> new file mode 100644
->> index 0000000000000..71c48409e8027
->> --- /dev/null
->> +++ b/drivers/nvme/common/keytype_psk.c
->> @@ -0,0 +1,124 @@
->> +// SPDX-License-Identifier: GPL-2.0
->> +/*
->> + * Copyright (c) 2023 Hannes Reinecke, SUSE Labs
->> + */
->> +
->> +#include <linux/module.h>
->> +#include <linux/crc32.h>
->> +#include <linux/base64.h>
->> +#include <linux/unaligned.h>
->> +#include <linux/seq_file.h>
->> +#include <linux/key-type.h>
->> +#include <keys/user-type.h>
->> +#include <linux/nvme.h>
->> +#include <linux/nvme-tcp.h>
->> +#include <linux/nvme-keyring.h>
-> 
-> [Severity: Low]
-> keytype_psk.c does not use linux/crc32.h, linux/base64.h,
-> linux/unaligned.h, linux/seq_file.h, or linux/nvme-tcp.h.  Similarly,
-> config NVME_KEYTYPE_PSK in drivers/nvme/common/Kconfig selects CRC32
-> unnecessarily, pulling it into NVMe target-only TLS builds.
+> The file added by this patch is drivers/nvme/common/keytype_dhchap.c with
+> an underscore rather than a hyphen, so this entry will not match it.
 > 
 Will be fixed with the next round.
 
+>> diff --git a/drivers/nvme/common/keytype_dhchap.c b/drivers/nvme/common/keytype_dhchap.c
+>> new file mode 100644
+>> index 0000000000000..8d00f2f754303
+>> --- /dev/null
+>> +++ b/drivers/nvme/common/keytype_dhchap.c
+> 
 > [ ... ]
 > 
->> diff --git a/drivers/nvme/host/Kconfig b/drivers/nvme/host/Kconfig
->> index 31974c7dd20c9..b9efd66cec99c 100644
->> --- a/drivers/nvme/host/Kconfig
->> +++ b/drivers/nvme/host/Kconfig
->> @@ -103,6 +103,7 @@ config NVME_TCP_TLS
->>   	select NET_HANDSHAKE
->>   	select KEYS
->>   	select TLS
->> +	select NVME_KEYTYPE_PSK
->>   	help
->>   	  Enables TLS encryption for NVMe TCP using the netlink handshake API.
+>> +	/* Limit the maximum size of a key to 1k to avoid overflow */
+>> +	if (!prep->data || prep->datalen < 10 || prep->datalen > 1024) {
+>> +		pr_debug("%s: Invalid key data length %lu",
+>> +			 __func__, prep->datalen);
+>> +		goto out_err;
+>> +	}
 > 
-> [Severity: High]
-> Can built-in fabrics.o fail to link against nvme_tls_psk_validate_key()
-> when CONFIG_NVME_FABRICS=y and CONFIG_NVME_TCP=m?
+> [Severity: Medium]
+> Should %lu be %zu here?  prep->datalen has type size_t, so %lu triggers a
+> -Wformat warning (and breaks CONFIG_WERROR=y builds) on 32-bit
+> architectures.  The format string is also missing a trailing newline.
 > 
-> Because NVME_TCP_TLS is a bool depending on tristate NVME_TCP, selecting
-> NVME_KEYTYPE_PSK here evaluates to m when CONFIG_NVME_TCP=m and
-> CONFIG_NVME_TCP_TLS=y.
-> 
-> config NVME_FABRICS still selects NVME_KEYRING if NVME_TCP_TLS, not
-> NVME_KEYTYPE_PSK.  When CONFIG_NVME_FABRICS=y (for example via
-> CONFIG_NVME_RDMA=y), nvmf_parse_key() in built-in fabrics.o references
-> modular nvme_tls_psk_validate_key() and breaks the vmlinux link.
-> 
-Kconfig selection will be fixed with the next round.
+Fixed for the next version.
 
->> diff --git a/drivers/nvme/target/Kconfig b/drivers/nvme/target/Kconfig
->> index 69bde270115e2..0346c1b0b4254 100644
->> --- a/drivers/nvme/target/Kconfig
->> +++ b/drivers/nvme/target/Kconfig
->> @@ -4,7 +4,6 @@ config NVME_TARGET
->>   	tristate "NVMe Target support"
->>   	depends on BLOCK
->>   	select CONFIGFS_FS
->> -	select NVME_KEYRING if NVME_TARGET_TCP_TLS
->>   	select KEYS if NVME_TARGET_TCP_TLS
->>   	select SGL_ALLOC
->>   	help
->> @@ -99,6 +98,7 @@ config NVME_TARGET_TCP_TLS
->>   	depends on NVME_TARGET_TCP
->>   	select NET_HANDSHAKE
->>   	select TLS
->> +	select NVME_KEYTYPE_PSK
->>   	help
->>   	  Enables TLS encryption for the NVMe TCP target using the netlink handshake API.
+> [ ... ]
+> 
+>> +/**
+>> + * nvme_dhchap_encoded_key_size - Size of the base64-encoded key
+>> + * @size: size of the decoded key
+>> + *
+>> + * Returns the expected size of the key after base64 decoding
+>> + * including 4 bytes of CRC.
+>> + */
+>> +static inline int nvme_dhchap_encoded_key_size(int size)
+> 
+> [Severity: Low]
+> This kernel-doc says "after base64 decoding", but
+> nvme_dhchap_encoded_key_size() returns the size after base64 encoding.
+> 
+Fixed for the next version.
+
+> [ ... ]
+> 
+>> +static struct key_type nvme_dhchap_psk_key_type = {
+>> +	.name           = "dhchap",
+>> +	.flags          = KEY_TYPE_NET_DOMAIN,
 > 
 > [Severity: High]
-> Does removing select NVME_KEYRING from NVME_TARGET break the vmlinux link
-> when CONFIG_NVME_TARGET=y, CONFIG_NVME_TARGET_TCP=m, and
-> CONFIG_NVME_TARGET_TCP_TLS=y?
+> Can KEY_TYPE_NET_DOMAIN cause a NULL pointer dereference when CONFIG_NET
+> is disabled?
 > 
-> Because NVME_TARGET_TCP_TLS depends on tristate NVME_TARGET_TCP,
-> selecting NVME_KEYTYPE_PSK here leaves both CONFIG_NVME_KEYTYPE_PSK and
-> CONFIG_NVME_KEYRING as m.
+> NVME_KEYTYPE_DHCHAP does not depend on NET, and init_nsproxy.net_ns is
+> NULL when CONFIG_NET=n.  Any add_key("dhchap", ...) then dereferences
+> current->nsproxy->net_ns->key_domain in key_set_index_key() and oopses.
+> Either depend on NET in Kconfig or gate the flag on IS_ENABLED(CONFIG_NET).
 > 
-> Built-in nvmet then fails to link vmlinux with undefined references to
-> nvme_keyring_id() in nvmet_ports_make() (and nvme_tls_psk_refresh() in
-> nvmet_auth_insert_psk() when CONFIG_NVME_TARGET_AUTH=y).
+
+Fixed with the next version.
+
+>> +	.preparse       = nvme_dhchap_psk_preparse,
+>> +	.free_preparse  = user_free_preparse,
+>> +	.instantiate    = generic_key_instantiate,
+>> +	.update         = user_update,
 > 
-Kconfig selection will be fixed with the next round.
+> [Severity: Medium]
+> Does pairing generic_key_instantiate() with user_update() overcharge key
+> quota on update?
+> 
+> nvme_dhchap_psk_preparse() sets prep->quotalen to the decoded payload
+> size (38, 54, or 70 bytes) while prep->datalen stays at the raw input
+> length (up to 1024 bytes).  generic_key_instantiate() reserves
+> prep->quotalen, but user_update() reserves prep->datalen.
+> 
+> Updating a key via keyctl(KEYCTL_UPDATE, ...) therefore inflates
+> key->datalen and quota usage, and can fail with -EDQUOT when rotating a
+> key in place near the quota limit.  A dedicated update callback reserving
+> prep->quotalen would keep creation and update consistent.
+> 
+Added a new nvme_dhchap_psk_update() function in the next version.
 
 Cheers,
 
