@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796938586;
-	b=rtkVCdKXTQQf8zmyK+Cmesgt9/Zo5P8SrRnzfabYmnWURb7I31y2fFxhsbzquNSIe6ik
-	 ubfyjj1LLKr3Bgb+v+yJYPXj8iJb/Dp7040GZhc7zXW6/Lv4/IavS9vCExAV+oy71zHH7
-	 0CIp6J0ywL+/hBNOqkr33yI+t82G2PCKUGjPfseADgYQGwvK/hkE25C89p4PI3ZtlzHOb
-	 t2K3l1F8LFZSmqkjDnpdy7CcTykbMQoHfmMPl+6/CJT5xypzq13Momm0ZBBtsmycvjGFY
-	 2hc/UquTgrldtRpPF5+pCf80j8O+K1Y39js/LooyFydX5DTZj+2IHqx2j/xkkMiCbyQ==
+	t=1796939154;
+	b=qaDvhq/HEc+1HNo1IbR3I3Y9giOZDl9IZH+4OtHEkarN5JRcl5ZS3nzQfg+qtyinSzQ1
+	 IiVR1bTkoOm14VNolcxSi0V+91zX+pI9W91jghxg6obl65AxPhLCwfA/uXyxsBFKIIy4v
+	 445swKWOcn78KiaxW4XqJSDriUJBsjaG65VrE3R/MzLM9AWlkUbZY2TUSGTVJditp6eU6
+	 lINKzgRub/ice0fa3qO3tzFUv3ZHSiKgX7dnAV+dWbEpcbZxXnoG1GC4DC4L/vR1NiJ38
+	 hnPPBOBEGDfir9X1Jrig3A+fsbAb7F4xHUSiM5DXRZ3NX2wmLpTwsIl7qdoBvQNcF5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796938586;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796939154;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=uBCx+D2QRF24+tiWhVFpupCsNT4vdvjz1mvkevKlI+Y=;
-	b=ca7kOsj9pSdJ80TbBpuFPdvpayTlA1FrgZ3GGM+wEiShGsBzZBwzGLJiA+h+NcmApnnA
-	 0G/oBY869dm5PXWJzFGMLXXzB4Fgq+oj4EfipUrI4dBiksOpdZPnt8bjPjNqxbBJHw61V
-	 ZTQkyT8NNp4iKiHTOWvVbOXeQiZofj3ebXnm6orZ3/PsrccOiKODg5mIKICHoqgVpjczp
-	 IDvqm6hUV0c5bgK3uw2cwHA5K3zqBYNaFuL51mYfNhgYjPhU5uMFxNA0D/ZyxkS7zRrFw
-	 2YeK5emJ/iiEvAY4g15qjFgKBGDrW+Ops20nSHunJeW5vPmKU4xQ/nOBiHlyDKfEDqA==
+	bh=FpvhUSwB/sGeW6F/qMT8lY6vRgc7uXB5BTP4sGQ4pWY=;
+	b=ofIAhj/YUH7X8XOnktQS4BabPflYdF/TmvGyBge+YRkGTMihoQbf0yGOSFqFngINlY2P
+	 t77SlOjNryaBnB8gn/swI7VqBDq1r/VjddrfzzAA0fIcEUYghr0JrZBRB62a+1SLAhR2F
+	 3aCvVGddG0P4LZy76UpviCBE0q2ozmxu2aPU265bd43rRoEzhGH23TtBS1rkJUStlJI2z
+	 H+8ufELpS8Fy5sGmshQUzwSaRbcEI8gs/gxbr4PQ+s5wwIto+0ox1z/bdFAC3e/CVSYMB
+	 rAJshBuxmttJImHm8mTNP6kxevYxnwf0hKJ7ET9+r2CDnsVjKIIE5NNduhm4/ZOgZFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fxFMWvcY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=As5PpZnv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 1C163606A31A;
-	Thu, 10 Dec 2026 21:36:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id A1378606A31A;
+	Thu, 10 Dec 2026 21:45:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fxFMWvcY
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 15E271F0092B;
-	Thu, 10 Dec 2026 21:36:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=As5PpZnv
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id B4AAC1F0092B;
+	Thu, 10 Dec 2026 21:45:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796938585;
-	bh=uBCx+D2QRF24+tiWhVFpupCsNT4vdvjz1mvkevKlI+Y=;
+	s=k20260515; t=1796939154;
+	bh=FpvhUSwB/sGeW6F/qMT8lY6vRgc7uXB5BTP4sGQ4pWY=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=fxFMWvcYLC/7Dv5C944hlEo97gvqDWUZ461HDqGeU7LLFm0v39i8pRIssWTsax8i/
-	 A5CWVgPBxjMnM3wUyyi0IiReKDcbUUPa14k3VW1OihOKLvaw8WV2qhBS2b8f98hm3a
-	 9m/Sb2OQwqSF2XGrUkrCDguUEDJuPgTCPgrC63NEvm3cq+A62MS8B9gEENch/AdkD+
-	 Qx4sIieho6vxYFHp++Epb04dNF94J7NtRX5pSJlgAJSBEEzq9pD0C7mvkkGYL+xAYw
-	 qnt4/U072/qEJNhhl6t9wVBfBzrGRG4f2GNbQXUpsZdM+N6BCZFmTQZlUwAu9n/lrm
-	 Q7Mgw+i774bQg==
-Date: Thu, 10 Dec 2026 23:36:22 +0200
+	b=As5PpZnvdWH3uxmWs/prmajt/3Gy1yhJK46BBtRQzcx0lRYxR+CdX4phM2czAEAmn
+	 8sYQHLCN+ss5GMjJcH6Iv+a1r2VGLfOyqssL0SnOI97VVVAOa+AgdTW6w/VnDFnfko
+	 tk+v8UheF697B+9NNFwX8LGjvCucJS3Z717uCclpkSdpPlVL9isnF/iodVMfJmLETP
+	 WvSUEJr+ck3JOvzw/I+ubYngN7BreBnVysOCF16/4jXwXIH5gTZ6snhm6/Wdi0dfkI
+	 TXkmCcQqZ+PaChI4vzHLEvhvwBV/hnpvMyBtvD8p5uxizAX6O44Das5TfB5f5seQbI
+	 I08dh6y+3cx7A==
+Date: Thu, 10 Dec 2026 23:45:50 +0200
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: Andrii Tereshchenko <opensource@andrii.net>
 Cc: David Howells <dhowells@redhat.com>, Paul Moore <paul@paul-moore.com>,
@@ -47,8 +47,9 @@ Cc: David Howells <dhowells@redhat.com>, Paul Moore <paul@paul-moore.com>,
 	"Serge E. Hallyn" <serge@hallyn.com>, keyrings@vger.kernel.org,
 	linux-security-module@vger.kernel.org, stable@vger.kernel.org
 Subject: Re: [PATCH] KEYS: Refund link quota in keyring_gc()
-Message-ID: <axsbVrmWcRZN-JmJ@kernel.org>
+Message-ID: <axsdjiI9i5S23_1R@kernel.org>
 References: <e4878798-3b3a-40bc-868e-951869cd5ecc@mid.andrii.net>
+ <axsbVrmWcRZN-JmJ@kernel.org>
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -60,49 +61,31 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <e4878798-3b3a-40bc-868e-951869cd5ecc@mid.andrii.net>
+In-Reply-To: <axsbVrmWcRZN-JmJ@kernel.org>
 
-On Thu, Dec 10, 2026 at 01:21:59PM -0800, Andrii Tereshchenko wrote:
-> keyring_gc() drops links to dead keys without giving back the
-> KEYQUOTA_LINK_BYTES each one is charged, so the keyring's owner can run
-> out of key quota even on an empty keyring with no links. The charge
-> stays with the owner also when another user made the links, so a user
-> allowed to link or write to someone else's keyring impacts that user's
-> key quota even when no links exist anymore. Recharge the keyring for
-> the links that assoc_array_gc() leaves.
+On Thu, Dec 10, 2026 at 11:36:26PM +0200, Jarkko Sakkinen wrote:
+> On Thu, Dec 10, 2026 at 01:21:59PM -0800, Andrii Tereshchenko wrote:
+> > keyring_gc() drops links to dead keys without giving back the
+> > KEYQUOTA_LINK_BYTES each one is charged, so the keyring's owner can run
+> > out of key quota even on an empty keyring with no links. The charge
+> > stays with the owner also when another user made the links, so a user
+> > allowed to link or write to someone else's keyring impacts that user's
+> > key quota even when no links exist anymore. Recharge the keyring for
+> > the links that assoc_array_gc() leaves.
+> > 
+> > Fixes: b2a4df200d57 ("KEYS: Expand the capacity of a keyring")
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Andrii Tereshchenko <opensource@andrii.net>
 > 
-> Fixes: b2a4df200d57 ("KEYS: Expand the capacity of a keyring")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Andrii Tereshchenko <opensource@andrii.net>
+> This sounds legit. I'll check this through once I bandwidth but only
+> now I can say that because the commit message alone is enough to
+> makes me confirmed that it is a good use of time.
+> 
+> Even in the case if the conclusions were wrong, it is a good use of
+> time.
 
-This sounds legit. I'll check this through once I bandwidth but only
-now I can say that because the commit message alone is enough to
-makes me confirmed that it is a good use of time.
+Be free to send v2 tho (Sashiko issue)
 
-Even in the case if the conclusions were wrong, it is a good use of
-time.
+I'll look through that once availabe at some point.
 
-> ---
-> Found with a custom-written formal model of the keyring code;
-> reproduced on unmodified mainline, without kernel changes.
-> Tested on e844957d87c0 (KASAN, panic_on_warn=1, and lockdep): without
-> the patch, fewer than 5000 key adds and invalidations, by the keyring's
-> owner or by a user allowed to link it, use up the owner's entire
-> default quota of 20000 bytes while the keyring stays empty; with it,
-> no quota is lost (two boots each; the owner's case also on v7.3.8 and
-> v6.12.121; reproducer on request).
-
-I say this politely: I don't need this information. The commit message
-must close the case, regardless of tools be it text editor, LLM or
-formal analysis tools. Now it serves it purpose, and you erased
-the need for this disclaimer.
-
-E.g., the only AI opinion I've ever had is that it is yet another
-text editor that changes nothing. Bad output is bad output as
-far as I'm concerned whether or not fingers or bots did it.
-
-I was always against "Assisted-by" tag because it stresses
-contributors in a wrong way, and makes to focus on matters
-having nothing to do with quality.
-
-Br, Jarkko 
+Br, Jarkko
