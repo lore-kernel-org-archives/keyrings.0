@@ -1,57 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796868338;
-	b=e6hTPGXEN2tl/B9WziGgzK+k2eM+nKGYaa99fJJCEOCCu5zxnu8tDOcib06osP6HmiVi
-	 u+iXOu09/47MFORln47UoWSfBEyxIOqvk40SMTVAnKwrbrM4pNKPsi3WlZ/x+pBX5EVTS
-	 5B8Ye1nIHJmblQiqn/mqOSZoZcsWhR1xsGzExO8B9ztDZ6V8cz7jr56rGlr29rJTcsANK
-	 WsxH6tfvKEVYlZL2azvmEm6TZ9facx4ZtpgVQwaY0w9xhuamk/Fmu0yRfLSTJTWr0XY53
-	 PFnJ6rBXa7hDslzmPuoArwaXynJoGGgm5VhTMbAW9KuWdvOhwnzzd5koVDpUfmBSTjg==
+	t=1796869454;
+	b=FE0ZMkyH2gGJ0cpiAy6rkAkAanyIUwvsHkXEOUvB5fxVKMcI5vPofFX22S2367rVHxLJ
+	 HG/kAHXSrlffZbTG/63ypRU1smmHv1SetiK77kQT0FqXD7eR4pNQg/sT+KiA7SKtZwrUR
+	 c+SgZT4dBrccvGpuTFjJjVmZRzUiSNpEqrzPWPgUOE2Wez4ePw3MlCFZ5SrcbZ5qOlu70
+	 FJ3pr7BnHOq1IgFUjLPgBLR2LRkMiZcV4/FjhUe+jAAsA30NT5YePEy7oFEACy70aa7fw
+	 oBpu11nWUAWVQ7u3hrPmqUEY+bq3qXnjZ5SiDDZvN71alx4A2tx3OCFlI434Dur4/5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796868338;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796869454;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:X-Mailer;
-	bh=Y6ND8wrd+HMoMuuBqEZHc3Jf9bsIs0kXqgrPUnBXjV0=;
-	b=dmSrZ8sl07/XN5lsnLKAqEoEiIPpkHozt1t8NRVH5fd2FC0SYZZLMW8wa8iFDOeMWW21
-	 mZTxM8lJrdCv1GOIU+Xnork2znDubndFMeCLpbTGEg1/s0fAB+uUB3s6xlRgbJoY3ytiB
-	 pHpsMLmdowf16dHun6lzSyl0UdEdPjrToo+Ye5WUDDr0kQH6w8ykQWmkDELNdCbZPvkbk
-	 Dqvl4jnKblrC5fGyz49warYVtcqhmcLT2hhTkzjLMIV/75Z9ywZPo44fh2ei90SLKDVAf
-	 P8k3cZK1tTPFuMuPpg7sjYBCVcVQ8NrC9g/ralvLBC2k/cBKB3w5PAaBEV2Vh/AqcOA==
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=Q3XlNPnMK0SbXJd2xx+8/eS4i83UnY8p2XTCydfzx28=;
+	b=ltWz3yeTeOXT4HF9389+7EW0qSiyGBjr7vWrLS3oShcLeWw14B+1rajm7VLy7VpipAHH
+	 dnggG2YH0dnGZw7Osap+gfM2kfFhUsh5+0BULeeidhvTEAZugfHyilU3y9hiMJcywbcba
+	 IAXGueqjBWuC9IZUd+hC9FTRAvMFWHp3D6eGaZ2OYXXM7tAHmJRLsp1AyI/ADKRLx+b1z
+	 WpCagADNM2gBaPyQQC9SRDeyxgZYjhIsda2nC6/SbjOcewc3bJfM/b2uaInGi9TlfIgtk
+	 D6RddKAzPCJsVM6COG04Xc0Rla2YWcVRHFXtz9yM56X+6YG+UDGgDAn1oF0eWbWecDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZPKMk1TZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TuTxs4R4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id E03DE606A31A;
-	Thu, 10 Dec 2026 02:05:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id AD61A606A32D;
+	Thu, 10 Dec 2026 02:24:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZPKMk1TZ
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 390CA1F00936;
-	Thu, 10 Dec 2026 02:05:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TuTxs4R4
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 09F741F0092B;
+	Thu, 10 Dec 2026 02:24:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796868337;
-	bh=Y6ND8wrd+HMoMuuBqEZHc3Jf9bsIs0kXqgrPUnBXjV0=;
-	h=Date:From:To:Cc:Subject;
-	b=ZPKMk1TZPDHdh2db44VnKU6Og1ndan/X6qMewfWGABdMBjF9L8BoFaa6LjScEXVwa
-	 blrL6FJKjOfZpJJTpn9sKvmy8z78VGuOUTGgHMX/nnNTq769zkCKUEh7nFqB2n2/OZ
-	 C+Wu7bmYeIKvsTtIlSmki9Gvg7EWgVXVChkYx5CEikbGGwskMHZP8T7ysM44NKc07t
-	 5uXNi0iD5C7pX/GfXJ/tkU4ToYOBiR8myiJmKXu3592FMFJmGJzAfmB7ExwU2DENjT
-	 VyN+XyTXm5qCBfjn2vz6tb6qFppXi8lpVl+bLK1gkSHsZXibhir9Ex566Mm/ljoSWV
-	 YmzFwOeKcgu1g==
-Date: Thu, 10 Dec 2026 04:05:33 +0200
+	s=k20260515; t=1796869454;
+	bh=Q3XlNPnMK0SbXJd2xx+8/eS4i83UnY8p2XTCydfzx28=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=TuTxs4R4xhVHhMvoNH4APjHiU893DNAxzmVcnvhFQbtdZLEjWg6rwXMTwX2pTpyg/
+	 Bm2ydc+oC3TW8vi06Gv/4Df+zBom5ruAEcbrQdF5Jz7DKI13G5geUzo5Aao66IJhRh
+	 DmHfU8VVSzf04Hi9EPiAhaZps/OCNICZ2yphi9+R0DXxKiMmfVD1OeOW2YIXzid2Qq
+	 3/btAMu4sWo/pDqVqLPZdZXLfeK3SbnmFeER8QERZsISTp+J6hRdvbckFNuQlH/glu
+	 +zRpjz+LSGhVFZLoUjBRBHgXxJzwARetI4RFKJ+wkFtaV44z92UW/5IZlApQn7eh9G
+	 dy+RNv5npK32A==
+Date: Thu, 10 Dec 2026 04:24:10 +0200
 From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: David Howells <dhowells@redhat.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	Mimi Zohar <zohar@linux.ibm.com>,
-	Eric Biggers <ebiggers@kernel.org>, keyrings@vger.kernel.org,
-	linux-integrity@vger.kernel.org,
-	linux-security-module@vger.kernel.org
-Subject: [GIT PULL] KEYS: changes for v7.5
-Message-ID: <axoI7TZWv5_FeiV2@kernel.org>
+To: Andrii Tereshchenko <opensource@andrii.net>
+Cc: David Howells <dhowells@redhat.com>, Paul Moore <paul@paul-moore.com>,
+	James Morris <jmorris@namei.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Mat Martineau <martineau@kernel.org>, keyrings@vger.kernel.org,
+	linux-security-module@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [opensource] Re: [PATCH 2/2] KEYS: Check for keyring cycles
+ through restrictions
+Message-ID: <axoNSg1-gY8VWnRZ@kernel.org>
+References: <7ddda417-d788-418b-bdce-b36940c772c8@mid.andrii.net>
+ <bb2b38c4-08a1-4d4c-b1d5-ae14127caf09@mid.andrii.net>
+ <axnd-7O8sPSLR3VG@kernel.org>
+ <CAFyqtiseczh9=9ooRnpw-X19Xv49-YiAak-5Fb1ypcyBV-5Mzw@mail.gmail.com>
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -61,71 +64,34 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-X-Mailer: aerc
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAFyqtiseczh9=9ooRnpw-X19Xv49-YiAak-5Fb1ypcyBV-5Mzw@mail.gmail.com>
 
-The following changes since commit 292ac9b693fa0ccb541abb54c60a8507507ce364:
+On Wed, Dec 09, 2026 at 03:42:24PM -0800, Andrii Tereshchenko wrote:
+> On Wed, Dec 9, 2026 at 3:02 PM 'Jarkko Sakkinen' via Andrii Co. Open Source
+> <opensource@andrii.online> wrote:
+> > Please at least write your own commit messages.
+> >
+> > Applies to all three patches that you sent. You make zero effort
+> > rationalizing your code changes, and this is a problem regardless
+> > there is a bug or not.
+> >
+> > Br, Jarkko
+> 
+> Feedback taken; commit messages will be redone.
 
-  Linux 7.4-rc6 (2026-12-06 14:33:56 -0800)
+So don't "do the commit messages": it should be a side-effect of
+understanding really. It's for your own congnitive good really, and
+really just "do better and you feel better" is IMHO a pursuable goal in
+life in general.
 
-are available in the Git repository at:
+If after that you have wrong understanding, it's written down and is
+heck a lot more useful than this weird LLM transcript. Then there is a
+something to discuss and address.
 
-  git://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd.git tags/keys-v7.5
+Rush neither wins time right now anyway as nothing will get anywhere
+before next year anyhow.
 
-for you to fetch changes up to f2ca43e063d16dab1487ac5405476b026d672de3:
-
-  lib: Remove assoc_array (2026-12-07 19:12:53 +0200)
-
-----------------------------------------------------------------
-[GIT PULL] KEYS: changes for v7.5
-
-Replace assoc_array with rhashtable:
-
-1. Introduce keyring_is_empty() in order to debound callers from the
-   keys internals.
-2. Use rhashtable for direct lookups and an RCU list for iteration.
-   The list order is followed over the hash order.
-3. Remove assoc_array.
-
-Great news is also that unlink, clear, revoke and GC are no longer
-allocating memory.
-
-Special thanks to Eric Biggers for suggesting the switch in the first
-place, and reviewing the series.
-
-Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
-
-----------------------------------------------------------------
-Jarkko Sakkinen (3):
-      KEYS: Introduce keyring_is_empty()
-      KEYS: Replace assoc_array with rhashtable
-      lib: Remove assoc_array
-
- Documentation/core-api/assoc_array.rst             |  566 ------
- Documentation/core-api/index.rst                   |    1 -
- .../translations/zh_CN/core-api/assoc_array.rst    |  473 -----
- .../translations/zh_CN/core-api/index.rst          |    1 -
- drivers/md/dm-verity-verify-sig.c                  |    2 +-
- fs/verity/signature.c                              |    2 +-
- include/keys/keyring-type.h                        |    1 -
- include/linux/assoc_array.h                        |   88 -
- include/linux/assoc_array_priv.h                   |  178 --
- include/linux/key-type.h                           |    1 -
- include/linux/key.h                                |   29 +-
- kernel/bpf/keys.c                                  |    2 +-
- lib/Kconfig                                        |   14 -
- lib/Makefile                                       |    1 -
- lib/assoc_array.c                                  | 1885 --------------------
- security/keys/Kconfig                              |    1 -
- security/keys/internal.h                           |   14 +-
- security/keys/key.c                                |   22 +-
- security/keys/keyring.c                            | 1017 +++++------
- security/keys/request_key.c                        |    8 +-
- .../selftests/dm-verity/test-dm-verity-keyring.sh  |    2 +-
- 21 files changed, 496 insertions(+), 3812 deletions(-)
- delete mode 100644 Documentation/core-api/assoc_array.rst
- delete mode 100644 Documentation/translations/zh_CN/core-api/assoc_array.rst
- delete mode 100644 include/linux/assoc_array.h
- delete mode 100644 include/linux/assoc_array_priv.h
- delete mode 100644 lib/assoc_array.c
+Br, Jarkko
