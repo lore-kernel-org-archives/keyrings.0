@@ -1,72 +1,75 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796866401;
-	b=a9P8bfv6wN2/U3/t+sfzUUjFLYOJ2uJ/kD19txtOl+nHSvGVb+Lu3eo6ci/Xq3wL5K6g
-	 NTFO3AH3eLATjBovwik8h+wb0zwerKtcfOL+ZLyF9SPug72r7AO//jWiyCu0xnnno2qEE
-	 zq+cPynBMO1gMlewRv3d9TUHWOCahPiBJYoeSYUByYYOqPdJxfyB//pF54G99pRSCU2Cg
-	 PqrnCPEKfwpHZgNWpMHVx5vLqgbOW3ldEO1i2vYgDjSwrapgBzGuZ4s/JsXKx3QSiNUEj
-	 MqxKQ9po4pw5ulQU4tC0AATfHZxBmZQsJTZH8DvQaxT1PX5Wzr4Zbmo9FzjDe2c3Gsg==
+	t=1796866403;
+	b=rV/WbdKaxwtmfcgQBHPkyKqNqzgrhJu11Cfyd4wM8U+ig2egWhc237Ly3eRHErmgovYy
+	 TqHdTHAmOYaojYqihKvdG77tEDT4BBtdA3zbKj+DmCeo3w8baByouSLfXQQoT+QaA8Bu7
+	 OL2sZG2PK2oQdQvANTQEk6GHV4Zz0s2wL2Dl3VSBHhsjLwsjBke1kPpqbqQe5DtIwiTj5
+	 xwQPRnfE1MWlT9oUxk1ROHlIFkUM71xg2Zj5JbxGrl8x7JcJUIlVC3bk4FOeB5zR4WRGn
+	 m2ZXFOgVS/fGuaB/5aazMRwYKUJeUbP0MT8AEazuCPN1aMps/sciNENfU6kYUE5ikdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796866401;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796866403;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 X-ThriftRelayHost:Received:From:To:CC:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:Content-Type:
-	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Virus-Version;
-	bh=QE/Oy5ljhPasi/TC55tIHCPsj5TSeaq2eXPxHqT4O7I=;
-	b=cGeeJCa2XMai56ikW8Gtc25eJXbmoq207Vpi/Y9ojE9YW5Rpg0y/qaEHkYxCvZA8PayE
-	 1NmrFeeXggFLE7EVouv3oV9tBTthVRL6zqR4EEakUdYHq2RqWSvd1GoiUSGCaeovxBN6t
-	 vVJvr5gW5e6Kapk01V+r4JkdITIxQeLHPU+eJc4HeN6SoO5hJd9iLVYjxB7pltQvHKtTB
-	 /sa4yLKz+fsW4QY+jr8Z0RLvbhJprKTNzUKdlTes6bPfQbD/1SJPXcE7K60RORXJ/Jfcc
-	 4Xkbeq9O0FZ9Cwz3DMQS5xSO2hhRIitjnl3DsH8wF1jTk6SX2p2vxxKV2PDzOAfMPQQ==
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version;
+	bh=o7ymza0A7OHAphQNaIDVl/OnLFsRP41+lpdEYDoX+NE=;
+	b=Nmlnak/pVi64XAcw+SAJan6pylPe06KnjI2jxgMJ3Zziw2HptbzHoZoL0AQuXmsoXB2b
+	 yfL0CoEqGWfm+rS7D+fd6gAWO/IYUiN3UHte+ahM70gV7rZjGIxiWo4pBEfCDK0KSlCu6
+	 hHcCeryc/Q1nLyqm1qvvvY6izK6GxuVagTmQ5pP9LMB4H8TXuGnUaF9g0dgxCKV2TAQ9B
+	 KcojZUH6q/OTAs+U9dM9tAjvVMAKOuLGCr2wYpx55567a/EGhMohp/bd+bG2eex0XYfPB
+	 xA1gsmp60iQcaNoAu6ctHdBb7Pxy9FzeukTYbGKTapaxpnbxjRhdhQ7zMET8HypqE1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=meta.com;
 	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=OL73avaa;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=hrcaFGdc;
 	arc=none smtp.remote-ip=67.231.153.30
 Received: from mx0a-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CDCB606A31A
-	for <keyrings@vger.kernel.org>; Thu, 10 Dec 2026 01:33:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1CDCB606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16FDB606A329
+	for <keyrings@vger.kernel.org>; Thu, 10 Dec 2026 01:33:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16FDB606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=OL73avaa
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=hrcaFGdc
 Received: from pps.filterd (m0089730.ppops.net [127.0.0.1])
-	by m0089730.ppops.net (8.18.1.11/8.18.1.11) with ESMTP id 6B9NJX1b1109500
-	for <keyrings@vger.kernel.org>; Wed, 9 Dec 2026 17:33:20 -0800
+	by m0089730.ppops.net (8.18.1.11/8.18.1.11) with ESMTP id 6B9NJX1f1109500
+	for <keyrings@vger.kernel.org>; Wed, 9 Dec 2026 17:33:22 -0800
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=pps82601-s2048-2026-q3; bh=QE/Oy5ljh
-	Pasi/TC55tIHCPsj5TSeaq2eXPxHqT4O7I=; b=OL73avaaraDmttnQojCb0eHl4
-	TVk1sEksJbIpvpxj1LoVuPHlObADHiCGhbOQWu+ixTpCuWUVm4rjKax6auAfckK3
-	ICVSdh+IbVmwXdSihX6fdO28LnW5AvGZ2dTB/JPnWg8NMFS3GebQMHqJV+ognmz1
-	nApl/ggyt5gKU1XXnFOEnCozCPnOHeFFRzMhFKCSIP6rzlCbD5CUATxJDZK5unQh
-	Ek3Bvlf/J7RmG1HNopjZWlnd9dNFUuHUFCBep7SmXGf2vyLsuINQfaBis1mluug7
-	LMz5p9WSeQW3N0iQjP2BJpyALwN8jX3WklEssxz7hJJlnim6muZPQgcL1V+lA==
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=
+	pps82601-s2048-2026-q3; bh=o7ymza0A7OHAphQNaIDVl/OnLFsRP41+lpdEY
+	DoX+NE=; b=hrcaFGdcZTEmHCKOBvaWrehV72ZAQ+PCiGmu2wDxzRjvtFRL6uwe+
+	WN0c1aFwCuvZWZ9ie88fiSO1PUjqpwrxp8rfW3XvQW9uV2wAMm3TsdYOjACANEck
+	Jx4mqjCYIqQVLRb+STEnly6iHiccLPqAZGQU61JirWXmVroRdKUSmhl3+RqOT9t9
+	CjP7duCKLFYtZc3Y1vddtUGOCV/0SOBxqHPZD/yLzB1a/r7xhFCmj+7dVM+vT9J7
+	YzNZUr8ScQPXeQhiqwGsDJn78vWVXDNDB5xNdn0alNM3GzqP9XQbRhTdspeovfJu
+	3/oJn2dLm1TjbuGDGbyg9L7+22/YPZfiw==
 Received: from maileast.thefacebook.com ([163.114.135.16])
-	by m0089730.ppops.net (PPS) with ESMTPS id 4jfgjerr3q-1
+	by m0089730.ppops.net (PPS) with ESMTPS id 4jfgjerr3q-5
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT)
-	for <keyrings@vger.kernel.org>; Wed, 09 Dec 2026 17:33:20 -0800 (PST)
-Received: from twshared109544.02.prn6.facebook.com (2620:10d:c0a8:1b::2d) by
+	for <keyrings@vger.kernel.org>; Wed, 09 Dec 2026 17:33:21 -0800 (PST)
+Received: from twshared43513.53.prn1.facebook.com (2620:10d:c0a8:1b::8e35) by
  mail.thefacebook.com (2620:10d:c0a9:6f::8fd4) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.57; Thu, 10 Dec 2026 01:33:19 +0000
+ 15.2.2562.57; Thu, 10 Dec 2026 01:33:20 +0000
 X-ThriftRelayHost: devvm45918.cco0.facebook.com
 Received: by devvm45918.cco0.facebook.com (Postfix, from userid 235578)
-	id 45E773122B61A; Wed,  9 Dec 2026 17:33:18 -0800 (PST)
+	id 7B4453122B647; Wed,  9 Dec 2026 17:33:19 -0800 (PST)
 From: James Burton <jamesburton@meta.com>
 To: Herbert Xu <herbert@gondor.apana.org.au>, <davem@davemloft.net>
 CC: <dhowells@redhat.com>, <jarkko@kernel.org>, <linux-crypto@vger.kernel.org>,
         <keyrings@vger.kernel.org>
-Subject: [PATCH 0/1] crypto: af_alg: Require Read permission for keys used by hashes
-Date: Wed, 9 Dec 2026 17:33:15 -0800
-Message-ID: <20261210013316.3475918-1-jamesburton@meta.com>
+Subject: [PATCH 1/1] crypto: af_alg: Require Read permission for keys used by hashes
+Date: Wed, 9 Dec 2026 17:33:16 -0800
+Message-ID: <20261210013316.3475918-2-jamesburton@meta.com>
 X-Mailer: git-send-email 2.53.1
+In-Reply-To: <20261210013316.3475918-1-jamesburton@meta.com>
+References: <20261210013316.3475918-1-jamesburton@meta.com>
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -78,63 +81,112 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain
-X-Proofpoint-GUID: gZp9Zl1t_mACvU4AS7MqdH-TP-UQO6DP
-X-Proofpoint-ORIG-GUID: gZp9Zl1t_mACvU4AS7MqdH-TP-UQO6DP
-X-Authority-Analysis: v=2.4 cv=YcsodARf c=1 sm=1 tr=0 ts=6b1a0160 cx=c_pps
+X-Proofpoint-GUID: TIxVa6kObcRyfcuW56j141skBNY-9ALp
+X-Proofpoint-ORIG-GUID: TIxVa6kObcRyfcuW56j141skBNY-9ALp
+X-Authority-Analysis: v=2.4 cv=YcsodARf c=1 sm=1 tr=0 ts=6b1a0161 cx=c_pps
  a=MfjaFnPeirRr97d5FC5oHw==:117 a=MfjaFnPeirRr97d5FC5oHw==:17
  a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22
- a=855S8uPTkML1Oy45N9_h:22 a=HlvWdDjLbxPCL2b-GVgA:9
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDAwNSBTYWx0ZWRfXzkL6iLcIfYKU
- 7qgy4PMcsS3uWP1GJbXNd6EEIE+adgvOS1G5/QXSJxDvf3UyHzsGZC0VNUDhFArxlviGLPILML4
- SgxYtzgFNsTwDrNsYtccTeCgtVxkrVQ=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDAwNSBTYWx0ZWRfX8XZmr/c5yRX9
- vyzc62xXAZ+bBt1g1PQBP1DCp6ENYW7WSG7OC00GBe6fE5aTUYMsjnVP84U7ZC0SLvt71AFy/v2
- RsUkK+/pZv4iDKw7lh0oBTzC7yaNH4oE5i59zIOhavxTizF3KIeO+7YocOW/nKjqBw/OxuvBFhz
- ZeI5uLvAZvSK2V4jIGLWvnq03+MumIxBDdR6pDUoWR4U+cbLAxeRJuAaD7ymvARFcC/AO5mcNPG
- dt0f9bE5JYDGRwr+EJL13lGKyzeR77904ttoN1k0RVmUXHJh4OobX1bfb7S3JbSeJ9IchPb5i+K
- a+tF6CAK+n59MvxAedKNS3oEj4DpeVacaLpf15cbTOUpRI9OhZI3jM7BTsFqhuyB0AbM/hYNMwO
- wCsGQ7l5yrGlvijk/hW1ck0ZqDmwcqzvQnzERJmuLWvpcdwe0TtDZ79JPtXOEoojO+Ao+xS1Yfe
- CVbPDE8SuhL0HyvU/0A==
+ a=855S8uPTkML1Oy45N9_h:22 a=VabnemYjAAAA:8 a=mQ_ENDavXQufIn-axIQA:9
+ a=gKebqoRLp9LExxC7YDUY:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDAwNSBTYWx0ZWRfX8I7S2aGhceoY
+ D+o1HEV2NJOg5VNwtbeymfXBGYbAQIKY2GAT1naHKhn1c+rF0PgYm7y9IYYRYJVTCfO4LccKPq8
+ uEXau8KxmhRwOLdle11p0AdWBDtOOzk=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDAwNSBTYWx0ZWRfX/KkuAiYTQv5v
+ HmZp1C4TgowfTP0Fk52tixZNfAG/A4+lQgKQnYJA7fUzjMNRo3wQkKL1mTI6Fx3/0VZXNx1yl9/
+ pnHyswR8v5v3A5HIKqkWHjmvvNi9L/F1UgyfMxrgYqc4wOkDf3ZTTwDz4brjpcrf4GthIQ8yAuG
+ 22guPqDbjIgsyifquRFJ9Vi8thnuauD/hoDkh8PtEHUnSnJURqJyAOSQDjNBRGT1V+x52UPYtAn
+ L/U7qHEta4/gN2DrN9b+q8wEDFI2MCpww1OCEqDX5TJUSVzess9KxShNYzfvFBCc3eOov37Yb2t
+ 5nJZVSTrdJXoK4rmi9Cy7M7RB/Zo7ZLi3+N/gFJMLGFNqljF9wM3zPM7WHgP3Rvs9kWVpoZb4MW
+ uLJn6ie0YrBpiVkwJs1lc7/NF/Mt25WcoUxLsiDUAJ3mJHyHSuyBEu2DzSKWDLOfYaoQ2YTWwvs
+ iVJsIlYlUfg1mw8je+A==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
 
-One fix in crypto/af_alg.c, found by code review against the current
-tree and confirmed in QEMU guests on current mainline and on a 6.12
-stable kernel (reproducer sent to the maintainers separately, not to the
-lists). The keyrings maintainers are in copy because the permission
-model is theirs. The patch follows as a reply.
+ALG_SET_KEY_BY_KEY_SERIAL looks keys up with Search permission and then
+copies their payload into any algorithm with a setkey method. This includ=
+es
+the hash socket type, although KEYCTL_READ requires Read before exposing =
+a
+user key. It does not expose the plaintext payload of logon, encrypted, o=
+r
+trusted keys.
 
-AF_ALG KEY SERIAL HASH PATH USES SEARCH INSTEAD OF READ
-Current mainline: b83b037f934ea2bca81cc159e11e6814bb435ac7,
-present since 7984ceb134bf. At the default restriction level, an unprivil=
-eged
-user used hmac(sha512) with an unreadable logon key and another user's
-search-only key. The output matched user-space HMAC under the known keys.=
- This
-is a chosen-message oracle, not key disclosure.
-Stable: A Debian 13 test of 6.12.118, which has ghash and no AF_ALG allow=
-list,
-returned each 16-byte key directly. The Search lookup and payload copy ar=
-e
-unchanged at the mainline commit.
-Reproducer: available, sent separately to maintainers.
-Conditions: The caller needs no capability. CONFIG_KEYS and
-CONFIG_CRYPTO_USER_API_HASH must be enabled. Current mainline also requir=
-es a
-registered keyed hash permitted by crypto.af_alg_restrict; hmac(sha512) i=
-s
-unprivileged at default level 1. The path accepts user, logon, encrypted =
-and
-trusted keys; the direct stable trigger uses user or logon with Search bu=
-t no
-Read permission.
-Suspected location: crypto/af_alg.c:lookup_key() and
-alg_setkey_by_key_serial().
-Proposed fix: require Read and accept only user keys for hash sockets, wh=
-ile
-retaining Search-based key use for skcipher and AEAD.
-Mitigation: Do not use the by-serial option with ghash or other keyed has=
-hes
-until patched. KEYCTL_READ behavior is unaffected.
+A caller holding only Search can consequently evaluate keyed hashes with =
+a
+key it cannot read. For a keyed hash with an invertible output, the resul=
+t
+discloses the key itself.
+
+Use Read permission for the by-serial hash path and accept only user keys=
+,
+the type whose payload is exposed by KEYCTL_READ. Keep Search permission
+for skcipher and AEAD so existing use of logon, encrypted, and trusted
+keys for symmetric encryption continues to work.
+
+Fixes: 7984ceb134bf ("crypto: af_alg - Support symmetric encryption via k=
+eyring keys")
+Signed-off-by: James Burton <jamesburton@meta.com>
+---
+ crypto/af_alg.c | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
+
+diff --git a/crypto/af_alg.c b/crypto/af_alg.c
+index ab84c4488a15..5bfd6d2b9159 100644
+--- a/crypto/af_alg.c
++++ b/crypto/af_alg.c
+@@ -328,11 +328,11 @@ static const u8 *key_data_ptr_trusted(const struct =
+key *key,
+ 	return tkp->key;
+ }
+=20
+-static struct key *lookup_key(key_serial_t serial)
++static struct key *lookup_key(key_serial_t serial, enum key_need_perm ne=
+ed_perm)
+ {
+ 	key_ref_t key_ref;
+=20
+-	key_ref =3D lookup_user_key(serial, 0, KEY_NEED_SEARCH);
++	key_ref =3D lookup_user_key(serial, 0, need_perm);
+ 	if (IS_ERR(key_ref))
+ 		return ERR_CAST(key_ref);
+=20
+@@ -348,6 +348,7 @@ static int alg_setkey_by_key_serial(struct alg_sock *=
+ask, sockptr_t optval,
+ 	key_serial_t serial;
+ 	struct key *key;
+ 	const u8 *ret;
++	enum key_need_perm need_perm =3D KEY_NEED_SEARCH;
+ 	int err;
+=20
+ 	if (optlen !=3D sizeof(serial))
+@@ -356,14 +357,20 @@ static int alg_setkey_by_key_serial(struct alg_sock=
+ *ask, sockptr_t optval,
+ 	if (copy_from_sockptr(&serial, optval, optlen))
+ 		return -EFAULT;
+=20
+-	key =3D lookup_key(serial);
++	if (!strcmp(type->name, "hash"))
++		need_perm =3D KEY_NEED_READ;
++
++	key =3D lookup_key(serial, need_perm);
+ 	if (IS_ERR(key))
+ 		return PTR_ERR(key);
+=20
+ 	down_read(&key->sem);
+=20
+ 	ret =3D ERR_PTR(-ENOPROTOOPT);
+-	if (!strcmp(key->type->name, "user") ||
++	if (!strcmp(type->name, "hash") &&
++	    strcmp(key->type->name, "user")) {
++		ret =3D ERR_PTR(-EOPNOTSUPP);
++	} else if (!strcmp(key->type->name, "user") ||
+ 	    !strcmp(key->type->name, "logon")) {
+ 		ret =3D key_data_ptr_user(key, &key_datalen);
+ 	} else if (IS_REACHABLE(CONFIG_ENCRYPTED_KEYS) &&
+
+base-commit: b83b037f934ea2bca81cc159e11e6814bb435ac7
+--=20
+2.53.1-Meta
+
 
