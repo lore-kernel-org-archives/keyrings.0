@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796867433;
-	b=bOInNI4pybCsncLKVs3JatAvhMC/ENm4stwUtFNiPReJ7tPdQW+fIe4pio2Hs9szA6Hs
-	 g3q/6gZmSW1OxaqicbMIcP0/eEk/ED9qfUhD132ReSMA5htf4tyBYwbuYORHCYd1lieTF
-	 34eB/si1wb0WoNpUyGGchVCCicuQUadzmfAMxJBHf1qRNOFlmOY3MLA13VBjJkkbGZnkH
-	 Be1m4POx2VG1gQNmzObZzGBrGwSVmXKcbbi/NPGb0P+mZ4TJD8iP3bzaaeO91Z9GJ33bA
-	 l61huRiCkNxYnfuBFeeJS5w7eMAs0iBgqQQY42w/LKBtiuhTHJgYlKE893X/CWLbjcA==
+	t=1796867702;
+	b=sg6Hm6SpjIUuv1TDd130YoQ94U0H9SDCs3WZ89lsh1ueIG8HH8CeF8QTGkV51l9UrDI0
+	 nTBpCmNqYo8shj/iw5/vOoOmruHGisPTO3imYZUQF2px2Z29xKu1cn8EiIAe62Qz14knw
+	 mjGWJ5gpDv7EaQ1MhDgn/1DdZRY9KOnnCmYFq4t/OvzNycw/VGUfYStwoZ62sXI5gC8Lz
+	 dqjyQmTn5UaItXi/eviHkhTLLAX/Cxs6gLwELcwyrhPH2e4wjMi4yslFsmt/o9BAE8ETI
+	 60tEXg3k8C91kwfL+c6iSJ5QBFGwAgW0c/fnEpwCKSxnOQW7qgNJnUphlsE2tz4p47w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796867433;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796867702;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=t3oTJd+4uQWxWkeoZhJdMALnrC5ibV3ND0zvHnZfnQs=;
-	b=U6hkt/QYVNCPoL/EmH0+jnrX6di2vnfnaqoMpbY3lzOg9m7Uu59N8Ft8sMz06c1s9nnY
-	 NJfL4nVZ/N0YCRseobT5rihbBXlgZdghrsl6DOFadv1EIBQtwVuMy3z4ZToP7O1FVS6rl
-	 ioWBsKLWCQwmu+/acdrqKl4fErLGvJyO7SytszfD223WoMoYafkdkho4BQdQawjo+lwiV
-	 up6YN07YgSxWtGzW3O9Lzzu1XvB8tpXRVUpO1MVQLBtHzRN3B0e57CdzzA9U5FSQcChwg
-	 jfva9/57yZNx/CFsVOv7Nk0V7njsVvyTYTpD5BsRmJS5MPGJpBx4UtBRc6XlRFDevfA==
+	bh=ZvQHBqXuoA6CqdDgehUuJdpyGM7BgtHRJhSKmE6mI9c=;
+	b=eJ+1UAZGLPmJAcv4Fzq4N33Plo72vdO/Kwm8LG3HqXcTPD0uyyenmMN8PSsV3CxTa91v
+	 CsHv7IgLpZKj0jFYV7gysVxCDf8K6X+RP+8SNjDi232BhAVr/Q+tfJL89cCJ+MRnPViRt
+	 637GQyCTyA2sDOtF5YXpbyxEm/IPcha5xKaM/9BwZ0RHK1yAkgZ1RWiI+BniQiwMUmxLl
+	 hIy1wKrs+mYsKH3K+T2U2cZBO7IwPhmWKdk1s8twpzqgY7X5NiEH2AsYcWv0ScGe3s7Xo
+	 r6Lkyq0A3n0rIDnLccb8opZkkYOMFjeH1H5tmd4+gwIXEkDpBAc5t/8+Xa6OyDPnIeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oBrF5PPq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jiDNB+jg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8695606A32D;
-	Thu, 10 Dec 2026 01:50:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B874606A31A;
+	Thu, 10 Dec 2026 01:55:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oBrF5PPq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 340041F0092B;
-	Thu, 10 Dec 2026 01:50:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jiDNB+jg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 10AB61F00936;
+	Thu, 10 Dec 2026 01:55:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796867433;
-	bh=t3oTJd+4uQWxWkeoZhJdMALnrC5ibV3ND0zvHnZfnQs=;
+	s=k20260515; t=1796867702;
+	bh=ZvQHBqXuoA6CqdDgehUuJdpyGM7BgtHRJhSKmE6mI9c=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=oBrF5PPqLdr1NaVSgkCco8GQR1YOvlZ47kyQwhHPqjS3YLsfGLlUZLSjeGWn4qZfy
-	 ggsQzmVueNhUQyH2q6BQvYhMCP7iEoHg3BZvVo3iuHT0fK64088xnpIhWIQSR50psG
-	 1t5JwLDlwQbZuayBKb+ICKZiIxrC3sKngGXd0A9xKF4CrycRWHvMES2kmcgObHmOpE
-	 ZYUQu1gfAFsQPn2NGE0wlIDF0ieUfxmb3+v+2FK+PythKbJpW+NDWDtk2jp6qNzEsh
-	 OPQXGRhHesossJTv1Ptr3wCjh9fB0q3rdL6p7Ki0e9POJNUNq/IZ1L+L1R6V/bIfTM
-	 O24jwJzO4y5xg==
-Message-ID: <sashiko-outbox-259970@kernel.org>
+	b=jiDNB+jgYVcKRbEC1mrN8Eyq3l+MW+TK4UafqKjpzf5300s93P2ptzXU4ODZ/y9dW
+	 0IT3kycRbWAReyibBCJR90q0hDrJcq88tawBXJvFdU38akESgHoO7N/rXobHHpcYUH
+	 sHQu+KdDQcAMVpGgJsYxQxoogBhED7n47Al2MEyC9E354EVnp6ZMIlCcILgm4iDliU
+	 wtaTXckJ1yh5a2lSbXW9nEXO+aefUz5/xdrh8be8Z0bqhoNlDbRUC95JBsVwuJtMYZ
+	 s/sxmmbxbYCiX8EHly2CSdqGGc0CRH8QAjlbjD3dDjgsJzuIB1r1BnrIyP33gRPdl1
+	 NGXL49YL7xO2Q==
+Message-ID: <sashiko-outbox-259975@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] keys: Check keyring restrictions for request links
+Subject: Re: [PATCH 1/1] crypto: af_alg: Require Read permission for keys
+ used by hashes
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "James Burton" <jamesburton@meta.com>, dhowells@redhat.com, jarkko@kernel.org
-Cc: keyrings@vger.kernel.org, linux-security-module@vger.kernel.org
-In-Reply-To: <20261210013046.3454551-2-jamesburton@meta.com>
-References: <20261210013046.3454551-1-jamesburton@meta.com>
- <20261210013046.3454551-2-jamesburton@meta.com>
+To: "James Burton" <jamesburton@meta.com>, "Herbert Xu" <herbert@gondor.apana.org.au>, davem@davemloft.net
+Cc: dhowells@redhat.com, jarkko@kernel.org, linux-crypto@vger.kernel.org, keyrings@vger.kernel.org
+In-Reply-To: <20261210013316.3475918-2-jamesburton@meta.com>
+References: <20261210013316.3475918-1-jamesburton@meta.com>
+ <20261210013316.3475918-2-jamesburton@meta.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: keyrings@vger.kernel.org
@@ -60,140 +61,75 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 01:50:32 +0000
+Date: Thu, 10 Dec 2026 01:55:01 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [High] keys: construct_alloc_key() checks restriction on
-  uninstantiated key
-- [Medium] keys: construct_alloc_key() races with instantiation during
-  restriction check
-- [Medium] keys: possible deadlock checking keyring restriction under
-  user->cons_lock
+- [Low] crypto: af_alg: outdated ALG_SET_KEY_BY_KEY_SERIAL docs in
+  userspace-if.rst
+- [Low] crypto: af_alg: hash sockets change unsupported key errno to
+  EOPNOTSUPP
 --
 
-commit f7595dc991c26ef583836beb321168eb83ca4adb
+commit 9de68b0ef142ee2cf699d5e7bff9cff82194935f
 Author: James Burton <jamesburton@meta.com>
 
-keys: Check keyring restrictions for request links
+crypto: af_alg: Require Read permission for keys used by hashes
 
-This commit exports __key_link_check_restriction() and calls it in
-construct_alloc_key() before linking either a newly allocated construction
-key or an existing key found during the construction lookup.
+This commit updates alg_setkey_by_key_serial() to require KEY_NEED_READ
+permission and allow only user keys when setting a key by serial on
+AF_ALG hash sockets.
 
-> diff --git a/security/keys/request_key.c b/security/keys/request_key.c
-> index fa2bb9f2f5381..09c48aec57c14 100644
-> --- a/security/keys/request_key.c
-> +++ b/security/keys/request_key.c
-> @@ -428,7 +428,11 @@ static int construct_alloc_key(struct keyring_search=
-_context *ctx,
->  		ret =3D __key_link_begin(dest_keyring, &key->index_key, &edit);
->  		if (ret < 0)
->  			goto link_alloc_failed;
-> -		__key_link(dest_keyring, key, &edit);
-> +		ret =3D __key_link_check_restriction(dest_keyring, key);
-> +		if (ret =3D=3D 0)
-> +			__key_link(dest_keyring, key, &edit);
-> +		if (ret < 0)
-> +			goto link_alloc_failed;
->  	}
+> diff --git a/crypto/af_alg.c b/crypto/af_alg.c
+> index 097e20abc9871..b8c258abec926 100644
+> --- a/crypto/af_alg.c
+> +++ b/crypto/af_alg.c
+
+[ ... ]
+
+> @@ -356,14 +357,20 @@ static int alg_setkey_by_key_serial(struct alg_sock=
+ *ask, sockptr_t optval,
+>  	if (copy_from_sockptr(&serial, optval, optlen))
+>  		return -EFAULT;
 > =20
->  	mutex_unlock(&key_construction_mutex);
+> -	key =3D lookup_key(serial);
+> +	if (!strcmp(type->name, "hash"))
+> +		need_perm =3D KEY_NEED_READ;
 
-[Severity: High]
-Is it valid to call __key_link_check_restriction() on a freshly allocated
-key whose payload is still all zeroes?
+[Severity: Low]
+Should Documentation/crypto/userspace-if.rst be updated to reflect the
+hash socket restrictions?
 
-Restriction callbacks expect a preparsed or instantiated payload, and
-type-only callbacks like restrict_link_for_blacklist() return 0 without
-checking key state.  Under CONFIG_SYSTEM_BLACKLIST_AUTH_UPDATE, uid 0
-calling request_key() for an existing blacklist hash passes this check.
+The message digest section directs callers to ALG_SET_KEY_BY_KEY_SERIAL,
+and the setsockopt description still states unconditionally that it
+requires KEY_(POS|USR|GRP|OTH)_SEARCH permission and supports user,
+logon, encrypted, and trusted keys.
 
-__key_link() then overwrites the KEY_FLAG_KEEP entry in .blacklist with the
-uninstantiated key.  When the upcall fails, key_negate_and_link() is called
-with a NULL keyring, bypassing key_reject_and_link()'s restrict_link check
-so a negative key remains and is_hash_blacklisted() stops rejecting it.
+> +
+> +	key =3D lookup_key(serial, need_perm);
+>  	if (IS_ERR(key))
+>  		return PTR_ERR(key);
+> =20
+>  	down_read(&key->sem);
+> =20
+>  	ret =3D ERR_PTR(-ENOPROTOOPT);
+> -	if (!strcmp(key->type->name, "user") ||
+> +	if (!strcmp(type->name, "hash") &&
+> +	    strcmp(key->type->name, "user")) {
+> +		ret =3D ERR_PTR(-EOPNOTSUPP);
+> +	} else if (!strcmp(key->type->name, "user") ||
+>  	    !strcmp(key->type->name, "logon")) {
 
-Payload-inspecting callbacks like restrict_link_by_signature() also see a
-NULL payload here and fail with -ENOPKG.  Consistent with
-key_reject_and_link(), pre-linking an uninstantiated key into a restricted
-keyring should return -EPERM or be deferred until key_instantiate_and_link(=
-).
+[Severity: Low]
+Is this change from -ENOPROTOOPT to -EOPNOTSUPP intentional for key types
+that were already unsupported?
 
-> @@ -449,7 +453,9 @@ static int construct_alloc_key(struct keyring_search_=
-context *ctx,
->  		ret =3D __key_link_begin(dest_keyring, &key->index_key, &edit);
->  		if (ret < 0)
->  			goto link_alloc_failed_unlocked;
-> -		ret =3D __key_link_check_live_key(dest_keyring, key);
-> +		ret =3D __key_link_check_restriction(dest_keyring, key);
-> +		if (ret =3D=3D 0)
-> +			ret =3D __key_link_check_live_key(dest_keyring, key);
->  		if (ret =3D=3D 0)
->  			__key_link(dest_keyring, key, &edit);
->  		__key_link_end(dest_keyring, &key->index_key, edit);
-
-[Severity: Medium]
-Can __key_link_check_restriction() race here with concurrent instantiation
-of the key returned by search_process_keyrings_rcu()?
-
-keyring_search_iterator() skips negative keys but still returns keys in
-KEY_IS_UNINSTANTIATED state.  After releasing key_construction_mutex,
-construct_alloc_key() checks the restriction without waiting for
-construction or reading key->state with acquire ordering:
-
-CPU0                                  CPU1
-construct_alloc_key()
-  search_process_keyrings_rcu()
-  mutex_unlock(&key_construction_mutex)
-                                      __key_instantiate_and_link()
-                                        mutex_lock(&key_construction_mutex)
-                                        generic_key_instantiate()
-                                          key->payload.data[3] =3D ...
-  __key_link_check_restriction()
-    restrict_link_by_signature()
-      sig =3D payload->data[asym_auth]  <-- data race / torn read
-                                        mark_key_instantiated()
-
-On weakly ordered architectures, reading payload->data[asym_auth] without
-pairing smp_load_acquire(&key->state) against mark_key_instantiated() can
-observe a non-NULL pointer before its fields are visible.  On all
-architectures, racing with instantiation can cause spurious -ENOPKG errors.
-
-Waiting for construction or checking key_read_state(key) before evaluating
-the restriction, as lookup_user_key() does for keyctl_keyring_link(), would
-avoid the race.
-
-[Severity: Medium]
-Could calling __key_link_check_restriction() while holding user->cons_lock
-deadlock when signature verification loads a crypto module?
-
-If a uid 0 request_key() call hits key_already_present with an instantiated
-non-self-signed asymmetric key, restrict_link_by_signature() can call
-request_module() via public_key_verify_signature() -> crypto_alloc_sig()
-while root_key_user.cons_lock is held:
-
-Task A (uid 0)                      modprobe (uid 0 usermodehelper)
-construct_alloc_key()
-  mutex_lock(&user->cons_lock)
-  __key_link_check_restriction()
-    public_key_verify_signature()
-      request_module()
-        (waits for modprobe)
-                                    nfs_idmap_request_key()
-                                      construct_alloc_key()
-                                        mutex_lock(&user->cons_lock)
-                                          <-- deadlock
-
-Any uid 0 request_key() construction triggered while running /sbin/modprobe
-or accessing /lib/modules (such as NFSv4 idmap on an NFSv4 root or module
-tree) blocks on root_key_user.cons_lock, stalling all uid 0 constructions
-until Task A is killed.
-
-Releasing dest_keyring->sem and user->cons_lock before linking via
-key_link(dest_keyring, key) would avoid holding user->cons_lock across the
-restriction check.
+Previously, passing an unsupported key type such as a keyring key
+returned -ENOPROTOOPT on all AF_ALG socket types.  Because keyring keys
+grant KEY_POS_READ by default, lookup_key() succeeds and hash sockets now
+return -EOPNOTSUPP while skcipher, aead, and rng sockets still return
+-ENOPROTOOPT.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210013046.3454=
-551-1-jamesburton@meta.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210013316.3475=
+918-1-jamesburton@meta.com?part=3D1
