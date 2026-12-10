@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796935611;
-	b=VCYGA6Cs6puorL4SZx0Ipoo9AgiRVgyIrj9OLVTrW2qz2ae5aRHIXC/pwLIElLGpmTeB
-	 ARLur7fQ3cFeN216i9C6cLNvhOlTmyd1Mwq9MjCGIB1mgjx45FzhqbA3GHCa8fHLUU123
-	 k55dlESXrPQPekFSdBwwxBqYHieBWI96Mh/ps6XJlhcW6RestEBGe23+MfrEXM7zU2OIN
-	 GtVETWsrGmHA/7560oPbaJLKXJnV4AFUI5Gz9ahtbsyf5ZXgsxYJl4oAxdkE3Nud+Rgu7
-	 /ByLAZgqhQB498/R1TksvUeHGlQ2QwtEbI2GdBOlempq7Y4SCr8w2jPQ+G1Pa/jzKLA==
+	t=1796936211;
+	b=Ss67i2meCv0qctDu/kx/6GOQp8DvDs1pa3hkrljg8SXFX+RP8c3l2k6aJIyl3d8TY3z6
+	 S10Ckld5Ob6zNw+4ceGpB4gGvZwoBPe6JBngGhwE4Oabko9dDsLfB4kwY+MuKhUSBUkHB
+	 sKqdwKEG8rYoMbauIIjnvLfz8j1GRzVjOxRW5SLpbD16rOFVR+0Fo3dghAOecawA3hTLC
+	 RJkW0jWUKuSuM/5m63wmuJO8erTaCpErJvHOaSiwSb/QmFjJaAhBwXw7YM1C5jWh00htR
+	 OP112HRPmSuURrzQzOpklbiH7XsF1SF3iPIDwKEJHcttLiYmGqK3vXyrkGbY3+JI2MQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796935611;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796936211;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=TU8Dxjx41zMIwtskCgz1cJcS+0F+3TPCLdtvT2+jqfY=;
-	b=z3Jyz5LP7RxRlIyd3VZ1I3TLeUAiko1oq0CI73z8mrbTLDm62c0y3wBvL6PY2V1Fyv+d
-	 Ha49GFxUP5mf1hldnYfUssxaFupaEyoE7v9f+9cqbnhM4PKiASZ261U7TJHFLlXcgqE7o
-	 GfazCzg03JAmBseY3tUpxaQVHd4RILCef3OfG38PQ+LuB2+EPnKFOVHo4jZtdOZDmBMO0
-	 viLDbQIAWQoutn8Pli9uxE8NVQuFWLSk9YSws0xgmUQ8UtWcmOrQPsUB8jluDCpxUdScg
-	 2DLsIn7Gof8X+MbCipFAcnrqtv2PKt1Ki36aemFto+rNqr3oDvROzSoVMKq29e62rAw==
+	bh=1i0YjnocoWXRJgYM5v07UWjRj8Pk38iyD9baNyTj294=;
+	b=h4lpzOJuHWPkLrlV5ziJjebRyRxibmbnsnUihCEKzYSaub1mlwRToxx4WcnWSq7h/l2i
+	 tbcqGuuSOmnzp/ZjGtmziKU/5uX206RL/dIu/XP5nkBpapURxlkYIX3Ayqh/FuB9O+VP+
+	 hKJSGP9SXRKaxZamkmt5T9aNZgNqdD0eKbzyBdI326A6cHv240Z0uC3lTf9NRlHz+tv3X
+	 MbBqesraYpXcHKduzklwyE1f1B2azoBCisZQQvZDMDMGCXEO1o1X4wzuzsM1k+fjHTLxu
+	 sDHlkiksKO8gfgrf52lforIN1qc73WnA9a1Sy+E2sAQKlr+WrdCVgbMa3UnlCtuu91Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ol/0bTYP";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lrBIEty+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id D9584606A334;
-	Thu, 10 Dec 2026 20:46:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 90D6E606A31A;
+	Thu, 10 Dec 2026 20:56:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ol/0bTYP
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 38E2E1F00A07;
-	Thu, 10 Dec 2026 20:46:51 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lrBIEty+
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 9B7D11F0092B;
+	Thu, 10 Dec 2026 20:56:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796935611;
-	bh=TU8Dxjx41zMIwtskCgz1cJcS+0F+3TPCLdtvT2+jqfY=;
+	s=k20260515; t=1796936211;
+	bh=1i0YjnocoWXRJgYM5v07UWjRj8Pk38iyD9baNyTj294=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ol/0bTYP9+r0ilXcl/zpVmcgt/4GUpOnETqTIOGsCv7NFr4hiOPnRh+7BX0C6lgPQ
-	 Vwqzl8ysZ6blqIJIczuL1q1CpwJ9mayk0dxZ/RBiVXS2LW0C1WBn6HDeT/c2ftlMoa
-	 s0esd+u9/Kwf9ZZwRwxLsTmEKVBUR6XTZGtykAu2+q020mvNCNvRgFaZiWkb+WlltQ
-	 DkCCXDrC3IipksmtJOJi6x2kALrIcljM+uS4RaJFHv7+zCvXXo9S3DlvLuandty3NV
-	 fYKaYnw7u6U1zeQLWwWE6Z5IEtxbfSTCr5dgvK8j+Unj82gf9xowXyzAA4SP8w2vS7
-	 0kNTM3R8MHSgw==
-Date: Thu, 10 Dec 2026 22:46:48 +0200
+	b=lrBIEty+b9699W88gHLmLcMgdyoOvSIWGxrWGAOGauagzOn3c6jgIcuvvbGm7QmeT
+	 F9At9XEvGfbs7jgSUNm4Ub8KQoZXWe2kEUh0h3pUP1pcqVpbfS8YSvKEuCc7nKZdzW
+	 0tNbPzHkj+K8v0v+e+pGX0jFlDvlHRA3icP/Ed16tFPbR1Zmb9PQcn3MOu2I8M6Dcz
+	 8IBjbaxgSZA0vzpfv645sykwhNqe94oMKv+w4eeTsZ4cFNh89COGEymEQrXoVJSA+w
+	 oYKhTjd8YFWZiUZ97eqOJyDVBGwuWC7rkNJPitL+V9b/q1qYKFV14THc/cIhhtlDEC
+	 m3/gvfhZdFqZg==
+Date: Thu, 10 Dec 2026 22:56:47 +0200
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: keyrings@vger.kernel.org
 Cc: linux-doc@vger.kernel.org, linux-integrity@vger.kernel.org,
@@ -69,8 +69,9 @@ Cc: linux-doc@vger.kernel.org, linux-integrity@vger.kernel.org,
 	Tamir Duberstein <tamird@kernel.org>,
 	Trevor Gross <tmgross@umich.edu>
 Subject: Re: [PATCH 00/14] KEYS: trusted: Embedded TPMKey policy
-Message-ID: <axsPuMCr1taQ_5Ga@kernel.org>
+Message-ID: <axsSDzQ4B-dpXqIm@kernel.org>
 References: <20261207163555.1045690-1-jarkko@kernel.org>
+ <axsPuMCr1taQ_5Ga@kernel.org>
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -82,34 +83,51 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261207163555.1045690-1-jarkko@kernel.org>
+In-Reply-To: <axsPuMCr1taQ_5Ga@kernel.org>
 
-On Mon, Dec 07, 2026 at 06:35:40PM +0200, Jarkko Sakkinen wrote:
-> OVERVIEW
-> ========
+On Thu, Dec 10, 2026 at 10:46:52PM +0200, Jarkko Sakkinen wrote:
+> On Mon, Dec 07, 2026 at 06:35:40PM +0200, Jarkko Sakkinen wrote:
+> > OVERVIEW
+> > ========
+> > 
+> > Seal data in userspace and load it into the kernel as a trusted key. The
+> > TPMKey blob carries the policy alongside the sealed object [1]. This lets
+> > the kernel open its own TPM session and unseal the data when the policy
+> > is satisfied. The plaintext stays in the trusted key.
+> > 
+> > By large all the implementation is derived using [2] as the reference
+> > implementation, and cross-checking with [1] in order make sure that
+> > all match.
+> > 
+> > This not an RFC patch set because it completes an incomplete feature
+> > i.e., there is no existential question on merging it.
 > 
-> Seal data in userspace and load it into the kernel as a trusted key. The
-> TPMKey blob carries the policy alongside the sealed object [1]. This lets
-> the kernel open its own TPM session and unseal the data when the policy
-> is satisfied. The plaintext stays in the trusted key.
+> There was numerous great remarks from James and Eric; and they will
+> require a lot of unpurging. I have only one to add.
 > 
-> By large all the implementation is derived using [2] as the reference
-> implementation, and cross-checking with [1] in order make sure that
-> all match.
+> I think that if kernel ends up having an agreed way to load policy
+> blobs, it would make sense at that point to do a small spec update,
+> and errata entry that remarks this change.
 > 
-> This not an RFC patch set because it completes an incomplete feature
-> i.e., there is no existential question on merging it.
+> I get that the spec and e.g. the software that James in maintaining
+> is "out-of-sync" ATM because it is not kernel locked-in yet, making
+> it not a spec bug per se but instead ambiguous decision that is yet
+> to be made.
 
-There was numerous great remarks from James and Eric; and they will
-require a lot of unpurging. I have only one to add.
+And also it looks to me that it makes sense to make the coverage of the
+spec reasonably wide in the implementation because that will as a
+side-effect help move James' spec forward; as it becomes more anchored.
 
-I think that if kernel ends up having an agreed way to load policy
-blobs, it would make sense at that point to do a small spec update,
-and errata entry that remarks this change.
+I did not check if it is still just a draft, or is it already moving
+forward in the process, but this makes at least making it official
+standard more feasible.
 
-I get that the spec and e.g. the software that James in maintaining
-is "out-of-sync" ATM because it is not kernel locked-in yet, making
-it not a spec bug per se but instead ambiguous decision that is yet
-to be made.
+And fast-forward from that, even if it turns out in production use
+that "TPMKey 1.0" has some problems, having an anchored spec gives
+opportunity to do "TPMKey 1.1", or a breaking "TPMKey 2.0", if
+ever wanted.
+
+I think this "no official spec" is the actual spec regression; i.e.
+not the nitpicking part.
 
 Br, Jarkko
