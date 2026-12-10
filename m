@@ -1,55 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796939154;
-	b=qaDvhq/HEc+1HNo1IbR3I3Y9giOZDl9IZH+4OtHEkarN5JRcl5ZS3nzQfg+qtyinSzQ1
-	 IiVR1bTkoOm14VNolcxSi0V+91zX+pI9W91jghxg6obl65AxPhLCwfA/uXyxsBFKIIy4v
-	 445swKWOcn78KiaxW4XqJSDriUJBsjaG65VrE3R/MzLM9AWlkUbZY2TUSGTVJditp6eU6
-	 lINKzgRub/ice0fa3qO3tzFUv3ZHSiKgX7dnAV+dWbEpcbZxXnoG1GC4DC4L/vR1NiJ38
-	 hnPPBOBEGDfir9X1Jrig3A+fsbAb7F4xHUSiM5DXRZ3NX2wmLpTwsIl7qdoBvQNcF5w==
+	t=1796946501;
+	b=FGDTY1x5r4lVGw8ejOhFllR2Viysl/5gvdm+gI7D7kp6cfHE0k/XcTjjW+RJpel73vRL
+	 Z5QctQ6FYduA7dQHk1nnQ4XAAW9jI7Kz8XTcewGhSUX1EkmTZ6v2/ODRzqU6AH8qfCgv0
+	 CLYJy8HnVbXhna/egsoJwgZbN6YwjiEwSZ5kA2NtcvqTLlL5s8JjASamHVd9S/9DF2h4a
+	 nmTjk/aSyot8zrxTCxPB22Cnc+naeAz9sTiggAsx28MRIp00AP2bnvrNCf0+7e8d1t0q2
+	 MRc1rdYUK4vPi92rjr3Qmw9OyJXSWd1P7hnLKxCGPUGw0ud2C4U3bdOA0IBbiROLfdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796939154;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796946501;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=FpvhUSwB/sGeW6F/qMT8lY6vRgc7uXB5BTP4sGQ4pWY=;
-	b=ofIAhj/YUH7X8XOnktQS4BabPflYdF/TmvGyBge+YRkGTMihoQbf0yGOSFqFngINlY2P
-	 t77SlOjNryaBnB8gn/swI7VqBDq1r/VjddrfzzAA0fIcEUYghr0JrZBRB62a+1SLAhR2F
-	 3aCvVGddG0P4LZy76UpviCBE0q2ozmxu2aPU265bd43rRoEzhGH23TtBS1rkJUStlJI2z
-	 H+8ufELpS8Fy5sGmshQUzwSaRbcEI8gs/gxbr4PQ+s5wwIto+0ox1z/bdFAC3e/CVSYMB
-	 rAJshBuxmttJImHm8mTNP6kxevYxnwf0hKJ7ET9+r2CDnsVjKIIE5NNduhm4/ZOgZFQ==
+	bh=6L/+DBAa/13L5qnfPZmec6ku/xcrW3yTQYdZ3+quVTI=;
+	b=Koy0dGvsda6eWkPEocYHEdsBaVdgkx76fOZbM5R7zdcsyyz9PQtEtYFHyDuiJiJgzL3i
+	 8f4Q6dDibOEZZRxofhXl7zpm1r9O0reJwhcg0RF5uBkVXR4+gjBMzAX7iXnmtFEix7r2I
+	 pYmcfEpr6XoMsSd05NnU3DDDQTzc/QJCgov2jq9EOT1IIYviiHPsmHnI3Crz6DjexBmfg
+	 Ui9ED5wTVPCrkB3Ju19so7gtEbwveMt+SaofYHvZ868alXezvOxAewHNv2VdV1WwULpl/
+	 um6KIM/dcluQOiJCnLrQSUq/lWi1/ZeB1M6o27QgZxrRPimks/hHhmw0lSuhaPyUtrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=As5PpZnv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l72D+Twt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id A1378606A31A;
-	Thu, 10 Dec 2026 21:45:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 02822606A325;
+	Thu, 10 Dec 2026 23:48:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=As5PpZnv
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id B4AAC1F0092B;
-	Thu, 10 Dec 2026 21:45:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l72D+Twt
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 0970A1F00936;
+	Thu, 10 Dec 2026 23:48:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796939154;
-	bh=FpvhUSwB/sGeW6F/qMT8lY6vRgc7uXB5BTP4sGQ4pWY=;
+	s=k20260515; t=1796946500;
+	bh=6L/+DBAa/13L5qnfPZmec6ku/xcrW3yTQYdZ3+quVTI=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=As5PpZnvdWH3uxmWs/prmajt/3Gy1yhJK46BBtRQzcx0lRYxR+CdX4phM2czAEAmn
-	 8sYQHLCN+ss5GMjJcH6Iv+a1r2VGLfOyqssL0SnOI97VVVAOa+AgdTW6w/VnDFnfko
-	 tk+v8UheF697B+9NNFwX8LGjvCucJS3Z717uCclpkSdpPlVL9isnF/iodVMfJmLETP
-	 WvSUEJr+ck3JOvzw/I+ubYngN7BreBnVysOCF16/4jXwXIH5gTZ6snhm6/Wdi0dfkI
-	 TXkmCcQqZ+PaChI4vzHLEvhvwBV/hnpvMyBtvD8p5uxizAX6O44Das5TfB5f5seQbI
-	 I08dh6y+3cx7A==
-Date: Thu, 10 Dec 2026 23:45:50 +0200
+	b=l72D+TwtPcBKlWU4kpQy6OnMJzKjFvMBCL7x4X/sNUUZZdtwftHKr5LR+ullyYIIh
+	 iL/YLBCuq2pqaGRecFcCYGk6qqsK0yquMcmpuJZR8NkAk33QW5yV/r7zqFUxqP55LU
+	 ELV8thK6i0V9eyt+d6mgnDTZDEiGHZhCfJB+JD1BiYT4SqgnXkh5hNnQEjsWSoDaD7
+	 kRzL8G7sgACge8Y35DEvRANNkdltEQl/XLZum6WGESENLBb4/1sv0MfRZVwjj4OZJO
+	 XDleJfK4tYpr2ijrxcanztcQa0fRiQDnqADUewMV/tMGf7EuqO8KaMTkHadte31uqN
+	 N7VnnNlOz8Q6w==
+Date: Fri, 11 Dec 2026 01:48:17 +0200
 From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Andrii Tereshchenko <opensource@andrii.net>
-Cc: David Howells <dhowells@redhat.com>, Paul Moore <paul@paul-moore.com>,
+To: keyrings@vger.kernel.org
+Cc: dm-devel@lists.linux.dev, linux-crypto@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-security-module@vger.kernel.org,
+	Ahmad Fatoum <a.fatoum@pengutronix.de>,
+	Alasdair Kergon <agk@redhat.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Benjamin Marzinski <bmarzins@redhat.com>,
+	David Gstir <david@sigma-star.at>,
+	David Howells <dhowells@redhat.com>,
+	David Laight <david.laight.linux@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Ignat Korchagin <ignat@linux.win>,
+	James Bottomley <James.Bottomley@hansenpartnership.com>,
 	James Morris <jmorris@namei.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>, keyrings@vger.kernel.org,
-	linux-security-module@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] KEYS: Refund link quota in keyring_gc()
-Message-ID: <axsdjiI9i5S23_1R@kernel.org>
-References: <e4878798-3b3a-40bc-868e-951869cd5ecc@mid.andrii.net>
- <axsbVrmWcRZN-JmJ@kernel.org>
+	James Prestwood <prestwoj@gmail.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>,
+	Jonathan McDowell <noodles@meta.com>,
+	Lukas Wunner <lukas@wunner.de>,
+	Marek =?iso-8859-1?Q?Beh=FAn?= <kabel@kernel.org>,
+	Mike Snitzer <snitzer@kernel.org>,
+	Mikulas Patocka <mpatocka@redhat.com>,
+	Mimi Zohar <zohar@linux.ibm.com>, Paul Moore <paul@paul-moore.com>,
+	Peter Huewe <peterhuewe@gmx.de>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Sumit Garg <sumit.garg@kernel.org>
+Subject: Re: [PATCH v5 00/17] KEYS: trusted: asymmetric keys
+Message-ID: <axs6QXVIPI0ufxoC@kernel.org>
+References: <20261127055602.2357884-1-jarkko@kernel.org>
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -61,31 +86,65 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <axsbVrmWcRZN-JmJ@kernel.org>
+In-Reply-To: <20261127055602.2357884-1-jarkko@kernel.org>
 
-On Thu, Dec 10, 2026 at 11:36:26PM +0200, Jarkko Sakkinen wrote:
-> On Thu, Dec 10, 2026 at 01:21:59PM -0800, Andrii Tereshchenko wrote:
-> > keyring_gc() drops links to dead keys without giving back the
-> > KEYQUOTA_LINK_BYTES each one is charged, so the keyring's owner can run
-> > out of key quota even on an empty keyring with no links. The charge
-> > stays with the owner also when another user made the links, so a user
-> > allowed to link or write to someone else's keyring impacts that user's
-> > key quota even when no links exist anymore. Recharge the keyring for
-> > the links that assoc_array_gc() leaves.
-> > 
-> > Fixes: b2a4df200d57 ("KEYS: Expand the capacity of a keyring")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Andrii Tereshchenko <opensource@andrii.net>
+On Fri, Nov 27, 2026 at 07:55:45AM +0200, Jarkko Sakkinen wrote:
+> OVERVIEW
+> ========
 > 
-> This sounds legit. I'll check this through once I bandwidth but only
-> now I can say that because the commit message alone is enough to
-> makes me confirmed that it is a good use of time.
+> Extend TPM 2.0 trusted keys to load ASN.1 TPMKey [1] asymmetric keys
+> (OID_TPMLoadableKey, 2.23.133.10.1.3) and expose keyctl pkey-operations
+> directly on key_type_trusted. In addition there are some TPMKey
+> interoperability fixes.
 > 
-> Even in the case if the conclusions were wrong, it is a good use of
-> time.
+> I.e. this my old series with a twist: instead of introducing a separate
+> subtype for asymmetric keys, factor out pkey-operations into a separate
+> CONFIG_KEYCTL_PKEY-feature, and wire asymmetric operations to
+> key_type_trusted.
+> 
+> This work was originally derived from [3], is direct offspring of [2],
+> and folds in the prerequisite tpm2-sessions and tpm-buf cleanups from
+> [4].
+> 
+> [1] https://www.hansenpartnership.com/draft-bottomley-tpm2-keys.html
+> [2] https://lore.kernel.org/linux-integrity/20240520184727.22038-1-jarkko@kernel.org/
+> [3] https://lore.kernel.org/all/20200518172704.29608-1-prestwoj@gmail.com/
+> [4] https://lore.kernel.org/linux-integrity/20261116005105.1573016-1-jarkko@kernel.org/
 
-Be free to send v2 tho (Sashiko issue)
+This is on halt for the time being, unless there is rationale to pivot
+it somewhere because:
 
-I'll look through that once availabe at some point.
+1. I agree with Eric that there is not enough evidence of momentum.
+   E.g., iwd alone is a bit too limited scope evidence.
+2. It is more fruitful to refine TPMKey policies as it extends
+   coverage of an already existing features, and there's a
+   patch set exploring this area available.
+3. James' spec will benefit the most from anchoring any possible
+   disperancies, and resolving policies has the biggest impact
+   on that.
+4. TPM2 asymmetric operations are slow and thus it makes sense
+   to limit their use only to the critical use case. I.e, to
+   the use cases where we are enforced to the use them, given
+   the conditions.
+5. Also, trusted keys should have very selective scope in use cases,
+   which are platform anchoring, block device encryption. In these use
+   cases, symmetric keys are across the board better, and are
+   not as quantum-exposed. And through policies they can be
+   also platform-unlocked. Optimizing this area progressively
+   further is to add more to their momentum.
+
+Just wanted to write these down so that I remember them after the
+holidays.
+
+The code is still re-usable, and well tested, at least these are
+worthwhile mentions:
+
+1. ECDSA related boilerplate.
+2. The whole shebang of signers for the RSA and ECDSA range of keys.
+
+I think this was good round for asymmetric keys because it pivoted
+trusted keys, and maybe even the spec, to a better direction.
+
+Eric, I can send the PKEY patch separately, if you want.
 
 Br, Jarkko
