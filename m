@@ -1,57 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796938370;
-	b=5sGJWq0vKYuvjxNhPa0oKTwpCHcm/+UV56ye6y/M0Li4ZpNza7zoXJkdw+i7xnSVnMoV
-	 KqXV1QVsZ/M4u7CSrHYWLISks5aQHnmIQVor2gKHoA4KXz093qhl+LPUgo4a4GX2UGcR7
-	 9a9ubrGHj4nWiydN6SzM+Dh1bjwaX+HNJbnt5ZLN1DGM3e23iak+G53y3AHTp633u6hzM
-	 Ciw29rYVYQRn1CtLU9QtWkq+That5F541jrFfsiZvZ3GXWbxnkVa2j8MRRS0ByjmzW4J5
-	 8G8VO33jrG4MDbfpAfONybng9WDV9zTNcZm3Z72wkC+GLQ66KkE4mLQJPjMfRChCCaA==
+	t=1796938586;
+	b=rtkVCdKXTQQf8zmyK+Cmesgt9/Zo5P8SrRnzfabYmnWURb7I31y2fFxhsbzquNSIe6ik
+	 ubfyjj1LLKr3Bgb+v+yJYPXj8iJb/Dp7040GZhc7zXW6/Lv4/IavS9vCExAV+oy71zHH7
+	 0CIp6J0ywL+/hBNOqkr33yI+t82G2PCKUGjPfseADgYQGwvK/hkE25C89p4PI3ZtlzHOb
+	 t2K3l1F8LFZSmqkjDnpdy7CcTykbMQoHfmMPl+6/CJT5xypzq13Momm0ZBBtsmycvjGFY
+	 2hc/UquTgrldtRpPF5+pCf80j8O+K1Y39js/LooyFydX5DTZj+2IHqx2j/xkkMiCbyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796938370;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=txyoM4kaDbE8H5s8VISgyfC/rVlmeZvVRYA5pjAFWgI=;
-	b=kppg9ia0VgYieRH970RnRthGiMV9Crxr8P6qU0Xv0ABej+PQQkCEgFNq97rIYJjiUADy
-	 rYoum5XuoVyqPAdb3MUYOiizevsKT7ax6/IM6k3Ve+Hsz0ze+KqpXLObV1rXFAqLlVwPs
-	 zgm7YA01PhVNQrGxMoPSOYxgCh3XAjhoV1zwiq15eljvO3Uwg7yq5nT0+LNUwqCK9xlaJ
-	 PQQQshrJHa1QJOis3ClnGLlrhj90bfXQsfTWEwcC1LEZE4V9/rbWnu+5v/ecICqpolKsM
-	 XWFUw4Ajn0FswSS0zkuqQDF8t8/AWrOcGLnWD11d+DOVTKT3yjjsiHYcHRLMjQUTTWw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796938586;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=uBCx+D2QRF24+tiWhVFpupCsNT4vdvjz1mvkevKlI+Y=;
+	b=ca7kOsj9pSdJ80TbBpuFPdvpayTlA1FrgZ3GGM+wEiShGsBzZBwzGLJiA+h+NcmApnnA
+	 0G/oBY869dm5PXWJzFGMLXXzB4Fgq+oj4EfipUrI4dBiksOpdZPnt8bjPjNqxbBJHw61V
+	 ZTQkyT8NNp4iKiHTOWvVbOXeQiZofj3ebXnm6orZ3/PsrccOiKODg5mIKICHoqgVpjczp
+	 IDvqm6hUV0c5bgK3uw2cwHA5K3zqBYNaFuL51mYfNhgYjPhU5uMFxNA0D/ZyxkS7zRrFw
+	 2YeK5emJ/iiEvAY4g15qjFgKBGDrW+Ops20nSHunJeW5vPmKU4xQ/nOBiHlyDKfEDqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d8g3Sumw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fxFMWvcY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABF1D606A31A;
-	Thu, 10 Dec 2026 21:32:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 1C163606A31A;
+	Thu, 10 Dec 2026 21:36:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d8g3Sumw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A59D1F0092B;
-	Thu, 10 Dec 2026 21:32:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fxFMWvcY
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 15E271F0092B;
+	Thu, 10 Dec 2026 21:36:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796938370;
-	bh=txyoM4kaDbE8H5s8VISgyfC/rVlmeZvVRYA5pjAFWgI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=d8g3SumwlNeOislZJfGKa3utqkSggBDABRKT34Y9vaDx/TWZBJNHJWdqcFgP2nqq1
-	 gRZ44YaL19BmRgeG+xzg4alcp9BkONGlvKJh7Yy6LFHowUz4G16PVk4lHoo4umK2ns
-	 MbhB2U5/4YCIVwbs8fSls8jwlh1BFoKG9Fx+ygPCjSFNV+B/jvr5QOEZXqL9c/xysP
-	 yXEWu7cchUCVYRe+Nl9go0R+eBG8WxhkWt10n//0hOp6iG/5WKt0/HfIDfE6hnYEzU
-	 cTLakog7oErvjdmGhphgIZvT6lwXUnFB8zDtHiNfysuKjyTS+ojgRv1pS+POzRPqeR
-	 VeU7eETTFWJhQ==
-Message-ID: <sashiko-outbox-262102@kernel.org>
-From: sashiko-bot@kernel.org
+	s=k20260515; t=1796938585;
+	bh=uBCx+D2QRF24+tiWhVFpupCsNT4vdvjz1mvkevKlI+Y=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=fxFMWvcYLC/7Dv5C944hlEo97gvqDWUZ461HDqGeU7LLFm0v39i8pRIssWTsax8i/
+	 A5CWVgPBxjMnM3wUyyi0IiReKDcbUUPa14k3VW1OihOKLvaw8WV2qhBS2b8f98hm3a
+	 9m/Sb2OQwqSF2XGrUkrCDguUEDJuPgTCPgrC63NEvm3cq+A62MS8B9gEENch/AdkD+
+	 Qx4sIieho6vxYFHp++Epb04dNF94J7NtRX5pSJlgAJSBEEzq9pD0C7mvkkGYL+xAYw
+	 qnt4/U072/qEJNhhl6t9wVBfBzrGRG4f2GNbQXUpsZdM+N6BCZFmTQZlUwAu9n/lrm
+	 Q7Mgw+i774bQg==
+Date: Thu, 10 Dec 2026 23:36:22 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Andrii Tereshchenko <opensource@andrii.net>
+Cc: David Howells <dhowells@redhat.com>, Paul Moore <paul@paul-moore.com>,
+	James Morris <jmorris@namei.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>, keyrings@vger.kernel.org,
+	linux-security-module@vger.kernel.org, stable@vger.kernel.org
 Subject: Re: [PATCH] KEYS: Refund link quota in keyring_gc()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Andrii Tereshchenko" <opensource@andrii.net>, "David Howells" <dhowells@redhat.com>, "Jarkko
- Sakkinen" <jarkko@kernel.org>
-Cc: "Paul Moore" <paul@paul-moore.com>, "James Morris" <jmorris@namei.org>, "Serge
- E. Hallyn" <serge@hallyn.com>, keyrings@vger.kernel.org, linux-security-module@vger.kernel.org
-In-Reply-To: <e4878798-3b3a-40bc-868e-951869cd5ecc@mid.andrii.net>
+Message-ID: <axsbVrmWcRZN-JmJ@kernel.org>
 References: <e4878798-3b3a-40bc-868e-951869cd5ecc@mid.andrii.net>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -61,73 +58,51 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 21:32:49 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <e4878798-3b3a-40bc-868e-951869cd5ecc@mid.andrii.net>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] keys: keyring_gc() races with final key_put() causing double
-  quota refund
---
+On Thu, Dec 10, 2026 at 01:21:59PM -0800, Andrii Tereshchenko wrote:
+> keyring_gc() drops links to dead keys without giving back the
+> KEYQUOTA_LINK_BYTES each one is charged, so the keyring's owner can run
+> out of key quota even on an empty keyring with no links. The charge
+> stays with the owner also when another user made the links, so a user
+> allowed to link or write to someone else's keyring impacts that user's
+> key quota even when no links exist anymore. Recharge the keyring for
+> the links that assoc_array_gc() leaves.
+> 
+> Fixes: b2a4df200d57 ("KEYS: Expand the capacity of a keyring")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Andrii Tereshchenko <opensource@andrii.net>
 
-commit 2e0ad02990c5ecd94c565b4084f57b93c37ad204
-Author: Andrii Tereshchenko <opensource@andrii.net>
+This sounds legit. I'll check this through once I bandwidth but only
+now I can say that because the commit message alone is enough to
+makes me confirmed that it is a good use of time.
 
-KEYS: Refund link quota in keyring_gc()
+Even in the case if the conclusions were wrong, it is a good use of
+time.
 
-This commit updates keyring_gc() to call key_payload_reserve() after
-assoc_array_gc() so link quota for removed dead keys is refunded to the
-keyring's owner.
+> ---
+> Found with a custom-written formal model of the keyring code;
+> reproduced on unmodified mainline, without kernel changes.
+> Tested on e844957d87c0 (KASAN, panic_on_warn=1, and lockdep): without
+> the patch, fewer than 5000 key adds and invalidations, by the keyring's
+> owner or by a user allowed to link it, use up the owner's entire
+> default quota of 20000 bytes while the keyring stays empty; with it,
+> no quota is lost (two boots each; the owner's case also on v7.3.8 and
+> v6.12.121; reproducer on request).
 
-> diff --git a/security/keys/keyring.c b/security/keys/keyring.c
-> index 357f563608105..79625bb311185 100644
-> --- a/security/keys/keyring.c
-> +++ b/security/keys/keyring.c
-> @@ -1766,6 +1766,8 @@ void keyring_gc(struct key *keyring, time64_t limit)
->  	down_write(&keyring->sem);
->  	assoc_array_gc(&keyring->keys, &keyring_assoc_array_ops,
->  		       keyring_gc_select_iterator, &limit);
-> +	key_payload_reserve(keyring,
-> +			    keyring->keys.nr_leaves_on_tree * KEYQUOTA_LINK_BYTES);
->  	up_write(&keyring->sem);
->  	kleave(" [gc]");
->  }
+I say this politely: I don't need this information. The commit message
+must close the case, regardless of tools be it text editor, LLM or
+formal analysis tools. Now it serves it purpose, and you erased
+the need for this disclaimer.
 
-[Severity: High]
-Can this race with the final key_put() on keyring and refund its link
-quota twice?
+E.g., the only AI opinion I've ever had is that it is yet another
+text editor that changes nothing. Bad output is bad output as
+far as I'm concerned whether or not fingers or bots did it.
 
-key_garbage_collector() invokes keyring_gc() without taking a reference
-on keyring->usage.  Meanwhile, the final key_put() subtracts the full
-key->quotalen from key->user->qnbytes without holding key->sem and leaves
-KEY_FLAG_IN_QUOTA set:
+I was always against "Assisted-by" tag because it stresses
+contributors in a wrong way, and makes to focus on matters
+having nothing to do with quality.
 
-CPU0 (kworker)                    CPU1
-key_garbage_collector()
-  test_bit_acquire(KEY_FLAG_USER_ALIVE)
-  spin_unlock(&key_serial_lock)
-  keyring_gc(keyring, limit)
-    down_write(&keyring->sem)
-    assoc_array_gc(...)
-                                  key_put(keyring)
-                                    refcount_dec_and_test(&key->usage)
-                                    spin_lock_irqsave(&user->lock)
-                                    user->qnbytes -=3D key->quotalen
-                                    spin_unlock_irqrestore(&user->lock)
-                                    clear_bit_unlock(KEY_FLAG_USER_ALIVE)
-    key_payload_reserve(...)
-      test_bit(KEY_FLAG_IN_QUOTA)
-      user->qnbytes +=3D delta      <-- double refund
-
-Because key_payload_reserve() only checks KEY_FLAG_IN_QUOTA, it subtracts
-the removed links' quota from key->user->qnbytes a second time.  If this
-drives signed user->qnbytes negative, unsigned promotion in key_alloc()
-makes every later in-quota key allocation for that user fail with -EDQUOT.
-
-Pinning keyring with refcount_inc_not_zero(&keyring->usage) across
-keyring_gc(), or clearing KEY_FLAG_IN_QUOTA under key->user->lock in
-key_put() and re-checking it under that lock in key_payload_reserve(),
-would avoid the race.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/e4878798-3b3a-40bc-=
-868e-951869cd5ecc@mid.andrii.net?part=3D1
+Br, Jarkko 
