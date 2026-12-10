@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796867702;
-	b=sg6Hm6SpjIUuv1TDd130YoQ94U0H9SDCs3WZ89lsh1ueIG8HH8CeF8QTGkV51l9UrDI0
-	 nTBpCmNqYo8shj/iw5/vOoOmruHGisPTO3imYZUQF2px2Z29xKu1cn8EiIAe62Qz14knw
-	 mjGWJ5gpDv7EaQ1MhDgn/1DdZRY9KOnnCmYFq4t/OvzNycw/VGUfYStwoZ62sXI5gC8Lz
-	 dqjyQmTn5UaItXi/eviHkhTLLAX/Cxs6gLwELcwyrhPH2e4wjMi4yslFsmt/o9BAE8ETI
-	 60tEXg3k8C91kwfL+c6iSJ5QBFGwAgW0c/fnEpwCKSxnOQW7qgNJnUphlsE2tz4p47w==
+	t=1796868338;
+	b=e6hTPGXEN2tl/B9WziGgzK+k2eM+nKGYaa99fJJCEOCCu5zxnu8tDOcib06osP6HmiVi
+	 u+iXOu09/47MFORln47UoWSfBEyxIOqvk40SMTVAnKwrbrM4pNKPsi3WlZ/x+pBX5EVTS
+	 5B8Ye1nIHJmblQiqn/mqOSZoZcsWhR1xsGzExO8B9ztDZ6V8cz7jr56rGlr29rJTcsANK
+	 WsxH6tfvKEVYlZL2azvmEm6TZ9facx4ZtpgVQwaY0w9xhuamk/Fmu0yRfLSTJTWr0XY53
+	 PFnJ6rBXa7hDslzmPuoArwaXynJoGGgm5VhTMbAW9KuWdvOhwnzzd5koVDpUfmBSTjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796867702;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=ZvQHBqXuoA6CqdDgehUuJdpyGM7BgtHRJhSKmE6mI9c=;
-	b=eJ+1UAZGLPmJAcv4Fzq4N33Plo72vdO/Kwm8LG3HqXcTPD0uyyenmMN8PSsV3CxTa91v
-	 CsHv7IgLpZKj0jFYV7gysVxCDf8K6X+RP+8SNjDi232BhAVr/Q+tfJL89cCJ+MRnPViRt
-	 637GQyCTyA2sDOtF5YXpbyxEm/IPcha5xKaM/9BwZ0RHK1yAkgZ1RWiI+BniQiwMUmxLl
-	 hIy1wKrs+mYsKH3K+T2U2cZBO7IwPhmWKdk1s8twpzqgY7X5NiEH2AsYcWv0ScGe3s7Xo
-	 r6Lkyq0A3n0rIDnLccb8opZkkYOMFjeH1H5tmd4+gwIXEkDpBAc5t/8+Xa6OyDPnIeQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796868338;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:X-Mailer;
+	bh=Y6ND8wrd+HMoMuuBqEZHc3Jf9bsIs0kXqgrPUnBXjV0=;
+	b=dmSrZ8sl07/XN5lsnLKAqEoEiIPpkHozt1t8NRVH5fd2FC0SYZZLMW8wa8iFDOeMWW21
+	 mZTxM8lJrdCv1GOIU+Xnork2znDubndFMeCLpbTGEg1/s0fAB+uUB3s6xlRgbJoY3ytiB
+	 pHpsMLmdowf16dHun6lzSyl0UdEdPjrToo+Ye5WUDDr0kQH6w8ykQWmkDELNdCbZPvkbk
+	 Dqvl4jnKblrC5fGyz49warYVtcqhmcLT2hhTkzjLMIV/75Z9ywZPo44fh2ei90SLKDVAf
+	 P8k3cZK1tTPFuMuPpg7sjYBCVcVQ8NrC9g/ralvLBC2k/cBKB3w5PAaBEV2Vh/AqcOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jiDNB+jg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZPKMk1TZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B874606A31A;
-	Thu, 10 Dec 2026 01:55:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id E03DE606A31A;
+	Thu, 10 Dec 2026 02:05:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jiDNB+jg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 10AB61F00936;
-	Thu, 10 Dec 2026 01:55:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZPKMk1TZ
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 390CA1F00936;
+	Thu, 10 Dec 2026 02:05:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796867702;
-	bh=ZvQHBqXuoA6CqdDgehUuJdpyGM7BgtHRJhSKmE6mI9c=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=jiDNB+jgYVcKRbEC1mrN8Eyq3l+MW+TK4UafqKjpzf5300s93P2ptzXU4ODZ/y9dW
-	 0IT3kycRbWAReyibBCJR90q0hDrJcq88tawBXJvFdU38akESgHoO7N/rXobHHpcYUH
-	 sHQu+KdDQcAMVpGgJsYxQxoogBhED7n47Al2MEyC9E354EVnp6ZMIlCcILgm4iDliU
-	 wtaTXckJ1yh5a2lSbXW9nEXO+aefUz5/xdrh8be8Z0bqhoNlDbRUC95JBsVwuJtMYZ
-	 s/sxmmbxbYCiX8EHly2CSdqGGc0CRH8QAjlbjD3dDjgsJzuIB1r1BnrIyP33gRPdl1
-	 NGXL49YL7xO2Q==
-Message-ID: <sashiko-outbox-259975@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/1] crypto: af_alg: Require Read permission for keys
- used by hashes
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "James Burton" <jamesburton@meta.com>, "Herbert Xu" <herbert@gondor.apana.org.au>, davem@davemloft.net
-Cc: dhowells@redhat.com, jarkko@kernel.org, linux-crypto@vger.kernel.org, keyrings@vger.kernel.org
-In-Reply-To: <20261210013316.3475918-2-jamesburton@meta.com>
-References: <20261210013316.3475918-1-jamesburton@meta.com>
- <20261210013316.3475918-2-jamesburton@meta.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796868337;
+	bh=Y6ND8wrd+HMoMuuBqEZHc3Jf9bsIs0kXqgrPUnBXjV0=;
+	h=Date:From:To:Cc:Subject;
+	b=ZPKMk1TZPDHdh2db44VnKU6Og1ndan/X6qMewfWGABdMBjF9L8BoFaa6LjScEXVwa
+	 blrL6FJKjOfZpJJTpn9sKvmy8z78VGuOUTGgHMX/nnNTq769zkCKUEh7nFqB2n2/OZ
+	 C+Wu7bmYeIKvsTtIlSmki9Gvg7EWgVXVChkYx5CEikbGGwskMHZP8T7ysM44NKc07t
+	 5uXNi0iD5C7pX/GfXJ/tkU4ToYOBiR8myiJmKXu3592FMFJmGJzAfmB7ExwU2DENjT
+	 VyN+XyTXm5qCBfjn2vz6tb6qFppXi8lpVl+bLK1gkSHsZXibhir9Ex566Mm/ljoSWV
+	 YmzFwOeKcgu1g==
+Date: Thu, 10 Dec 2026 04:05:33 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: David Howells <dhowells@redhat.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>,
+	James Bottomley <James.Bottomley@hansenpartnership.com>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Eric Biggers <ebiggers@kernel.org>, keyrings@vger.kernel.org,
+	linux-integrity@vger.kernel.org,
+	linux-security-module@vger.kernel.org
+Subject: [GIT PULL] KEYS: changes for v7.5
+Message-ID: <axoI7TZWv5_FeiV2@kernel.org>
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -61,75 +61,71 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 01:55:01 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+X-Mailer: aerc
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] crypto: af_alg: outdated ALG_SET_KEY_BY_KEY_SERIAL docs in
-  userspace-if.rst
-- [Low] crypto: af_alg: hash sockets change unsupported key errno to
-  EOPNOTSUPP
---
+The following changes since commit 292ac9b693fa0ccb541abb54c60a8507507ce364:
 
-commit 9de68b0ef142ee2cf699d5e7bff9cff82194935f
-Author: James Burton <jamesburton@meta.com>
+  Linux 7.4-rc6 (2026-12-06 14:33:56 -0800)
 
-crypto: af_alg: Require Read permission for keys used by hashes
+are available in the Git repository at:
 
-This commit updates alg_setkey_by_key_serial() to require KEY_NEED_READ
-permission and allow only user keys when setting a key by serial on
-AF_ALG hash sockets.
+  git://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd.git tags/keys-v7.5
 
-> diff --git a/crypto/af_alg.c b/crypto/af_alg.c
-> index 097e20abc9871..b8c258abec926 100644
-> --- a/crypto/af_alg.c
-> +++ b/crypto/af_alg.c
+for you to fetch changes up to f2ca43e063d16dab1487ac5405476b026d672de3:
 
-[ ... ]
+  lib: Remove assoc_array (2026-12-07 19:12:53 +0200)
 
-> @@ -356,14 +357,20 @@ static int alg_setkey_by_key_serial(struct alg_sock=
- *ask, sockptr_t optval,
->  	if (copy_from_sockptr(&serial, optval, optlen))
->  		return -EFAULT;
-> =20
-> -	key =3D lookup_key(serial);
-> +	if (!strcmp(type->name, "hash"))
-> +		need_perm =3D KEY_NEED_READ;
+----------------------------------------------------------------
+[GIT PULL] KEYS: changes for v7.5
 
-[Severity: Low]
-Should Documentation/crypto/userspace-if.rst be updated to reflect the
-hash socket restrictions?
+Replace assoc_array with rhashtable:
 
-The message digest section directs callers to ALG_SET_KEY_BY_KEY_SERIAL,
-and the setsockopt description still states unconditionally that it
-requires KEY_(POS|USR|GRP|OTH)_SEARCH permission and supports user,
-logon, encrypted, and trusted keys.
+1. Introduce keyring_is_empty() in order to debound callers from the
+   keys internals.
+2. Use rhashtable for direct lookups and an RCU list for iteration.
+   The list order is followed over the hash order.
+3. Remove assoc_array.
 
-> +
-> +	key =3D lookup_key(serial, need_perm);
->  	if (IS_ERR(key))
->  		return PTR_ERR(key);
-> =20
->  	down_read(&key->sem);
-> =20
->  	ret =3D ERR_PTR(-ENOPROTOOPT);
-> -	if (!strcmp(key->type->name, "user") ||
-> +	if (!strcmp(type->name, "hash") &&
-> +	    strcmp(key->type->name, "user")) {
-> +		ret =3D ERR_PTR(-EOPNOTSUPP);
-> +	} else if (!strcmp(key->type->name, "user") ||
->  	    !strcmp(key->type->name, "logon")) {
+Great news is also that unlink, clear, revoke and GC are no longer
+allocating memory.
 
-[Severity: Low]
-Is this change from -ENOPROTOOPT to -EOPNOTSUPP intentional for key types
-that were already unsupported?
+Special thanks to Eric Biggers for suggesting the switch in the first
+place, and reviewing the series.
 
-Previously, passing an unsupported key type such as a keyring key
-returned -ENOPROTOOPT on all AF_ALG socket types.  Because keyring keys
-grant KEY_POS_READ by default, lookup_key() succeeds and hash sockets now
-return -EOPNOTSUPP while skcipher, aead, and rng sockets still return
--ENOPROTOOPT.
+Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210013316.3475=
-918-1-jamesburton@meta.com?part=3D1
+----------------------------------------------------------------
+Jarkko Sakkinen (3):
+      KEYS: Introduce keyring_is_empty()
+      KEYS: Replace assoc_array with rhashtable
+      lib: Remove assoc_array
+
+ Documentation/core-api/assoc_array.rst             |  566 ------
+ Documentation/core-api/index.rst                   |    1 -
+ .../translations/zh_CN/core-api/assoc_array.rst    |  473 -----
+ .../translations/zh_CN/core-api/index.rst          |    1 -
+ drivers/md/dm-verity-verify-sig.c                  |    2 +-
+ fs/verity/signature.c                              |    2 +-
+ include/keys/keyring-type.h                        |    1 -
+ include/linux/assoc_array.h                        |   88 -
+ include/linux/assoc_array_priv.h                   |  178 --
+ include/linux/key-type.h                           |    1 -
+ include/linux/key.h                                |   29 +-
+ kernel/bpf/keys.c                                  |    2 +-
+ lib/Kconfig                                        |   14 -
+ lib/Makefile                                       |    1 -
+ lib/assoc_array.c                                  | 1885 --------------------
+ security/keys/Kconfig                              |    1 -
+ security/keys/internal.h                           |   14 +-
+ security/keys/key.c                                |   22 +-
+ security/keys/keyring.c                            | 1017 +++++------
+ security/keys/request_key.c                        |    8 +-
+ .../selftests/dm-verity/test-dm-verity-keyring.sh  |    2 +-
+ 21 files changed, 496 insertions(+), 3812 deletions(-)
+ delete mode 100644 Documentation/core-api/assoc_array.rst
+ delete mode 100644 Documentation/translations/zh_CN/core-api/assoc_array.rst
+ delete mode 100644 include/linux/assoc_array.h
+ delete mode 100644 include/linux/assoc_array_priv.h
+ delete mode 100644 lib/assoc_array.c
