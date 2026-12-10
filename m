@@ -1,75 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796866403;
-	b=rV/WbdKaxwtmfcgQBHPkyKqNqzgrhJu11Cfyd4wM8U+ig2egWhc237Ly3eRHErmgovYy
-	 TqHdTHAmOYaojYqihKvdG77tEDT4BBtdA3zbKj+DmCeo3w8baByouSLfXQQoT+QaA8Bu7
-	 OL2sZG2PK2oQdQvANTQEk6GHV4Zz0s2wL2Dl3VSBHhsjLwsjBke1kPpqbqQe5DtIwiTj5
-	 xwQPRnfE1MWlT9oUxk1ROHlIFkUM71xg2Zj5JbxGrl8x7JcJUIlVC3bk4FOeB5zR4WRGn
-	 m2ZXFOgVS/fGuaB/5aazMRwYKUJeUbP0MT8AEazuCPN1aMps/sciNENfU6kYUE5ikdA==
+	t=1796867341;
+	b=OqaKkAAfB46D+XG1/MJSHfodQ53QJFK2CJA1Ey0qpjw1j5m61z9rjqDFciHK7TM9fDJ4
+	 dnwJZr2+CH+1gOkbLDwSs4hYPkeXzyqpGrUBmfQRiRvrHXXrUxomRnRTpDWjrawgda43R
+	 36/p2BCf1MZ5ZB5/ajx8Ew2lRvkBXhF9OBD8SWXVCGT2zCV2OYEIAsPN4eg4wBk2gSoLU
+	 ipGKnYCrpu3YvdLg7zOXV/kd1xEyzMgslRsyxbaMDm2eIQ49vbMzfEYQAcogIGsKoipIa
+	 +VsuOvGJd9ATRdYwFjhnY67LHwarkmIm9zPCLKmVgaW78zStoftfI1j+3bpqtBwDAiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796866403;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 X-ThriftRelayHost:Received:From:To:CC:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version;
-	bh=o7ymza0A7OHAphQNaIDVl/OnLFsRP41+lpdEYDoX+NE=;
-	b=Nmlnak/pVi64XAcw+SAJan6pylPe06KnjI2jxgMJ3Zziw2HptbzHoZoL0AQuXmsoXB2b
-	 yfL0CoEqGWfm+rS7D+fd6gAWO/IYUiN3UHte+ahM70gV7rZjGIxiWo4pBEfCDK0KSlCu6
-	 hHcCeryc/Q1nLyqm1qvvvY6izK6GxuVagTmQ5pP9LMB4H8TXuGnUaF9g0dgxCKV2TAQ9B
-	 KcojZUH6q/OTAs+U9dM9tAjvVMAKOuLGCr2wYpx55567a/EGhMohp/bd+bG2eex0XYfPB
-	 xA1gsmp60iQcaNoAu6ctHdBb7Pxy9FzeukTYbGKTapaxpnbxjRhdhQ7zMET8HypqE1Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796867341;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=1We2dyzBzRyUJzTStvji5egr+U871hRSXViFpuL5aOo=;
+	b=JHEzlSSUjsVtYyRCO1g7w4LU4RruUqstLFsa/PuXWILqMn+PX4Ktj9gtP9KKkNMoW9fw
+	 qXMtjTnxaWWZry/tBIO8vH6BhbsnTZUafbu0lFWJqnh9p2wv56rjMhD7llw9Mb4ddM9ds
+	 XSMcXmpP2zOz5o1eygUlVmhG+ZnuXHSsvCrGBABP6eig8pCnwEznnxhnVfcb4LmwzJfcP
+	 SY8L3vDtce9Ot9UEOA8sFHqlnVOOi42oprReV1ywcYTWljro3xafgbGGqC97BuZhbheWc
+	 kgoQ+YvPjSOzKJY7EqBJl9j8Ci/KFcSFOp3bStM4pozHAXN68pl36ask8BMnQNioiIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=meta.com;
-	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=hrcaFGdc;
-	arc=none smtp.remote-ip=67.231.153.30
-Received: from mx0a-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lY9Bp37O;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16FDB606A329
-	for <keyrings@vger.kernel.org>; Thu, 10 Dec 2026 01:33:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16FDB606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C72E5606A31A;
+	Thu, 10 Dec 2026 01:49:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=hrcaFGdc
-Received: from pps.filterd (m0089730.ppops.net [127.0.0.1])
-	by m0089730.ppops.net (8.18.1.11/8.18.1.11) with ESMTP id 6B9NJX1f1109500
-	for <keyrings@vger.kernel.org>; Wed, 9 Dec 2026 17:33:22 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=
-	pps82601-s2048-2026-q3; bh=o7ymza0A7OHAphQNaIDVl/OnLFsRP41+lpdEY
-	DoX+NE=; b=hrcaFGdcZTEmHCKOBvaWrehV72ZAQ+PCiGmu2wDxzRjvtFRL6uwe+
-	WN0c1aFwCuvZWZ9ie88fiSO1PUjqpwrxp8rfW3XvQW9uV2wAMm3TsdYOjACANEck
-	Jx4mqjCYIqQVLRb+STEnly6iHiccLPqAZGQU61JirWXmVroRdKUSmhl3+RqOT9t9
-	CjP7duCKLFYtZc3Y1vddtUGOCV/0SOBxqHPZD/yLzB1a/r7xhFCmj+7dVM+vT9J7
-	YzNZUr8ScQPXeQhiqwGsDJn78vWVXDNDB5xNdn0alNM3GzqP9XQbRhTdspeovfJu
-	3/oJn2dLm1TjbuGDGbyg9L7+22/YPZfiw==
-Received: from maileast.thefacebook.com ([163.114.135.16])
-	by m0089730.ppops.net (PPS) with ESMTPS id 4jfgjerr3q-5
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT)
-	for <keyrings@vger.kernel.org>; Wed, 09 Dec 2026 17:33:21 -0800 (PST)
-Received: from twshared43513.53.prn1.facebook.com (2620:10d:c0a8:1b::8e35) by
- mail.thefacebook.com (2620:10d:c0a9:6f::8fd4) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.57; Thu, 10 Dec 2026 01:33:20 +0000
-X-ThriftRelayHost: devvm45918.cco0.facebook.com
-Received: by devvm45918.cco0.facebook.com (Postfix, from userid 235578)
-	id 7B4453122B647; Wed,  9 Dec 2026 17:33:19 -0800 (PST)
-From: James Burton <jamesburton@meta.com>
-To: Herbert Xu <herbert@gondor.apana.org.au>, <davem@davemloft.net>
-CC: <dhowells@redhat.com>, <jarkko@kernel.org>, <linux-crypto@vger.kernel.org>,
-        <keyrings@vger.kernel.org>
-Subject: [PATCH 1/1] crypto: af_alg: Require Read permission for keys used by hashes
-Date: Wed, 9 Dec 2026 17:33:16 -0800
-Message-ID: <20261210013316.3475918-2-jamesburton@meta.com>
-X-Mailer: git-send-email 2.53.1
-In-Reply-To: <20261210013316.3475918-1-jamesburton@meta.com>
-References: <20261210013316.3475918-1-jamesburton@meta.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lY9Bp37O
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DCE0C1F00A06;
+	Thu, 10 Dec 2026 01:49:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796867341;
+	bh=1We2dyzBzRyUJzTStvji5egr+U871hRSXViFpuL5aOo=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=lY9Bp37OVIw6Ydod4qtwI+85FcOqHeK8gd1FW7m6xqSxtZz6e4n0d9h5bCZ8tr4Ic
+	 KwO8u9iWxqmBJNdOqYoFPk1iGwxeCNvFqBxOs1mHSvRtZCDzgHMQRAYaLcXV0ISsvf
+	 LWi7LxZuYgruv3PikVzoZVmhNZvrfqsHt6FAiH3Ayd72WOB0dHSRLWGgpRqCVtC+Ff
+	 Tyu/65w2K60LfQs07wRLEONqXouAGDFyhSljIfkeNsmx9D0Z76OxnLSVQPcsDkeQgD
+	 qlnBeMfk7eJL3TbVNigzhjQPZSWG30RmacVeQ8RU4r5vVw59emkze30fHaW0XSCPIj
+	 FtN2l1bMFGUag==
+Message-ID: <sashiko-outbox-259969@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/2] keys: Preserve user key expiry across updates
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "James Burton" <jamesburton@meta.com>, dhowells@redhat.com, jarkko@kernel.org
+Cc: keyrings@vger.kernel.org, linux-security-module@vger.kernel.org
+In-Reply-To: <20261210013046.3454551-3-jamesburton@meta.com>
+References: <20261210013046.3454551-1-jamesburton@meta.com>
+ <20261210013046.3454551-3-jamesburton@meta.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -79,114 +60,74 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain
-X-Proofpoint-GUID: TIxVa6kObcRyfcuW56j141skBNY-9ALp
-X-Proofpoint-ORIG-GUID: TIxVa6kObcRyfcuW56j141skBNY-9ALp
-X-Authority-Analysis: v=2.4 cv=YcsodARf c=1 sm=1 tr=0 ts=6b1a0161 cx=c_pps
- a=MfjaFnPeirRr97d5FC5oHw==:117 a=MfjaFnPeirRr97d5FC5oHw==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22
- a=855S8uPTkML1Oy45N9_h:22 a=VabnemYjAAAA:8 a=mQ_ENDavXQufIn-axIQA:9
- a=gKebqoRLp9LExxC7YDUY:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDAwNSBTYWx0ZWRfX8I7S2aGhceoY
- D+o1HEV2NJOg5VNwtbeymfXBGYbAQIKY2GAT1naHKhn1c+rF0PgYm7y9IYYRYJVTCfO4LccKPq8
- uEXau8KxmhRwOLdle11p0AdWBDtOOzk=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDAwNSBTYWx0ZWRfX/KkuAiYTQv5v
- HmZp1C4TgowfTP0Fk52tixZNfAG/A4+lQgKQnYJA7fUzjMNRo3wQkKL1mTI6Fx3/0VZXNx1yl9/
- pnHyswR8v5v3A5HIKqkWHjmvvNi9L/F1UgyfMxrgYqc4wOkDf3ZTTwDz4brjpcrf4GthIQ8yAuG
- 22guPqDbjIgsyifquRFJ9Vi8thnuauD/hoDkh8PtEHUnSnJURqJyAOSQDjNBRGT1V+x52UPYtAn
- L/U7qHEta4/gN2DrN9b+q8wEDFI2MCpww1OCEqDX5TJUSVzess9KxShNYzfvFBCc3eOov37Yb2t
- 5nJZVSTrdJXoK4rmi9Cy7M7RB/Zo7ZLi3+N/gFJMLGFNqljF9wM3zPM7WHgP3Rvs9kWVpoZb4MW
- uLJn6ie0YrBpiVkwJs1lc7/NF/Mt25WcoUxLsiDUAJ3mJHyHSuyBEu2DzSKWDLOfYaoQ2YTWwvs
- iVJsIlYlUfg1mw8je+A==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+Date: Thu, 10 Dec 2026 01:49:00 +0000
 
-ALG_SET_KEY_BY_KEY_SERIAL looks keys up with Search permission and then
-copies their payload into any algorithm with a setkey method. This includ=
-es
-the hash socket type, although KEYCTL_READ requires Read before exposing =
-a
-user key. It does not expose the plaintext payload of logon, encrypted, o=
-r
-trusted keys.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] keys: user_update() leaves expired keys unusable after
+  add_key()
+- [High] keys: user_update() breaks add_key() on expired keys and alters
+  UAPI
+--
 
-A caller holding only Search can consequently evaluate keyed hashes with =
-a
-key it cannot read. For a keyed hash with an invertible output, the resul=
-t
-discloses the key itself.
+commit 2f0052e2080305eec2cdb51cd85a1c56acf09d29
+Author: James Burton <jamesburton@meta.com>
 
-Use Read permission for the by-serial hash path and accept only user keys=
-,
-the type whose payload is exposed by KEYCTL_READ. Keep Search permission
-for skcipher and AEAD so existing use of logon, encrypted, and trusted
-keys for symmetric encryption continues to work.
+keys: Preserve user key expiry across updates
 
-Fixes: 7984ceb134bf ("crypto: af_alg - Support symmetric encryption via k=
-eyring keys")
-Signed-off-by: James Burton <jamesburton@meta.com>
----
- crypto/af_alg.c | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+This commit changes user_update() so that updating a positive user or logon
+key preserves its existing expiry unless preparse supplied a finite value.
 
-diff --git a/crypto/af_alg.c b/crypto/af_alg.c
-index ab84c4488a15..5bfd6d2b9159 100644
---- a/crypto/af_alg.c
-+++ b/crypto/af_alg.c
-@@ -328,11 +328,11 @@ static const u8 *key_data_ptr_trusted(const struct =
-key *key,
- 	return tkp->key;
- }
-=20
--static struct key *lookup_key(key_serial_t serial)
-+static struct key *lookup_key(key_serial_t serial, enum key_need_perm ne=
-ed_perm)
- {
- 	key_ref_t key_ref;
-=20
--	key_ref =3D lookup_user_key(serial, 0, KEY_NEED_SEARCH);
-+	key_ref =3D lookup_user_key(serial, 0, need_perm);
- 	if (IS_ERR(key_ref))
- 		return ERR_CAST(key_ref);
-=20
-@@ -348,6 +348,7 @@ static int alg_setkey_by_key_serial(struct alg_sock *=
-ask, sockptr_t optval,
- 	key_serial_t serial;
- 	struct key *key;
- 	const u8 *ret;
-+	enum key_need_perm need_perm =3D KEY_NEED_SEARCH;
- 	int err;
-=20
- 	if (optlen !=3D sizeof(serial))
-@@ -356,14 +357,20 @@ static int alg_setkey_by_key_serial(struct alg_sock=
- *ask, sockptr_t optval,
- 	if (copy_from_sockptr(&serial, optval, optlen))
- 		return -EFAULT;
-=20
--	key =3D lookup_key(serial);
-+	if (!strcmp(type->name, "hash"))
-+		need_perm =3D KEY_NEED_READ;
-+
-+	key =3D lookup_key(serial, need_perm);
- 	if (IS_ERR(key))
- 		return PTR_ERR(key);
-=20
- 	down_read(&key->sem);
-=20
- 	ret =3D ERR_PTR(-ENOPROTOOPT);
--	if (!strcmp(key->type->name, "user") ||
-+	if (!strcmp(type->name, "hash") &&
-+	    strcmp(key->type->name, "user")) {
-+		ret =3D ERR_PTR(-EOPNOTSUPP);
-+	} else if (!strcmp(key->type->name, "user") ||
- 	    !strcmp(key->type->name, "logon")) {
- 		ret =3D key_data_ptr_user(key, &key_datalen);
- 	} else if (IS_REACHABLE(CONFIG_ENCRYPTED_KEYS) &&
+> KEYCTL_UPDATE initializes the preparsed expiry to TIME64_MAX.
+> user_update() applies that value along with the replacement payload, so an
+> update of a finite user or logon key also makes the key permanent.
 
-base-commit: b83b037f934ea2bca81cc159e11e6814bb435ac7
+[Severity: High]
+Does changing user_update() also silently alter add_key() behavior for
+existing finite user and logon keys?
+
+add_key() reaches user_update() through key_create_or_update() ->
+__key_update() whenever a matching key already exists in the target keyring.
+The commit message only discusses KEYCTL_UPDATE, leaving this userspace
+behavior change undisclosed.
+
+Updating an active finite key via add_key() has cleared its expiry since
+1da177e4c3f4 ("Linux-2.6.12-rc2"), and Documentation/security/keys/core.rst
+documents that an expired key can be updated back to a normal state.
+
+> diff --git a/security/keys/user_defined.c b/security/keys/user_defined.c
+> index 6f88b507f9279..eb7cfdc99aac1 100644
+> --- a/security/keys/user_defined.c
+> +++ b/security/keys/user_defined.c
+> @@ -108,8 +108,12 @@ int user_update(struct key *key, struct key_preparse=
+d_payload *prep)
+>  	if (ret < 0)
+>  		return ret;
+> =20
+> -	/* attach the new data, displacing the old */
+> -	key->expiry =3D prep->expiry;
+> +	/*
+> +	 * Attach the new data, displacing the old.  Preserve a positive key's
+> +	 * expiry unless preparse supplied one.
+> +	 */
+> +	if (!key_is_positive(key) || prep->expiry !=3D TIME64_MAX)
+> +		key->expiry =3D prep->expiry;
+
+[Severity: High]
+Can this leave an expired user or logon key unusable after add_key() reports
+success?
+
+An expired key still has key_is_positive(key) =3D=3D true and stays linked =
+in its
+keyring during key_gc_delay.  Because find_key_to_update() only skips
+KEY_FLAG_INVALIDATED and KEY_FLAG_REVOKED, add_key() routes it into
+__key_update() -> user_update() with prep->expiry =3D=3D TIME64_MAX.
+
+With this regression, user_update() replaces the payload and returns 0 while
+leaving key->expiry in the past.  Every subsequent operation on the returned
+key, including KEYCTL_READ and KEYCTL_SET_TIMEOUT, then fails with
+-EKEYEXPIRED in key_validate() until the key is unlinked or reaped.
+
 --=20
-2.53.1-Meta
-
-
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210013046.3454=
+551-1-jamesburton@meta.com?part=3D2
