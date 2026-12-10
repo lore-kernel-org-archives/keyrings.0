@@ -1,100 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.208.170
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796921676;
-	b=ANGDdcCD1oalyMkb6DEVenUDCgZFgHW7eHZZ7wb8/T25npYdNH5JUUA/1NY1UoxU2LE0
-	 uxG98S/j/KUqkbfSvnWznKgdM7IJ0TTpahZh28l866K3c3xiFSrbhsIWbcJhdVrV3ZBDO
-	 /ULXSBfiD3v2C9h1QonDvv+DfMoNZy0vC79PzVJz9uGjCBYgWksFtwGD2AAxU2GI0qPin
-	 lC+mBuA/9urg2+We61N2ldRJcPXcoHigpXP5ts5sde2dk9MddH9P1o3MC7/fsUwHM8Ebw
-	 cz8FSSqWdtB562IxrLh+C/Rhjjxib+rxwCdS3E1f2w8TIc6TccKR8jZrcyDQS059MuA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796921676;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=cBkWpQBp0hGNzwlxtf7AmfJfSU53dA9ObrUQLAc831w=;
-	b=Wc3XSi5Rm7L8pWFIVblx5Kk5dbylqE0r3AKBwbdig5eVxGYbgIVEyXqc5RbEbaTdm7ok
-	 BY27yyqXfFdInpdmzSHtMDnjRHuDFdCkrxg+PUutGZGL/yylMIE5O/15WWa6ceR61nsXM
-	 g/8YtucqbNp8mt9cHkuXMszP4rxWIVwpwKcq4LXgcefoTs4L2Re6hEloKSLUrFzCq2yOS
-	 xKAn085KyF2K18/REm582KR2DEvYctFpFuZHaApNHjmbmxVYOBqJ8vff6TGRaGw36g0pJ
-	 QoWDnppHmFs+Bq0yFQcyjybMF+5jo3falYuchGq3Ji9lP1C2bV8dU/kHUfQJ+yGQXsA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=amacapital.net;
-	spf=pass smtp.mailfrom=amacapital.net;
-	dkim=pass header.d=amacapital-net.20260707.gappssmtp.com header.i=@amacapital-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=FmFRJt3s;
-	arc=fail smtp.remote-ip=209.85.208.170
-Received: from mail-lj1-f170.google.com (mail-lj1-f170.google.com [209.85.208.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796928181;
+	b=RaFgF/05PcVmqWl/jjpulDPnkMB66uSGWk6RQ98nWM+hSMSMc0320MIi4kyE+uiXZIb1
+	 CrKz/jp/rEiGrdxgL8VDpOTUwui73M5DVY4C/1HEB7Ueu7vogf3bpWMbBzEun+ZXJtC8y
+	 mAVHYY5cA3iR44SE+8n0CtyWhkxUI/9VVqamtcyPnTkvozZto51fI2PvbhbB4cRbbaBRh
+	 YdGOM+A7MjT6/IvvT4Vc2yWzuuDFSg7zCOtFfD6lIqaGLzpX32jXUVU10XI1TaDmMytAS
+	 Rw3uesYVZmsRSzzvFrDJc2rukGZWbj1Sgxk+MARPFo9Vq4MeHX3CQu63nEyrxUfxjTA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796928181;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=7zJlc9rLl7/NjVvpfnsN/SCmHRo1eWmxe2geRuR1qho=;
+	b=F8hw+jmxJTTmpO7TXzp+JTDULSwKk5bY6SnK01537zhL1pJv+xKzTuiG+KyA0tQXEvoL
+	 YsIkuHqlSKdq/eHYRQYUJVGqVymPGQVpkfBWHU6QCNpj4IeqwMnDpHdmAZh430hWmT6TF
+	 y7s7D/US9l5Jdq94JjbzcVkV6OxFUdfvaaEXDC3mx9y0tu99e75bn30VqKQzgdxixe87y
+	 2R6/KMN+UG5SNotJUNXNrkXQJvYB3Unu1eLdvYXfJFBgmzgoiRJyudDoNcuE2q3E/k/Uw
+	 ilA6zExawE+zhkTuGclSFGeqtRCmcunwYFFYj5uSClJkohta4bCtozn2Qd/7bxOHVfg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XrNusXW7;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28FFA606A330
-	for <keyrings@vger.kernel.org>; Thu, 10 Dec 2026 16:54:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28FFA606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amacapital.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amacapital.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BE14606A31D;
+	Thu, 10 Dec 2026 18:43:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amacapital-net.20260707.gappssmtp.com header.i=@amacapital-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=FmFRJt3s
-Received: by mail-lj1-f170.google.com with SMTP id 38308e7fff4ca-3b035644debso64521fa.3
-        for <keyrings@vger.kernel.org>; Thu, 10 Dec 2026 08:54:35 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796921674; cv=none;
-        d=google.com; s=arc-20260327;
-        b=djWrxR2w3PkHgj0tiDGh42NsfIJZiyTdYlZBxdanc88GG4S7yLGu0ZDdF10VlsTuLQ
-         ix/FGJqf4hpE7lOtzseiFzxD72Ac63Iu/qy/wnZEYczh4QSssOnTrVZgi2RnoNUz8k9E
-         tKUMsmTNhkIZjKWrqvSg5eA/PDvxrEKHroIJOZ52S+gOm7fRhBlNcbDr3deBnKdvi7kV
-         qQm2/qPAfUp+z3ncL7fnHL3pZzdI42GNyknLJd2GmkWyoRfgNJ6x7PTr+kbOIj9Uzgjw
-         dFmOtWqSTkxtYSVlSBgJg3rn6UgcNcrnt/UBqAZDLRImgfGIBvDiCkY5RrnxpH53zcX9
-         5yAA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=cBkWpQBp0hGNzwlxtf7AmfJfSU53dA9ObrUQLAc831w=;
-        fh=TCnO3fCyt4ao9x1M+tt9kbm7fSoaQBPrHjA0srKoCD4=;
-        b=qWcYwohUHRd24vxGi0XcnsiQ2iFAwCupYrQ6RBISshGPk4UphR2ofiweu7qPbE3c9L
-         KzrFIDck1y+kWerHPROALFz1bwBm7S/d8LxRGsF/WRSHgT8ZFvyGV3YBfkv3eMOndClk
-         0VERCCOhIQD0VGtqMBtQ8JnKC8RdPVM3aQ6qxMOx7BrvW8e1e69kp6+zBWOJZ472zqW+
-         I03pk5e/sYjzCjZpkUSZzXor7jUgUex8CjTu6hGtBzPJMHYFg3jbc0vrupNblajvfk+5
-         RrHUGomzDtzhKjtZaftQgnFFPCNCe3wLUl7RR87ZH0MWxt68YlnvximASh4VKO+4S5eM
-         DPYQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=amacapital-net.20260707.gappssmtp.com; s=20260707; t=1796921674; x=1797526474; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=cBkWpQBp0hGNzwlxtf7AmfJfSU53dA9ObrUQLAc831w=;
-        b=FmFRJt3sySgtozFs0Xke2BDo9f4VXv8R6B+eAbvbCqazxkX3h8Ss9rVntYizB3J0zt
-         AF7iHzeQwegvMgv3juCDTxL/uzyyn2WybwigDzk8BojgfAwIsqPPuetA1INioE0xuILZ
-         sieYojQ970QuMZd0kgvl7N8lVI2PErUbCLZBZQ3Wu1P3b3wzK7d48oTlAdmPE9noJyL7
-         eWa1ldXvZp4GwkdtO7Jp61O33bM+BI7pvVIn1X/uC8f59WMCaab1im/nPIHhDRzxo6P9
-         6qr3nQJOgwtMtq5MSi/eDoRZx9A5dCCvGMcolcW9rY1nicigTUj82A1Zpa5wLropCO0f
-         5Oyg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796921674; x=1797526474;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=cBkWpQBp0hGNzwlxtf7AmfJfSU53dA9ObrUQLAc831w=;
-        b=xpqu8pqZ0WUSjOp7ocS9ICkBthRKR1TdeD9YLM7JrIUmhUDPAwNFamHwtseG9H8Cao
-         iVfdPL3twbauPNvyYUrodmRQ/+jhzzOql6tmOTyfDXlwPSJ+NP/KHiob7Jntaf5uHOYw
-         tltd44pXxETJfRkVGJohzct0vb8r9t5dS6eX8mizLJsBrC1SHAVnwaoiPXS+hQrc80pk
-         EbhodnrSuIecUw3FtAdMkhRZY0ZrP5huRTaEM/+jHBPGuJtZwBrbXoysS82U9KAUEGCF
-         +t275fkIRblRx/gXRiePLUCbL7y4LSh+HRWcZ+9z32HNR78NC4RQkK4gl7rt/QVRuIom
-         +ayA==
-X-Forwarded-Encrypted: i=1; AL+hErGzK58Guy1/BbW+orK6XY8qiScRz0jUUkfMCqRmcBz0rp0jsOCg6S41UTSF9IN7IYExO71N/hEJmw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGNrWXf/76g9QYDLvh9E65fdQfDGjC7XpaM6dUoJGAkNELeSgov
-	N60szrjN9j49T8p+Oqe1D9EFefdouPrgxZJq9hlFwbRShhqn+WNVgB1j6qBxy8R+Hp9N2bPJgzQ
-	03wkqKVHq5kJ414joo6qVGn1CdwaIGrs8ef++16sz
-X-Gm-Gg: AZFdTZfPXzlneQlr6zxyBfiEJc4EYX48LFfdSExMZ4I1I0JCXnMDM2BdyXlYXcK4Dvp
-	ES/NG6cBJ/lZfxA4bBIDmoxrNIlZl8gw023iVmlZWjUbUFjCnh1foS2fdzxOvDUblnZ6N59f+hQ
-	JTUd+pt8Z7G9eRN+lAdCDVWq+T/Gts8vhPW7/UwCc+SP4ULZFlXdB/NwR3MEBNdg4uL+lbUcWCQ
-	9ZNMjvETM9nVHHjs0cqbY0ehzc21ggQR5g3wfD72V+obe8g5vrZSnB/xgVHGs96FbvHvBlXagRr
-	+gLB/V4fv91TGT/L1M9mmAJTlCYVSP0DnN0/c6lb6X6corEhaHeSzfcjWJv70U9+MLuPcTjjILL
-	O02rl6CBqZUDkJGeRRelJDHSwp4UUUqQ6uxollMwktZP1BM5Il9OYspY=
-X-Received: by 2002:a05:6512:39c1:b0:5c3:5382:e57d with SMTP id
- 2adb3069b0e04-5c3b4baba56mr1861780e87.60.1796921674191; Thu, 10 Dec 2026
- 08:54:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XrNusXW7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B40821F00A10;
+	Thu, 10 Dec 2026 18:43:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796928181;
+	bh=7zJlc9rLl7/NjVvpfnsN/SCmHRo1eWmxe2geRuR1qho=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=XrNusXW7zDTcGCwRhLwGKn80aeP4OtSfNUzHsKmH50qpWxTFSZr8KZTHx7J5l/VEI
+	 nRtNnwCq/wDdwZlIzrPS8QZ6nmLOIB7F3Mmm7XM5xIPaMIi81UdkixdHRm2WNP7C+x
+	 1l9EV+Dt+eo1oPwcyxm7wiRUm5a81CSuaH8Srjt9eaUwhhMMcBE0nZw7cG12VaQX7Y
+	 5Jh2Mk3ybJ7QoZj2N4lGBNIl19hlaMEt4Tx0NqsRjWh54DzZ1Hs3u4plNmvqzaUUJC
+	 SnzcqtucmVgN+w9/7B/DVXY80McJaI1agI+1C9pHl2PtlPV2Q+QpZtWf16G+tSoa56
+	 24zsgmBBiCvAA==
+Date: Thu, 10 Dec 2026 18:42:59 +0000
+From: Eric Biggers <ebiggers@kernel.org>
+To: James Burton <jamesburton@meta.com>
+Cc: Herbert Xu <herbert@gondor.apana.org.au>, davem@davemloft.net,
+	dhowells@redhat.com, jarkko@kernel.org,
+	linux-crypto@vger.kernel.org, keyrings@vger.kernel.org,
+	sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 1/1] crypto: af_alg: Require Read permission for keys
+ used by hashes
+Message-ID: <20261210184259.GB1623288@google.com>
+References: <20261210160103.2981813-1-jamesburton@meta.com>
+ <20261210160103.2981813-2-jamesburton@meta.com>
+ <sashiko-outbox-261588@kernel.org>
+ <20261210164433.EB2A9315117A0@devvm45918.cco0.facebook.com>
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -104,103 +62,55 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CALCETrV=zSxb6sgA08DLiK2bQovdMEj9ycG=Cc71mLn2C5Pgeg@mail.gmail.com>
- <20261130-panisch-betreffen-gehasst-54fc826abec6@brauner> <CALCETrVWx-AmSSSqe8CBRHKaRXYSyiquboRgP_d+7KwNcNFRAA@mail.gmail.com>
- <20261210-badezimmer-wegbleiben-skaten-999eab1fea1c@brauner>
-In-Reply-To: <20261210-badezimmer-wegbleiben-skaten-999eab1fea1c@brauner>
-From: Andy Lutomirski <luto@amacapital.net>
-Date: Thu, 10 Dec 2026 08:54:22 -0800
-X-Gm-Features: Aa3M54qtDjlj5hSih-09BfoYjzGEPlAsx74bAoIYhEFO6y9h8U-5arXBrcNEZUQ
-Message-ID: <CALCETrV1q7_3cWhjcCVxXQYYn72NPytHrkxeL9-AnB92Ap=ayA@mail.gmail.com>
-Subject: Re: [PATCH v2 1/4] userns: introduce capability bounding set for user namespaces
-To: Christian Brauner <brauner@kernel.org>
-Cc: Andy Lutomirski <luto@kernel.org>, "Hallgrimur H. Gunnarsson" <halg@google.com>, Serge Hallyn <sergeh@kernel.org>, 
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, 
-	David Howells <dhowells@redhat.com>, Jarkko Sakkinen <jarkko@kernel.org>, Kees Cook <kees@kernel.org>, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, =?UTF-8?B?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, 
-	Jonathan Calmels <jcalmels@3xx0.net>, Jann Horn <jannh@google.com>, 
-	=?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
-	Singh KP <kpsingh@kernel.org>, Casey Schaufler <casey@schaufler-ca.com>, 
-	Linux FS Devel <linux-fsdevel@vger.kernel.org>, 
-	LSM List <linux-security-module@vger.kernel.org>, 
-	Linux API <linux-api@vger.kernel.org>, containers@lists.linux.dev, 
-	keyrings@vger.kernel.org, 
-	"open list:DOCUMENTATION" <linux-doc@vger.kernel.org>, linux-kselftest@vger.kernel.org, 
-	LKML <linux-kernel@vger.kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261210164433.EB2A9315117A0@devvm45918.cco0.facebook.com>
 
-> On Dec 10, 2026, at 6:19=E2=80=AFAM, Christian Brauner <brauner@kernel.or=
-g> wrote:
->
-> =EF=BB=BFOn Mon, Nov 30, 2026 at 10:59:47AM -0800, Andy Lutomirski wrote:
->> I don't think that, say, splitting CAP_MOUNT_PROC_NOTPIDONLY into a
->> new bit using the existing capability system is straightforward.  I
->> suppose we could say that CAP_SYS_ADMIN also grants it, but then we
->> have sort of the same issue as with NNP: there is lots of existing
->> code, including things that will live in containers, that wants
->> CAP_SYS_ADMIN and won't know how to handle having only a subset of
->> that subset does not involve having the literal CAP_SYS_ADMIN bit set.
->
-> Hm, it is what we did for CAP_BPF, CAP_PERFMON and CAP_CHECKPOINT_RESTORE
-> though. CAP_SYS_ADMIN keeps granting everything it grants today and the n=
-ew
-> capability grants only the subset.
->
-> This means nothing that runs with CAP_SYS_ADMIN now changes. And code tha=
-t
-> insists the CAP_SYS_ADMIN bit only breaks if someone hands it the new
-> capability instead of CAP_SYS_ADMIN. That's an opt-in by whoever sets up =
-the
-> container and it's on them to make sure their workload copes?
+On Thu, Dec 10, 2026 at 08:44:33AM -0800, James Burton wrote:
+> Agreed. Requiring Read and user keys on every hash socket breaks the
+> documented use of ALG_SET_KEY_BY_KEY_SERIAL for MACs with logon,
+> encrypted and trusted keys. A logon key is meant to be usable without
+> being readable, so hmac() with an unreadable key is intended
+> behaviour, not a leak. I withdraw the v2 hash-socket rule.
+> 
+> What remains is narrower: keying an invertible keyed hash from a key
+> the caller cannot read returns the key. On 6.12 stable that is ghash
+> (and polyval); I first saw it on a Debian 13 kernel. On current
+> mainline those are gone, and the seed-keyed checksums (crc32, crc32c,
+> xxhash64, all CRYPTO_ALG_OPTIONAL_KEY) are already outside the default
+> hash allowlist, leaving only af_alg_restrict=0 and AEAD templates that
+> wrap such a hash through crypto_grab_ahash(), as the review notes.
+> 
+> Proposed v3, for comment:
+> 
+> - keep KEY_NEED_SEARCH and all four key types for every socket type;
+> - in alg_setkey_by_key_serial(), for a hash socket whose caller does
+>   not also hold Read on the key, refuse algorithms whose output can
+>   reveal the key: anything with CRYPTO_ALG_OPTIONAL_KEY set, plus
+>   ghash/polyval by name (they carry no distinguishing flag);
+> - leave callers who hold Read untouched; they can read the key anyway;
+> - handle the AEAD wrapper case the same way on the aead socket, or
+>   leave it for a follow-up if you want this patch kept to the hash
+>   path.
+> 
+> If you prefer the check at the algorithm level (a flag for universal
+> hashes, or a hash_allowlist entry in stable), I will do that instead.
+> The stable backport is the case that matters.
 
-One issue is that some items in the list are things that currently
-work without capabilities.  Very notably on my list is unshare itself.
-But also ptrace and maybe clone_tree some day.  There is a whole lot
-of software that assumes that all capabilities cleared is an
-appropriate state for unprivileged software that should nonetheless be
-able to access most of the subset of hopefully-harmless things that
-Linux can do.
+FWIW, I pointed this issue out in the original code review in 2019
+(https://lore.kernel.org/linux-crypto/20190525031028.GA18491@sol.localdomain/)
+but it just got brushed aside.  So here we are again.
 
->
-> And don't eprivs have the same problem, just worse? With eprivs a task
-> has CAP_SYS_ADMIN and the operation still fails because some EPRIV_* bit
-> is off. And since nothing looks at the capability sets yet can tell why.
-> So with a split capability the task at least sees that it doesn't have
-> CAP_SYS_ADMIN.
->
->> (Even people's fingers typing --cap-add=3DCAP_SYS_ADMIN will get
->> confused.  I even have a script that does that for reasons that I
->> consider to be utterly ludicrous.)
->
-> --cap-add=3DCAP_SYS_ADMIN keeps doing exactly what it does today though?
+It's probably time to backport af_alg_restrict to LTS, which will help
+with quite a few of these issues as it would block ghash, polyval,
+essiv, seqiv, authencesn, etc.
+(https://lore.kernel.org/linux-crypto/20261210011930.3397-1-z2ad0nam@gmail.com/
+is another ongoing one.)
 
-I see it as a recursion issue. Today, I can do --cap-add=3DCAP_SYS_ADMIN
-to do my one absurd Dockerfile line that needs it for nonsense
-reasons.  But if the caller is running in a container whose host has
-given it the split-off capabilities instead of full
---cap-add=3DCAP_SYS_ADMIN in whatever new bounding set we add, then the
-code in that container can't use --cap-add=3DCAP_SYS_ADMIN, even if what
-it's trying to do with it is something that would be allowed.
+The logon keys are just broken by design though, since they have no
+usage restrictions on them and by definition can be used with any
+algorithm.  So while restricting the algorithms helps, I don't think
+that hole can ever be properly closed.  In general the right fix is to
+just not use the keyrings, as they do not have useful properties.
 
-This is a little bit analogous to no_new_privs.  Right now a host can
-run itself with no_new_privs if all its software knows how to work
-correctly in that environment, but then no_new_privs leaks into all
-containers, which is a problem and is what my other patchset is trying
-to solve.  If we split CAP_SYS_ADMIN and fully disallow CAP_SYS_ADMIN
-itself in containers, then those containers are forcibly operated in
-an environment without the it they're familiar with set.
-
-This isn't a fully fair analogy -- the host isn't trying to constrain
-the container by using no_new_privs on itself, whereas the host really
-is trying to constrain the container by removing, say, permission to
-mount proc non-pidonly.  But with eprov the restriction only affects
-container code that actually tries to do a non-pidonly mount but with
-a capability split the restriction also affects container code that
-uses pidonly but is unaware of the capability split.
-
---Andy
-
->
-> --
+- Eric
