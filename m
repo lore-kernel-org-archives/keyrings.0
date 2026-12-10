@@ -1,60 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796869454;
-	b=FE0ZMkyH2gGJ0cpiAy6rkAkAanyIUwvsHkXEOUvB5fxVKMcI5vPofFX22S2367rVHxLJ
-	 HG/kAHXSrlffZbTG/63ypRU1smmHv1SetiK77kQT0FqXD7eR4pNQg/sT+KiA7SKtZwrUR
-	 c+SgZT4dBrccvGpuTFjJjVmZRzUiSNpEqrzPWPgUOE2Wez4ePw3MlCFZ5SrcbZ5qOlu70
-	 FJ3pr7BnHOq1IgFUjLPgBLR2LRkMiZcV4/FjhUe+jAAsA30NT5YePEy7oFEACy70aa7fw
-	 oBpu11nWUAWVQ7u3hrPmqUEY+bq3qXnjZ5SiDDZvN71alx4A2tx3OCFlI434Dur4/5w==
+	t=1796873956;
+	b=T4CeoSH7x8kiZbswxnQHireyXHaUOyDftUp1DyE005Z0zrs+CESXAxNufkgDOd+S3nI+
+	 jv2+KNvAazZWfQvqstJw69kwAOy0Ik2qBdhFvC2G+Jxkn+Df2J4RYCovxcU0bx0FrZl/K
+	 8xDdY5aM8N6il/fX0jFcAHScEDklLhGcQ0KcnxFst47eQzChrnznC9rky/ZKYhdZHx9IL
+	 /nI124DsYN9Obp9Gz4ePpv/a+aTlA9N9tlfG2ZcOT4FScLwRHrtBh+lvUozlF56Grnt90
+	 6rb24ALOp3hGs+3+pq1LJxLNW1lCcR8XpOczS5kQLnP9sz1gfnhjUsQopUvXZ1eDcpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796869454;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796873956;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=Q3XlNPnMK0SbXJd2xx+8/eS4i83UnY8p2XTCydfzx28=;
-	b=ltWz3yeTeOXT4HF9389+7EW0qSiyGBjr7vWrLS3oShcLeWw14B+1rajm7VLy7VpipAHH
-	 dnggG2YH0dnGZw7Osap+gfM2kfFhUsh5+0BULeeidhvTEAZugfHyilU3y9hiMJcywbcba
-	 IAXGueqjBWuC9IZUd+hC9FTRAvMFWHp3D6eGaZ2OYXXM7tAHmJRLsp1AyI/ADKRLx+b1z
-	 WpCagADNM2gBaPyQQC9SRDeyxgZYjhIsda2nC6/SbjOcewc3bJfM/b2uaInGi9TlfIgtk
-	 D6RddKAzPCJsVM6COG04Xc0Rla2YWcVRHFXtz9yM56X+6YG+UDGgDAn1oF0eWbWecDg==
+	 MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding;
+	bh=crxnM/lPFUf7zIABNe/t6ILdKnbbEDq0VGknzECLjvE=;
+	b=H+siAa+Yq65376vxGl5YR4cCHpJxHSutsE7hedj3bH9ECBHlV7csPdbLaM97BzJjtQPs
+	 sBWZHitSUt23YtyIBPg/F5wotDdP6GtL3s798uL8mNVx4ki0k9OKzeEID0qs47SplMJKq
+	 OcmBf3Ni5wVM3hXvOgwp1/bvn+IPGe1nlPLO8fKY1FX28zIjYjyciqdTLAvmoYyUHIV2K
+	 V6kUFIpHucPWxZjeXjpKqqLjwFoiAKcSCFKWLzpsrhJqiyDnPMZ9TB4WlWGxKgd7jfixp
+	 1VpPB/LLBLUhqI79tq9TiKJmbxbJP3F3mNwatBl+Gz/bMhnmvKUi7X75YJ2e/FXhH0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TuTxs4R4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A3mQ0jyh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id AD61A606A32D;
-	Thu, 10 Dec 2026 02:24:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 9A2DA606A31D;
+	Thu, 10 Dec 2026 03:39:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TuTxs4R4
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 09F741F0092B;
-	Thu, 10 Dec 2026 02:24:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A3mQ0jyh
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id E71EB1F00936;
+	Thu, 10 Dec 2026 03:39:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796869454;
-	bh=Q3XlNPnMK0SbXJd2xx+8/eS4i83UnY8p2XTCydfzx28=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=TuTxs4R4xhVHhMvoNH4APjHiU893DNAxzmVcnvhFQbtdZLEjWg6rwXMTwX2pTpyg/
-	 Bm2ydc+oC3TW8vi06Gv/4Df+zBom5ruAEcbrQdF5Jz7DKI13G5geUzo5Aao66IJhRh
-	 DmHfU8VVSzf04Hi9EPiAhaZps/OCNICZ2yphi9+R0DXxKiMmfVD1OeOW2YIXzid2Qq
-	 3/btAMu4sWo/pDqVqLPZdZXLfeK3SbnmFeER8QERZsISTp+J6hRdvbckFNuQlH/glu
-	 +zRpjz+LSGhVFZLoUjBRBHgXxJzwARetI4RFKJ+wkFtaV44z92UW/5IZlApQn7eh9G
-	 dy+RNv5npK32A==
-Date: Thu, 10 Dec 2026 04:24:10 +0200
+	s=k20260515; t=1796873956;
+	bh=crxnM/lPFUf7zIABNe/t6ILdKnbbEDq0VGknzECLjvE=;
+	h=Date:From:To:Cc:Subject;
+	b=A3mQ0jyhyZdouueylwDKkShYVEZfCVHkwAeBJNLt2q6GaoM5VvGM57cgixTQs8zX9
+	 jsJ5NRFLy7rHuJXSab+t88imSyBIGxpcDQwmiT9c4o2grIlIxGdGOzo/GJJYpHu12e
+	 xkW1Tt8KLIMXoEgdapxqY2UWqbJBsOo3o8+wfrGoKxTo1L6v1vHDqj+6A46CrFQ4Td
+	 WqCQZiHo6ERrTyaCShfmh9DQuduJdwwMUhIIGx8Aj2+UfN8tX1lv4h+3PCoQ2t21jl
+	 1hftVL2L7Ekb0JbZr2OGjgmDXwgUH36jz9TwFNcnEyK0lUdUPzZ5riVxIeZFRk3/mn
+	 HHk87fPr2D8cg==
+Date: Thu, 10 Dec 2026 05:39:12 +0200
 From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Andrii Tereshchenko <opensource@andrii.net>
-Cc: David Howells <dhowells@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	James Morris <jmorris@namei.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Mat Martineau <martineau@kernel.org>, keyrings@vger.kernel.org,
-	linux-security-module@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [opensource] Re: [PATCH 2/2] KEYS: Check for keyring cycles
- through restrictions
-Message-ID: <axoNSg1-gY8VWnRZ@kernel.org>
-References: <7ddda417-d788-418b-bdce-b36940c772c8@mid.andrii.net>
- <bb2b38c4-08a1-4d4c-b1d5-ae14127caf09@mid.andrii.net>
- <axnd-7O8sPSLR3VG@kernel.org>
- <CAFyqtiseczh9=9ooRnpw-X19Xv49-YiAak-5Fb1ypcyBV-5Mzw@mail.gmail.com>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: Peter Huewe <peterhuewe@gmx.de>, Jason Gunthorpe <jgg@ziepe.ca>,
+	David Howells <dhowells@redhat.com>, keyrings@vger.kernel.org,
+	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [GIT PULL] TPM DEVICE DRIVER changes for v7.5
+Message-ID: <axoe4HwRKtPink-1@kernel.org>
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -67,31 +60,144 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAFyqtiseczh9=9ooRnpw-X19Xv49-YiAak-5Fb1ypcyBV-5Mzw@mail.gmail.com>
 
-On Wed, Dec 09, 2026 at 03:42:24PM -0800, Andrii Tereshchenko wrote:
-> On Wed, Dec 9, 2026 at 3:02 PM 'Jarkko Sakkinen' via Andrii Co. Open Source
-> <opensource@andrii.online> wrote:
-> > Please at least write your own commit messages.
-> >
-> > Applies to all three patches that you sent. You make zero effort
-> > rationalizing your code changes, and this is a problem regardless
-> > there is a bug or not.
-> >
-> > Br, Jarkko
-> 
-> Feedback taken; commit messages will be redone.
+The following changes since commit 292ac9b693fa0ccb541abb54c60a8507507ce364:
 
-So don't "do the commit messages": it should be a side-effect of
-understanding really. It's for your own congnitive good really, and
-really just "do better and you feel better" is IMHO a pursuable goal in
-life in general.
+  Linux 7.4-rc6 (2026-12-06 14:33:56 -0800)
 
-If after that you have wrong understanding, it's written down and is
-heck a lot more useful than this weird LLM transcript. Then there is a
-something to discuss and address.
+are available in the Git repository at:
 
-Rush neither wins time right now anyway as nothing will get anywhere
-before next year anyhow.
+  git://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd.git tags/tpm-v7.5
 
-Br, Jarkko
+for you to fetch changes up to 774f159e4cf14d775041371130d87c08c6fcbb5e:
+
+  tpm: infineon: validate the received packet length (2026-12-07 19:12:56 +0200)
+
+----------------------------------------------------------------
+[GIT PULL] TPM DEVICE DRIVER changes for v7.5
+
+I'll just go through the main parts in their own sections, given the
+variety and leave out arbitrary fixes.
+
+tpm_crb: PQC
+============
+
+tpm_crb is now supposedly PQC compliant as the new TCG feature allowing to
+send 8 KiB commands was added, which is a space requirement for ML-DSA
+signing. The feature allows to slice large commands into chunks that fit
+into 4 KiB command buffer of an fTPM.
+
+OP-TEE: dTPM driver
+===================
+
+OP-TEE gained tpm_optee_dtpm and tpm_optee, which provides shared transport
+for tpm_optee_dtpm and tpm_ftpm_tee:
+
+	tpm_optee.ko
+	├── tpm_ftpm_tee.ko
+	└── tpm_optee_dtpm.ko
+
+tpm_crb_ffa: Avoid boot hang
+============================
+
+ACPI TPM2 start method is now cached and FF-A driver only probed  when
+ACPI advertises it. This avoids a boot hang on platforms that expose a
+firmware-only FF-A TPM service.
+
+/dev/tpm*
+=========
+
+The character devices now track their own response read position and reject
+io_uring and AIO requests. There is a selftest for the io_uring case.
+
+Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+
+----------------------------------------------------------------
+Alban Munari (1):
+      tpm: Remove enum tpm2_session_types
+
+Arun Menon (7):
+      tpm_crb: Add register definitions of TPM CRB chunking fields
+      tpm_crb: Split start method into a separate header
+      tpm_crb: Add start_cmd parameter to tpm_crb_start wrapper
+      tpm: tis_i2c: Use local 4KB buffer to limit memory usage
+      tpm: Increase TPM_BUFSIZE to 8KB for chunking support
+      tpm_crb: Factor crb_send()/crb_recv() bodies into helpers
+      tpm_crb: Implement command and response chunking logic
+
+Breno Leitao (1):
+      tpm: Disable a TPM that stops responding
+
+Fang Xieyan (1):
+      tpm: infineon: validate the received packet length
+
+Guo Zihao (3):
+      tpm: sessions: bound the primary public area by the response size
+      tpm: sessions: bound the parameter decryption by the response size
+      tpm: ibmvtpm: check the response size against the buffer size
+
+Henri Roosen (1):
+      tpm_tis_spi: add reset handling for SLM/SLB9670
+
+Jarkko Sakkinen (2):
+      tpm: Cache TPM2 start method
+      tpm: Disable TPM on TPM_RC_INITIALIZE
+
+Jorge Ramirez-Ortiz (2):
+      tpm: add OP-TEE transport core and a discrete TPM driver
+      tpm_ftpm_tee: use the tpm_optee transport core
+
+Rustam Mustafin (3):
+      tpm: Track the response read position internally
+      tpm: Do not allow io_uring for /dev/tpm0 and /dev/tpmrm0
+      selftests: tpm2: test that io_uring reads are rejected
+
+Siddharth Chintamaneni (3):
+      tpm: tpm_crb_ffa: Only probe when ACPI TPM2 uses FF-A
+      tpm: tpm_tis: Use cached tpm2_acpi_start_method
+      tpm: tpm_crb: Use cached tpm2_acpi_start_method
+
+Stefano Radaelli (1):
+      tpm: tis_i2c: Add reset delays for ST33KTPM2XI2C
+
+Surendran Kanagaraj (1):
+      tpm: Raise the TPM2_SelfTest duration to 4000 ms
+
+Zhouyi Zhou (1):
+      tpm: ibmvtpm: Fix unused suspend callback with CONFIG_PM_SLEEP=n
+
+ MAINTAINERS                                |   8 +
+ drivers/char/tpm/Kconfig                   |  28 +++
+ drivers/char/tpm/Makefile                  |   2 +
+ drivers/char/tpm/tpm-dev-common.c          |  81 +++++++-
+ drivers/char/tpm/tpm-dev.c                 |   2 +
+ drivers/char/tpm/tpm-dev.h                 |   3 +
+ drivers/char/tpm/tpm-interface.c           |  41 ++++
+ drivers/char/tpm/tpm.h                     |   1 +
+ drivers/char/tpm/tpm1-cmd.c                |   1 +
+ drivers/char/tpm/tpm2-cmd.c                |   4 +-
+ drivers/char/tpm/tpm2-sessions.c           |   8 +-
+ drivers/char/tpm/tpm_crb.c                 | 304 +++++++++++++++++++++--------
+ drivers/char/tpm/tpm_crb_ffa.c             |   5 +
+ drivers/char/tpm/tpm_ftpm_tee.c            | 294 ++--------------------------
+ drivers/char/tpm/tpm_ftpm_tee.h            |  35 ----
+ drivers/char/tpm/tpm_ibmvtpm.c             |  11 +-
+ drivers/char/tpm/tpm_infineon.c            |   5 +-
+ drivers/char/tpm/tpm_optee.c               | 253 ++++++++++++++++++++++++
+ drivers/char/tpm/tpm_optee.h               |  32 +++
+ drivers/char/tpm/tpm_optee_dtpm.c          |  73 +++++++
+ drivers/char/tpm/tpm_tis.c                 |  45 +----
+ drivers/char/tpm/tpm_tis_i2c.c             |  32 ++-
+ drivers/char/tpm/tpm_tis_spi_main.c        |  28 ++-
+ drivers/char/tpm/tpmrm-dev.c               |   2 +
+ include/linux/tpm.h                        |   1 +
+ include/linux/tpm_command.h                |   8 +-
+ tools/testing/selftests/tpm2/Makefile      |   2 +-
+ tools/testing/selftests/tpm2/test_uring.sh |  15 ++
+ tools/testing/selftests/tpm2/tpm2_tests.py |  72 +++++++
+ 29 files changed, 941 insertions(+), 455 deletions(-)
+ delete mode 100644 drivers/char/tpm/tpm_ftpm_tee.h
+ create mode 100644 drivers/char/tpm/tpm_optee.c
+ create mode 100644 drivers/char/tpm/tpm_optee.h
+ create mode 100644 drivers/char/tpm/tpm_optee_dtpm.c
+ create mode 100755 tools/testing/selftests/tpm2/test_uring.sh
