@@ -1,113 +1,130 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.37.111.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797021449;
-	b=3gpZtAGX8Bw3OcR5fa+FC2bVaSoXrjqGjGgTUTA5U5LPrP9K/X4PdMl1JLHg+es6vGBE
-	 4bbpnIaoHUxc9XajMLmL1X7oLyDkNgxpAMP+6BN2yAZyY5W16n50zZ90mDg/RijeD9C2K
-	 XNR88nf78KVXAs4leaetH1chcO0gymgexyq+E8attXdX6hKuIGTj01i6tTX2okFYdzRcv
-	 tTdRndcEOjIZjy06tw4HQdh5uS8VpGDJRi2+I5TLyJmf5MH52FlFrRzFTMgYs0NFvUvPy
-	 aGzzJqAmK6TDMPIcaPoqkq2p7BLMMwGbc0cizbc/LwpvZx4vjBN0r1AjezdtOWFvmpA==
+	t=1797021588;
+	b=nBf75W6UcjVsYvDMdzAvM1YPVcpJe8aNiln1NP81jXz0Hg5lBjJFZ1R4HeEercWKLI3b
+	 8CArzuZuy+RFV5fGz1dDvWwfCmvtCwyRGYJLvdOphFB9BJxlqIkEtDvufnN/1AsP+fl/M
+	 z4GSnEeYA7DKFWNe9O6o5D17/fMyZ0heU/kFBvPXADlZMxGLJifJfevhMY/wjP0PdrwKc
+	 L/YwIUnkcGNf2d9LzWnhl+tneBuXazthILHxuB3HmM7nnVqIegY5qpJF1ASuBzkkmzLmQ
+	 FlrkhORy+l0ui2nhyD3+2Su6hVK/7xd5+Ed8d4HPrQcJV6hiNxgGVvy4vaUSEStU+TQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797021449;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Autocrypt:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=JsPIA76fU3Giod7twbuBSh2Ft9A+3CRJLzgrBKkDN7s=;
-	b=Pn+YtK9n8zUycNb2Q4mjzstMzkYuNCKWq0K62/h3258o8bisUraeqCfa6cEBTVNmBAK9
-	 6ZXzT7D97rXdvnHsx5HIaP0eQKo8GBCkYnuhkoBezP6YLAqGyfi8xiheXyglfKxdRmNgn
-	 ppEyO5gdp3bo5mgI6guwTTSk7PoJMq5mVGQQnXuXTj4dTyk/ar84J6dC0Zp58PaBpk1Q1
-	 NdQ0iO3UTaog/hxLLSUk60HN0CtLgZN4bh5e7GNwcfZM0yU3mYB2614M7RHj5kGmZj3Zc
-	 8bQ2ONsdSwaDf/IyIa2OiYrWh9tUfbrg+KDX9fkhX1rmxULXSltkLIqZ2uTEnFQlY0Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797021588;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=aWCo4EnX2523hwkEX8B8K4gelFvw8VbekwIG7p9n3Dc=;
+	b=tUgk3bXCvfOXb2B0HkY8dYXGAQ6suexGVbJG0RLr/Re0lG91o/ldcRSCfWODF3t41deC
+	 ejH7s43BhJk4Lq70y7kXESTCZzwG57n/QMpm3+wHbE4RrI0TMYDWyiPeIHqIUmtSe8SZH
+	 i/5qodoDUF0/rz/jmldm+2GqPE1hWo1tmsSgl5S4+uBzLF8iR8ac/MSIh7e4nBLjAGYBB
+	 1Bm9zG0n4WZlTDn3VVMeXIp6gaUpI50AaAhDADoRSAasl5YzXmTkdAX8mwkQa3bUWzchv
+	 uY6ECX6aHLWBGOj//99gG16jSE9+om9MMEJLn+kFOCQEXC1JRjNG1ERN/isMMa05/PA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=HansenPartnership.com;
-	spf=pass smtp.mailfrom=HansenPartnership.com;
-	dkim=pass header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=iJV8HBik;
-	arc=none smtp.remote-ip=198.37.111.173
-Received: from lamorak.hansenpartnership.com (lamorak.hansenpartnership.com [198.37.111.173])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=ziepe.ca;
+	spf=pass smtp.mailfrom=ziepe.ca;
+	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=TQT5jxgo;
+	arc=none smtp.remote-ip=209.85.222.172
+Received: from mail-qk1-f172.google.com (mail-qk1-f172.google.com [209.85.222.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B81F9606A31A;
-	Fri, 11 Dec 2026 20:37:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B81F9606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=HansenPartnership.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=HansenPartnership.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB053606A329
+	for <keyrings@vger.kernel.org>; Fri, 11 Dec 2026 20:39:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB053606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=iJV8HBik
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-	d=hansenpartnership.com; s=20151216; t=1797021447;
-	bh=51Dp2SLh0CDnMEzjiS0VO3Hjc5xH/IXTcCWQ5rr+wqM=;
-	h=Message-ID:Subject:From:To:Date:In-Reply-To:References:From;
-	b=iJV8HBikPmTktCw2D4dyERVMGgEtTlByKrS72RJdL1l63DyCu3VqjHZk5T3LLiqyG
-	 ABrELZxQXkpsyyhofVqgH4hE6NMRy14uIdYWi6QhgbHu9e15igscKsGwUT1PUzQwj0
-	 QF34cri9YHK4FFUShQ3Ocayjsmlucf6BoZimgNHg=
-Received: from lingrow.int.hansenpartnership.com (unknown [IPv6:2601:5c4:4300:d341::8309])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by lamorak.hansenpartnership.com (Postfix) with ESMTPSA id 5B9CB1C0384;
-	Fri, 11 Dec 2026 15:37:26 -0500 (EST)
-Message-ID: <f961f1e016d066b89279f8d736cd34c949f1e617.camel@HansenPartnership.com>
-Subject: Re: [PATCH 00/14] KEYS: trusted: Embedded TPMKey policy
-From: James Bottomley <James.Bottomley@HansenPartnership.com>
-To: Jason Gunthorpe <jgg@ziepe.ca>
+	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=TQT5jxgo
+Received: by mail-qk1-f172.google.com with SMTP id af79cd13be357-9495d543b91so90329085a.0
+        for <keyrings@vger.kernel.org>; Fri, 11 Dec 2026 12:39:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=ziepe.ca; s=google; t=1797021587; x=1797626387; darn=vger.kernel.org;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=aWCo4EnX2523hwkEX8B8K4gelFvw8VbekwIG7p9n3Dc=;
+        b=TQT5jxgo1kaXOysGunUT3OWKEZZcaIKmaBjT+Y2y668Fx1sfZwkksR2cfMmx3mOeAc
+         DnMFQjg1VueDO5T96fwO05hEXXPwDnHcr54q3Ov6YhMnV4UP9GDo5kmFKqqt0PvLsMgH
+         52t1qPIEUKYXCkiyffa6CK6je5JeJ5isGH7tMRj7BZGsgtsxkO45yve8PWG9bQqV4jht
+         iOXGQlFbVcZkBY2dWtHxu+TE8X5ouVHPE68KkQXKG8X6R1lPjBdFxryOvZJ0ILmDMkTd
+         7KVKhSQ54TNQzSV7IBy6KYCfdAo7gEVkz9UA6MNbYj/E4dSh34IW6UYq2gmPPfTV/Bso
+         C7XA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797021587; x=1797626387;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=aWCo4EnX2523hwkEX8B8K4gelFvw8VbekwIG7p9n3Dc=;
+        b=PKbSKtpbbJahlcz8bIOUDhsY1LY7d1SSPu+9bMLoBaFRANKy0VVRfWAYZDSwbkYLXV
+         y6p/DFSuIX4vv+dyhcKAnUyiDwyMi3bZKNjzHpBjJL20g7o1EYCkvK6iGineCmt/V3rO
+         71CEU2OcJj9DKxW5TDniScd4CpotEzZr+e8duWmT+LwnmEibFc6JKYdgoBHHAYvskEDv
+         J19z+V+Kuvh5fOpzy78K2Y1xAmLUhJYBi6gJS+9LX+qMMzUt2GklvnHtNx7UA55his7a
+         5eJzYtQnKP7XHeTJaL7z492+YI4lv59Kz/ItlIsV5RxPcYUXPDIFviL+L16Ui7Y3vkC/
+         BaIQ==
+X-Forwarded-Encrypted: i=1; AL+hErFy9PQKMiAYWfcC8gG+dEL1H1/mNhdqwxT3WMYVJ1iPfBYN3mnTh13WjBwItNqFbtompImZSIQt1Q==@vger.kernel.org
+X-Gm-Message-State: APuU4Z9DaxGR4G0HyenS9rWPneQdQOrjYGzmiILsWFvPAwmlNFtzi3Ey
+	hSjtChIWMGUke/r8UFFRnAz+WM/oxQ/tiGspVcoF8rzFOzdPMHZSdq2UH1a9uudrCSU=
+X-Gm-Gg: AZFdTZdy10bGimd0IICt4gvgHTj6qwbc6qwJMtZVhFCzbKy640LVYnNJrTtzanKiGZt
+	V16D5tMNZ6ylb0pQT3x/IsenpuDuDPxGkFlT4zgaENyC+z/dPEapbX4mnOQROjf5BaNsdSiJvns
+	oKZp9Pjbq5MRcFz1xVSjpwadapeZ0pJp4XHrKDu+yybyeGCcAa5BtGbfPhlclWyaJHBGHn4NMRW
+	kedPcLpajT1A/jDutP7dzaIVzxFY7DWfnSlalvnXUZ2a/zJ6K5aeGA0/BFR7Xus9gDYC71fntFD
+	7SJjWYR7FhWkdpRfIjZnOg3wzx3nVzg/FDke0MhfbTHtPZg+6Cra/BuQ715Pi8mKdy2FpWhJe+L
+	nkxP1toH8ijRiKIZsytv7C41tTcmJbPHa5hZvhOZoaI8fh2CvJLuvIkh1OOHCX34NkuTvs4hssJ
+	6Rtiqvs0SLHs/Jz0FaqExZxaR57XKFDAeWfeA4B/q5iKLCEEOUK/hW1LWSpejDM0Uqt6rMSAwQO
+	HiDjLSfyDlNpGEfVFFHj/NdF4Z4p2bTlT4TMLPBd0iaRjEp0Bln1ltpE3e1OItDsF8YkYl5s9mk
+	XK7gnHECxYvOKrsN2rLKiVD2HqU7yWZVq8xCiwUiF9vDhnIFQnyQlQ3Za8254CXalsU1D4sHFng
+	yRLG+ROL5MqAyVqTh7opvEjHUizQbNKc=
+X-Received: by 2002:a05:620a:3944:b0:93e:c12c:fbcd with SMTP id af79cd13be357-94ae6f6d55cmr635966685a.73.1797021586749;
+        Fri, 11 Dec 2026 12:39:46 -0800 (PST)
+Received: from ziepe.ca (smsdpe0106w-142-68-97-81.pppoe-dynamic.high-speed.pei.bellaliant.net. [142.68.97.81])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94ae4c01c86sm312307185a.19.2026.12.11.12.39.46
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 12:39:46 -0800 (PST)
+Received: from jgg by wakko with local (Exim 4.97)
+	(envelope-from <jgg@ziepe.ca>)
+	id 1xc7P7-0000000DcSF-2kdA;
+	Fri, 11 Dec 2026 16:39:45 -0400
+Date: Fri, 11 Dec 2026 16:39:45 -0400
+From: Jason Gunthorpe <jgg@ziepe.ca>
+To: James Bottomley <James.Bottomley@hansenpartnership.com>
 Cc: Eric Biggers <ebiggers@kernel.org>, Jarkko Sakkinen <jarkko@kernel.org>,
- 	keyrings@vger.kernel.org, linux-doc@vger.kernel.org, 
-	linux-integrity@vger.kernel.org, linux-security-module@vger.kernel.org, 
-	rust-for-linux@vger.kernel.org, Alec Brown <alec.r.brown@oracle.com>, 
- Alexandre Courbot <acourbot@nvidia.com>, Alice Ryhl <aliceryhl@google.com>,
- Andreas Hindborg <a.hindborg@kernel.org>,  Benno Lossin
- <lossin@kernel.org>, =?ISO-8859-1?Q?Bj=F6rn?= Roy Baron
- <bjorn3_gh@protonmail.com>, Boqun Feng	 <boqun@kernel.org>, Daniel Almeida
- <daniel.almeida@collabora.com>, "Daniel P. Smith"
- <dpsmith@apertussolutions.com>, Danilo Krummrich <dakr@kernel.org>, David
- Howells	 <dhowells@redhat.com>, Gary Guo <gary@garyguo.net>, James Morris	
- <jmorris@namei.org>, Jonathan Corbet <corbet@lwn.net>, Miguel Ojeda	
- <ojeda@kernel.org>, Mimi Zohar <zohar@linux.ibm.com>, Onur
- =?ISO-8859-1?Q?=D6zkan?=	 <work@onurozkan.dev>, Paul Moore
- <paul@paul-moore.com>, Peter Huewe	 <peterhuewe@gmx.de>, Randy Dunlap
- <rdunlap@infradead.org>, Ross Philipson	 <ross.philipson@gmail.com>, "Serge
- E. Hallyn" <serge@hallyn.com>, Shuah Khan	 <skhan@linuxfoundation.org>,
- Tamir Duberstein <tamird@kernel.org>, Trevor Gross	 <tmgross@umich.edu>
-Date: Fri, 11 Dec 2026 15:37:25 -0500
-In-Reply-To: <20261211203132.GK2497031@ziepe.ca>
+	keyrings@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-integrity@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	rust-for-linux@vger.kernel.org,
+	Alec Brown <alec.r.brown@oracle.com>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
+	Benno Lossin <lossin@kernel.org>,
+	=?utf-8?B?QmrDtnJu?= Roy Baron <bjorn3_gh@protonmail.com>,
+	Boqun Feng <boqun@kernel.org>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	"Daniel P. Smith" <dpsmith@apertussolutions.com>,
+	Danilo Krummrich <dakr@kernel.org>,
+	David Howells <dhowells@redhat.com>, Gary Guo <gary@garyguo.net>,
+	James Morris <jmorris@namei.org>, Jonathan Corbet <corbet@lwn.net>,
+	Miguel Ojeda <ojeda@kernel.org>, Mimi Zohar <zohar@linux.ibm.com>,
+	Onur =?utf-8?B?w5Z6a2Fu?= <work@onurozkan.dev>,
+	Paul Moore <paul@paul-moore.com>, Peter Huewe <peterhuewe@gmx.de>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Ross Philipson <ross.philipson@gmail.com>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Trevor Gross <tmgross@umich.edu>
+Subject: Re: [PATCH 00/14] KEYS: trusted: Embedded TPMKey policy
+Message-ID: <20261211203945.GL2497031@ziepe.ca>
 References: <20261207163555.1045690-1-jarkko@kernel.org>
-	 <15917eba5c145f581c671aab9b553c862110f205.camel@HansenPartnership.com>
-	 <20261209055715.GG2380@sol>
-	 <5d171ebce4e7ea33ec0d4a2719d7b6c3f16232be.camel@HansenPartnership.com>
-	 <405e1c4a8c944664fdad8e75d0a5d19798d5227d.camel@HansenPartnership.com>
-	 <20261211192856.GG2497031@ziepe.ca>
-	 <29512c95d383d2faba71aad42010f703bcc17478.camel@HansenPartnership.com>
-	 <20261211203132.GK2497031@ziepe.ca>
-Autocrypt: addr=James.Bottomley@HansenPartnership.com;
- keydata=mQENBE58FlABCADPM714lRLxGmba4JFjkocqpj1/6/Cx+IXezcS22azZetzCXDpm2MfNE
- lecY3qkFjfnoffQiw5rrOO0/oRSATOh8+2fmJ6el7naRbDuh+i8lVESfdlkoqX57H5R8h/UTIp6gn
- 1mpNlxjQv6QSZbl551zQ1nmkSVRbA5TbEp4br5GZeJ58esmYDCBwxuFTsSsdzbOBNthLcudWpJZHU
- RfMc0ew24By1nldL9F37AktNcCipKpC2U0NtGlJjYPNSVXrCd1izxKmO7te7BLP+7B4DNj1VRnaf8
- X9+VIApCi/l4Kdx+ZR3aLTqSuNsIMmXUJ3T8JRl+ag7kby/KBp+0OpotABEBAAG0N0phbWVzIEJvd
- HRvbWxleSA8SmFtZXMuQm90dG9tbGV5QEhhbnNlblBhcnRuZXJzaGlwLmNvbT6JAVgEEwEIAEICGw
- MGCwkIBwMCBhUIAgkKCwQWAgMBAh4BAheAAhkBFiEE1WBuc8i0YnG+rZrfgUrkfCFIVNYFAml2ZBI
- FCS3GUMIACgkQgUrkfCFIVNZKjQf/deRzlXZClKxTC/Ee2yEPqqS7mm/INUA49KdQQ5oIhSxkUBy0
- 9J4qjMIo5F8ZFkFTqikBqeL35LKu7O7rn8WETfX8Bxvos3HUsl3jHo34DES4MUFIpoQPgtiLRGwLb
- K0cVCAArR2u2qj4ABmTRrs1I1kvdjEw6gatOuXtEe/j5O2fvfzTq9GBr0Q3n2IAsFXi4hLlx6VPE8
- tyWUZ8BWJKtih3JAeUiXFvASL3McV0rV9RnU0VbjEQEhSE7PMYhWpnDC9AyBb0lXJllQRvC3NSkUB
- 8KVQgNNxRPss0WE/nBoZ4dFA42jTyzTz8lNylxZoAWV7WJb3QxVg4oCodRVrxxrQhSmFtZXMgQm90
- dG9tbGV5IDxqZWpiQGtlcm5lbC5vcmc+iQFVBBMBCAA/AhsDBgsJCAcDAgYVCAIJCgsEFgIDAQIeA
- QIXgBYhBNVgbnPItGJxvq2a34FK5HwhSFTWBQJgS5mYBQkbNYS9AAoJEIFK5HwhSFTWBpwIAL5Bk3
- 5FB34U6iHmDzzgdCbxLTs43T/YQyJpcGIvopBvnI/fDY8oSG6Df64/O6B+1R+A8TDp6ZG5ysUWnCC
- 6GuIaEHemBYkitMPglR6+sGCMQY7O0mlsPvdssvKK1KI9Bno4VU6ogaF2qVzefSqg1Djmf/DcsxWP
- rI/jdJ8FB5AYR2rjIdDFc+zRdAJuavo1/anyY2wgpFh/3R8IOYAEfWV9nGgYkf9+tA4EIn1sxE0I3
- L5oW2N3mbyRrkzuBwO8ztMCwqEPk7moWzhokcZqMXiAIahaZdkashJC+s2X2RZSGCy+g+pvY5NN4B
- BVG5XwLgVBqbHMTcxE0fbmPqz+q6O0LEphbWVzIEJvdHRvbWxleSA8amVqYkBoYW5zZW5wYXJ0bmV
- yc2hpcC5jb20+iQFXBBMBCABBFiEE1WBuc8i0YnG+rZrfgUrkfCFIVNYFAmODZ5ACGwMFCRs1hL0F
- CwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4AACgkQgUrkfCFIVNZu0Af/TzvL2/NdgAcw9uN3x60H8
- jc4QUq14VpxcFEFEMpcj1morkX/G93V+56HBBaXZj+yK8PhxIA/SIz+sU7C/0YvKuvzakP8ZX/7WJ
- e32SOUtjfr/VTaqjIBzNj6OxLvZpmNbBw7s6DwhhNpHOWqJ/1ml+PtDRDV71IB58yVqQjp1xlNKVl
- ZppcJ5908EJzsFnRIVjiQiDSKoppqB2BCibBbrWcln7CiWMyOC/cco6SIn6twH+f7+aivJ3xGcOE2
- a9gBKF5rNi9TBoX9oyPmshv/TDmnohsVrH7AYXlGYfZTk15SWEiROh1QX8/uD9wl/gcIv5EDUpT/F
- L2jzOsA5663bw==
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2 
+ <15917eba5c145f581c671aab9b553c862110f205.camel@HansenPartnership.com>
+ <20261209055715.GG2380@sol>
+ <5d171ebce4e7ea33ec0d4a2719d7b6c3f16232be.camel@HansenPartnership.com>
+ <405e1c4a8c944664fdad8e75d0a5d19798d5227d.camel@HansenPartnership.com>
+ <20261211192856.GG2497031@ziepe.ca>
+ <29512c95d383d2faba71aad42010f703bcc17478.camel@HansenPartnership.com>
+ <20261211203132.GK2497031@ziepe.ca>
+ <f961f1e016d066b89279f8d736cd34c949f1e617.camel@HansenPartnership.com>
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -117,54 +134,30 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <f961f1e016d066b89279f8d736cd34c949f1e617.camel@HansenPartnership.com>
 
-On Fri, 2026-12-11 at 16:31 -0400, Jason Gunthorpe wrote:
-> On Fri, Dec 11, 2026 at 02:32:39PM -0500, James Bottomley wrote:
-> > On Fri, 2026-12-11 at 15:28 -0400, Jason Gunthorpe wrote:
-> > > On Fri, Dec 11, 2026 at 02:17:37PM -0500, James Bottomley wrote:
-> > > > On Wed, 2026-12-09 at 10:55 -0500, James Bottomley wrote:
-> > > > > On Tue, 2026-12-08 at 21:57 -0800, Eric Biggers wrote:
-> > > > [...]
-> > > > > > Note also that all the HMAC values are computed over short
-> > > > > > messages. Re-expressing those as one-shot operations rather
-> > > > > > than incremental ones would make that a bit easier and
-> > > > > > slightly more efficient as well.
-> > > > >=20
-> > > > > So basically allocate a fixed message buffer of max size and
-> > > > > copy into it before doing a one shot HMAC over it and
-> > > > > freeing?=C2=A0Yes, we can do that because our longest HMAC
-> > > > > sequence is roughly 4x the hash size (so a 256 byte buffer
-> > > > > for sha512).
-> > > >=20
-> > > > There turned out to be no efficiency gain with this, and we
-> > > > compute hashes over the entire command body anyway, so it's
-> > > > easier to verify as a drop in replacement if the current form
-> > > > is kept without allocating and cleaning up a consolidated
-> > > > buffer.=C2=A0 The way it works is that a new tpm_hash.h is doing th=
-e
-> > > > switches and with a constant hash and code unit proximity, the
-> > > > compiler seems to do a good optimization job at reducing
-> > > > unnecessary conditional branching.=C2=A0This could all be moved int=
-o
-> > > > lib, but keeping it in tpm allows us to use the TPM algorithm
-> > > > number as the switch rather than having to flip back and
-> > > > forward between crypto and TPM algorithm numbers.
-> > >=20
-> > > There a couple places coming that need to use the TCG defined
-> > > hash numbers for hashing, it would be nice if there was some way
-> > > to not have it tied to tpm2??
-> >=20
-> > Well the TCG defined hash numbers are the ones the TPM2 uses ... or
-> > did you just want a more generic function prefix?=C2=A0 I mean it's
-> > doable, but the algorithms all have a TPM2_ prefix as well ...
->=20
-> I'm less fussed about the name, it would be nice if it wasn't in
-> tpm.ko..
+On Fri, Dec 11, 2026 at 03:37:25PM -0500, James Bottomley wrote:
 
-It's not, if you look.  The actual hashes are entirely static inlines
-in the header file tpm_hash.h because it's used by both the tpm code
-and the trusted keys code.
+> > > > There a couple places coming that need to use the TCG defined
+> > > > hash numbers for hashing, it would be nice if there was some way
+> > > > to not have it tied to tpm2??
+> > > 
+> > > Well the TCG defined hash numbers are the ones the TPM2 uses ... or
+> > > did you just want a more generic function prefix?  I mean it's
+> > > doable, but the algorithms all have a TPM2_ prefix as well ...
+> > 
+> > I'm less fussed about the name, it would be nice if it wasn't in
+> > tpm.ko..
+> 
+> It's not, if you look.  The actual hashes are entirely static inlines
+> in the header file tpm_hash.h because it's used by both the tpm code
+> and the trusted keys code.
 
-Regards,
+Oh, okay, that works for me. Maybe call it tcg hashes since they
+define the number space this is using and we can just ignore the poor
+name of the enum for now?
 
-James
+Jason
