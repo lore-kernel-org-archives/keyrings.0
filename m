@@ -1,88 +1,130 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797071061;
-	b=10zxsm+7IGpH1CpKsb6agfNvXbZT9sVkhaqA9cOv6OEw3PACWGiKZ3/aNK2i9yFxBuXJ
-	 jymKXulJZ1hoRyntshKquZPMD/3e4vtmKmCnWWXC67aiIMivOikwCnM8l9fhJXSu1q7da
-	 18/skHzkmfSGRqyjHlXRWPu+aHGhcgR2rm66sPpPNApmz8tH1ULpqcAslT9Ihn1H4dTnZ
-	 DZRgG3Zhdt7gm97w0UJOoJNXOH8Nt+OlXdy1Ia7R+zVjpli4WOgop4XFW1kUpzXLHlz0t
-	 rZKggyKOBNqoWNo9ysYlkfVwXOBAoISEJRCzInSx5tAmRB2M92HnxtUsiZMNR4rDidQ==
+	t=1797080545;
+	b=aszHV/wfRrYR7geSzLp+nqrxUhcL7VFFBEq9z9tVKWSt0oiKzG5WTrhBI5PgvUZBPYIV
+	 wIhuB+rd3BpHb4Ef+hJFxsahn1A4yEzXPpK/w4SvGHMjX80ttXgoMb/oTp71JrlyqGAsA
+	 KSLEmW6C9CUjWeR+FJcqi324JPv8xatx4qjTEuZ/Bmmsz7i+6rk+c0S+qwbPP6aH2jW05
+	 tUf0W57iH0CeIP5t9H25u5qfT8790H8YWfXSqzWRmKlUoolIBaeTDJAVX4PB+Isi2Y6WM
+	 2NzjNrD3Y6aN41xI+4ByeG2kI9dWl2F9mk5te75ocNmZiFHYA8/9Twf6GWPdvwomYcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797071061;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797080545;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=+fz2DmYmLGIuFp6rOpjP9YQMNq7mgAxpk5rXhVaCThc=;
-	b=OQf7pfSz3jamHNa4TFW7LfH9Qj41OcL7U7/iBe0VsonIaTyJqsWUTjYoEws69DCXzzwe
-	 Gv1KXWFoJe7BlWw9KJ6mq0kIK5FDhPrqSanBmSy+GtE6Xh9eYUMDT/j/Oh0KQleykSNGP
-	 NdNOkSgZA5lGcRBvvktMitZvSfwaUGcWp1goeSoBvCJ+klRE6GLHzSaPY3rA9kSkh5Mnj
-	 nSIQGl6UUWcyomIr+90md76ANMot8tR/6DBJzgw0OwDJ0HzxJ1QbNSk4/kVSMp4wekd//
-	 X99nMods6jA9opLRoyZhA/Of5bk8GFOjRzVZUXp/OXr6HPqnVJCAe1mCT5a+0jxBGDQ==
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=Yfu/jjIkZxk4LAuCBbJ8172yv/wk1mgtq0XADd+2kPo=;
+	b=st6r8ZIsM4yAZhIxmiu/TZ2YkmOKEpJ5vRHuyKqMARHuVvEqfxYI08J6nISRlzem/5Fr
+	 l29R+m+pkXsImfLjY56V45B8psPQyZL+dHWO8eH7oCsKhb570j5qhnjusM9fa2HBhElS3
+	 lRf7lJ1jTU9ez5Yf39uK42jJsibKuy36q491avgRLyvOSyepv1yw5HZLgsXQpt8fw3jTX
+	 N3am4PhXYgkNjep0hHv0eSgmuvA+/m0SaUApY5/AZuxTVyUTI5OypNmSe8b+OesAVYir8
+	 1HWe5WYkDqkQ0U7xsPKupDiUIh1Ic8pANKUkOaCOW2jGxeO0J8+qFVCkzOnjCjj7Z+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pereq.eu;
-	spf=pass smtp.mailfrom=cryspen.com;
-	dkim=pass header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=J+ZePiG0;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	dmarc=none header.from=ziepe.ca;
+	spf=pass smtp.mailfrom=ziepe.ca;
+	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=dnyXQTbv;
+	arc=none smtp.remote-ip=209.85.222.180
+Received: from mail-qk1-f180.google.com (mail-qk1-f180.google.com [209.85.222.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37346606A684
-	for <keyrings@vger.kernel.org>; Sat, 12 Dec 2026 10:24:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37346606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pereq.eu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cryspen.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A055606A325
+	for <keyrings@vger.kernel.org>; Sat, 12 Dec 2026 13:02:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A055606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=J+ZePiG0
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bc2a925194so12703365e9.3
-        for <keyrings@vger.kernel.org>; Sat, 12 Dec 2026 02:24:21 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=dnyXQTbv
+Received: by mail-qk1-f180.google.com with SMTP id af79cd13be357-93f3c616c84so145660085a.1
+        for <keyrings@vger.kernel.org>; Sat, 12 Dec 2026 05:02:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=pereq.eu; s=google; t=1797071060; x=1797675860; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+fz2DmYmLGIuFp6rOpjP9YQMNq7mgAxpk5rXhVaCThc=;
-        b=J+ZePiG0cAMhPlJQjB2BI/3XLdQqFCrnbxCRGmwBo6TUXtDDvkZQpjqlTpcwPtrFhu
-         PSikSp7V8Lt+47fWnBd9iWaIJX0kK6E4/Hi/ayxaKez5kNA/H2bqYNBIxzFoPT7oen+r
-         OM3qABiHrb+vTG+zw1e3S84UbVPLdFpO8bihXk3nRScERvgDYyC1OYGwJijmPFuds+Kw
-         urGEdbQ9mzUcgF1yKDKU9qpXEb0/FQFZ5Cg6Y6PbFX/M3/eJhguvBZDIvvnyukKlInw3
-         BuU04GAgxNxjMf97jO2wBnGJDmy1guPFQSC4aEL9e6gImiadtEK4DyKZ6qosUNkraaMH
-         cvvA==
+        d=ziepe.ca; s=google; t=1797080543; x=1797685343; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Yfu/jjIkZxk4LAuCBbJ8172yv/wk1mgtq0XADd+2kPo=;
+        b=dnyXQTbvTNP0/LIvdDBEAH/B2uY6LYN/ROQ5zD5CmD1R7CDtGo439ULACzb3Hl/MQF
+         J97kcunP35VQ7yYtEWU803eZ82uAhiZSLbBHpWPiXxrzB1ZLdBx3cjNCT4AtSOgS/+vN
+         Km1Np9p5fjnVDsvRo2YYP/D4VQb1SGMjRut4O52llC3XPgJTb2RM73yK9tBHS7e5yP9U
+         pq13YxMJGrHJg1d7f4UdO760YMEqd9lXbEZFXdas3fNbW3KgCSHZGDLZyVHyQ2o2VYy1
+         geyS8qwc2BPKxFX/MPvvbDgEg3r4JHYwlX39jKJd3quNLLcfnUL4lS4+yp8KVe7e7UcR
+         UCSA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797071060; x=1797675860;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1797080543; x=1797685343;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=+fz2DmYmLGIuFp6rOpjP9YQMNq7mgAxpk5rXhVaCThc=;
-        b=RYHOy/nmZk2+ZfEZBRKVWbSWbLpcC7PlsjinidqZ6ohAOgw4JWT11sl62460Fr2njk
-         hkx/8g1uAcwjgz1BULxja5JC7TyXi4PKr14KIikXRPatm+/EjAutkoVnj20f8AxqJ2LT
-         rwISadT0DBF0EH9pF3O6wtr0TVPN7zp89PBtc2i8AHQwW0zDiH58/c8x78cXCHXWLs/V
-         5dT5cHwnsxvPeM7rAiydeJErj/qrz5GZvIAJMf6Wzte27JcNXAZ5CQ5eyAD4tU9k7qS7
-         AkqZQfmQTLIwSmu5Pf8gJUa3y+4KA23ldhLv4WRUuBV22OO95KwtH2eX6JvvvvJOWGmq
-         z2SQ==
-X-Forwarded-Encrypted: i=1; AL+hErHPoSQmMzHLhklNegLsO/hJTfBQRn+v4MoVwY/Qy39ArqzHiYlJxUUJ7XPm2udPqwGukbVioeP4RQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/1PPKGK9r9AorRoY79ghvR/dZPOHqR5CzIYdvL5Np+EciyV8/2
-	irZJvHtNEatbBn8QvXDNmS4HWQgnwc3+iEURi+5Vf+4SVGg3PyCs2ZrWpQxD6YZR78E=
-X-Gm-Gg: AZFdTZe9ezGLujS697AmaLV3EGo6vqx0i5Z8mq5buku3XRxdLYLZ0FGDuWvTUna9C6T
-	kQINF1HHOcMJhCos0lbTVP8cAwBnj/M/1RbRviKvWzBpftCKsHeJ+kdSMUJQpdikEMpEMnJT8bR
-	DkKFXSrgmOQqTnR/AhNCDglxb2Bc0GFFGPTbU+VAMXZ3SpkA/Aegfcd2VDcbv+ioefAXRomZ+uK
-	RXVrRngaoNTW6qZFLRx4WwASTM1gljvCp6x5pq1y1jJmBcSCdvFBNkybYKttI4pc3TdOZ7WqBCi
-	e+kXweqqxYvpfL5Hvc5t2GzB+vDEmAF+Ig60/yeejVgO4/rU+HaesPxnX/hAmXgiLqWkHo44OX6
-	uzN8rEwNnRrbYZp1Wdy047hOGBRfk8AJOXQU495CS1HMdY2RGYOS1QaQucwAWCPUlJHQlFr6EH/
-	4gFMXKoI1WMFBgTOQknlQgbePhxYev+sJtLl/JbCq93cyiNxV7AqVC3mU+OxTgFR8GeFdqWp9ut
-	25tXswIGkb4v3MGnBD7gHQCuPCDWdF2pwIFp6tBafVdC7hSNTs0Zy09sblOSMekYIf6fnZWayHI
-	f05bT+2NdEOt9KpQr0ZF
-X-Received: by 2002:a05:600c:4f82:b0:4a2:a9:ed87 with SMTP id 5b1f17b1804b1-4bc368ae882mr13187945e9.19.1797071059459;
-        Sat, 12 Dec 2026 02:24:19 -0800 (PST)
-Received: from localhost ([2c0f:3d00:6be:8900:2be5:31ba:2a22:f6a6])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3418b1e59sm11136291f8f.15.2026.12.12.02.24.18
+        bh=Yfu/jjIkZxk4LAuCBbJ8172yv/wk1mgtq0XADd+2kPo=;
+        b=12gXowEWicP2hIGwUE8h+Y66XI//+VlHQ/xExPED1+tUaJ19ajGOuVEnn2q1qI0DNv
+         kkMna5Ta6rTn+0dO2Fnw8lvn/AOLZorTaXAMKwDG1fuYkB0Pwd2k6gZ/X1ul8RkkJnFI
+         gIGIyFQ9i/ZGiRuHB+s4A9ReN7EzWAONoaIVxN/Mzba0IzTXby5pGlKOejOZca8kxHNr
+         AHN581veLbClCuc90S1DSsrkZFeXYugg7Mv+9FA6Bmq35l3KWZhEvD2ibfUfe12upbBn
+         fK+y47222w9fbnxl6fqgnEXzJ0lBQKf/vIlprUmK4Rpm1RHc/Qlcxyxjdv8HplBT67dN
+         Q8lQ==
+X-Forwarded-Encrypted: i=1; AL+hErH8U2jznsPUqgBTu3/C783em68tbUHVqnTWMKvplmHe4wTBhPBz+fDZPEuiNL8E/UO7cip83MGb+g==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+yxClDe8SHApaqhbyslhR56CJyWYzdqgUCgudpMx0k6mxHPi6S
+	k1ftXgcs39uKlj63N+m4AP4H4rBF79mICLjudBPIqqqiv/de3W5KqlXqbzxHSB/P/t0=
+X-Gm-Gg: AZFdTZc/wtFgyVfTvRzICuGyUtdi1b+vn+uht5HiDkyxsEf/f23Zl+xHfQRNe22mk25
+	/anUk5yV+Nm/vy5s8+vR5fi5jRftYAm7H5F5qIDt5rcbJMdMnXmA/kUtf7LEXeB6TRU/XwG/xMX
+	G3pHIsmQ5lSN83Du1f7rcdqQ1nOE6Cyu/ywXeifgc/6wug5OZ0/Uh+fApuSbHCF3scQoBaRBIr4
+	tEBerNr/lUwN+oMn22IyJ5ayAOcidpE6bCC1ezeR1MiPcVQqABmybCArEIN2MaUEprx1wkTymtY
+	B5+ZyUGQ+rDIOdw8Lchf9XG5sy/KcqMXChb2Zhct4Su5eEXb7RUd5oi8LSD6ea/osGoHjTw62ui
+	8BX6exO9wHr67r86FE9mHTz0ZCoL5VvkPdKT3ZA4gr7Fhb92BEWa2bYaQKqPtg+UqKFiz+FO9GS
+	gGKQ8I2ziRYZtoZgUKdAjDt31uBY0WFlYEMRVaYJzULYXE+HARL//Toyf9+YfGxXrMYfpJdrJhG
+	cjoxRiErf8vbTndEw7VGa5O8rLQNZNyroeVbXRLsAaxEtOt3yqTB2vfqyp1HssTrlQ3CHw2F/dj
+	cLXM8fO/nZmEx3VNQkgk4LZpoikP2XyisJ0xau+2Q6T8wjZR1LUG4KO8FH4mzGMxSOoLhPOnLmi
+	v0D+oVaHoQlnbj2HimuMFU96Zn+7a/5U=
+X-Received: by 2002:a05:620a:3728:b0:949:7bb1:ac5d with SMTP id af79cd13be357-94afdea51efmr232965485a.38.1797080543244;
+        Sat, 12 Dec 2026 05:02:23 -0800 (PST)
+Received: from ziepe.ca (smsdpe0106w-142-68-97-81.pppoe-dynamic.high-speed.pei.bellaliant.net. [142.68.97.81])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94ae4be12besm457049585a.8.2026.12.12.05.02.22
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 02:24:19 -0800 (PST)
-From: Dan Carpenter <dan@pereq.eu>
-Date: Sat, 12 Dec 2026 13:24:04 +0300
-Subject: [PATCH v2 4/4] crypto: asymmetric_keys - Print the correct offsets
- in PKCS#7 messages
+        Sat, 12 Dec 2026 05:02:22 -0800 (PST)
+Received: from jgg by wakko with local (Exim 4.97)
+	(envelope-from <jgg@ziepe.ca>)
+	id 1xcMk1-0000000FWrj-3IgS;
+	Sat, 12 Dec 2026 09:02:21 -0400
+Date: Sat, 12 Dec 2026 09:02:21 -0400
+From: Jason Gunthorpe <jgg@ziepe.ca>
+To: Jarkko Sakkinen <jarkko@kernel.org>
+Cc: James Bottomley <James.Bottomley@hansenpartnership.com>,
+	Eric Biggers <ebiggers@kernel.org>, keyrings@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-integrity@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	rust-for-linux@vger.kernel.org,
+	Alec Brown <alec.r.brown@oracle.com>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
+	Benno Lossin <lossin@kernel.org>,
+	=?utf-8?B?QmrDtnJu?= Roy Baron <bjorn3_gh@protonmail.com>,
+	Boqun Feng <boqun@kernel.org>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	"Daniel P. Smith" <dpsmith@apertussolutions.com>,
+	Danilo Krummrich <dakr@kernel.org>,
+	David Howells <dhowells@redhat.com>, Gary Guo <gary@garyguo.net>,
+	James Morris <jmorris@namei.org>, Jonathan Corbet <corbet@lwn.net>,
+	Miguel Ojeda <ojeda@kernel.org>, Mimi Zohar <zohar@linux.ibm.com>,
+	Onur =?utf-8?B?w5Z6a2Fu?= <work@onurozkan.dev>,
+	Paul Moore <paul@paul-moore.com>, Peter Huewe <peterhuewe@gmx.de>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Ross Philipson <ross.philipson@gmail.com>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Trevor Gross <tmgross@umich.edu>
+Subject: Re: [PATCH 00/14] KEYS: trusted: Embedded TPMKey policy
+Message-ID: <20261212130221.GM2497031@ziepe.ca>
+References: <5d171ebce4e7ea33ec0d4a2719d7b6c3f16232be.camel@HansenPartnership.com>
+ <405e1c4a8c944664fdad8e75d0a5d19798d5227d.camel@HansenPartnership.com>
+ <20261211192856.GG2497031@ziepe.ca>
+ <29512c95d383d2faba71aad42010f703bcc17478.camel@HansenPartnership.com>
+ <20261211203132.GK2497031@ziepe.ca>
+ <f961f1e016d066b89279f8d736cd34c949f1e617.camel@HansenPartnership.com>
+ <20261211203945.GL2497031@ziepe.ca>
+ <axxgSiUbsQjiZsg5@kernel.org>
+ <ae4d313f0c820ab0d283aa909a28f66285cdc7d9.camel@HansenPartnership.com>
+ <axxuXNwx3hGX8I5k@kernel.org>
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -92,63 +134,42 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261212-crypto_trivial_v2-v2-4-5102e0810380@pereq.eu>
-References: <20261212-crypto_trivial_v2-v2-0-5102e0810380@pereq.eu>
-In-Reply-To: <20261212-crypto_trivial_v2-v2-0-5102e0810380@pereq.eu>
-To: Lukas Wunner <lukas@wunner.de>, Ignat Korchagin <ignat@linux.win>, 
- Herbert Xu <herbert@gondor.apana.org.au>, 
- "David S. Miller" <davem@davemloft.net>, 
- David Howells <dhowells@redhat.com>, Vivek Goyal <vgoyal@redhat.com>
-Cc: Karthik Bhargavan <karthik@pereq.eu>, 
- =?utf-8?q?Cl=C3=A9ment_Blaudeau?= <clement@cryspen.com>, 
- linux-crypto@vger.kernel.org, keyrings@vger.kernel.org, 
- Dan Carpenter <dan@pereq.eu>
-X-Mailer: b4 0.16.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axxuXNwx3hGX8I5k@kernel.org>
 
-These messages print the wrong offsets.  The pkcs7_extract_cert()
-function prints the address of the parse context minus the address of
-the message.  Both messages also print where the element's contents
-start, not where the element starts.
+On Fri, Dec 11, 2026 at 11:42:52PM +0200, Jarkko Sakkinen wrote:
+> > > > Oh, okay, that works for me. Maybe call it tcg hashes since they
+> > > > define the number space this is using and we can just ignore the
+> > > > poor name of the enum for now?
+> > > 
+> > > Just throw a proposal for the new enum name, and header that you
+> > > think it ought to be located.
+> > 
+> > Part of the problem is the TCG is schizophrenic over this as well.
+> > Their algorithm registry:
+> > 
+> > https://www.trustedcomputinggroup.org/resources/documents/tcg-algorithm-registry
+> > 
+> > does indeed have the values with a TCG_ instead of TPM_ prefix. 
+> > However, their TPM library definitions
+> > 
+> > https://www.trustedcomputinggroup.org/resources/documents/tpm-library-specification
+> > 
+> > In Part 2 Tables 8 and 9 has a subset of the values with a TPM_ prefix
+> > 
+> > My general though is that because we implement the library spec for the
+> > TPM, we should use the library style (TPM_ prefix) and for all things
+> > that have a TPM_ prefix we should handle them with tpm2_ prefixed
+> > functions.  We currently have no TCG_ prefixed defines in the kernel at
+> > all, but if we actually picked any up we could revisit this at that
+> > point.
+> 
+> Do we have *as of now* in the mainline anything using TCG algorithm
+> constants that isn't TPM?
 
-Old: PKCS7: Unknown OID: [39] 1.2.3.4
-Old: PKCS7: Cert began with tag 04 at 311626400
-New: PKCS7: Unknown OID: [37] 1.2.3.4
-New: PKCS7: Cert began with tag 04 at 57
+I hope my ARM drtm patches will be merged soon and they use
+them. There will be more as we need to compute hash functions in drtm
+land as well based on the TCG enum value.
 
-Fixes: 2e3fadbf730f ("PKCS#7: Implement a parser [RFC 2315]")
-Signed-off-by: Dan Carpenter <dan@pereq.eu>
----
-v2: Subtract hdrlen so the offset is where the element starts, and fix
-    the "Unknown OID" message the same way (Sashiko).
----
- crypto/asymmetric_keys/pkcs7_parser.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/crypto/asymmetric_keys/pkcs7_parser.c b/crypto/asymmetric_keys/pkcs7_parser.c
-index 7f00e45a33cf..69e3b5e796e3 100644
---- a/crypto/asymmetric_keys/pkcs7_parser.c
-+++ b/crypto/asymmetric_keys/pkcs7_parser.c
-@@ -232,7 +232,7 @@ int pkcs7_note_OID(void *context, size_t hdrlen,
- 		char buffer[50];
- 		sprint_oid(value, vlen, buffer, sizeof(buffer));
- 		printk("PKCS7: Unknown OID: [%lu] %s\n",
--		       (unsigned long)value - ctx->data, buffer);
-+		       (unsigned long)value - hdrlen - ctx->data, buffer);
- 	}
- 	return 0;
- }
-@@ -445,7 +445,7 @@ int pkcs7_extract_cert(void *context, size_t hdrlen,
- 
- 	if (tag != ((ASN1_UNIV << 6) | ASN1_CONS_BIT | ASN1_SEQ)) {
- 		pr_debug("Cert began with tag %02x at %lu\n",
--			 tag, (unsigned long)ctx - ctx->data);
-+			 tag, (unsigned long)value - hdrlen - ctx->data);
- 		return -EBADMSG;
- 	}
- 
-
--- 
-2.53.0
-
+Jason
