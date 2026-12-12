@@ -1,88 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797071050;
-	b=fUbHY1Xem5o0W7IbWxJFM4X8bpjmxK7Q0fy4EJnAx//UUCJ3OzwPMbATi4UevfFBDdb5
-	 rkvvAzzJVVkk+g9Y8WM5fKE4VlMO/H7oWHD3fZrfnBGJkJUcbfW+gkcplMVlvUp40O4XK
-	 iPzQmS50MVYWoGiabZwpidROwdhaOp+OvXxsWKIzHYemb8vtOTpupjBD3ElzVir5m997a
-	 tn7/bvM/pgtMfhhZtnemweuKx4VkA5mguEl7msWXa+ztOFxfkMZVWWqcIFbYeJR1vbyNG
-	 pPVQmAUOLMb3c6jFCFlRPY+Zj2vxlFqYG9pCUK60OnLfTMKW+//nxSwX8GRGGHgVZOA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797071050;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797071051;
+	b=AmItSn3sAE4bXks917u0pRCqXQSz3EdhUr/d/DOrzF0+UEBvnwOXMKGIVBjoy1mUqelh
+	 BGr8Mc4WxYigYIQDkDhlO40qCX1RyVGvZrw84a0TYkp0kGrk6MC3Sx1ih+sARQeaLyrrn
+	 lo2IampC6yXr/euyIC4O/BVAmix7kUaUa3NatRU8lOn5jJ6gtPiJIIJLIPA9WXCExsBKo
+	 /nPKMoLz8J59c0l999wy9yvbAL6kbQQrIyh91Gr9+PbArsxE6b3YfDgGJL31TJA58uQL1
+	 rZ5vCN03AArcA0sMbZH0Y8VPqgiv4yY1mFZY+0Q+ymRUTgP+ccKsmPLaTnZVNsZczRg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797071051;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=Uw2unNQbBT+SZShLya8eIH4BLS8eg2LHzag08DVCBvU=;
-	b=oWw9MgPa0c2Xa5PT2mak2z58lh/iQA0NRhTm7sra/F8T4a5qlvecNHiModOOhiS61rnW
-	 VRWrFq5103KJ53bLBDcHg8ArQtew3e3ttK/aTLpYLOpPPp6zYstAYsfPyEpfFXW1JR6rx
-	 BuEFTNTuykJQFN0/ILIHw+C6v1uGibOB4k83IdNqT9hdiKG8A7zFxNU3MuygjpwmNRZaz
-	 C/vJPT8ObPLlgx//lCGJEeZ9fepPX/B9WDKmutO3jZLMccCC8emFuiWzt7LuL/pmUw2Br
-	 d3JKpQx9oI69nN4W0ALNtBGRQ8yeSCOWPlxcgo4UyjHVl/JXyNwA8Mk6BvIIBV6iNuQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pereq.eu;
-	spf=pass smtp.mailfrom=cryspen.com;
-	dkim=pass header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b="PoS/RsBF";
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	 From:In-Reply-To:References:MIME-Version:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=zvmYaL/6v6uoIUoFUPgcYuZAV6a/iy2+gdjsbrerPXY=;
+	b=LvpmgL7zjRimc2fU8SAOgC+D1X54ANJPwf1etIyhG70pNHQ7WhPGEsKHaI8EoEugBm4g
+	 9jOjyEo2/yqN0yGbQnCWv5If26l7wfySijYBJrmIgj9nkszI92bnIbC6Ug/P/Ct+uhaTk
+	 blwpQf0WhHT/VoFMua2xMo35OkM3mdJYvlnt1RBcyQ9yPe8jg/J//bA7YU1/OzYOXmujU
+	 NYOMZtKJvpOf+RALDKP41CHt5iGtn/wxQwqw3vop8OZYEYZ3wkdtQjG1oYl/cd3I9ZQvu
+	 VZJ7BpI92WZkm8I8TO4A2+RA/fIq5WcM4KYXzCZbhDFL5tFaJEJ0pYKHpN0qAt2xRFg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bolyki.eu;
+	spf=pass smtp.mailfrom=bolyki.eu;
+	dkim=pass header.d=bolyki.eu header.i=@bolyki.eu header.a=rsa-sha256 header.s=google header.b=w4M574lo;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.53
+Received: from mail-yx1-f53.google.com (mail-yx1-f53.google.com [74.125.224.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7CD7606A325
-	for <keyrings@vger.kernel.org>; Sat, 12 Dec 2026 10:24:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7CD7606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pereq.eu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cryspen.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 596E7606A684
+	for <keyrings@vger.kernel.org>; Sat, 12 Dec 2026 10:24:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 596E7606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bolyki.eu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bolyki.eu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=PoS/RsBF
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bc1c346855so19807995e9.1
-        for <keyrings@vger.kernel.org>; Sat, 12 Dec 2026 02:24:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bolyki.eu header.i=@bolyki.eu header.a=rsa-sha256 header.s=google header.b=w4M574lo
+Received: by mail-yx1-f53.google.com with SMTP id 956f58d0204a3-67df3b1ca06so1811642d50.2
+        for <keyrings@vger.kernel.org>; Sat, 12 Dec 2026 02:24:11 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797071050; cv=none;
+        d=google.com; s=arc-20260327;
+        b=fKYKkmgevJwkvVz/jJC/6gdmQnnYiqypo+UkQuoPDXEn/U6x81BBYRhoYTYkscQoZp
+         rJ5Z+EW8wAZNV/BnTHNje/Vjeqbep/+BgwkTBxaPZi5ILZeVS2o7b2bzDvTTw0RnLGo/
+         OykZqyAQgpDsBAz0N4RGo+BgxzSbYEBLWOPRg8VmYl7E3DOvX0h3B17YsrljNO4byfXF
+         55tGfalpH3VaVbxVRFE0n0mZmwqE4/+q7Aj4sXc1mvu23I2fAH3gdywKjux+uGKM7syq
+         zioyraKywIZxN/XyTXsVT3rcMByeQGd76MYOi0Do+QX8SCYtVqgrPxA8hJGatqoY5w0c
+         fExA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date
+         :mime-version:references:in-reply-to:from:dkim-signature;
+        bh=zvmYaL/6v6uoIUoFUPgcYuZAV6a/iy2+gdjsbrerPXY=;
+        fh=4kFKCPqOAct98DFVHfFukKiOvSIb7Vc9ATo20OvbY4U=;
+        b=pZ0xbZHda6Zg0FO+jKXj5mcxzaIgZCWcnm+QWaAO+nfyENmWyGpuChCu40bEjYFX0h
+         NNlNk8ggNtYMQXsyXCS2I7ODpylinh0P+vixIEXtKFdvEUCBpHzipfWciP8FmMwgpuEk
+         JK/55UUtGGokCCfY4c2aOln9FjZBfrDWMEPe/Yp0w7mw4RsIS8812M8Y8hmR9KKC3voO
+         9s/USTx+dL/q9mf5RAmNL/qDaB4CBTVBdRLEqrgSd7Yt4Xf18WCcb/YdBOZ3ueXzC2RP
+         23n/u1bXx8WbUCfPkZ6aUKg2Ns8dY8cL07PZStFHyGSpXBGU7ZRb3YHvWnYQIvyCI9Q9
+         UCaA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=pereq.eu; s=google; t=1797071048; x=1797675848; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=Uw2unNQbBT+SZShLya8eIH4BLS8eg2LHzag08DVCBvU=;
-        b=PoS/RsBFaeuB76vgZovdX+31wFTxwyq6eBIrtCz6L1SlAGTQYSzEPiYT9KrLnOzy2k
-         yuFJ+d+n+JBoT+1YJFYUnUEqLTIBGzkFOC6m/omA28/vz4uozjljz6hr+VwkrZJj3rsY
-         ZxfIRX/MLl6yhnGixJAoJm5Ja/exE9WPIFmtgeFNz5Zlh5c04NikQRg/SIvf0YI3zcDs
-         Nudk7EmkZLsnF2oGnvj1rVT97HUuyo9vtPIfW2vQYN4aZXkAH4m/wAsLd8aypNHiAvXh
-         Q1C98d2qUIg1DDzxF0iW46wSUsBaCCOac4YpzPYYcieKMh7vrPY3vydaceteye8ocR1V
-         SnPw==
+        d=bolyki.eu; s=google; t=1797071050; x=1797675850; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:mime-version:references:in-reply-to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=zvmYaL/6v6uoIUoFUPgcYuZAV6a/iy2+gdjsbrerPXY=;
+        b=w4M574loplsjYI0WlCl2GaxgNjWeA9CS7Wl7GJUz1Mig38ZP0MsdqRLvKXxMfKpgwa
+         D5wZcugSgqvLAV0y2MehU+3cGahGGUjvx7/D+hcUJRqZ5sXd0GdXLaCXEs0AN/3STFt3
+         kUuxrIQXZcd05Wfuk+puvj7/zQzEMYRROffbaRBalyA3y5t495Tn/WNw08HLk4HvarNn
+         Mxc9ozQZZDSi8Se4aWo1qklR39Z+FVD6IZmOv7AmL8HkJoweWtEffrKiMGb6dd0fC3tt
+         IWG4F/SUR3OytK2vqMpvBNgcvNdqvxXbNnIpwluMQNgZgt7tvoGKTjNrNxGDaWLOrxyt
+         Fahw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797071048; x=1797675848;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Uw2unNQbBT+SZShLya8eIH4BLS8eg2LHzag08DVCBvU=;
-        b=idmspI0iY5SWRJ7CaQtTelDwPavmwm1zUcQxdjEJjHH4KWYpOZjWeQcUT0z2fIM5EH
-         Hn8J+Pjw2gOo2uwXLZyvLoxhXXx9CWEPvnEdroYE41t11z8O/vDNecKlurFrEYA8Clq5
-         LPRA8Owgqd64MisUnTHY6oLlvh6vzX1Qr6/W/gMUGzqs3qlfOp3NbWoSpGmyFTDrbexg
-         dwzp8rpx8CEE1OWRO9K/sTPxmsO4aLo8qLb9qzMu3NyhMbE5jJFP/x/jVKWOmpHUrzO4
-         cIpgaTzLgz/mirzNCOGBrSFEZa1mg7whcgAnQMlK5a5IOIHvep0e+JSpYrB0u4X5fmv/
-         H1EQ==
-X-Forwarded-Encrypted: i=1; AL+hErHGWp8nQ+UJIhIi/E8PiIthhpzIZgQ+4P6OPrYfstW9kum/yvbjGp5rJpsCzEjG1edpCq3k7nex8Q==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/f06VSHVELvEVv5sqLnT2xPK1C5JitwkI+9RRPXRgpLnY+kYBk
-	8PGn/fRdZLPxBHpR+wJg4eW0bxo0n1kWZZW6+F84TSimlMWODlzatwnZnp2rz7dAbkaijvcaaMw
-	3dosGhYtCZ8GI
-X-Gm-Gg: AZFdTZcjl3bROHHwkZEKEVg/ZwETQAMQ7sKhzCYGHVMcIB234R7HfeWR6FX75PfCJOU
-	zLysXNTy0f9Kn2dKkMyg5o1ctRM0SgwKw9kk+s2QTxjzYDexLKvvf7WpoyHkyoiAV7VWS2rFnaU
-	odUDeFqIA+5phAmIjbYH19I+OyHwm3yaVaueejnI8XFY/8pwWGuBcnLB8/K9rZ2/7N+fJut4/7U
-	JVeacMeqvGpINSYU3/ap6NQk2otNNN12fIhCWf7E4GFnWwLoWups+Aax69CepFyuh5k03qnesUv
-	FBh8HOLRTWPW/CDlNAkYsrjMqD3pMG36sXVKmtNxZShea8emnMf7q727Qt69YvooEtX4fEwlx+T
-	bwk91DP2biKaf7uBtj1MuO94wRNFDjTSxfJC4orx4GIGyZjmunHc0ICivI2Edmg7GksHAigfFGk
-	wWJzRt5BBMB987p6fAO4cn0FtkSat4+00dKLyJTxQg/TgKNlAEEhzqf54NYLNV22XRunf4QZ/YO
-	LZd43URNbaVKlCCIR7rtWEtnHgUjhAUfxy4OtIyXSXDQxYMJVzI9u7Kvh3XTkE/sbpZGL0AAMlO
-	4L/CYdRkqRNizGHstimP
-X-Received: by 2002:a05:600c:b8d:b0:4bc:30d2:eaba with SMTP id 5b1f17b1804b1-4bc36818386mr13326415e9.3.1797071047394;
-        Sat, 12 Dec 2026 02:24:07 -0800 (PST)
-Received: from localhost ([2c0f:3d00:6be:8900:2be5:31ba:2a22:f6a6])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a79e417sm91855145e9.11.2026.12.12.02.24.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 02:24:06 -0800 (PST)
-From: Dan Carpenter <dan@pereq.eu>
-Subject: [PATCH v2 0/4] crypto: miscellaneous small fixes
-Date: Sat, 12 Dec 2026 13:24:00 +0300
-Message-Id: <20261212-crypto_trivial_v2-v2-0-5102e0810380@pereq.eu>
+        d=1e100.net; s=20260707; t=1797071050; x=1797675850;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:mime-version:references:in-reply-to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=zvmYaL/6v6uoIUoFUPgcYuZAV6a/iy2+gdjsbrerPXY=;
+        b=rXsbaKPPjV2JykezN5AZqRn4UQCU+fMabC7m149w0VqAt5itUSgYDVBWU7rsRfCPB6
+         vMkQoimIvMHhlt/2T1pmRjs8zihUEntE0h7L0qaH4iHqSkXpnPo5UhaSy4kjvrVAFoel
+         j3AfqtGbkgIXkePMwawVg0QqHg4CxAYWuEMTpSp4G82konBxvZckkxC+drmy2K3qbFO7
+         FSBEZIQKGihmnFksoruACA/Dv4X2cJbPHd+SB4uvVxuEfb/BsicBUOf13EG1xYXLzy3W
+         fQTpDfRnoWvyOh9oIU7ajcDIcBaTdfuXIiGn9oRQNr+01VHfodiOO00lWgQAiditpWNE
+         396Q==
+X-Forwarded-Encrypted: i=1; AL+hErFs+JcSW8dPQJHzX78gB3lI9Bh4uLBqyatB8A69KiU9y+mvqxxgDjsadxwzy7HHGu060LqgKiUilg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFKY6hRRfSClGNuXm8Upy3V4JXXH3ZvAygVu2qL3HfJqckQtJsu
+	FAjcFS1NDbJLujVuU6QxJPTFVzNaZ/HyNTQ2Dtg3Hg1pafSz/lWn49B6Y+euaFsDpaUo76rAWhf
+	PbcphWojgTLQwRv4jrn1JejkhdLFsrsaOdOQPyoREXQ9Gf2Ve+eFPnc4mm4jr7w==
+X-Gm-Gg: AZFdTZeRRom2EIgbEnan4m+yP19AEm+AatQffjYFjzoDY+mmq8aRsUzrJd8+szrbNrm
+	d67LtYUhcrzUGmXl0ziuwNC46cNNNx1+cm2yBzK1Tydt9dD2j7dAHKhca+unmJp0J07IB78Y6Kq
+	ZjvNiRIE6yT0bOjb78+R0EzwP0wnDHJ4A4R9uqaCDAqipdbVUWKyHFqhzK7KqKuagmeOKWbEhjc
+	+IJjttaq2oHaM768n3uKY0ZUa+J/VY5Kx+uNRn7fzACq/0atNIN+9u7I3flwQRJeUPa+RxPy8ae
+	VTYYbHA1kncrjYjsul6Ok2MbYQtBhGwXDBA0Z53KhCJQCz4PLRiPxaG49cL0Vc5r4rnM+4sNQBr
+	zkztQtQPa9kz1gmTFBiOMT2hmEYijMPCkpUFOuLyYIyf7ST+xfT0JCRo99vMGzKdANd164CgZEG
+	8cubWBlY15KfKuzl8tnC1486znLEgvvVe+d94fbQpsN+MlYmdyGpBgb5UyRF8=
+X-Received: by 2002:a05:690e:11cc:b0:679:985a:3fc3 with SMTP id
+ 956f58d0204a3-68067e6698fmr135378d50.85.1797071050321; Sat, 12 Dec 2026
+ 02:24:10 -0800 (PST)
+Received: from 726680399651 named unknown by gmailapi.google.com with
+ HTTPREST; Sat, 12 Dec 2026 05:24:08 -0500
+From: =?UTF-8?Q?Gy=C3=B6rgy_Bolyki?= <bolyki@bolyki.eu>
+In-Reply-To: <20261209111108.136545-1-ampr.mhd@gmail.com>
+References: <20261106200423.37769-1-ampr.mhd@gmail.com> <20261209111108.136545-1-ampr.mhd@gmail.com>
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -92,56 +110,33 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22MQQrCMBBFr1JmbcAMtKBXESmTdGpHJC2TNCild
- 2+iW5fv8/7bILIKR7g2GyhniTKHAnhqwE8UHmxkKAx4xs6iReP1s6S5TypZ6NVnNO5imfxA7dg
- xlN+iPMr727zdfxxX92SfaqgajiIbpxT8VKc/ySLAvh/dhsLgngAAAA==
-X-Change-ID: 20261212-crypto_trivial_v2-b91eacda5f6e
-To: Lukas Wunner <lukas@wunner.de>, Ignat Korchagin <ignat@linux.win>, 
- Herbert Xu <herbert@gondor.apana.org.au>, 
- "David S. Miller" <davem@davemloft.net>, 
- David Howells <dhowells@redhat.com>, Vivek Goyal <vgoyal@redhat.com>
-Cc: Karthik Bhargavan <karthik@pereq.eu>, 
- =?utf-8?q?Cl=C3=A9ment_Blaudeau?= <clement@cryspen.com>, 
- linux-crypto@vger.kernel.org, keyrings@vger.kernel.org, 
- Dan Carpenter <dan@pereq.eu>
-X-Mailer: b4 0.16.0
+Date: Sat, 12 Dec 2026 05:24:08 -0500
+X-Gm-Features: Aa3M54riBkB-htOYoRMEkKuAPb_5Sb-L60D-GWEDofZkNOcH5vqAoIqQfARPgz0
+Message-ID: <CADaX-_ZkQv=dyiaAbGpJa5q_bt1tTRCJNqxqAyHcvPPapEz3fA@mail.gmail.com>
+Subject: Re: [PATCH v2] pkcs7: Return -EOPNOTSUPP for data-taking algorithms
+ in pkcs7_get_digest()
+To: ampr.mhd@gmail.com
+Cc: dhowells@redhat.com, linux-integrity@vger.kernel.org, 
+	keyrings@vger.kernel.org, linux-crypto@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-These are some small bugs found by an audit at Pereq.  These bugs are
-minor but obviously not intentional and the fixes are easy one liners.
+Hi Muhammad,
 
-I have tested these with live reproducers except the patch 3 where
-just I changed "smaller > bigger" to "bigger > smaller" in the
-warning output.
+(Resending as plain text; my first copy was HTML and the lists dropped it.)
 
-Changes in v2:
-[PATCH 4/4] crypto: asymmetric_keys - Print the correct offset in a debug message
-  Sashiko pointed out that we were still printing the wrong offset
-  number and the other existing code in the file was too.  Both are
-  fixed now.
+Thanks for reproducing it independently and for the detailed write-up;
+your UML numbers match what I saw under KASAN.
 
-Link to v1:
-https://lore.kernel.org/r/20261204-crypto_trivial-v1-0-9e0865f6d9ff@pereq.eu
+On credit: your v2 found the wrong digest handling for data-taking
+algorithms, my report covered the stack overflow it causes in
+ima_eventdigest_init_common(). Reported-by for both of us on the final
+fix is right, as I said on the list. The final call is David's.
 
-Signed-off-by: Dan Carpenter <dan@pereq.eu>
----
-Dan Carpenter (4):
-      crypto: rsassa-pkcs1 - Fix check for no hash prefix
-      crypto: ccm - Fix off-by-one in set_msg_len()
-      crypto: asymmetric_keys - Fix warning in pefile_strip_sig_wrapper()
-      crypto: asymmetric_keys - Print the correct offsets in PKCS#7 messages
+Yes please on validation. Once David posts the messageDigest-based fix,
+let's both run our reproducers against it and reply on the thread with
+the results. If David wants your reproducer, sending it to him
+privately makes sense; mine is available the same way.
 
- crypto/asymmetric_keys/pkcs7_parser.c  | 4 ++--
- crypto/asymmetric_keys/verify_pefile.c | 2 +-
- crypto/ccm.c                           | 2 +-
- crypto/rsassa-pkcs1.c                  | 2 +-
- 4 files changed, 5 insertions(+), 5 deletions(-)
----
-base-commit: a9c48428cbd8d96b26f92631d0db6f8519c5fcc5
-change-id: 20261212-crypto_trivial_v2-b91eacda5f6e
-
-Best regards,
---  
-Dan Carpenter <dan@pereq.eu>
-
+Gy=C3=B6rgy
