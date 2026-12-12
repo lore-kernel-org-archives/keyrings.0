@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797116408;
-	b=r2/j89TWJ6K473Xu2UDvG9huu9Dimfn9Pfgj3w7Rb1LePBELo9u7EPlcXOGrVBHXhyen
-	 vzu+Y2xrF9GP/bnuwFJxDgqpB5g/BuvuwhJ8x3dmmn/gOm+6573q9zE9Y5q8clrR5teLG
-	 mI6IhZZYfFTKO/Y9btrbafaLTQ6fzrMIU/qjszPiMEN3jr/ap0i6dCwmIO5Yg5tW0H+QB
-	 uwNFfuQvNNHPsTFtGcnFtuY0ibMqnIaE7hRci2+d0mEBSP3yu5n0shTZ8au0plZmC/opv
-	 WQUhBpa0CbKuKWRbW6LKl6kFgx5qYloi4W44uQdOd2HRvYMi/OTHbCWbKVfSJUB1nRw==
+	t=1797116412;
+	b=nnIO9wrm+15WOIeqlzntdN+BZUBFMpR0siKhZTtZpSNBCWKM8B4ClthulUrnM9xmPWG6
+	 6IdIk4UmSyVN9LgJ5TDCEGaVxXhwxiluZp/pLI0L5UmBXWWj2qrBq2dcoHTVfQ4lrKpmg
+	 aSrV2GOnMQQ9fz71s3MKESviEoszSSDbjmlG7RfeZtMapUqQlfiNNLlt/bufGtUXtqduH
+	 dLVABbP+TBkrz75nqcoBrUNH6+uwxO9JfnNmuLLYGtIKbJ5MQBRc281laIhUY9lhhYRRi
+	 xHu1K775J6CIln23DlEOhQPLOk/wwoG36yZ5x1CAfchqAcF0Xl6ZVOTPWxcyGJNJTuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797116408;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797116412;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=GW4X2bWKFaDfPULPfOWc3add/UEUhK+OfGaOlt4hYgA=;
-	b=ZNa0eLlhmekQNREm4FQvKZ8k5E/UPx4KPZemZpULngz41aTufA0bDtYHBI4hWevyJgYd
-	 WIon+0YVuPWJoVhZhi1Zkb9g53I5GV8J4sMEk3/ETJdZIRMBRG1Plo8JTgYRdU9zrkGqe
-	 kOpHrimKmXGEf9fpTx6RRqfs5v0byE19XcZ4vuGaraYuBqygkFBzOalgl8tC6xRIZSeJG
-	 7V57qAaPyi7vpOTDFd/1IMk/UlazS2gSeA6QfOe+/WlUFBSnO7oBRdMlA9F0jWCY5zLZ4
-	 mXHrNwshRE4GXe6JbnTaUdQsmx5RUPudBjj3TYggJOzbv4Kx5E1ARLQjCVYj44osBHA==
+	bh=CK4LFyFEoT8gkaVt7mbDIntgzFXv6m++CWZL95tlukw=;
+	b=B6qWRssxZnA8rHqP9W0DNzSNqhppahSZNPOAodMl+x5sBXvbM6m0zeqRHs0OA4/YmR6l
+	 yvWsWxikz85fMNJ/1iuLFqFdIhykXVYTaklUVaq7CYxgnU1RByTNDRx7VXUwC1++0t+Z6
+	 5eaYrIDcCD7Zm9RnHRhm8NxOf62+TrBAmanwbuOK5x+vyKKKs0w2hiUb0ZwgzDrz+oAfU
+	 OLNiuGX9lL4F23FnCAdOuuQ0ywrsXYx03tg/IXJ1QCqlDfj9RmB5UcJ0AuNzZ58wj908w
+	 mP3TefsLSVuJFyaX9iEMUw0fgKcywC39JMr633qmATnsjLTNRXgFesGUZKE8cNibbTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cA4ut2j4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iYC89Pfk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 919AE606A330;
-	Sat, 12 Dec 2026 23:00:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id A5BCB606A327;
+	Sat, 12 Dec 2026 23:00:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cA4ut2j4
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 758E81F0156A;
-	Sat, 12 Dec 2026 23:00:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iYC89Pfk
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 806201F0156B;
+	Sat, 12 Dec 2026 23:00:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797116408;
-	bh=GW4X2bWKFaDfPULPfOWc3add/UEUhK+OfGaOlt4hYgA=;
+	s=k20260515; t=1797116412;
+	bh=CK4LFyFEoT8gkaVt7mbDIntgzFXv6m++CWZL95tlukw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cA4ut2j483n5SVXAKu4Wymoguc6oOBGySEEbp0sinH8CsjEX1yJN5JNiJ1brOWexA
-	 pDQkTX2bGlZc/TINpcj/IUpk9iAv5VU0rOqxhKK7vTOhjURATUczoNA4K9U0xWhALr
-	 50G0v7pQPVjp/m33vTb+hLx+emHEuqpEXNT93luav0tQ1I7UgJF+MS8lRg5FluaiVh
-	 HoYd9EMHT9z7+i3SGMasxIkI/LyOdi8r5tA9ju9MQ76Pd5Uh6SQCtoK27naBArTzrT
-	 JYyGpz1lmUPER9rO7ntPeZ6tzQ+tuubsnVoyem5YLVuwEPoVs5hgsY9Fqtz6eVqnSk
-	 UofI0dbuZOrSg==
+	b=iYC89PfkhCAnJxgTpoSPc26tbh65D10Ck/19MoNzzY8uhLiu7gW5Q+jcJXLlg1wdX
+	 KG3fZv9PqSZgPqS8vqk9fYeK1mFkglA9GUb4mxzNqTEvXCp8XoML8r/xgpec1TIsPt
+	 obLkTU4W7VfffjUkuXWf6W1Q1uzSIzywfvFDAD74xthK16skaAREkC0oBtRbiAHDKB
+	 LxHXGbIHU4mi69O/5EG9uBEcZOF6S9wTq6RJJT62tsK1W2Ts8l5KIGZziM+Ji5l/19
+	 DoruxuXYP7xfOd288eur5SmmVDg7IM2zWuL/X7ragcGCwVIcX3RJroRs/Sfuy+zUh+
+	 S5c+rRXGBxnrA==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: keyrings@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -86,11 +86,10 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Tom Talpey <tom@talpey.com>,
 	Trond Myklebust <trondmy@kernel.org>,
 	Vasily Gorbik <gor@linux.ibm.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Guicai Ma <maguicai@kylinos.cn>
-Subject: [PATCH v8 02/14] KEYS: key_garbage_collector(): process in chunks
-Date: Sun, 13 Dec 2026 00:56:40 +0200
-Message-ID: <20261212225653.4053928-3-jarkko@kernel.org>
+	Willem de Bruijn <willemb@google.com>
+Subject: [PATCH v8 03/14] KEYS: Add key_gc_flush() for draining RCU callbacks
+Date: Sun, 13 Dec 2026 00:56:41 +0200
+Message-ID: <20261212225653.4053928-4-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261212225653.4053928-1-jarkko@kernel.org>
 References: <20261212225653.4053928-1-jarkko@kernel.org>
@@ -105,463 +104,469 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-key_garbage_collector() scans the entire serial tree and destroys all
-unused keys in one work item. As the tree grows, a single invocation
-can occupy a worker for seconds and trigger workqueue lockup warnings.
+keyring_clear() and key_unlink() release keyring links via call_rcu(),
+and key_put() defers final key destruction to key_gc_work.
 
-Limit each scan and destruction batch to 64 keys. Save the cursor and
-the collection state in key_gc_work and requeue the work to continue.
-Resume destruction without waiting for another RCU grace period, and
-remember requests for a new pass that arrive during collection.
+Once keys and keyring restrictions pin their key type, callers that
+clear an internal cache before module unload need a synchronous barrier
+so module references can be dropped before delete_module() checks the
+refcount.
 
-A previous sweep of chunk sizes from 1 to 1024, with three runs per
-size, found that processing one key at a time reduced variance by 97%
-relative to 64 keys but increased total task time by 133%.
+Track active and pending-GC reference counts on struct key_type and add
+key_gc_flush(type) to drain pending RCU callbacks and synchronously reap
+unreferenced keys referencing that type in a single bounded pass without
+waiting on unrelated or newly created keys.
 
-With identical kernel configurations and default key quotas, keygcbench
-on x86-64 KVM with two vCPUs measured the following GC work item times
-in ms (variance in ms^2):
+Check KEY_FLAG_USER_ALIVE with acquire semantics before inspecting
+restrict_link in the serial tree. The final key_put() publishes a
+stable restriction pointer, including the NULL set on allocation
+failure.
 
-                  min       avg       max        variance
-Before
-  unused      111.998   372.831   811.786       97481.035
-  expired       0.001  1374.340  2450.068     1045055.435
-  combined      0.001   873.585  2450.068      822023.313
-After
-  unused        0.007     0.023     6.187           0.019
-  expired       0.002     0.289   700.700          83.489
-  combined      0.002     0.101   700.700          24.504
-
-Fixes: 0c061b5707ab ("KEYS: Correctly destroy key payloads when their keytype is removed")
-Link: https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd-test.git/tree/br2-external/package/keygcbench
-Reviewed-by: Guicai Ma <maguicai@kylinos.cn>
-Tested-by: Guicai Ma <maguicai@kylinos.cn>
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- security/keys/gc.c       | 181 ++++++++++++++++++++++++---------------
- security/keys/internal.h |   3 +-
- security/keys/key.c      |   4 +-
- security/keys/keyring.c  |   2 +-
- 4 files changed, 118 insertions(+), 72 deletions(-)
+ include/linux/key-type.h |   2 +
+ include/linux/key.h      |   6 ++
+ security/keys/gc.c       | 165 +++++++++++++++++++++++++++++++++++----
+ security/keys/key.c      |   8 ++
+ security/keys/keyring.c  |  17 ++--
+ 5 files changed, 176 insertions(+), 22 deletions(-)
 
-diff --git a/security/keys/gc.c b/security/keys/gc.c
-index a095e5d48529..e38ee4839885 100644
---- a/security/keys/gc.c
-+++ b/security/keys/gc.c
-@@ -10,10 +10,7 @@
- #include <keys/keyring-type.h>
- #include "internal.h"
+diff --git a/include/linux/key-type.h b/include/linux/key-type.h
+index bb97bd3e5af4..ca73de01628f 100644
+--- a/include/linux/key-type.h
++++ b/include/linux/key-type.h
+@@ -161,6 +161,8 @@ struct key_type {
+ 				     const void *in, const void *in2);
  
--/*
-- * Delay between key revocation/expiry in seconds
-- */
--unsigned key_gc_delay = 5 * 60;
-+#define KEY_GC_CHUNK_SIZE 64
+ 	/* internal fields */
++	atomic_t		nr_keys;	/* Number of allocated keys */
++	atomic_t		gc_pending;	/* Unreferenced keys pending GC */
+ 	struct list_head	link;		/* link in types list */
+ 	struct lock_class_key	lock_class;	/* key->sem lock class */
+ } __randomize_layout;
+diff --git a/include/linux/key.h b/include/linux/key.h
+index 0d2d64e10f7b..f8751620e18e 100644
+--- a/include/linux/key.h
++++ b/include/linux/key.h
+@@ -30,6 +30,7 @@ typedef int32_t key_serial_t;
+ typedef uint32_t key_perm_t;
  
- /*
-  * Reaper for unused keys.
-@@ -21,7 +18,21 @@ unsigned key_gc_delay = 5 * 60;
- static void key_garbage_collector(struct work_struct *work);
+ struct key;
++struct key_type;
+ struct net;
  
- struct workqueue_struct *key_gc_wq __ro_after_init;
--DECLARE_WORK(key_gc_work, key_garbage_collector);
-+
-+static struct {
-+	time64_t start;			/* expiry range start */
-+	time64_t end;			/* expiry range end */
-+	struct rb_node *cursor;		/* serial tree position */
-+	u8 state;			/* state flags */
-+	struct work_struct work;	/* work item */
-+} key_gc_work = {
-+	.work = __WORK_INITIALIZER(key_gc_work.work, key_garbage_collector),
-+};
-+
-+/*
-+ * Delay between key revocation/expiry in seconds
-+ */
-+unsigned int key_gc_delay = 5 * 60;
+ #ifdef CONFIG_KEYS
+@@ -424,6 +425,7 @@ extern int restrict_link_reject(struct key *keyring,
  
- /*
-  * Reaper for links from keyrings to dead keys.
-@@ -36,6 +47,7 @@ static unsigned long key_gc_flags;
- #define KEY_GC_KEY_EXPIRED	0	/* A key expired and needs unlinking */
- #define KEY_GC_REAP_KEYTYPE	1	/* A keytype is being unregistered */
- #define KEY_GC_REAPING_KEYTYPE	2	/* Cleared when keytype reaped */
-+#define KEY_GC_REAP_REQUESTED	3	/* Another complete pass was requested */
+ extern int keyring_clear(struct key *keyring);
+ bool keyring_is_empty(const struct key *keyring);
++void key_gc_flush(struct key_type *type);
  
- DEFINE_SRCU(key_type_srcu);
+ extern key_ref_t keyring_search(key_ref_t keyring,
+ 				struct key_type *type,
+@@ -512,6 +514,10 @@ extern void key_init(void);
+ #define key_remove_domain(d)		do { } while(0)
+ #define key_lookup(k)			NULL
  
-@@ -48,6 +60,21 @@ struct key_type key_type_dead = {
- 	.name = ".dead",
- };
- 
-+/*
-+ * Schedule a new GC pass or re-schedule an ongoing GC pass.
-+ */
-+void key_schedule_gc_work(bool expired)
++static inline void key_gc_flush(struct key_type *type)
 +{
-+	unsigned long flags = BIT(KEY_GC_REAP_REQUESTED);
-+
-+	if (expired)
-+		flags |= BIT(KEY_GC_KEY_EXPIRED);
-+
-+	/* Publish all request flags together, after the caller's updates. */
-+	set_mask_bits(&key_gc_flags, 0, flags);
-+	queue_work(key_gc_wq, &key_gc_work.work);
 +}
 +
- /*
-  * Schedule a garbage collection run.
-  * - time precision isn't particularly important
-@@ -61,7 +88,8 @@ void key_schedule_gc(time64_t gc_at)
+ #endif /* CONFIG_KEYS */
+ #endif /* __KERNEL__ */
+ #endif /* _LINUX_KEY_H */
+diff --git a/security/keys/gc.c b/security/keys/gc.c
+index e38ee4839885..a0999bd4066a 100644
+--- a/security/keys/gc.c
++++ b/security/keys/gc.c
+@@ -5,6 +5,7 @@
+  * Written by David Howells (dhowells@redhat.com)
+  */
  
- 	if (gc_at <= now || test_bit(KEY_GC_REAP_KEYTYPE, &key_gc_flags)) {
- 		kdebug("IMMEDIATE");
--		queue_work(key_gc_wq, &key_gc_work);
-+		/* Catch expirations that became due during the scan. */
-+		key_schedule_gc_work(true);
- 	} else if (gc_at < key_gc_next_run) {
- 		kdebug("DEFERRED");
- 		key_gc_next_run = gc_at;
-@@ -83,15 +111,6 @@ void key_set_expiry(struct key *key, time64_t expiry)
++#include <linux/mutex.h>
+ #include <linux/slab.h>
+ #include <linux/security.h>
+ #include <keys/keyring-type.h>
+@@ -29,6 +30,10 @@ static struct {
+ 	.work = __WORK_INITIALIZER(key_gc_work.work, key_garbage_collector),
+ };
+ 
++static LIST_HEAD(key_gc_graveyard);
++static DEFINE_MUTEX(key_gc_lock);
++static DEFINE_MUTEX(key_gc_flush_lock);
++
+ /*
+  * Delay between key revocation/expiry in seconds
+  */
+@@ -163,6 +168,9 @@ static noinline void key_gc_unused_keys(struct list_head *keys)
+ 	while (!list_empty(keys) && chunk--) {
+ 		struct key *key =
+ 			list_entry(keys->next, struct key, graveyard_link);
++		struct key_type *type = key->type;
++		struct key_type *restrict_type =
++			key->restrict_link ? key->restrict_link->keytype : NULL;
+ 		short state = key->state;
+ 
+ 		list_del(&key->graveyard_link);
+@@ -176,8 +184,8 @@ static noinline void key_gc_unused_keys(struct list_head *keys)
+ #endif
+ 
+ 		/* Throw away the key data if the key is instantiated */
+-		if (state == KEY_IS_POSITIVE && key->type->destroy)
+-			key->type->destroy(key);
++		if (state == KEY_IS_POSITIVE && type->destroy)
++			type->destroy(key);
+ 
+ 		security_key_free(key);
+ 
+@@ -191,9 +199,107 @@ static noinline void key_gc_unused_keys(struct list_head *keys)
+ 
+ 		memzero_explicit(key, sizeof(*key));
+ 		kmem_cache_free(key_jar, key);
++		if (restrict_type) {
++			atomic_dec_return_release(&restrict_type->nr_keys);
++			atomic_dec_return_release(&restrict_type->gc_pending);
++		}
++		atomic_dec_return_release(&type->nr_keys);
++		atomic_dec_return_release(&type->gc_pending);
  	}
  }
  
--/*
-- * Schedule a dead links collection run.
-- */
--void key_schedule_gc_links(void)
--{
--	set_bit(KEY_GC_KEY_EXPIRED, &key_gc_flags);
--	queue_work(key_gc_wq, &key_gc_work);
--}
--
- /*
-  * Some key's cleanup time was met after it expired, so we need to get the
-  * reaper to go through a cycle finding expired keys.
-@@ -100,7 +119,7 @@ static void key_gc_timer_func(struct timer_list *unused)
- {
- 	kenter("");
- 	key_gc_next_run = TIME64_MAX;
--	key_schedule_gc_links();
-+	key_schedule_gc_work(true);
- }
- 
- /*
-@@ -120,10 +139,11 @@ void key_gc_keytype(struct key_type *ktype)
- 	key_gc_dead_keytype = ktype;
- 	set_bit(KEY_GC_REAPING_KEYTYPE, &key_gc_flags);
- 	smp_mb();
--	set_bit(KEY_GC_REAP_KEYTYPE, &key_gc_flags);
-+	set_mask_bits(&key_gc_flags, 0,
-+		      BIT(KEY_GC_REAP_KEYTYPE) | BIT(KEY_GC_REAP_REQUESTED));
- 
- 	kdebug("schedule");
--	queue_work(key_gc_wq, &key_gc_work);
-+	queue_work(key_gc_wq, &key_gc_work.work);
- 
- 	kdebug("sleep");
- 	wait_on_bit(&key_gc_flags, KEY_GC_REAPING_KEYTYPE,
-@@ -138,7 +158,9 @@ void key_gc_keytype(struct key_type *ktype)
-  */
- static noinline void key_gc_unused_keys(struct list_head *keys)
- {
--	while (!list_empty(keys)) {
-+	unsigned int chunk = KEY_GC_CHUNK_SIZE;
++static unsigned int key_type_refs(const struct key *key,
++				  const struct key_type *type)
++{
++	return (key->type == type) +
++	       (key->restrict_link && key->restrict_link->keytype == type);
++}
 +
-+	while (!list_empty(keys) && chunk--) {
- 		struct key *key =
- 			list_entry(keys->next, struct key, graveyard_link);
- 		short state = key->state;
-@@ -182,54 +204,67 @@ static noinline void key_gc_unused_keys(struct list_head *keys)
++/**
++ * key_gc_flush - Drain unreferenced keys of a given key type
++ * @type: Key type whose unreferenced keys and keyring-unlink RCU callbacks to
++ *        drain.
++ *
++ * Context: Process context. May sleep.
++ */
++void key_gc_flush(struct key_type *type)
++{
++	struct key *key, *tmp;
++	struct rb_node *cursor;
++	int detached = 0;
++	LIST_HEAD(graveyard);
++
++	if (!atomic_read_acquire(&type->nr_keys))
++		return;
++
++	rcu_barrier();
++	if (!atomic_read_acquire(&type->gc_pending))
++		return;
++
++	mutex_lock(&key_gc_flush_lock);
++	if (!atomic_read_acquire(&type->gc_pending))
++		goto out_unlock;
++
++	mutex_lock(&key_gc_lock);
++
++	list_for_each_entry_safe(key, tmp, &key_gc_graveyard, graveyard_link) {
++		unsigned int refs = key_type_refs(key, type);
++
++		if (refs) {
++			list_move_tail(&key->graveyard_link, &graveyard);
++			detached += refs;
++		}
++	}
++
++	if (detached < atomic_read_acquire(&type->gc_pending)) {
++		spin_lock(&key_serial_lock);
++		cursor = rb_first(&key_serial_tree);
++		while (cursor) {
++			unsigned int refs = 0;
++
++			key = rb_entry(cursor, struct key, serial_node);
++			cursor = rb_next(cursor);
++
++			/* restrict_link is stable after the final key_put(). */
++			if (!test_bit_acquire(KEY_FLAG_USER_ALIVE, &key->flags))
++				refs = key_type_refs(key, type);
++			if (refs) {
++				if (key_gc_work.cursor == &key->serial_node)
++					key_gc_work.cursor = cursor;
++				rb_erase(&key->serial_node, &key_serial_tree);
++				list_add_tail(&key->graveyard_link, &graveyard);
++				detached += refs;
++				if (detached >=
++				    atomic_read_acquire(&type->gc_pending))
++					break;
++			}
++
++			if (cursor &&
++			    (spin_is_contended(&key_serial_lock) ||
++			     need_resched())) {
++				spin_unlock(&key_serial_lock);
++				cond_resched();
++				spin_lock(&key_serial_lock);
++			}
++		}
++		spin_unlock(&key_serial_lock);
++	}
++
++	mutex_unlock(&key_gc_lock);
++
++	if (!list_empty(&graveyard)) {
++		synchronize_rcu();
++		while (!list_empty(&graveyard)) {
++			key_gc_unused_keys(&graveyard);
++			cond_resched();
++		}
++	}
++
++out_unlock:
++	mutex_unlock(&key_gc_flush_lock);
++}
++EXPORT_SYMBOL_GPL(key_gc_flush);
++
+ /*
+  * Garbage collector for unused keys.
+  *
+@@ -203,11 +309,11 @@ static noinline void key_gc_unused_keys(struct list_head *keys)
+  */
  static void key_garbage_collector(struct work_struct *work)
  {
- 	static LIST_HEAD(graveyard);
--	static u8 gc_state;		/* Internal persistent state */
-+	typeof(key_gc_work) *gc = &key_gc_work;
+-	static LIST_HEAD(graveyard);
+ 	typeof(key_gc_work) *gc = &key_gc_work;
  #define KEY_GC_REAP_AGAIN	0x01	/* - Need another cycle */
  #define KEY_GC_REAPING_LINKS	0x02	/* - We need to reap links */
-+#define KEY_GC_DESTROYING	0x04	/* - We need to destroy keys */
+ #define KEY_GC_DESTROYING	0x04	/* - We need to destroy keys */
++#define KEY_GC_SCANNING		0x08	/* - Scan in progress */
  #define KEY_GC_REAPING_DEAD_1	0x10	/* - We need to mark dead keys */
  #define KEY_GC_REAPING_DEAD_2	0x20	/* - We need to reap dead key links */
  #define KEY_GC_REAPING_DEAD_3	0x40	/* - We need to reap dead keys */
- #define KEY_GC_FOUND_DEAD_KEY	0x80	/* - We found at least one dead key */
+@@ -220,9 +326,11 @@ static void key_garbage_collector(struct work_struct *work)
  
--	struct rb_node *cursor;
-+	unsigned int chunk = KEY_GC_CHUNK_SIZE;
-+	unsigned long flags;
- 	struct key *key;
--	time64_t new_timer, limit, expiry;
-+	time64_t expiry;
+ 	kenter("[%lx,%x]", key_gc_flags, gc->state);
  
--	kenter("[%lx,%x]", key_gc_flags, gc_state);
-+	kenter("[%lx,%x]", key_gc_flags, gc->state);
++	mutex_lock(&key_gc_lock);
++
+ 	if (gc->state & KEY_GC_DESTROYING)
+ 		goto destroy_keys;
+-	if (gc->cursor) {
++	if (gc->state & KEY_GC_SCANNING) {
+ 		spin_lock(&key_serial_lock);
+ 		goto continue_scanning;
+ 	}
+@@ -244,17 +352,20 @@ static void key_garbage_collector(struct work_struct *work)
  
--	limit = ktime_get_real_seconds();
-+	if (gc->state & KEY_GC_DESTROYING)
-+		goto destroy_keys;
-+	if (gc->cursor) {
-+		spin_lock(&key_serial_lock);
-+		goto continue_scanning;
-+	}
+ 	gc->end = TIME64_MAX;
  
--	/* Work out what we're going to be doing in this pass */
--	gc_state &= KEY_GC_REAPING_DEAD_1 | KEY_GC_REAPING_DEAD_2;
--	gc_state <<= 1;
--	if (test_and_clear_bit(KEY_GC_KEY_EXPIRED, &key_gc_flags))
--		gc_state |= KEY_GC_REAPING_LINKS;
-+	flags = set_mask_bits(&key_gc_flags,
-+			      BIT(KEY_GC_KEY_EXPIRED) |
-+			      BIT(KEY_GC_REAP_KEYTYPE) |
-+			      BIT(KEY_GC_REAP_REQUESTED), 0);
-+	gc->start = ktime_get_real_seconds();
- 
--	if (test_and_clear_bit(KEY_GC_REAP_KEYTYPE, &key_gc_flags))
--		gc_state |= KEY_GC_REAPING_DEAD_1;
--	kdebug("new pass %x", gc_state);
-+	/* Work out what we're going to be doing in this pass */
-+	gc->state &= KEY_GC_REAPING_DEAD_1 | KEY_GC_REAPING_DEAD_2;
-+	gc->state <<= 1;
-+	if (flags & BIT(KEY_GC_KEY_EXPIRED))
-+		gc->state |= KEY_GC_REAPING_LINKS;
-+	if (flags & BIT(KEY_GC_REAP_KEYTYPE))
-+		gc->state |= KEY_GC_REAPING_DEAD_1;
-+	kdebug("new pass %x", gc->state);
- 
--	new_timer = TIME64_MAX;
-+	gc->end = TIME64_MAX;
- 
- 	/* As only this function is permitted to remove things from the key
- 	 * serial tree, if cursor is non-NULL then it will always point to a
- 	 * valid node in the tree - even if lock got dropped.
+-	/* As only this function is permitted to remove things from the key
+-	 * serial tree, if cursor is non-NULL then it will always point to a
+-	 * valid node in the tree - even if lock got dropped.
++	/* Only holders of key_gc_lock remove entries from key_serial_tree,
++	 * so a non-NULL cursor remains valid when key_serial_lock is dropped.
  	 */
  	spin_lock(&key_serial_lock);
--	cursor = rb_first(&key_serial_tree);
-+	gc->cursor = rb_first(&key_serial_tree);
+ 	gc->cursor = rb_first(&key_serial_tree);
++	if (gc->cursor)
++		gc->state |= KEY_GC_SCANNING;
  
  continue_scanning:
--	while (cursor) {
--		key = rb_entry(cursor, struct key, serial_node);
--		cursor = rb_next(cursor);
-+	while (gc->cursor && chunk) {
-+		key = rb_entry(gc->cursor, struct key, serial_node);
-+		gc->cursor = rb_next(gc->cursor);
-+		chunk--;
+ 	while (gc->cursor && chunk) {
+ 		key = rb_entry(gc->cursor, struct key, serial_node);
+ 		gc->cursor = rb_next(gc->cursor);
++		if (!gc->cursor)
++			gc->state &= ~KEY_GC_SCANNING;
+ 		chunk--;
  
  		if (!test_bit_acquire(KEY_FLAG_USER_ALIVE, &key->flags)) {
- 			/* Clobber key->user after final put seen. */
- 			goto found_unreferenced_key;
- 		}
- 
--		if (unlikely(gc_state & KEY_GC_REAPING_DEAD_1)) {
-+		if (unlikely(gc->state & KEY_GC_REAPING_DEAD_1)) {
- 			if (key->type == key_gc_dead_keytype) {
--				gc_state |= KEY_GC_FOUND_DEAD_KEY;
-+				gc->state |= KEY_GC_FOUND_DEAD_KEY;
- 				set_bit(KEY_FLAG_DEAD, &key->flags);
- 				key->perm = 0;
+@@ -270,7 +381,9 @@ static void key_garbage_collector(struct work_struct *work)
  				goto skip_dead_key;
-@@ -243,24 +278,24 @@ static void key_garbage_collector(struct work_struct *work)
- 		if (expiry != TIME64_MAX) {
- 			if (!(key->type->flags & KEY_TYPE_INSTANT_REAP))
- 				expiry += key_gc_delay;
--			if (expiry > limit && expiry < new_timer) {
-+			if (expiry > gc->start && expiry < gc->end) {
- 				kdebug("will expire %x in %lld",
--				       key_serial(key), key->expiry - limit);
--				new_timer = key->expiry;
-+				       key_serial(key), expiry - gc->start);
-+				gc->end = expiry;
+ 			} else if (key->type == &key_type_keyring &&
+ 				   key->restrict_link) {
+-				goto found_restricted_keyring;
++				if (refcount_inc_not_zero(&key->usage))
++					goto found_restricted_keyring;
++				goto wait_unreferenced_key;
  			}
  		}
  
--		if (unlikely(gc_state & KEY_GC_REAPING_DEAD_2))
-+		if (unlikely(gc->state & KEY_GC_REAPING_DEAD_2))
- 			if (key->type == key_gc_dead_keytype)
--				gc_state |= KEY_GC_FOUND_DEAD_KEY;
-+				gc->state |= KEY_GC_FOUND_DEAD_KEY;
- 
--		if ((gc_state & KEY_GC_REAPING_LINKS) ||
--		    unlikely(gc_state & KEY_GC_REAPING_DEAD_2)) {
-+		if ((gc->state & KEY_GC_REAPING_LINKS) ||
-+		    unlikely(gc->state & KEY_GC_REAPING_DEAD_2)) {
- 			if (key->type == &key_type_keyring)
+@@ -295,9 +408,13 @@ static void key_garbage_collector(struct work_struct *work)
  				goto found_keyring;
  		}
  
--		if (unlikely(gc_state & KEY_GC_REAPING_DEAD_3))
-+		if (unlikely(gc->state & KEY_GC_REAPING_DEAD_3))
- 			if (key->type == key_gc_dead_keytype)
- 				goto destroy_dead_key;
+-		if (unlikely(gc->state & KEY_GC_REAPING_DEAD_3))
+-			if (key->type == key_gc_dead_keytype)
+-				goto destroy_dead_key;
++		if (unlikely(gc->state & KEY_GC_REAPING_DEAD_3)) {
++			if (key->type == key_gc_dead_keytype) {
++				if (refcount_inc_not_zero(&key->usage))
++					goto destroy_dead_key;
++				goto wait_unreferenced_key;
++			}
++		}
  
-@@ -273,7 +308,11 @@ static void key_garbage_collector(struct work_struct *work)
+ 	skip_dead_key:
+ 		if (spin_is_contended(&key_serial_lock) || need_resched())
+@@ -305,10 +422,12 @@ static void key_garbage_collector(struct work_struct *work)
+ 	}
+ 
+ contended:
++	if (!gc->cursor)
++		gc->state &= ~KEY_GC_SCANNING;
  	spin_unlock(&key_serial_lock);
  
  maybe_resched:
--	if (cursor) {
-+	if (gc->cursor) {
-+		if (!chunk) {
-+			queue_work(key_gc_wq, &key_gc_work.work);
-+			goto out;
-+		}
- 		cond_resched();
- 		spin_lock(&key_serial_lock);
- 		goto continue_scanning;
-@@ -285,13 +324,11 @@ static void key_garbage_collector(struct work_struct *work)
- 	 */
- 	kdebug("pass complete");
- 
--	if (new_timer != TIME64_MAX) {
--		new_timer += key_gc_delay;
--		key_schedule_gc(new_timer);
--	}
-+	if (gc->end != TIME64_MAX)
-+		key_schedule_gc(gc->end);
- 
--	if (unlikely((gc_state & KEY_GC_REAPING_DEAD_1) &&
--		     (gc_state & KEY_GC_FOUND_DEAD_KEY))) {
-+	if (unlikely((gc->state & KEY_GC_REAPING_DEAD_1) &&
-+		     (gc->state & KEY_GC_FOUND_DEAD_KEY))) {
- 		/* Wait for any in-flight key_instantiate_and_link() or
- 		 * key_reject_and_link() calls that did not observe
- 		 * KEY_FLAG_DEAD before pass 2 unlinks dead keys from keyrings
-@@ -301,7 +338,7 @@ static void key_garbage_collector(struct work_struct *work)
- 		synchronize_srcu(&key_type_srcu);
+-	if (gc->cursor) {
++	if (gc->state & KEY_GC_SCANNING) {
+ 		if (!chunk) {
+ 			queue_work(key_gc_wq, &key_gc_work.work);
+ 			goto out;
+@@ -339,7 +458,7 @@ static void key_garbage_collector(struct work_struct *work)
  	}
  
--	if (unlikely(gc_state & KEY_GC_REAPING_DEAD_2) ||
-+	if (unlikely(gc->state & KEY_GC_REAPING_DEAD_2) ||
- 	    !list_empty(&graveyard)) {
+ 	if (unlikely(gc->state & KEY_GC_REAPING_DEAD_2) ||
+-	    !list_empty(&graveyard)) {
++	    !list_empty(&key_gc_graveyard)) {
  		/* Make sure that all pending keyring payload destructions are
  		 * fulfilled and that people aren't now looking at dead or
-@@ -312,33 +349,43 @@ static void key_garbage_collector(struct work_struct *work)
- 		synchronize_rcu();
- 	}
+ 		 * dying keys that they don't have a reference upon or a link
+@@ -352,10 +471,10 @@ static void key_garbage_collector(struct work_struct *work)
+ 	gc->state |= KEY_GC_DESTROYING;
  
-+	gc->state |= KEY_GC_DESTROYING;
-+
-+destroy_keys:
- 	if (!list_empty(&graveyard)) {
+ destroy_keys:
+-	if (!list_empty(&graveyard)) {
++	if (!list_empty(&key_gc_graveyard)) {
  		kdebug("gc keys");
- 		key_gc_unused_keys(&graveyard);
-+		if (!list_empty(&graveyard)) {
-+			queue_work(key_gc_wq, &key_gc_work.work);
-+			goto out;
-+		}
- 	}
-+	gc->state &= ~KEY_GC_DESTROYING;
- 
--	if (unlikely(gc_state & (KEY_GC_REAPING_DEAD_1 |
--				 KEY_GC_REAPING_DEAD_2))) {
--		if (!(gc_state & KEY_GC_FOUND_DEAD_KEY)) {
-+	if (unlikely(gc->state & (KEY_GC_REAPING_DEAD_1 |
-+				  KEY_GC_REAPING_DEAD_2))) {
-+		if (!(gc->state & KEY_GC_FOUND_DEAD_KEY)) {
- 			/* No remaining dead keys: short circuit the remaining
- 			 * keytype reap cycles.
- 			 */
- 			kdebug("dead short");
--			gc_state &= ~(KEY_GC_REAPING_DEAD_1 | KEY_GC_REAPING_DEAD_2);
--			gc_state |= KEY_GC_REAPING_DEAD_3;
-+			gc->state &= ~(KEY_GC_REAPING_DEAD_1 | KEY_GC_REAPING_DEAD_2);
-+			gc->state |= KEY_GC_REAPING_DEAD_3;
- 		} else {
--			gc_state |= KEY_GC_REAP_AGAIN;
-+			gc->state |= KEY_GC_REAP_AGAIN;
+-		key_gc_unused_keys(&graveyard);
+-		if (!list_empty(&graveyard)) {
++		key_gc_unused_keys(&key_gc_graveyard);
++		if (!list_empty(&key_gc_graveyard)) {
+ 			queue_work(key_gc_wq, &key_gc_work.work);
+ 			goto out;
  		}
- 	}
- 
--	if (unlikely(gc_state & KEY_GC_REAPING_DEAD_3)) {
-+	if (unlikely(gc->state & KEY_GC_REAPING_DEAD_3)) {
- 		kdebug("dead wake");
- 		clear_and_wake_up_bit(KEY_GC_REAPING_KEYTYPE, &key_gc_flags);
- 	}
- 
--	if (gc_state & KEY_GC_REAP_AGAIN)
--		queue_work(key_gc_wq, &key_gc_work);
--	kleave(" [end %x]", gc_state);
-+	if ((gc->state & KEY_GC_REAP_AGAIN) ||
-+	    test_bit(KEY_GC_REAP_REQUESTED, &key_gc_flags))
-+		queue_work(key_gc_wq, &key_gc_work.work);
-+out:
-+	kleave(" [end %x]", gc->state);
+@@ -385,9 +504,17 @@ static void key_garbage_collector(struct work_struct *work)
+ 	    test_bit(KEY_GC_REAP_REQUESTED, &key_gc_flags))
+ 		queue_work(key_gc_wq, &key_gc_work.work);
+ out:
++	mutex_unlock(&key_gc_lock);
+ 	kleave(" [end %x]", gc->state);
  	return;
  
++	/* Wait for an in-flight final key_put() to finish clearing USER_ALIVE. */
++wait_unreferenced_key:
++	spin_unlock(&key_serial_lock);
++	while (test_bit_acquire(KEY_FLAG_USER_ALIVE, &key->flags))
++		cpu_relax();
++	spin_lock(&key_serial_lock);
++
  	/* We found an unreferenced key - once we've removed it from the tree,
-@@ -350,7 +397,7 @@ static void key_garbage_collector(struct work_struct *work)
- 	spin_unlock(&key_serial_lock);
- 
- 	list_add_tail(&key->graveyard_link, &graveyard);
--	gc_state |= KEY_GC_REAP_AGAIN;
-+	gc->state |= KEY_GC_REAP_AGAIN;
- 	goto maybe_resched;
- 
- 	/* We found a restricted keyring and need to update the restriction if
-@@ -368,7 +415,7 @@ static void key_garbage_collector(struct work_struct *work)
+ 	 * we can safely drop the lock.
  	 */
- found_keyring:
+@@ -396,7 +523,7 @@ static void key_garbage_collector(struct work_struct *work)
+ 	rb_erase(&key->serial_node, &key_serial_tree);
  	spin_unlock(&key_serial_lock);
--	keyring_gc(key, limit);
-+	keyring_gc(key, gc->start);
+ 
+-	list_add_tail(&key->graveyard_link, &graveyard);
++	list_add_tail(&key->graveyard_link, &key_gc_graveyard);
+ 	gc->state |= KEY_GC_REAP_AGAIN;
  	goto maybe_resched;
  
- 	/* We found a dead key that is still referenced.  Reset its type and
-diff --git a/security/keys/internal.h b/security/keys/internal.h
-index 423c317eb0b7..1e2a96c3fcf6 100644
---- a/security/keys/internal.h
-+++ b/security/keys/internal.h
-@@ -170,7 +170,6 @@ extern bool lookup_user_key_possessed(const struct key *key,
- extern long join_session_keyring(const char *name);
- extern void key_change_session_keyring(struct callback_head *twork);
+@@ -406,6 +533,7 @@ static void key_garbage_collector(struct work_struct *work)
+ found_restricted_keyring:
+ 	spin_unlock(&key_serial_lock);
+ 	keyring_restriction_gc(key, key_gc_dead_keytype);
++	key_put(key);
+ 	goto maybe_resched;
  
--extern struct work_struct key_gc_work;
- extern unsigned key_gc_delay;
- extern struct workqueue_struct *key_gc_wq;
- extern void keyring_gc(struct key *keyring, time64_t limit);
-@@ -178,7 +177,7 @@ extern void keyring_restriction_gc(struct key *keyring,
- 				   struct key_type *dead_type);
- void key_set_expiry(struct key *key, time64_t expiry);
- extern void key_schedule_gc(time64_t gc_at);
--extern void key_schedule_gc_links(void);
-+void key_schedule_gc_work(bool expired);
- extern void key_gc_keytype(struct key_type *ktype);
- 
- extern int key_task_permission(const key_ref_t key_ref,
+ 	/* We found a keyring and we need to check the payload for links to
+@@ -425,10 +553,13 @@ static void key_garbage_collector(struct work_struct *work)
+ 	spin_unlock(&key_serial_lock);
+ 	kdebug("destroy key %d", key->serial);
+ 	down_write(&key->sem);
++	atomic_inc(&key_type_dead.nr_keys);
++	atomic_dec_return_release(&key_gc_dead_keytype->nr_keys);
+ 	key->type = &key_type_dead;
+ 	if (key_gc_dead_keytype->destroy)
+ 		key_gc_dead_keytype->destroy(key);
+ 	memset(&key->payload, KEY_DESTROY, sizeof(key->payload));
+ 	up_write(&key->sem);
++	key_put(key);
+ 	goto maybe_resched;
+ }
 diff --git a/security/keys/key.c b/security/keys/key.c
-index 21a9d67f7f57..f2e6d62bc8ea 100644
+index f2e6d62bc8ea..c9aa72d23d34 100644
 --- a/security/keys/key.c
 +++ b/security/keys/key.c
-@@ -742,7 +742,7 @@ void key_put(struct key *key)
+@@ -235,6 +235,8 @@ struct key *key_alloc(struct key_type *type, const char *desc,
+ 	key = ERR_PTR(-EINVAL);
+ 	if (!desc || !*desc)
+ 		goto error;
++	if (restrict_link && type != &key_type_keyring)
++		goto error;
+ 
+ 	if (type->vet_description) {
+ 		ret = type->vet_description(desc);
+@@ -322,6 +324,9 @@ struct key *key_alloc(struct key_type *type, const char *desc,
+ 	/* publish the key by giving it a serial number */
+ 	refcount_inc(&key->domain_tag->usage);
+ 	atomic_inc(&user->nkeys);
++	atomic_inc(&type->nr_keys);
++	if (restrict_link && restrict_link->keytype)
++		atomic_inc(&restrict_link->keytype->nr_keys);
+ 	key_alloc_serial(key);
+ 
+ error:
+@@ -741,6 +746,9 @@ void key_put(struct key *key)
+ 				spin_unlock_irqrestore(&key->user->lock, flags);
  			}
  			/* Mark key as safe for GC after key->user done. */
++			if (key->restrict_link && key->restrict_link->keytype)
++				atomic_inc(&key->restrict_link->keytype->gc_pending);
++			atomic_inc(&key->type->gc_pending);
  			clear_bit_unlock(KEY_FLAG_USER_ALIVE, &key->flags);
--			queue_work(key_gc_wq, &key_gc_work);
-+			key_schedule_gc_work(false);
+ 			key_schedule_gc_work(false);
  		}
- 	}
- }
-@@ -1263,7 +1263,7 @@ void key_invalidate(struct key *key)
- 		down_write_nested(&key->sem, 1);
- 		if (!test_and_set_bit(KEY_FLAG_INVALIDATED, &key->flags)) {
- 			notify_key(key, NOTIFY_KEY_INVALIDATED, 0);
--			key_schedule_gc_links();
-+			key_schedule_gc_work(true);
- 		}
- 		up_write(&key->sem);
- 	}
 diff --git a/security/keys/keyring.c b/security/keys/keyring.c
-index 5080047ae4d7..f9ea74b7a4c9 100644
+index f9ea74b7a4c9..851fedb047a5 100644
 --- a/security/keys/keyring.c
 +++ b/security/keys/keyring.c
-@@ -350,7 +350,7 @@ void key_remove_domain(struct key_tag *domain_tag)
- {
- 	domain_tag->removed = true;
- 	if (!key_put_tag(domain_tag))
--		key_schedule_gc_links();
-+		key_schedule_gc_work(true);
- }
+@@ -493,6 +493,9 @@ struct key *keyring_alloc(const char *description, kuid_t uid, kgid_t gid,
+ 	if (!IS_ERR(keyring)) {
+ 		ret = key_instantiate_and_link(keyring, NULL, 0, dest, NULL);
+ 		if (ret < 0) {
++			if (restrict_link && restrict_link->keytype)
++				atomic_dec_return_release(&restrict_link->keytype->nr_keys);
++			keyring->restrict_link = NULL;
+ 			key_put(keyring);
+ 			keyring = ERR_PTR(ret);
+ 		}
+@@ -939,6 +942,8 @@ int keyring_restrict(key_ref_t keyring_ref, const char *type,
+ 	} else if (keyring_detect_restriction_cycle(keyring, restrict_link)) {
+ 		ret = -EDEADLK;
+ 	} else {
++		if (restrict_link->keytype)
++			atomic_inc(&restrict_link->keytype->nr_keys);
+ 		keyring->restrict_link = restrict_link;
+ 		notify_key(keyring, NOTIFY_KEY_SETATTR, 0);
+ 	}
+@@ -1711,12 +1716,14 @@ void keyring_restriction_gc(struct key *keyring, struct key_type *dead_type)
+ 	down_write(&keyring->sem);
  
- /*
+ 	keyres = keyring->restrict_link;
++	if (keyres->keytype == dead_type) {
++		keyres->check = restrict_link_reject;
+ 
+-	keyres->check = restrict_link_reject;
+-
+-	key_put(keyres->key);
+-	keyres->key = NULL;
+-	keyres->keytype = NULL;
++		key_put(keyres->key);
++		keyres->key = NULL;
++		atomic_dec_return_release(&dead_type->nr_keys);
++		keyres->keytype = NULL;
++	}
+ 
+ 	up_write(&keyring->sem);
+ 
 -- 
 2.47.3
 
