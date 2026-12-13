@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797121970;
-	b=d/nYcn6hq3Gv9ycj/3adAc/Ok/XBi/KvmS2I4knbf6vVt+QajreYtAjsebJwfEqIgdGS
-	 a/RMJmyAFTiMVSa0TqGuVODFV5RzqqrTugNL9emnwwqOAxSrCGvz0WSGF+hyUL/p1t2qW
-	 2znvoFv7XAk9dcVuDwumUSMuFku9NHoYgZ26CfntYNQDG+RMwPEyfQ/w8IUNxUloTcZHy
-	 /tMmW0GH7HKKPV+9N8V00QOqtW0hXb8w+Vs7rGhdQnPmq+uGfie8NW6ta6bUOlR43i8Ge
-	 50SB1PS2jr/dpDOnMeUKcQALeIOgYPuKTnRv3Q4p5Zj1IjzIMcvzemSxeue8D6rbTJA==
+	t=1797121974;
+	b=2K7zu/HHJG6/BVaF9or1c791gf5tgc8sGlvci64MX4I6FXSC8vhO1w50QOEmuTtd5G7x
+	 nlC8xnD4ySgurtOJkIBbs04smxC/lXBbmhzlciNbv2xaXcMH7LQGuB5m4UFpGXRflydKZ
+	 matyAJPNXHav7GhoTqa/Exnm8ofYtfSeDlqsQNw2CZuwqWwaLsn8KA3SI0ZIKdSJn9oA2
+	 j80E+ZapdNQKMtJBOtcB9/pTj4lRCvlJJbFxwFVxKU5udfsgne8NxZ6Ad57mM/BaWBUu9
+	 PyWhIwbQmdhOqpjPVXcweAb6hLcHd5PZz3ia+VnMjcg/rKz5luPTpoMRxBnL6SeRgvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797121970;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797121974;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ibf1htgxJmPuywNPq+FZyivAHxm6vFywSIwNWGm6P1Q=;
-	b=TJbX5xL8h2YzeTj8icEE9bYPaUe2RxE9z9mENFgs7ByFvQXSATmFGtIkUgcPydqOJDxv
-	 Ay9yRnMIBePFnfsM43w71hd3agfJkQ93/VkyN46BbU9Ium11lK2CfGFvOVOpyfDPkyAn1
-	 QVRcgxpDn2f6hf5aHjZmuiDtFz0pWl+2FpZYHw7LP9CAy5VZB1caY3s8ivmjcreSEgoPj
-	 Vwhol/no5J9rEFUIW0zsU4/6MRfsO618IvnfmZzWOaXyB8e4y+rQDKXY+w9ulH9GInDnl
-	 co7tmneli1p7wEahYokkGmbpsvRIupENgDPwryB8PSRBaWZcu29ycr6hQDwhMoBWvtw==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=UWX90XFQ8lqxAaGkUIXMv26Njx21uogWrfB0ULoGCu8=;
+	b=Gb8yKr+YN9xpcG2dtfqnKn7l/Spf5exfrNvilzCfwVnqKQqGsF4ZQGhTDG/ywENi9T2V
+	 7OLvQrnNdgHymIHcPbXO/kFa2wbv+m6m6KALG1M6wasUqb04Y4tan0dJbHrb3pxTOHtnS
+	 00zEMOcBlww69znrGDfxP52IaNZ4EnBrCxYKKkaU/VU7IHWY2oiUq7IZsOkKIUXaZqtVv
+	 ElaZ0i5nsbL59Kn/ATVGxlGgtzV7Uqtt8Ate2hVOwujQxQJ3i2jjF5LoXKDYnA/NY3X8A
+	 i6ROBPRdBwLVcz0bA7ZuTauhipvHuqaTqRKyYSEkvjyAGws9kHMF2nnQGBznugKFwBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kbq4SaCD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hwFQxRfZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id A784D606A31A;
-	Sun, 13 Dec 2026 00:32:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 95610606A31A;
+	Sun, 13 Dec 2026 00:32:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kbq4SaCD
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id C393C1F00936;
-	Sun, 13 Dec 2026 00:32:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hwFQxRfZ
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id A22821F01567;
+	Sun, 13 Dec 2026 00:32:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797121970;
-	bh=ibf1htgxJmPuywNPq+FZyivAHxm6vFywSIwNWGm6P1Q=;
-	h=From:To:Cc:Subject:Date;
-	b=kbq4SaCDjxl5eidZs0LcQ64qWS+4uwhvrt8qzfw4uH5uDcv70QYIcbz+zJUOFBG2z
-	 YlvrexT3I+Tmiq66T/EozStOxqzmgofLOEJ8H/lKGWfjqFtFWwh4rPBJ+cxQiWu5l0
-	 hnh2K1g9v6VX7nhilfJSq3Ho5z3q+nuRwEcK+n/7W5XuAmllly0gF/dNRDipE2uFIu
-	 cIQge9BAFj7EbDAteUUgc58b4bIuyEO0BMP/kfx4OPoQDEda0cCjvpkQJocKldZaqS
-	 qFNPKNxOMuTv3+RcOQ4sCozPyjz36LVyE5j63xVRAXEIc7WY+Qsud51BA63N0HnMsw
-	 ZXezqoJVxUtvg==
+	s=k20260515; t=1797121974;
+	bh=UWX90XFQ8lqxAaGkUIXMv26Njx21uogWrfB0ULoGCu8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=hwFQxRfZxXPL5G0KOn91o6aSnDvzP5nLp/SiP3m1bDJGYA+oqoVMtYBz4NBRKjXuc
+	 5xqNz4wrMmRulbqwnNiE3SpUrdkvHhc8J4Y10hoYgwJBRJkefQTsUwuVkVYmg6ymMR
+	 9pITMVvfDl1NJg9QSSBBJSmapRJRjdKKLaKLMly9Sv6+AQFTE8zKs57ZuYf5VJAKmT
+	 PKdao0nOoB/sHnblgD2YT1FpzjnFjuJsXbvMGwSB/Mr8jAUyXjT66nenkN8NTUg/hJ
+	 O51aTqg2nvHV9jp15el0m3kIc5iqKCbIEgg6pUJH5LM4VxzNJucg3EqwkhYA2G1puE
+	 W4Bc7/J2yLMlw==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: linux-integrity@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -55,11 +55,14 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Peter Huewe <peterhuewe@gmx.de>,
 	Randy Dunlap <rdunlap@infradead.org>,
 	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shuah Khan <skhan@linuxfoundation.org>
-Subject: [PATCH 0/2] tpm: Opt-in HMAC sessions with tpm.integrity
-Date: Sun, 13 Dec 2026 02:29:49 +0200
-Message-ID: <20261213002951.116290-1-jarkko@kernel.org>
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Jonathan McDowell <noodles@meta.com>
+Subject: [PATCH 1/2] KEYS: trusted: Remove dead branch from tpm2_unseal_cmd
+Date: Sun, 13 Dec 2026 02:29:50 +0200
+Message-ID: <20261213002951.116290-2-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261213002951.116290-1-jarkko@kernel.org>
+References: <20261213002951.116290-1-jarkko@kernel.org>
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -71,53 +74,51 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-With CONFIG_TCG_TPM2_HMAC, distributions have to decide at build time
-whether to use HMAC sessions on every system running the same kernel.
-This series moves that choice to the kernel command line.
+TPM2_Unseal requires TPM2_ST_SESSIONS, and tpm2_unseal_cmd() always does
+set up either password or HMAC session.
 
-HMAC sessions and parameter encryption remain disabled by default.
-Systems that currently use CONFIG_TCG_TPM2_HMAC=y need to boot with
-tpm.integrity=1 to retain that protection. The existing option
-tpm.disable_pcr_integrity=1 still excludes only TPM2_PCR_Extend.
+Remove the branch in tpm2_unseal_cmd() conditionally setting
+TPM2_ST_NO_SESSIONS. It is faulty but luckily it is never exercised at
+run-time, and thus does not cause regressions.
 
-The first patch removes an unreachable branch in tpm2_unseal_cmd()
-before the second patch replaces the Kconfig option.
+Reviewed-by: Jonathan McDowell <noodles@meta.com>
+Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+---
+ security/keys/trusted-keys/trusted_tpm2.c | 10 +---------
+ 1 file changed, 1 insertion(+), 9 deletions(-)
 
-Cc: keyrings@vger.kernel.org
-Cc: linux-doc@vger.kernel.org
-Cc: linux-integrity@vger.kernel.org
-Cc: linux-security-module@vger.kernel.org
-Cc: David Howells <dhowells@redhat.com>
-Cc: James Bottomley <James.Bottomley@HansenPartnership.com>
-Cc: James Morris <jmorris@namei.org>
-Cc: Jarkko Sakkinen <jarkko@kernel.org>
-Cc: Jason Gunthorpe <jgg@ziepe.ca>
-Cc: Jonathan Corbet <corbet@lwn.net>
-Cc: Mimi Zohar <zohar@linux.ibm.com>
-Cc: Paul Moore <paul@paul-moore.com>
-Cc: Peter Huewe <peterhuewe@gmx.de>
-Cc: Randy Dunlap <rdunlap@infradead.org>
-Cc: "Serge E. Hallyn" <serge@hallyn.com>
-Cc: Shuah Khan <skhan@linuxfoundation.org>
-
-Jarkko Sakkinen (2):
-  KEYS: trusted: Remove dead branch from tpm2_unseal_cmd
-  tpm: Replace CONFIG_TCG_TPM2_HMAC with tpm.integrity
-
- .../admin-guide/kernel-parameters.txt         | 20 ++++++----
- Documentation/security/tpm/tpm-security.rst   | 12 ++++--
- drivers/char/tpm/Kconfig                      | 19 ++--------
- drivers/char/tpm/tpm-chip.c                   |  9 +----
- drivers/char/tpm/tpm-sysfs.c                  | 14 +++++--
- drivers/char/tpm/tpm.h                        |  8 +---
- drivers/char/tpm/tpm2-cmd.c                   | 20 ++++++----
- drivers/char/tpm/tpm2-sessions.c              | 31 +++++-----------
- include/linux/tpm.h                           | 37 -------------------
- security/keys/trusted-keys/trusted_tpm2.c     | 10 +----
- 10 files changed, 61 insertions(+), 119 deletions(-)
-
-
-base-commit: 0caf783ff13f7742f816097f9beab830026a5983
---
+diff --git a/security/keys/trusted-keys/trusted_tpm2.c b/security/keys/trusted-keys/trusted_tpm2.c
+index 30188a0ec676..d1888bc941bd 100644
+--- a/security/keys/trusted-keys/trusted_tpm2.c
++++ b/security/keys/trusted-keys/trusted_tpm2.c
+@@ -497,10 +497,8 @@ static int tpm2_unseal_cmd(struct tpm_chip *chip,
+ 			   u32 blob_handle)
+ {
+ 	struct trusted_key_tpm *private = options->private;
+-	struct tpm_header *head;
+ 	struct tpm_buf *buf __free(kfree) = NULL;
+ 	u16 data_len;
+-	int offset;
+ 	u8 *data;
+ 	int rc;
+ 
+@@ -540,15 +538,9 @@ static int tpm2_unseal_cmd(struct tpm_chip *chip,
+ 		tpm2_buf_append_auth(buf, private->policyhandle,
+ 				     NULL /* nonce */, 0, 0,
+ 				     private->blobauth, private->blobauth_len);
+-		if (tpm2_chip_auth(chip)) {
++		if (tpm2_chip_auth(chip))
+ 			tpm_buf_append_hmac_session(chip, buf, TPM2_SA_ENCRYPT,
+ 						    NULL, 0);
+-		} else  {
+-			offset = buf->handles * 4 + TPM_HEADER_SIZE;
+-			head = (struct tpm_header *)buf->data;
+-			if (tpm_buf_length(buf) == offset)
+-				head->tag = cpu_to_be16(TPM2_ST_NO_SESSIONS);
+-		}
+ 	}
+ 
+ 	rc = tpm_buf_fill_hmac_session(chip, buf);
+-- 
 2.47.3
 
