@@ -1,96 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797123349;
-	b=HFdJi57DHjM4JCuV7SwYcz/1TwLylkjbL18YIlx5VtkrRLJt2Nc6ABVPpjiMOlTOsz/t
-	 Wzb8S6qJLoj7XpigU9wiLNlVjj1mIqdUUTNobniDJdE+WPcE0PGKQHNtzFvqLoxYI2Y8k
-	 Ux5XIJ7kSxNIMQpxKYde6Lt2IRcnF390kAhO5QB6lDVLsRhU09ep0UdZv36YRge8WBZFi
-	 JcplorXn236jz5ZqUykeQXuZxke/nQQTM3QBuesKA9z7SrLmtf75hfbmZHkFHDnkDFw5u
-	 XXNUdgOa3xU47a2G8ymN0UilgUiOJ9a2P91dFNmpksMltONbGMevqqoUoc6EDLkXnUQ==
+	t=1797125006;
+	b=aI9x1+VeDvyiYe+h7Cn3WB7NoHrAbGSjHLp0aAHHOGV4MIhvYN8kR76a5GOJM6HpAS0y
+	 iSf6h0dClvNaA0pQ2ovuE7hEL5IHzfjZRdDCSSLOdlnpuEMS4FC1ELMeM5QcQB93qaLGt
+	 M/465XbUuWF7eAyBZUkh67sSybnUvNdv9U4GLaQxyXJhOfc1q2nqmsx/J3w3nR7gVbbzp
+	 Zc7DY2gL39kG9oE3/zk1DqJCXfffqOpqpWY3IAxHVV+Kkz41+gFSOuLClnOc5NmPjzrke
+	 +nP4d9If4/EoDXNHK0nqOTn082XqxWGuiZ5iKoWmjZIO1tSfvvH49NhZZJQstzAn1Mw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797123349;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=NAyuBqtUMzNG98RzmrKo0cc5aNw1cU5EAZLzdCNHYV8=;
-	b=tEoiWL7nns7DcCxTlKq4W+G/TDlwOsycscxWyuzHt0AekJ9LpVrhoyaVoi1oy9Ap/EGk
-	 JeCtEtbDarFfqzfVE+hjKgw2qwmKwVzmkfrrMTntlJFWQRII/KqqHyqL8OLBJniLieqJT
-	 gH6Z3nZ1fuC8D1GmW+2ILbVequGkkOKicj7ltTJcqVIXo37bzF2zymgeXGvqUsCtT45IY
-	 HZTGMCQlekELhjEgNguONeEOfXxCNZmFNwLYzOoj3GNFHmmQrx0XmIMnglYZkEyUS7K/K
-	 AmL0J2yk+h8kVlkM1KuUhYBrAKJSjLQZ/9cVlLmvhg04w5Q6WPQmp6CPeQuS2oNfjpA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797125006;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Wx1gQASJpKauCWUe1hgANY2gRpjbpnH+BTCxvzSazh4=;
+	b=x4U36KglyZ9N5te12Uz8gGRjpPuKzdso7s85TYKERYPb/mVMJM4J4aESJRymCTMehh99
+	 T9jZMOf2RI25OJZiwjYaeGdkXyFsTjm2/JU2pS4aZl5kLSrxU3lDuyriN0FB8n0oE1lKO
+	 efRaZ2IbyDkFG7L/T7MNsvnZ5oEd11XmnQdpTQD9+S44zU1AsFagj84dYjFyFaS+sHcIU
+	 NsC31bLQbp3VLrQZ59qfdzXXkPQUZUolG/iVU50rcA0X920IJMkM29gIeTSnKzqPQ9Z7D
+	 FOVfYVsoZM7PcO7vHDHhKmYDJfzwpyvhySeneHPA7FFLkNJULOSRZeIGhYwItur8weg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0IykgPkn;
-	arc=none smtp.remote-ip=209.85.216.47
-Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DoAs+24z;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70FE3606A31D
-	for <keyrings@vger.kernel.org>; Sun, 13 Dec 2026 00:55:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70FE3606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 0C3DE606A31A;
+	Sun, 13 Dec 2026 01:23:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0IykgPkn
-Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3b43d30822fso1182765a91.3
-        for <keyrings@vger.kernel.org>; Sat, 12 Dec 2026 16:55:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797123348; x=1797728148; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=NAyuBqtUMzNG98RzmrKo0cc5aNw1cU5EAZLzdCNHYV8=;
-        b=0IykgPkn6A/pfX4y3o7KCJ05/0ZGiVIyU5AsdUDn57YqcZ6y5NJq/37/wNK5j2ENrB
-         BQm6uUs0XY0pAW0pv9hs+gquGwzP87e/Ez79Nm2AQeNEmmzKvgpxrch88CdQkh94/v+Y
-         DAg5FesaVezbKGlqsMyzVpREvuzGqIa52Uee8bOAGtlPdNiV+uDCea2mBgTGd5pOZatU
-         1aL4Y2Jhr5c6w2UBK76XAzVPPN/nLCGCmQIbHasLgAt004vkRX4NBTAi7z0dMNJEJ95k
-         wxt7qa7OpKW2dYpeAnjIdyJbNIGfhtBMWQF9DJqQiK3M7OZgiMq144hT26tjYlojvpeZ
-         6bSA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797123348; x=1797728148;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=NAyuBqtUMzNG98RzmrKo0cc5aNw1cU5EAZLzdCNHYV8=;
-        b=fXB0YG7DpBSuDC0hk5P5rDam9lG2XqulIKYWUvyY5ax3VHvTo8hSKr7PENk/6ocwAv
-         LKtIDtYnPV6vtyf4UPkaIzzomA13+PU9VaUF8JuEwWPTRSIT4IPc471+Gz/cI1GC31gM
-         iTZq8ImjEGy2A/coXmmqw0K7rBmXabOr88qZVvMjjIvHUW6s/jHwc0v8iu2n9bzRGNkd
-         fPeNOEBHTTc4GWJ6OXvQ1ejxl6kVilB64fnDInahE64+CktlUM4dUctSNsPS+pXhG5xK
-         cwZ71pR8FIqrcEdR9CSkMF28v4Dv9nt1zTVZB9802oIWrvl1jGDUjAMviN/NJ+9UDpON
-         Yrmw==
-X-Forwarded-Encrypted: i=1; AL+hErEYbdK8dp3anOkHFhroeJPKlba9R1hYCCyYPvcrCloeR0EzVxRRSKlHgbNulJUVmpMpXBZ7mo2z7Q==@vger.kernel.org
-X-Gm-Message-State: AB4q+uF9r3WGOg4zvWSvVw/Q6/cIQA5mV5Ar4e2fADMBwsxIsWwsWB2c
-	qShphDl+967LXcQXtRAu0k03zPY6I6ud9F/F85XoLxwSxpwk3T7FyhqZ
-X-Gm-Gg: AZFdTZcRc2qbsCFnFleqI05ORUSmF9rKvY7EZGHGoZtp3NVt4CZsRZPmbpi1tHAYmHP
-	pkbPaliHZMvxXFKssI/4d29BTJhKZkoSa1zQf62zSssFTZCzlkQl6zQVsIKFPLU0d0+wJY6aFEl
-	uWomnQ9LSXTbUYVW9ijiDzh9vwAyCnDpaGhaJ0LuTzfhL8qmDhCvZetuTXR+R/L1d6WL8Js1R2X
-	gT5QLxIa14A38VgcnQB9ToHEwiMOi/ITeozOvO0r5bYGt3q7wKTkRcLrOtS34KLcKnusiSQ2Twn
-	/SsOGqaJn1BwqPRhyfkY2x95aXvtsDY+TZfPg6nZeMtm0IFLhQ34IqJuaEC5sQjhdNgdI5ckmCH
-	oA0zd7mvn7DoNJP0Dy3j9SPQRJT0/Vtcd71rvWMutwqFkvQp9IDrjEl4kX2I/w3/O5FM2PihZPL
-	wQJcwYgZ3AeKUmrFHFkpuwv5RwTyViFQzvRnPO4Vgpb5+m0xW8T/n6WEg5qlP/XZdER31sL/VNo
-	6FWIU32QsyBM+ekkLFt7YkfAm4dDLDXcupN4wJvVfVyWqpUUVZsyvF9MLGYsVqLyoMetAhXdNUW
-	e2BnE3sMVAOX4Tc1mjOJ9aLhz9Z9Fx/WTMaPa4GjsOX4I60RdA==
-X-Received: by 2002:a17:90b:2809:b0:3b0:a970:caad with SMTP id 98e67ed59e1d1-3b8e9fed126mr1479380a91.28.1797123347655;
-        Sat, 12 Dec 2026 16:55:47 -0800 (PST)
-Received: from localhost.localdomain ([2a09:bac5:55f0:18be::277:27])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bc3cabc9sm5672652a91.2.2026.12.12.16.55.43
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 12 Dec 2026 16:55:47 -0800 (PST)
-From: Ding Feng <dingf3ng@gmail.com>
-To: Jarkko Sakkinen <jarkko@kernel.org>,
-	David Howells <dhowells@redhat.com>
-Cc: Chen Ridong <chenridong@huawei.com>,
-	Paul Moore <paul@paul-moore.com>,
-	James Morris <jmorris@namei.org>,
-	"Serge E . Hallyn" <serge@hallyn.com>,
-	keyrings@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DoAs+24z
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 5D7871F00936;
+	Sun, 13 Dec 2026 01:23:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797125005;
+	bh=Wx1gQASJpKauCWUe1hgANY2gRpjbpnH+BTCxvzSazh4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=DoAs+24zBib5cMwE5ZhdNv29pUc5C0bM5SZFfp/cynfxYljkM0Katl5aKqZ5T0uMM
+	 pwg1mcYB2Gii5aGhROA6o8UNI4BmXK4JjrZG6v0X1apfQiJBlsnK9vRIO7BPUpFM64
+	 iOgvFPeJvqiEcTz/epRgg2Lxa1MW6CbaLBI38zjFyHqnrjsGUzYmQD/Lwu16y9IiiV
+	 30cSbLUR9qslN8rXmL8iBH7Zr4GQTmuwCxXrNm/2su7fjAvTtupsUa5T8QUb625BVn
+	 QB+BCBPPdqPoEtU/SkyneZXx85krWF2jjL9V1kDHX+bHOjfmpCRxAbKhHVn251/7w7
+	 +lUmObk3UKTlA==
+Date: Sun, 13 Dec 2026 03:20:44 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: keyrings@vger.kernel.org
+Cc: linux-doc@vger.kernel.org, linux-integrity@vger.kernel.org,
 	linux-security-module@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] KEYS: don't stop at a shortcut when looking for nested keyrings
-Date: Sun, 13 Dec 2026 08:55:34 +0800
-Message-ID: <20261213005534.9426-1-dingf3ng@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	rust-for-linux@vger.kernel.org,
+	Alec Brown <alec.r.brown@oracle.com>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
+	Benno Lossin <lossin@kernel.org>,
+	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
+	Boqun Feng <boqun@kernel.org>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	"Daniel P. Smith" <dpsmith@apertussolutions.com>,
+	Danilo Krummrich <dakr@kernel.org>,
+	David Howells <dhowells@redhat.com>, Gary Guo <gary@garyguo.net>,
+	James Bottomley <James.Bottomley@hansenpartnership.com>,
+	James Morris <jmorris@namei.org>, Jason Gunthorpe <jgg@ziepe.ca>,
+	Jonathan Corbet <corbet@lwn.net>, Miguel Ojeda <ojeda@kernel.org>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
+	Paul Moore <paul@paul-moore.com>, Peter Huewe <peterhuewe@gmx.de>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Ross Philipson <ross.philipson@gmail.com>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Trevor Gross <tmgross@umich.edu>
+Subject: Re: [PATCH 00/14] KEYS: trusted: Embedded TPMKey policy
+Message-ID: <ax3y7DR1uKRtNzUy@kernel.org>
+References: <20261207163555.1045690-1-jarkko@kernel.org>
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -100,68 +80,32 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207163555.1045690-1-jarkko@kernel.org>
 
-search_nested_keyrings() goes through the slots of a keyring's root node to
-find the keyrings linked there. If a slot holds a shortcut, it descends. When
-it comes back up to the root, it assumes that it was below slot 0 and that
-there is nothing left to look at, so it ignores the slots after the shortcut.
-A nested keyring in one of them is missed, and so are the keys in it.
+On Mon, Dec 07, 2026 at 06:35:40PM +0200, Jarkko Sakkinen wrote:
+> OVERVIEW
+> ========
+> 
+> Seal data in userspace and load it into the kernel as a trusted key. The
+> TPMKey blob carries the policy alongside the sealed object [1]. This lets
+> the kernel open its own TPM session and unseal the data when the policy
+> is satisfied. The plaintext stays in the trusted key.
+> 
+> By large all the implementation is derived using [2] as the reference
+> implementation, and cross-checking with [1] in order make sure that
+> all match.
+> 
+> This not an RFC patch set because it completes an incomplete feature
+> i.e., there is no existential question on merging it.
 
-It takes about 17 links to keys whose index hashes are similar to get such a
-shortcut. From then on KEYCTL_SEARCH does not find the key in the nested
-keyring, and operations that need possession of it can fail with EACCES.
+I'll put along the lines this type of example to the next cover letter,
+as it encompasses this pretty well:
 
-Keyrings are either in the root node itself or below its slot 0, and slot 0
-is followed before this loop starts. Anything else that the root points to
-holds no keyrings, so skip it.
+	tpm2sh seal 40000001 sha256 -I recovery.key --policy 'pcr(sha256:7,11,15)' -O recovery.pem
+	id=$(tpm2sh load --kernel recovery -I recovery.pem 40000001)
+	keyctl describe "$id"
+	keyctl unlink "$id" @u
 
-The loop descends since commit 4a74da044ec9 ("security/keys: fix
-slab-out-of-bounds in key_task_permission"), because it used to mistake a
-shortcut for a key. Skipping the shortcut avoids that as well.
-
-Found with the help of our verification tool and the AI coding assistant
-Claude. Claude was also used to write the patch, the test and this text.
-
-Fixes: 4a74da044ec9 ("security/keys: fix slab-out-of-bounds in key_task_permission")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ding Feng <dingf3ng@gmail.com>
----
-linux-next no longer has this loop. Commit 75b037b3eb6d ("KEYS: Replace
-assoc_array with rhashtable"), which is in the pull request for v7.5,
-replaces it with a list walk that looks at every nested keyring. So this
-patch is only for v7.4 and stable, and there is no upstream commit to
-backport instead. If v7.4 is too late for it, I can send it to stable only.
-
-Tested on v7.4-rc6 in QEMU. The test makes 200 keyrings, each with a nested
-keyring, links 17 such keys to each and then searches for the key in the
-nested one. In three runs the key was lost in 8, 3 and 13 of the 200
-keyrings without the patch, and in none with it.
-
-With randomly named keys I did not see the problem in 24000 searches, so I
-don't expect many people to run into it. I can send the test to the
-maintainers. I have not run the keyutils test suite.
-
- security/keys/keyring.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/security/keys/keyring.c b/security/keys/keyring.c
-index 357f563..7ed2016 100644
---- a/security/keys/keyring.c
-+++ b/security/keys/keyring.c
-@@ -785,9 +785,10 @@ ascend_to_node:
- 		ptr = READ_ONCE(node->slots[slot]);
- 
- 		if (assoc_array_ptr_is_meta(ptr)) {
--			if (node->back_pointer ||
--			    assoc_array_ptr_is_shortcut(ptr))
-+			if (node->back_pointer)
- 				goto descend_to_node;
-+			/* Only root slot 0 can lead to keyrings. */
-+			continue;
- 		}
- 
- 		if (!keyring_ptr_is_keyring(ptr))
--- 
-2.56.1
-
+Br, Jarkko
