@@ -1,46 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.133.104
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797178151;
-	b=uYsgSqabA4Glo1dtrMOFVwnTW94HRWoQmrfLX4AxGeG7L7Ev8QE/N70Kmk1qXpSRxZuJ
-	 /V0cV2eQAIT1taUPF0XZxMSt8RMVQeeOAttl9+t3+ooMkpAYVfexiQYHWl33teRZ0ZJNH
-	 sCyIctGoo3GUlWUgWoVvzfUC9rHaCx46tGRCPfgilhEW/+D29x+K9KLbowKT4EnLWRP+j
-	 voLN1EiICL5OQQGY9RyIHdwVVaZGr3JdDv5abyLfqrh7L3cc+IMtj3gqzb2NuaEkOa+by
-	 qDTMCZXX+lUJOEl0lUjEY8g+viWr5L9vWzycZBQtdBgyrbSa59B994GyoBb0s9Z4bTg==
+	t=1797179673;
+	b=0rp8XHczLiXxOLxZMzILWZcKk/O89OjSBlrn0xcUsTau20jVu3zqIiI+pWU8Ce0/OyfX
+	 Va3WW2pe2EGtrufFih0b+HEzRF/Id+lQ9kzt7QAHjw+hWiUCiREyA6NzEgigbyrL4DUQR
+	 uzyZLSMe/UKc05Ft0oRxmsKzbz9zhAMo0Bm7Bo5+kvgOGSpSiW5gW1ekVgvZQUcd+j8vQ
+	 wPVr5sYHG6P+B/GxEtf80zLZwhrt+DDOV5IkNcm5I3vELy5zRpfPNHbOAVDuvIlEOu3cc
+	 OXPTJpFFt9eatPL2JYfSh8dOim9yy5biUsXc91hTp2GFbU/sEVJuNS8utM3oiC3gghA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797178151;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797179673;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=CSw9mMvycyjnSrbdgq7fYjR3NxMK6SG6ACUvKgn7GY8=;
-	b=a3nIZ1xuxcLwBM6lxqZXRPFPQsimwTxte63CQGg7ounjDz2m6bhfHy2EJvZN7MEgZQq3
-	 xUmvxmuyjeUCK9az6rkOaOCBl1xKb9olwFuJgGGYavZ+N5X1Pz1pelugOlmp3Zzv/Q/MD
-	 QD3U89rcBHS7pFauuavV3eA5hy8uCnXUO/XRabazxYP+vYmd+dFx+VAFI/E0T7gNkKMVi
-	 epJPeWG7oSMcXH8vIGg8ySToxzO4VCQgdK/HxbcHhVwaY1WAW5A1AiI6GjXq0O15YKZrP
-	 c5pYcrofXvosYR5GYSmrv4GweOyJ+XeZ5+StoznoBMASKgvlcLm4JL/V97dQiRFQ9TQ==
+	bh=IUl7lgvMKTeuKWOLGnfTQmKu3l1cdkdV0FzfwDijZHM=;
+	b=q1UTOvSZpgb6sxKIS93qpQCkevvQeulJOGsMBQ8BZCc6xESufW37QgFtfS715G7ZMBb1
+	 ST//mfPQUZJy6vhZ9uCQZNc11sqPh7zLRXxqN1dGqS1BjYrYj6bmLbYcttau09RAHCGAV
+	 dM/n33pEVm6onK82r6pdBLkcHpszug+SjveWeNXtzgN1IhaN+Si9tTAxsr34w5zfyv7kh
+	 pMfmuikgE3N4AONZEkuiOoTTxwgXVseDCuIr5IHRyIC8A3hPcstgmxl/1DlzQO5i8Ngt+
+	 AxoogZ8XJjU8b2ZBlmJ4g6/bvYMJDkOdF7r4CjYG2uVQN80bP1iUDpMXK8CFAYZf1VQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=wunner.de;
-	spf=pass smtp.mailfrom=wunner.de;
-	arc=none smtp.remote-ip=144.76.133.104
-Received: from mailout3.hostsharing.net (mailout3.hostsharing.net [144.76.133.104])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QX6uI4MM;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99486606A32C;
-	Sun, 13 Dec 2026 16:09:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99486606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=wunner.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wunner.de
-Received: from h08.hostsharing.net (h08.hostsharing.net [83.223.95.28])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature ECDSA (secp384r1) server-digest SHA384
-	 client-signature ECDSA (secp384r1) client-digest SHA384)
-	(Client CN "*.hostsharing.net", Issuer "Thawte G5 TLS ECC P-384 SHA384 2022 CA2" (verified OK))
-	by mailout3.hostsharing.net (Postfix) with ESMTPS id 540B2174F;
-	Sun, 13 Dec 2026 17:09:08 +0100 (CET)
-Received: by h08.hostsharing.net (Postfix, from userid 100393)
-	id 1E4A8603BE03; Sun, 13 Dec 2026 17:09:08 +0100 (CET)
-Date: Sun, 13 Dec 2026 17:09:08 +0100
-From: Lukas Wunner <lukas@wunner.de>
-To: Jarkko Sakkinen <jarkko@kernel.org>
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 60395606A32E;
+	Sun, 13 Dec 2026 16:34:33 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QX6uI4MM
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 7513A1F00936;
+	Sun, 13 Dec 2026 16:34:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797179673;
+	bh=IUl7lgvMKTeuKWOLGnfTQmKu3l1cdkdV0FzfwDijZHM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=QX6uI4MMzmz8Od1FzctEJUhuozsZz0/WEqNghkpWFKPIaAMlmnEsk3h5ElI+HVpKj
+	 CxcMVzxNbl08lIddvvm04ZXUiH/Les9AnZNfD/iFlDfRSZioYJyJIC3FZPW4Lm6VXR
+	 MQWWqy5QTZQYWpBza0COnqDBvsePA18M53x6qQ5ZS2qTQCv5uRChnVYvo+dFVLJ2ku
+	 +KVdJXF3n1aGKDyYaQpzEvQSVeKdD6tjKtz/i6nrqF2+5rbXArdStLN7RMJjg7IKQV
+	 8UaKMjoAEYC5EW8pE6IGGPx9A5FJBBLoQ1Kv9IAIWNRLcmh0oRNJUppEXv0V+NFnng
+	 G+054IuWs+5oA==
+Date: Sun, 13 Dec 2026 18:32:18 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Lukas Wunner <lukas@wunner.de>
 Cc: keyrings@vger.kernel.org, linux-crypto@vger.kernel.org,
 	linux-kernel@vger.kernel.org, linux-security-module@vger.kernel.org,
 	David Howells <dhowells@redhat.com>,
@@ -53,11 +54,12 @@ Cc: keyrings@vger.kernel.org, linux-crypto@vger.kernel.org,
 	Eric Biggers <ebiggers@kernel.org>
 Subject: Re: [PATCH v3] KEYS: keyctl: Introduce optional
  CONFIG_ASYMMETRIC_KEY_PKEY
-Message-ID: <ax7DJEk1q5PCFMwl@wunner.de>
+Message-ID: <ax7IkscZTYHcwwEA@kernel.org>
 References: <20261212232652.4115402-1-jarkko@kernel.org>
  <ax5wT1ZmN5pjNR4C@wunner.de>
  <ax7AKgNVpIftW1u1@kernel.org>
  <ax7BLEG3Y20E9Xbd@kernel.org>
+ <ax7DJEk1q5PCFMwl@wunner.de>
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -69,18 +71,30 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <ax7BLEG3Y20E9Xbd@kernel.org>
+In-Reply-To: <ax7DJEk1q5PCFMwl@wunner.de>
 
-On Sun, Dec 13, 2026 at 06:00:44PM +0200, Jarkko Sakkinen wrote:
-> Lukas, would it make sense for you if I split this into debatable and
-> less debatable patches?
+On Sun, Dec 13, 2026 at 05:09:08PM +0100, Lukas Wunner wrote:
+> On Sun, Dec 13, 2026 at 06:00:44PM +0200, Jarkko Sakkinen wrote:
+> > Lukas, would it make sense for you if I split this into debatable and
+> > less debatable patches?
+> 
+> Sure, the cleanups are uncontroversial from my point of view.
 
-Sure, the cleanups are uncontroversial from my point of view.
+Controversial or not there is force majeure reason to do this inherited
+from SubmittingPatches. I.e, regardless should be split :-) Even if
+you fully supported the change as a whole.
 
-My point was just that for anyone reading your patch, it's easier
-to see the "meat" of the patch if the distracting / unrelated changes
-are separate.
+> 
+> My point was just that for anyone reading your patch, it's easier
+> to see the "meat" of the patch if the distracting / unrelated changes
+> are separate.
 
-Thanks,
+Yes. It's a regression in this patch.
 
-Lukas
+> 
+> Thanks,
+> 
+> Lukas
+
+
+Br, Jarkko
