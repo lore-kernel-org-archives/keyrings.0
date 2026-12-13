@@ -1,76 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797125006;
-	b=aI9x1+VeDvyiYe+h7Cn3WB7NoHrAbGSjHLp0aAHHOGV4MIhvYN8kR76a5GOJM6HpAS0y
-	 iSf6h0dClvNaA0pQ2ovuE7hEL5IHzfjZRdDCSSLOdlnpuEMS4FC1ELMeM5QcQB93qaLGt
-	 M/465XbUuWF7eAyBZUkh67sSybnUvNdv9U4GLaQxyXJhOfc1q2nqmsx/J3w3nR7gVbbzp
-	 Zc7DY2gL39kG9oE3/zk1DqJCXfffqOpqpWY3IAxHVV+Kkz41+gFSOuLClnOc5NmPjzrke
-	 +nP4d9If4/EoDXNHK0nqOTn082XqxWGuiZ5iKoWmjZIO1tSfvvH49NhZZJQstzAn1Mw==
+	t=1797128516;
+	b=1JORo1Xe0W5OU6bocuFLt4jdXL8/xOSj5P7Pt/quyi0eGBO1Ukz2VripOF4RcMC+Ge1S
+	 q7l+zqDmhbXDEvkywn/iLyaSfwDew54rWz2H6tunvLzAfistWiYNYn34kDjQQzy4W5oWG
+	 YlswKAZFJD4JtPaFADLqLtcI0QmwK1bMQqCrCuSnaV1xovCM/Tc3qML5A6SSrRZcUCg+e
+	 16XMMi3WOZJgLwWhwQAJkBn1yctOZxUugd0uXhrdqgwpfXRaDAhME1zbPFGt0BC55Yg/c
+	 4dsAUN4GWxeQ4DmNxXJqWiOnqoeMKxiUVEZXgZ79pvNUcgf2AuSmz2ZIvqXAb4Fx0uQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797125006;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797128516;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Wx1gQASJpKauCWUe1hgANY2gRpjbpnH+BTCxvzSazh4=;
-	b=x4U36KglyZ9N5te12Uz8gGRjpPuKzdso7s85TYKERYPb/mVMJM4J4aESJRymCTMehh99
-	 T9jZMOf2RI25OJZiwjYaeGdkXyFsTjm2/JU2pS4aZl5kLSrxU3lDuyriN0FB8n0oE1lKO
-	 efRaZ2IbyDkFG7L/T7MNsvnZ5oEd11XmnQdpTQD9+S44zU1AsFagj84dYjFyFaS+sHcIU
-	 NsC31bLQbp3VLrQZ59qfdzXXkPQUZUolG/iVU50rcA0X920IJMkM29gIeTSnKzqPQ9Z7D
-	 FOVfYVsoZM7PcO7vHDHhKmYDJfzwpyvhySeneHPA7FFLkNJULOSRZeIGhYwItur8weg==
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=X48wIhXA6ii/BXPEz/1UF316iyhLgiLZpKzGF2yx8zo=;
+	b=EC3GOBXLdEudhP6iZkLIyAn0C77fcSkA7TRwHMK229Nw+6n7sbme456XEJipC9Tw4qX3
+	 Bso0DMiyKbbe1MU4ucxjrManDyAg1DdJRuq807n0grG4ZtLtshCx2JFMZAdKO6s3VwP+b
+	 ZxNtv0g+/RnSS6uUXjRS9YJuMFkEHp2a2d8GefOx/YdUvhLv8qEpvUHZK1GYbwrXb3VpI
+	 23pmO+aVf5nfKk+BWvkLrsGZC0Evmgqb4GUgre3YNKMYDyUH6hylfkdqH36FP7uIGZamm
+	 e/Z4JDOR1di6qDNV+K3WanyBIKWwmfR8YAdTjTgbSBMtH+hVj9NbaqQSGxdfu+F/fng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DoAs+24z;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RJbnZs8j;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 0C3DE606A31A;
-	Sun, 13 Dec 2026 01:23:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C176C606A31D;
+	Sun, 13 Dec 2026 02:21:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DoAs+24z
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 5D7871F00936;
-	Sun, 13 Dec 2026 01:23:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RJbnZs8j
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4AF111F00936;
+	Sun, 13 Dec 2026 02:21:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797125005;
-	bh=Wx1gQASJpKauCWUe1hgANY2gRpjbpnH+BTCxvzSazh4=;
+	s=k20260515; t=1797128516;
+	bh=X48wIhXA6ii/BXPEz/1UF316iyhLgiLZpKzGF2yx8zo=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=DoAs+24zBib5cMwE5ZhdNv29pUc5C0bM5SZFfp/cynfxYljkM0Katl5aKqZ5T0uMM
-	 pwg1mcYB2Gii5aGhROA6o8UNI4BmXK4JjrZG6v0X1apfQiJBlsnK9vRIO7BPUpFM64
-	 iOgvFPeJvqiEcTz/epRgg2Lxa1MW6CbaLBI38zjFyHqnrjsGUzYmQD/Lwu16y9IiiV
-	 30cSbLUR9qslN8rXmL8iBH7Zr4GQTmuwCxXrNm/2su7fjAvTtupsUa5T8QUb625BVn
-	 QB+BCBPPdqPoEtU/SkyneZXx85krWF2jjL9V1kDHX+bHOjfmpCRxAbKhHVn251/7w7
-	 +lUmObk3UKTlA==
-Date: Sun, 13 Dec 2026 03:20:44 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: keyrings@vger.kernel.org
-Cc: linux-doc@vger.kernel.org, linux-integrity@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	rust-for-linux@vger.kernel.org,
-	Alec Brown <alec.r.brown@oracle.com>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Benno Lossin <lossin@kernel.org>,
-	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
-	Boqun Feng <boqun@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	"Daniel P. Smith" <dpsmith@apertussolutions.com>,
-	Danilo Krummrich <dakr@kernel.org>,
-	David Howells <dhowells@redhat.com>, Gary Guo <gary@garyguo.net>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	James Morris <jmorris@namei.org>, Jason Gunthorpe <jgg@ziepe.ca>,
-	Jonathan Corbet <corbet@lwn.net>, Miguel Ojeda <ojeda@kernel.org>,
-	Mimi Zohar <zohar@linux.ibm.com>,
-	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
-	Paul Moore <paul@paul-moore.com>, Peter Huewe <peterhuewe@gmx.de>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Ross Philipson <ross.philipson@gmail.com>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Trevor Gross <tmgross@umich.edu>
-Subject: Re: [PATCH 00/14] KEYS: trusted: Embedded TPMKey policy
-Message-ID: <ax3y7DR1uKRtNzUy@kernel.org>
-References: <20261207163555.1045690-1-jarkko@kernel.org>
+	b=RJbnZs8jMOWhckLKotuRZdWtETrpgTSXdbVE1zesH4/XsQz54Aufeeh4zqEwjq22c
+	 BpkGJOXqgWBWSya66su/N1OPpIuPDRYRKpk0DhkpzVl46p1k8GNMeTraVG1XZ+5yGk
+	 HGvuIQ+TCiLch0WZC25Y9xgrguuvEXo4/nErVJFU6/NrGB0Mq03xi+c2/HGdHSYKW4
+	 5jJoCrexRaaRpGG1KeUVguOKQ070cBEpqZR80xYSIsN9qpL0BzAW7EY842g6N1jBl7
+	 H0L1er6VTfesrsOPQ7X7ZSIiJXD9Xtv1kaDsprGCY0dEwxhNdxj8+oHGE89KNWrYH6
+	 jPHQtq80K1qqA==
+Date: Sat, 12 Dec 2026 18:21:49 -0800
+From: Eric Biggers <ebiggers@kernel.org>
+To: Jarkko Sakkinen <jarkko@kernel.org>
+Cc: keyrings@vger.kernel.org, linux-crypto@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-security-module@vger.kernel.org,
+	David Howells <dhowells@redhat.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Ignat Korchagin <ignat@linux.win>, James Morris <jmorris@namei.org>,
+	Lukas Wunner <lukas@wunner.de>,
+	Marek =?iso-8859-1?Q?Beh=FAn?= <kabel@kernel.org>,
+	Paul Moore <paul@paul-moore.com>,
+	"Serge E. Hallyn" <serge@hallyn.com>
+Subject: Re: [PATCH v3] KEYS: keyctl: Introduce optional
+ CONFIG_ASYMMETRIC_KEY_PKEY
+Message-ID: <20261213022149.GA279094@quark>
+References: <20261212232652.4115402-1-jarkko@kernel.org>
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -80,32 +66,43 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
-In-Reply-To: <20261207163555.1045690-1-jarkko@kernel.org>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261212232652.4115402-1-jarkko@kernel.org>
 
-On Mon, Dec 07, 2026 at 06:35:40PM +0200, Jarkko Sakkinen wrote:
-> OVERVIEW
-> ========
+On Sun, Dec 13, 2026 at 01:26:52AM +0200, Jarkko Sakkinen wrote:
+> Many kernels need in-kernel signature verification but do not need to
+> expose KEYCTL_PKEY_* operations on asymmetric keys to unprivileged
+> processes. Enabling CONFIG_ASYMMETRIC_KEY_TYPE currently does both.
 > 
-> Seal data in userspace and load it into the kernel as a trusted key. The
-> TPMKey blob carries the policy alongside the sealed object [1]. This lets
-> the kernel open its own TPM session and unseal the data when the policy
-> is satisfied. The plaintext stays in the trusted key.
+> Make these operations opt-in through CONFIG_ASYMMETRIC_KEY_PKEY, which
+> depends on CONFIG_ASYMMETRIC_KEY_TYPE and selects CONFIG_KEYCTL_PKEY.
+> Require the new option for the PKCS#8 private key parser. When it is
+> disabled, omit the keyctl() callbacks and stop selecting CRYPTO_AKCIPHER
+> from the public key subtype. In-kernel verification uses CRYPTO_SIG.
 > 
-> By large all the implementation is derived using [2] as the reference
-> implementation, and cross-checking with [1] in order make sure that
-> all match.
+> The Turris Omnia and MOX drivers use their own signing key type. Let
+> TURRIS_SIGNING_KEY select KEYCTL_PKEY so neither driver needs
+> ASYMMETRIC_KEY_TYPE.
 > 
-> This not an RFC patch set because it completes an incomplete feature
-> i.e., there is no existential question on merging it.
+> Cc: keyrings@vger.kernel.org
+> Cc: linux-crypto@vger.kernel.org
+> Cc: linux-kernel@vger.kernel.org
+> Cc: linux-security-module@vger.kernel.org
+> Cc: David Howells <dhowells@redhat.com>
+> Cc: "David S. Miller" <davem@davemloft.net>
+> Cc: Herbert Xu <herbert@gondor.apana.org.au>
+> Cc: Ignat Korchagin <ignat@linux.win>
+> Cc: James Morris <jmorris@namei.org>
+> Cc: Jarkko Sakkinen <jarkko@kernel.org>
+> Cc: Lukas Wunner <lukas@wunner.de>
+> Cc: "Marek Behún" <kabel@kernel.org>
+> Cc: Paul Moore <paul@paul-moore.com>
+> Cc: "Serge E. Hallyn" <serge@hallyn.com>
+> Suggested-by: Eric Biggers <ebiggers@kernel.org>
+> Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 
-I'll put along the lines this type of example to the next cover letter,
-as it encompasses this pretty well:
+Reviewed-by: Eric Biggers <ebiggers@kernel.org>
 
-	tpm2sh seal 40000001 sha256 -I recovery.key --policy 'pcr(sha256:7,11,15)' -O recovery.pem
-	id=$(tpm2sh load --kernel recovery -I recovery.pem 40000001)
-	keyctl describe "$id"
-	keyctl unlink "$id" @u
-
-Br, Jarkko
+- Eric
