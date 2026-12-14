@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797215560;
-	b=mrYZkpKIX1NXQ78C7eED9RqL8LN24e3o53vDAZT8taF4AUYK5p6mobowytOyVa/40aZr
-	 XtUQ8wbgBU6aL+aKsew1dIKY/CubXCoh2FT8zADqHq5xlh5FG58b0ocPfK4YQewR3hcON
-	 3WvhM5PWOZDid1WtRQiz4gg+2XeJdT3Go5Xuy2yku66oS8uRmYcGf9uuqIs9a+gtyVFUL
-	 +/ROaOVqyZOmv2XglJLlpAVsYuBO322r23Kp6r9l+0fTN/9f443bdWxBNjO8mu33dmqWE
-	 v8dI2AUmjLLewCIqvTw6d/AXN/OMiY0WWhhFRMuhcbX+jnTKo7Ftra/MWuukIQxtGjQ==
+	t=1797215845;
+	b=SUypHbS4NhsJ6FCmNmXGxhEVdA2wnJ3LapswywbMn4FJtUNgzp5p+Ay7OwcljXhFFgLF
+	 o2KU1gsOHbQNGycKcKTJZR+EGZ7PtPPTA3CJeJgD0x/GHCWzUfvc20rUdJ9U/C5LSjzfu
+	 xg5al6LdfUdQDhSWL/EM45vPqwa6Tc1E8rCapKcqQLZmwlduECgpbwnOU0rAfmHvq3v+/
+	 Itw8nHFi4Hk1kbz2nBy9fRxGrZ0TQbDMLjiA5knQsnt+0ANNFwDWmqMmU3gJlJM2QuoCM
+	 /X3+IsMuTi7kLGAWFAB13xc+aQX+QZIbKjm4Ss9vvJ0mS24OfvrgJN46gBO3+P4NGBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797215560;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797215845;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=EfZTQLvtSmuzfHWeNLq7ki94kvMs/fWDmW6wuRBcoV8=;
-	b=YHQquC8b66n0fvSlMkUM57cxakBXJPubYMy1knjANW51kFaZshqfyvrLExna86xM+lge
-	 0pWMAw5J79cPP126CRFynOwunl+xwepQe50ki1j1Ip+tovZmyyyCZ5d3nZrusLn6iVUUK
-	 LBAN1tHaHvocAwsIxG890KAdvxIoEFzNJX88n2HeHn3dorLQ/TcsVROCZxJLocFAfkjbZ
-	 /6gqmELUDUT3Oq2sBxiQRKtjXqzP6fW+d4IFHrSRIEFBn3Mf+yeQG4iFvUSNN1YmXY0U3
-	 jJJljZ5fNlldOtj4V1hkYtukHSTPT+xxbHwkg8oHYHb5ZV9lCIdRLQ9BXxN7nCkF82A==
+	bh=maCvMa4WUBV3UUgnWlXNbYbZh144xnniEDggEdvQ4I0=;
+	b=ZAffD3bG5vjCFF/s6zWurs0d0mkzDcN3o5lAOgnvVALrA24OXEdvAv2Cok8QIwP7cp88
+	 voIZ51KFulJKLRJkRat/iqH3rboZss/xBc6yFsi3l8oqQu9qXkopSawR/d3q1xZlWtvHc
+	 gozNmh+OXca3mqI2UnNVTuVAkUqjuatAFixL3NvR9HiVjgdu8Q6CD5ibsVmlOCE6DeFyc
+	 nP0UhBMi29eLOyT89TVwhu6l6ln/zswRoj2gdBiTlgo09jy/JwD5Oi6KoOFJoh5OVdFNo
+	 Yakf/YJ2UNxTRkHB5Mu+tyynMG9yVVN24fw/O4vQo5X2kmbLYQVeKxIPgXYj7WqfCtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mU20APj+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=merEnl38;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B70B606A31D;
-	Mon, 14 Dec 2026 02:32:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D9A4606A31D;
+	Mon, 14 Dec 2026 02:37:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mU20APj+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 59BD31F00936;
-	Mon, 14 Dec 2026 02:32:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=merEnl38
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80EE11F00936;
+	Mon, 14 Dec 2026 02:37:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797215560;
-	bh=EfZTQLvtSmuzfHWeNLq7ki94kvMs/fWDmW6wuRBcoV8=;
+	s=k20260515; t=1797215845;
+	bh=maCvMa4WUBV3UUgnWlXNbYbZh144xnniEDggEdvQ4I0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=mU20APj+jVD0MXpbDljKvFjsfF2YowcJCevRBEeYP/AAWHHndYnvQps/pI6aRe0gB
-	 W2WMWFIkBnbfMinEHP2g0loenhdECohNYneltA62Ifb9KKG9x7Bpa1J+lYgKHcSykb
-	 wEjAaJpnZuYy4JLBmZ96Sy9Wq9aafVEWAjStv9v0VezJS2OOddPkCXxLrEp92jNlBx
-	 0bvi8+836jIxC3BV2l5vPCZNt4k2hYEt1JWSbaCkz4y5ZIhjZNTVW3AQhcdUYZTGIN
-	 OWC7d7umDZC05Zp8qGzF3IP7DBDVmEk7V424t4yHTImjnWEToiVuTzCZt4ds+OPXKM
-	 MEnWDA/MjG40Q==
-Message-ID: <sashiko-outbox-267659@kernel.org>
+	b=merEnl38h64PLiZ+PCdbdiNqjml07Uw+J8HE0uYU3Jdm6af814lzaVDQxHCcO1Nrv
+	 SgmbTp9qQdvDbNHgdziVJr3LhvwYJM71AOkpUwwwpNGj523Em32Ydd+UhgFXXZI/iW
+	 nyYWKwgTjZFL+mQLqanvYILXVlL5lhjU6wdFVX7iXHnVnFqjPxslPqd/T2ssrxoLat
+	 e/Ar5HrGOEbOvn3x+GanfoL7+CwmB6RmHhsMcW/zvVfrhIAxvkXoKnasFVSUzJD+5N
+	 iSba6D4vSMlWkQy8ZUxXcSUI3mqBG6htZ3WD13gyCkZSU4iqvq1VV+ONqK4MhDgwVX
+	 H7n/qXM1k9JAw==
+Message-ID: <sashiko-outbox-267678@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 12/32] tpm-buf: Make tpm_buf_read*() fallible
+Subject: Re: [PATCH v2 21/32] tpm2-sessions: Add SHA-256 policy sessions
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jarkko Sakkinen" <jarkko@kernel.org>, keyrings@vger.kernel.org
 Cc: linux-security-module@vger.kernel.org, "Alec Brown" <alec.r.brown@oracle.com>, "Ard
@@ -56,9 +56,9 @@ Cc: linux-security-module@vger.kernel.org, "Alec Brown" <alec.r.brown@oracle.com
  Dunlap" <rdunlap@infradead.org>, "Roberto Sassu" <roberto.sassu@huawei.com>, "Ross
  Philipson" <ross.philipson@gmail.com>, "Serge E. Hallyn" <serge@hallyn.com>, "Shuah
  Khan" <skhan@linuxfoundation.org>
-In-Reply-To: <20261214021420.1799762-13-jarkko@kernel.org>
+In-Reply-To: <20261214021420.1799762-22-jarkko@kernel.org>
 References: <20261214021420.1799762-1-jarkko@kernel.org>
- <20261214021420.1799762-13-jarkko@kernel.org>
+ <20261214021420.1799762-22-jarkko@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: keyrings@vger.kernel.org
@@ -70,62 +70,70 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 02:32:37 +0000
+Date: Mon, 14 Dec 2026 02:37:24 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] tpm2-sessions: tpm_buf_check_hmac_response() decrypts past
-  parm_len
+- [Low] tpm: tpm2_start_policy_session() omits locking and context
+  documentation
 --
 
-commit bf95715ee613ebabef64ba2c025675af2c9bf815
+commit 5d1d504956d77da7b322cd030e914c8502c8807c
 Author: Jarkko Sakkinen <jarkko@kernel.org>
 
-tpm-buf: Make tpm_buf_read*() fallible
+tpm2-sessions: Add SHA-256 policy sessions
 
-This commit changes tpm_buf_read_u8(), tpm_buf_read_u16(), and
-tpm_buf_read_u32() to return a boolean status and write the value through
-an output pointer, and adds response length checks in
-tpm_buf_check_hmac_response() and tpm2_parse_create_primary().
+This commit refactors StartAuthSession handling into a shared helper and
+exports tpm2_start_policy_session() for SHA-256 policy sessions, while
+renaming tpm2_KDFa() to tpm2_kdfa().
 
 > diff --git a/drivers/char/tpm/tpm2-sessions.c b/drivers/char/tpm/tpm2-ses=
 sions.c
-> index f0d13a9ef4ff4..3df3e29bdbfbc 100644
+> index ffd3668d3496c..ba245efa15659 100644
 > --- a/drivers/char/tpm/tpm2-sessions.c
 > +++ b/drivers/char/tpm/tpm2-sessions.c
 
 [ ... ]
 
-> @@ -832,7 +876,11 @@ int tpm_buf_check_hmac_response(struct tpm_chip *chi=
-p, struct tpm_buf *buf,
->  			  auth->our_nonce, AES_KEY_BYTES + AES_BLOCK_SIZE,
->  			  auth->scratch);
-> =20
-> -		len =3D tpm_buf_read_u16(buf, &offset_p);
-> +		if (!tpm_buf_read_u16(buf, &offset_p, &len) ||
-> +		    len > tpm_buf_length(buf) - offset_p) {
-> +			rc =3D -EINVAL;
-> +			goto out;
-> +		}
->  		aes_prepareenckey(&auth->aes_key, auth->scratch, AES_KEY_BYTES);
->  		aescfb_decrypt(&auth->aes_key, &buf->data[offset_p],
->  			       &buf->data[offset_p], len,
+> +/**
+> + * tpm2_start_policy_session() - Start a SHA-256 policy session
+> + * @chip: TPM chip
+> + * @auth_value: Track the session for PolicyAuthValue HMAC authorization
+> + * @handle: Returned policy session handle
+> + *
+> + * A tracked session replaces the chip's cached authorization session. I=
+t is
+> + * salted when bus protection is enabled. The caller must end it with
+> + * tpm2_end_auth_session(). An untracked session remains unsalted and mu=
+st be
+> + * flushed by the caller with tpm2_flush_context().
+> + *
+> + * Return: 0 on success or a negative errno.
+> + */
+> +int tpm2_start_policy_session(struct tpm_chip *chip, bool auth_value,
+> +			      u32 *handle)
+> +{
+> +	if (auth_value)
+> +		tpm2_end_auth_session(chip);
+> +
+> +	return tpm2_start_session(chip, TPM2_SE_POLICY, auth_value, handle);
+> +}
+> +EXPORT_SYMBOL_GPL(tpm2_start_policy_session);
 
-[Severity: Medium]
-Can aescfb_decrypt() decrypt past parm_len into the response session area?
+[Severity: Low]
+Should the kernel-doc for tpm2_start_policy_session() document its locking
+and context requirements?
 
-The response session area follows offset_p + parm_len inside buf, so
-tpm_buf_length(buf) - offset_p always includes the trailing HMAC session.
-If a response has parm_len < sizeof(len) or len > parm_len - sizeof(len),
-both checks pass and aescfb_decrypt() decrypts session bytes in place.
+It sleeps on GFP_KERNEL allocations and TPM I/O and updates chip->auth
+without internal locking, so callers need sleepable context with chip
+operations held via tpm_try_get_ops() (as documented on tpm2_read_public()
+in the same file).
 
-Callers such as tpm2_get_random() only validate against
-tpm_buf_length(buf), so they will copy those decrypted session bytes as
-payload data.
-
-Should this check parm_len < sizeof(len) before reading len, and then
-compare len against parm_len - sizeof(len)?
+Also, unlike tpm2_start_auth_session(), a tracked policy session
+(auth_value =3D true) must be ended with tpm2_end_auth_session() before
+calling tpm_put_ops(), otherwise another caller could observe it in
+chip->auth and reuse it via tpm2_start_auth_session().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214021420.1799=
-762-1-jarkko@kernel.org?part=3D12
+762-1-jarkko@kernel.org?part=3D21
