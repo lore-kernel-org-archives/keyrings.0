@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797215971;
-	b=Yr9ePjLs50DQlq99BwbXfvxlBgBZMOFWPA5o9mvTpp1+Au/BDGe27VuEO3HXu3I6kdkX
-	 vvM21y77v1DZOBNleXBvZiJYG3nMBaGo8Xxnf2ECdoOA5E+eQ4dGpub5DE8EwE2HnTWbB
-	 creFnEbxqW6QwWXhcc/zAU/9Fmq9sVxFRZggDMSZpi5E7dTCa+1TF3jev/cW3YIWgOG4b
-	 3QZDsk0JfdvjCIHH1kepdqmvAEyQqzctuahg/9T/pRChYCEc90zh8/u4Lzl+t5zEwCWG7
-	 x1id7dKFt0rR04WTTz8siUTo5mETDakDhwtR1s7s4j0f2a1eut4Cu582fZg4jcSgQ+A==
+	t=1797216008;
+	b=217ICKHmSMAnOoDaCqLt7gVqU/g8fzygvm9tHgIdMz+5dWiMhLHKg9IgU0RlqXN64esw
+	 NYPbYYzfKIrfo0/Xm3MVYSc+UV1/je6YoNRm8IbQbBynadVjDX1R7dpUB/nmPVxvxbBl9
+	 B9kgkjCio55VVIqLvdKtWxJV7kodgQL2yJpHcv06oLe9EfMd6SM1qRn19iTMM8Uf28U/O
+	 2PwDMS3q/FtVi/XhpWzdp6QDVUx4rS1fPJAA/unwojJLrLtIvtXNID8uRzCOwDsxgfO9Q
+	 +9TJOltx8W+V7agn8EMgRMIZ6RuRe4IuYw5qtYXjEJsdkUnsULsJ3BQL7GleylptthQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797215971;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797216008;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=5gNUwo+pbq264a9ptXz1gAnBST1+KBrYU3oitlkzack=;
-	b=Wl6qUMVdeqODTqIv5iTpIO9Cv6QsCx//1wZchjWgmpUDdSQ6unlryGreYQ/144jsnCjf
-	 TL0/oHszOP+IcE1ISYPHolY+wO/wjnj8y254CQ0oZ35nN2fB+HALDDRa3M9R2Fx2USvdz
-	 yVUU/AGhJCgw+UV34vcFBv7yW6ekxxZsIw1RTrgLlVX3ZDWwdy6dVB4DkITyqlLs/lZDN
-	 qaWx3EJoxi2TIJPjhvOg/SbmDb8n3idI/zLXcAGYaPt+zNyVZfimElGU+EQkMNsDEv1gg
-	 1boG9o12iFgugG+ALm8Pqf8hus27jPTizu4jlZUin96OdQi+IPRj5MWt8sBb2XdmYYA==
+	bh=VgO1Upbi/DLz1024in24Gv+ZcaKSKh+91byWBeyjS3k=;
+	b=JlYI1Vk9lPG8G+4ZeQwa7B2MRFNKHJJDkX/JSW7RmDjb0Qp5jtS3n/mDLMkc6pnpaoov
+	 +mkV6HtM/jX5KKhjW/15FJYkS04XgRbyR/0rAoAgRKTTgW4jnqsLwF9qnb55BtueMecPg
+	 5HAX0GszlVhSP7QqaQH0DlUtFmt90FPlalsHdwBuTo6b6aYfagUkcrxYcp43RPsH8g1NW
+	 eYMyxH/TlTPzM6FTX6V4u22WKNugqmxKdEqlpk226scLIvQeTcY96i/nr6FEIpZx3LcTv
+	 h+5o5FndbNwLEBzOE0oS/FnI5TUyiwKhMTnz5Xde+RoQKBHD9E4NQIwMmUlFZsYr2NQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IqIUa85k;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YyLsJhba;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75B64606A31D;
-	Mon, 14 Dec 2026 02:39:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 052E6606A32D;
+	Mon, 14 Dec 2026 02:40:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IqIUa85k
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 221CC1F01563;
-	Mon, 14 Dec 2026 02:39:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YyLsJhba
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 938DB1F01567;
+	Mon, 14 Dec 2026 02:40:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797215971;
-	bh=5gNUwo+pbq264a9ptXz1gAnBST1+KBrYU3oitlkzack=;
+	s=k20260515; t=1797216007;
+	bh=VgO1Upbi/DLz1024in24Gv+ZcaKSKh+91byWBeyjS3k=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=IqIUa85k7HTRfl3ykkNs4rsg8iFzs1qFElxNIsp5Us7EU2gdrupwjCxYz82A899da
-	 neOx/OdRqgY+cFNTXCuk0G+vYYN5LgLTkzIN1l1IhfGGbxlCNWaKJ8wzuNOUo71B+r
-	 UYNasPyiO6Pq1mPPDBmOnapyIinPEA6l1Ato9veRLypMmmCoYPzCZIH3LL+eN/Gp15
-	 r4D+n4NyARgAkqzcFnDnHUBkc1HJV31bdc9A/qGI7KyCTBIrMPHsmApgXUQdMhVkq2
-	 qt2i83+jnVmTslZOTNXEjPmkIuJevMRGLDBfW/b1Ekq7e90Q83fhf65zn/MfapSaZz
-	 NAKJdpbJ/80FA==
-Message-ID: <sashiko-outbox-267684@kernel.org>
+	b=YyLsJhbaTLrJnKrRyqoOCLG/WFM+w2Y8HThTlaYttfRxnN3HCFE8LMoZ4Ny/iFR/N
+	 68CxvbDMXd7+n+GhK9zY19rGHTP5M7OdTi6V94FM4Ya05RsnCrzXxTy50XFr1Aa9aY
+	 trB+3G3NusaNw+4G0Ar3vvvmKxYqfKd41b/1GI1LXINFT9YWOo9IYurLk3iA6vSVC4
+	 h9KEpo1du8MsgpN8z25qF2yLc1zoIP+f9lowo4g6PnRKTeTBDSqvIc+wUKI6zBYYb3
+	 +61XzZuE5WdJff/kLV7G9xAaws8PJLnKlSel+snfI94S4noOVJLo8538pVFKR4Wt0x
+	 xPQ5Y9zW2g/4w==
+Message-ID: <sashiko-outbox-267687@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 19/32] KEYS: trusted: Resolve TPMKey hierarchy
- parents
+Subject: Re: [PATCH v2 29/32] KEYS: trusted: Support TPMKey PolicyOR
+ branches
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jarkko Sakkinen" <jarkko@kernel.org>, keyrings@vger.kernel.org
 Cc: linux-security-module@vger.kernel.org, "Alec Brown" <alec.r.brown@oracle.com>, "Ard
@@ -57,9 +57,9 @@ Cc: linux-security-module@vger.kernel.org, "Alec Brown" <alec.r.brown@oracle.com
  Dunlap" <rdunlap@infradead.org>, "Roberto Sassu" <roberto.sassu@huawei.com>, "Ross
  Philipson" <ross.philipson@gmail.com>, "Serge E. Hallyn" <serge@hallyn.com>, "Shuah
  Khan" <skhan@linuxfoundation.org>
-In-Reply-To: <20261214021420.1799762-20-jarkko@kernel.org>
+In-Reply-To: <20261214021420.1799762-30-jarkko@kernel.org>
 References: <20261214021420.1799762-1-jarkko@kernel.org>
- <20261214021420.1799762-20-jarkko@kernel.org>
+ <20261214021420.1799762-30-jarkko@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: keyrings@vger.kernel.org
@@ -71,144 +71,62 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 02:39:29 +0000
+Date: Mon, 14 Dec 2026 02:40:06 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] KEYS: trusted: unprivileged hierarchy parents allow TPM DA
-  lockout DoS
-- [Medium] KEYS: trusted: keyauth ignored for hierarchy and sent to
-  empty-auth primary
-- [Medium] KEYS: trusted: unauthenticated tpm2_create_primary() bypasses
-  HMAC integrity
-- [Medium] KEYS: trusted: tpm2_load_parent() runs before
-  tpm2_start_auth_session()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] keys: trusted: declare __free() stack at allocation in
+  tpm2_policy_verify()
 --
 
-commit a0d4cee29b18d827b2eaf2b62c7babe1154e521d
+commit eb3df75fa145527a8ee19a28eecf37f4a99232ba
 Author: Jarkko Sakkinen <jarkko@kernel.org>
 
-KEYS: trusted: Resolve TPMKey hierarchy parents
+KEYS: trusted: Support TPMKey PolicyOR branches
 
-This commit adds tpm2_load_parent() to create a transient H-2 primary
-when a trusted key specifies TPM2_RH_OWNER, TPM2_RH_ENDORSEMENT, or
-TPM2_RH_PLATFORM as its parent, and flushes the primary after sealing or
-loading.
+This commit adds support for TPMKey PolicyOR branches using PolicyRestart
+to open branches and PolicyOR to fold branch digests during policy
+verification and replay.
+
+Link: https://github.com/jarkkojs/tpm2-library/tree/663d01da970c/crates/pol=
+icy-language
 
 > diff --git a/security/keys/trusted-keys/trusted_tpm2.c b/security/keys/tr=
 usted-keys/trusted_tpm2.c
-> index cca18505cfca8..69d31be1a71b7 100644
+> index c5c5659915820..64b0b551e2443 100644
 > --- a/security/keys/trusted-keys/trusted_tpm2.c
 > +++ b/security/keys/trusted-keys/trusted_tpm2.c
-> @@ -246,6 +246,45 @@ int tpm2_key_priv(void *context, size_t hdrlen,
->  	return 0;
->  }
-> =20
 
 [ ... ]
 
-> +static int tpm2_load_parent(struct tpm_chip *chip, u32 parent, u32 *hand=
-le,
-> +			    u8 *name, u16 *name_size)
-> +{
-
-[ ... ]
-
-> +	if (parent !=3D TPM2_RH_OWNER &&
-> +	    parent !=3D TPM2_RH_ENDORSEMENT &&
-> +	    parent !=3D TPM2_RH_PLATFORM)
-> +		return -EINVAL;
-
-[Severity: High]
-Should resolving a permanent hierarchy handle require a capability check
-such as CAP_SYS_ADMIN?
-
-trusted_instantiate() and trusted_update() perform no capability checks,
-so any unprivileged local user can pass a permanent hierarchy handle via
-add_key(2) (through keyhandle=3D or a TPMKey blob).  tpm2_create_primary()
-then sends empty password authorization against that hierarchy.
-
-When owner or endorsement authValue is set, repeated calls fail with
-TPM2_RC_AUTH_FAIL and increment the TPM dictionary-attack counter until
-the chip enters system-wide DA lockout (TPM2_RC_LOCKOUT).  If auth is
-empty, unprivileged users gain primary creation under those hierarchies.
-
-> +
-> +	rc =3D tpm2_create_primary(chip, parent, handle, name);
-
-[Severity: Medium]
-What happens when a caller specifies a non-zero keyauth=3D with a hierarchy
-parent?
-
-tpm2_create_primary() ignores private->keyauth, always sending empty
-password auth for the hierarchy and creating the H-2 primary with an
-empty userAuth.  tpm2_seal_trusted() and tpm2_load_cmd() still pass
-private->keyauth to tpm_buf_append_hmac_session() for parent_handle.
-
-On a password-protected hierarchy, primary creation fails with empty
-auth; on an empty-auth hierarchy, TPM2_CC_CREATE or TPM2_CC_LOAD fails
-with TPM2_RC_BAD_AUTH (-EPERM).  Either pass keyauth to the hierarchy
-(with empty auth on the transient primary) or reject it with -EINVAL.
-
-> +	if (rc)
-> +		return tpm_ret_to_err(rc);
-> +
-> +	*name_size =3D TPM2_NULL_NAME_SIZE;
-> +	return 1;
-> +}
-
-[Severity: Medium]
-Does calling tpm2_create_primary() without an HMAC session bypass bus
-integrity protection under CONFIG_TCG_TPM2_HMAC?
-
-tpm2_create_primary() sends TPM2_CC_CREATE_PRIMARY with an unauthenticated
-TPM2_RS_PW session.  In tpm2_parse_create_primary(), the hierarchy field
-in TPMT_TK_CREATION is checked without verifying the ticket HMAC, and the
-cached chip->null_key_name check is skipped for non-NULL hierarchies.
-
-An active TPM bus interposer can rewrite primaryHandle from TPM2_RH_OWNER
-to TPM2_RH_NULL (patching the response ticket's hierarchy field back) or
-alter inPublic.unique.  TPM2_CC_CREATE then succeeds against an ephemeral
-primary while the blob records TPM2_RH_OWNER, making it unrecoverable.
-
-[ ... ]
-
-> @@ -282,21 +323,22 @@ int tpm2_seal_trusted(struct tpm_chip *chip,
->  	if (rc)
->  		return rc;
+>  static int tpm2_policy_verify(const struct tpm2_key_context *ctx)
+>  {
+>  	/* TPM2B size, type, nameAlg, objectAttributes, authPolicy size. */
+>  	const size_t auth_policy_offset =3D 4 * sizeof(u16) + sizeof(u32);
+>  	struct tpm2_policy *policy =3D ctx->policy;
+> -	u8 digest[TPM2_MAX_DIGEST_SIZE] =3D {};
+> -	unsigned int i;
+> +	struct tpm2_policy_branch *stack __free(kfree) =3D NULL;
+> +	unsigned int depth =3D 0, i;
+>  	int rc;
 > =20
-> -	rc =3D tpm2_read_public(chip, private->keyhandle, parent_name);
-> +	rc =3D tpm2_load_parent(chip, private->keyhandle, &parent_handle,
-> +			      parent_name, &parent_name_size);
->  	if (rc < 0)
->  		goto out_put;
+>  	if (ctx->pub_len < auth_policy_offset || ctx->priv_len < sizeof(u16) ||
+> @@ -275,13 +344,41 @@ static int tpm2_policy_verify(const struct tpm2_key=
+_context *ctx)
+>  	    policy->digest_size || ctx->pub_len < auth_policy_offset + policy->=
+digest_size)
+>  		return -EINVAL;
 > =20
-> -	parent_name_size =3D rc;
-> +	flush_parent =3D rc > 0;
-> =20
->  	rc =3D tpm2_start_auth_session(chip);
->  	if (rc)
-> -		goto out_put;
-> +		goto out_parent;
+> +	/* One root plus at most one new branch per command. */
+> +	stack =3D kzalloc_objs(*stack, policy->count + 1);
+> +	if (!stack)
+> +		return -ENOMEM;
 
-[Severity: Medium]
-Can holding the transient H-2 primary across tpm2_start_auth_session()
-permanently disable the TPM chip here and in tpm2_load_cmd()?
-
-With CONFIG_TCG_TPM2_HMAC enabled and chip->auth cleared (for example
-after a /dev/tpm0 command), tpm2_start_auth_session() calls
-tpm2_load_null() -> tpm2_load_context(), needing a second simultaneous
-transient object slot while the H-2 primary is still loaded.
-
-On a 3-slot TPM 2.0 chip with 2 transient objects already resident,
-tpm2_load_context() hits TPM2_RC_OBJECT_MEMORY and returns -EFAULT.
-tpm2_load_null() treats errors other than -EINVAL as fatal and sets
-TPM_CHIP_FLAG_DISABLE, making all future TPM calls fail with -EIO.
-
-Calling tpm2_start_auth_session() before tpm2_load_parent() avoids this
-since tpm2_start_auth_session() flushes the null key before returning and
-tpm2_load_parent() does not touch chip->auth.
+[Severity: Low]
+This isn't a bug, but per the Cleanup API conventions, should stack be
+defined and initialized in a single statement at the kzalloc_objs() call
+rather than declared as NULL at the top of tpm2_policy_verify()?
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214021420.1799=
-762-1-jarkko@kernel.org?part=3D19
+762-1-jarkko@kernel.org?part=3D29
