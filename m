@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.37.111.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797268761;
-	b=kDt3Ndvhi5EBpMBi8WnSNuWCx/swuYZ3XEElXkKf/2D3upD5TkFHdo0clXD+BFk/D2nS
-	 Jl4wFolizCotyYA6ppkvBlRSpk7TvgM+wYsVnGuqA3Kz+ndWcgPvirXH80kR4mb0SNLN0
-	 WvtnEtK3csAYANgitPCt5fO0SyhK6DEAhVmv0s3gYQGzBC3LuNQc2oO9Qp+o/1Zh1C6zw
-	 Ht8fkZmHBRaEv5KVWMc49ar2R29oQlB+4xGhXp02KcN3SqZldyi+IaAEOSeK/XId5k+2Y
-	 AelmuzZVHHs5BXZTaufW40Tw/jl6GvjPFa8j0fxC4YBvFFQNHqZOY4mu8YGLwFm/CKA==
+	t=1797271955;
+	b=1Vwnq5wf8z4egG1re61bpyQ14JZ7oLKrXZ6/N7kAR9RnpZAZIWCXLOmXlGQmVVAEgKK/
+	 PF7GvlxndyZfxvoGul6YfzZ66VBpn3yAyOsFMx6yPK9iSMJbAtphQFbhPjeg065ikv3dw
+	 EITyJealt/8JiOVNrxu97TpTxESC4BjTjL+xxq9npaT5kehRmecLfUhj6V4tSyXqYmh2v
+	 iJE6XRBWIsrSw7mhG0By7ViabzQc6gWleyu/pemNE6RNDKsM47MBlbGDlh94bhH+RPVhH
+	 z7diNDreAoTRokoft0VvsaWKEkn48yWk0Wsbe6/1o2NyXPwg7zzF6Ey5Kgu1umDLueA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797268761;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797271955;
 	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
 	 Date:In-Reply-To:References:Autocrypt:Content-Type:
 	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=yBDc0VkmQaqhDUmUmq8N/UqEBOHd0/267Rjr1vcJRoI=;
-	b=xFEhaHFxzYcFEQGH0gLiFyFMl44b6Fhd34zIco4pX8FPM/F/1Nr95JNWvaxtWKJhck/S
-	 zjc2yDeS/rbHcBptcjR6wPXp1fSKJaO74LioWfEkOiqHoa8P0xlOt1rRtOz9IfZSlYQCO
-	 CEqeKB53GKEkt7BRn8nzdBTLSJNmIhqGIDe8TCOHyTwBmtEGM1/T2HpVhaquOty+ol/h3
-	 G43IiKYSkTcKhcGAuoLcTHPlASWgucj6+6WP8t6m8p2OKsBwiLzq5Wv54V3Y8I70SW7Pg
-	 P06CKKGAf/coevIH2ZuGdiDny3KOpWv+lLpytRg1aFTlkkUmaixN3UyB+TdYEC/OPkA==
+	bh=o+QfUmX2dMmUz/GfBR9Sg4KygPx6VGQuYuO1Gi0uld4=;
+	b=l9xwuys+OzVoSjYGRel5us6Y91+xbN5/mwGhAZmm4feyLiImyvXkLO1q/CUNDS3vPCNx
+	 8JuXMU3mncQNkuZpFGhBYhPruA6FtFw4FDIAQRCOXlVH8DUPnefL7xknf/n1IJA/911rE
+	 QnerQwG84f0UBPQ4PvpFbe3RB9FGfzO7uES1nhB1GgOnbfKky8rQ5cGcF3Lh9Yzznowt6
+	 waweZy1IB/8wk/OZxDYTRATjdRPsg5tIjky4kQh4Jr5K5VRucmJZtpOxi4fhc60sAqLI8
+	 iJGcDdA0HRiBYuqXMqvLMibXlT5R9M4UudstAIhnwBpw3ewFJYtonAJnHIVKYwahNRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=HansenPartnership.com;
 	spf=pass smtp.mailfrom=HansenPartnership.com;
-	dkim=pass header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=h1zZ+tVe;
+	dkim=pass header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=qFfX8DKX;
 	arc=none smtp.remote-ip=198.37.111.173
 Received: from lamorak.hansenpartnership.com (lamorak.hansenpartnership.com [198.37.111.173])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42E0D60A2605;
-	Mon, 14 Dec 2026 17:19:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42E0D60A2605
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 144D8606A32D;
+	Mon, 14 Dec 2026 18:12:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 144D8606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=HansenPartnership.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=HansenPartnership.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=h1zZ+tVe
+	dkim=pass (1024-bit key) header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=qFfX8DKX
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-	d=hansenpartnership.com; s=20151216; t=1797268759;
-	bh=yBDc0VkmQaqhDUmUmq8N/UqEBOHd0/267Rjr1vcJRoI=;
+	d=hansenpartnership.com; s=20151216; t=1797271953;
+	bh=EPeU9LIoFH4ksjVaRHLTVVOX6PAMEWoS415Cw4pa4EA=;
 	h=Message-ID:Subject:From:To:Date:In-Reply-To:References:From;
-	b=h1zZ+tVe9KI4BcrTXwBkF7c+zLbulSEUV960/EiLPrmVu8FNtK89dyIwXTbOJ8VwQ
-	 bOzvf0JzAx8EOne7Gv8f16UNo5kkoN1Re23j5gSbOSuVWCLUb56CwZaVk1LUH4VMey
-	 8U1J7MCagW/Ukoe5eGEBwvZlq6luKAVr4Cu5YMwM=
+	b=qFfX8DKXVdjeppfOHN8Msn2beJjyr3dLLq6y3EyDMKZQp4134cY7jRrAG9irDBqTk
+	 d9bLUMQxVorFw4pgUD0vjJJsQq0PyQNsyFuXJ7RPkiuMsZZFwYF64CIJDij5ySmtMK
+	 6KXSMqpuaT24gP9f2RrXcD2SFmACxdKHCa4L3psw=
 Received: from lingrow.int.hansenpartnership.com (unknown [IPv6:2601:5c4:4300:d341::8309])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519MLKEM768 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lamorak.hansenpartnership.com (Postfix) with ESMTPSA id 741F71C01FE;
-	Mon, 14 Dec 2026 12:19:18 -0500 (EST)
-Message-ID: <32a8d3f585f08d3f19a591c456fc6cf597627dd8.camel@HansenPartnership.com>
-Subject: Re: [PATCH v2 13/32] tpm2-sessions: Authenticate the session
- attributes in the response
+	by lamorak.hansenpartnership.com (Postfix) with ESMTPSA id 3DC7B1C00A3;
+	Mon, 14 Dec 2026 13:12:33 -0500 (EST)
+Message-ID: <77858cf00a24057d0162c69af4a79308fb739ea8.camel@HansenPartnership.com>
+Subject: Re: [PATCH v2 24/32] KEYS: trusted: Verify embedded TPMKey policies
 From: James Bottomley <James.Bottomley@HansenPartnership.com>
 To: Jarkko Sakkinen <jarkko@kernel.org>, keyrings@vger.kernel.org
 Cc: linux-doc@vger.kernel.org, linux-integrity@vger.kernel.org, 
@@ -64,10 +63,10 @@ Cc: linux-doc@vger.kernel.org, linux-integrity@vger.kernel.org,
  <roberto.sassu@huawei.com>, Ross Philipson <ross.philipson@gmail.com>,
  "Serge E. Hallyn" <serge@hallyn.com>, Shuah Khan	
  <skhan@linuxfoundation.org>
-Date: Mon, 14 Dec 2026 12:19:17 -0500
-In-Reply-To: <20261214021420.1799762-14-jarkko@kernel.org>
+Date: Mon, 14 Dec 2026 13:12:32 -0500
+In-Reply-To: <20261214021420.1799762-25-jarkko@kernel.org>
 References: <20261214021420.1799762-1-jarkko@kernel.org>
-	 <20261214021420.1799762-14-jarkko@kernel.org>
+	 <20261214021420.1799762-25-jarkko@kernel.org>
 Autocrypt: addr=James.Bottomley@HansenPartnership.com;
  keydata=mQENBE58FlABCADPM714lRLxGmba4JFjkocqpj1/6/Cx+IXezcS22azZetzCXDpm2MfNE
  lecY3qkFjfnoffQiw5rrOO0/oRSATOh8+2fmJ6el7naRbDuh+i8lVESfdlkoqX57H5R8h/UTIp6gn
@@ -109,13 +108,44 @@ Precedence: list
 MIME-Version: 1.0
 
 On Mon, 2026-12-14 at 04:14 +0200, Jarkko Sakkinen wrote:
-> The response HMAC covers the attributes returned by the TPM. Using
-> the command attributes instead assumes that the two bytes are always
-> identical. Use the byte read from the response for HMAC verification.
+[...]
 
-Actually, there's a security reason for the current behaviour: the TPM
-isn't allowed to change the attributes in a response, so if it tries
-the hmac should fail, which is why the command attributes are used.
+> +	if (cmd->code =3D=3D TPM2_CC_POLICY_PASSWORD)
+> +		code =3D cpu_to_be32(TPM2_CC_POLICY_AUTH_VALUE);
+[...]
+> +	case TPM2_CC_POLICY_AUTH_VALUE:
+> +		if (cmd->len)
+> +			return -EINVAL;
+> +		policy->auth_mode =3D TPM2_POLICY_AUTH_VALUE;
+> +		break;
+> +	case TPM2_CC_POLICY_PASSWORD:
+> +		if (cmd->len)
+> +			return -EINVAL;
+> +		if (IS_ENABLED(CONFIG_TCG_TPM2_HMAC))
+> +			return -EOPNOTSUPP;
+> +		policy->auth_mode =3D TPM2_POLICY_AUTH_PASSWORD;
+> +		break;
+
+There's a confusion here which seems to permeate the patches.  I
+thought I covered it in section 4.3.1 of the key spec:
+
+https://www.hansenpartnership.com/draft-bottomley-tpm2-keys.html#section-4.=
+3.1
+
+TPM2_CC_POLICY_PASSWORD isn't a legal value for a TPMKey ASN.1 policy.
+The value is always TPM_CC_POLICY_AUTH_VALUE because that's what the
+policy must hash.  When that does appear in the policy, it's an
+implementation choice what actual policy command code to use because
+that depends on whether the implementation is using HMAC or simple
+passwords.
+
+In reality, since using policy costs way more than doing HMAC, usually
+a policy implementation is always using HMACs so there's no real
+choice.  This could be realised, with quite a bit of simplification, in
+the current code simply by making policy processing depend on
+CONFIG_TCG_HMAC, then you wouldn't need to thread the variable that
+sort of represents are we doing HMAC but seems to not quite reflect
+this in all cases leading to a couple of apparent bugs.
 
 Regards,
 
