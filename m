@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797214681;
-	b=Py9KkpuFTeg+sWWXvf6oLY9Q5Dq/b8x65MNjNckZKR8cHjKpYSnQtrKdlNFS1GV2fG0B
-	 wtiQoLsmaEgoJnCy8uxgyjX92b/evXsV7xm/F+loqPBKSuufc6GUG/I9DGTPxIYBDBIcz
-	 j5evLveya8/CAVS8bVu58J9ugR3vlRFOPDToC61shvpyWK5O3M4jpEQOrsQmFpwVRZGm5
-	 z2MHbGYyGlekJ/ev1SaAmudPbdgkG8KC9+lHlKfXEl/GqPAC4ynRLcFNrQ2HIJfWZ/Upw
-	 WN+GiKgUeUBaLH9rCi0ZbeFa0Hkq/mGcbEbfSBEIwqAaBaqMpRgxudjOtN2HIOgMvUw==
+	t=1797214685;
+	b=kJa2V7hokYJ5THbJAxSfAkjsqQwKfXFTCRjDe3t54jFNrpJytzoCTvlqIS39pOuoG0Jp
+	 I/Y9gZzB/Cn4dcoEcaXtybKcjxmau9VCuh3dv9+c8JKv9HMEGc2XTKiHBsL1x3uE2x61o
+	 ytKqSFvDDAixc0E5X4PIthEKB1lvrCtg4iDREvTJmj3AV6bLWnwMgW7WVVT6K2C3BIbQr
+	 3SCzb5KfuDVeU2O7++2KIa2/VSKERaA0qQ1G5hVUUnF+tR68+qC8er8oI4DIHuclNYioe
+	 zXVK/77KqtGWVNhI08zmAF0TbApuQJvR3sz1cPIOWUCvKSo2HW3obTI5rjiM7tGJcrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797214681;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797214685;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=15MmTx/Por2bLe3y/GiVMFBmv3y6O81PYA3UNLLJ4d0=;
-	b=aL5FQdfiRX2V86HbpZSYu8M1uAuXtMyqOwfcHsJI4wTOQaJF13NFnzV+Zb5rjuBsta0k
-	 IvbDB6dsBQJDVh/tFYHDUm5zJtDcuYw0GYHGk7angZkqWyMQdHj+N2n+NEHpssKn96uYC
-	 ODiFlNwvhnUXmwi326HnN7NOv90QyKl/gDK41IRhEcZ4QFOv0dAu8qn5HTbXlslHSLBKd
-	 mpl1UqucJBaMsetWc/3WAEknImfCGjvS0h9rdEEiUcmC6IPNIcmErfXcOhh16zmyh9d/y
-	 cOHa3iRt38pR5mMkoZbokXxqJzyZM3ZmoyzWVwQ2BnkSczlc4uzUfNlLoRtMu4yB2pg==
+	bh=CFOq/d5UW0PYblcDIQxyr+05tTpMWcl5rN/yqprZj6c=;
+	b=a3e5vRVAMnA5zrak30AsprzbP3t/ksYzlEZNgU7Cg0njMGAN6E66x1SYMpnFHqVmp7VA
+	 OP7ex34Ucm9tQuSieBjiRBt8K/I8Dwt/1jODwb7ioRvFifDoOYL9Mg9iJCJT8HNMAYXLx
+	 BrnzHffGPGCMabGTJDS8WEBPZ2Cb55YKafU2J3VLRUMuMLD1zAIl4MgSDeQITieAIDiPA
+	 0lLHjjCxhb+69wBhfh1qx1nOmlJfhIfoqh4buxhOd3vNZp1BCtEd22jW5VjbRqkitd1VF
+	 SxCWns+QAknxLD+zyvdxvjefANUQGRKK5WWdZOK/gp2EO1REniofODfd1qD8lVjNO8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SVs6DZcK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SnmHXukC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 6947D60A2638;
-	Mon, 14 Dec 2026 02:18:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 1E0D2606A32E;
+	Mon, 14 Dec 2026 02:18:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SVs6DZcK
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 79D011F01566;
-	Mon, 14 Dec 2026 02:18:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SnmHXukC
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 147141F00936;
+	Mon, 14 Dec 2026 02:18:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797214681;
-	bh=15MmTx/Por2bLe3y/GiVMFBmv3y6O81PYA3UNLLJ4d0=;
+	s=k20260515; t=1797214684;
+	bh=CFOq/d5UW0PYblcDIQxyr+05tTpMWcl5rN/yqprZj6c=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SVs6DZcKuC4AMbxdXBhpKO3lQKmPx1nCHGKr3U1IeeJGx8NjZ+DuFTmiz1DnjAlPu
-	 9IpcgQ66xejIR+tpc219JuSdVbOCGZWjoTXSK1cG4rdab+uHmlOBaCSpdyurnXvwjB
-	 sY0AiH9/o8+gJZurd5jm9AGVZV1ASQIeghtytBVes199OgdjH2PrjYKkyrc4wL6b+g
-	 lkYPnPtHKk4gDnIhaK3ZtpzfMYhK5P2Ww0RDnSfVvaq38zw2Nt+horKGz+9QHesc95
-	 IoCInzY6PCJjmymX3zvuvi1RMgTBcejY82AtNOWZQOjH59p9bFi74O+u/60AIEtOAn
-	 Kw9i4WXv1IX6A==
+	b=SnmHXukCbgzogdmbLAzfn4ziZwK0PbocyvutxhRGBMZMaFk/zys+rA2UDEtidh3sL
+	 LLHQ2mUlGF0WmWGuJPJx0wxQTHG9yZ3SE49FT+qAeppsaRHOiMzdnSTMuBHcu59PxJ
+	 +B7BS+Qd5RyiBd//EblSHBawBbFS0iSJ3MNjFQfhpKisUbI4vC1WlbzK6cv8yI4JIY
+	 foEz8QmvHK/jDrcw7j+Wdzo/so4GCTeqEbtWKhsjqFrx75GEmaiMa+m7lwevFeHF7j
+	 +H7sKmxwZ2oL0FrcYg2qDurcyhvfOfl/FLUgZBKpj/GKlHklvrYRL2iAsaeBLp4vBg
+	 i+2b+7T2Zr95g==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: keyrings@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -66,9 +66,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Ross Philipson <ross.philipson@gmail.com>,
 	"Serge E. Hallyn" <serge@hallyn.com>,
 	Shuah Khan <skhan@linuxfoundation.org>
-Subject: [PATCH v2 23/32] tpm2-sessions: Use the object name algorithm for policy sessions
-Date: Mon, 14 Dec 2026 04:14:10 +0200
-Message-ID: <20261214021420.1799762-24-jarkko@kernel.org>
+Subject: [PATCH v2 24/32] KEYS: trusted: Verify embedded TPMKey policies
+Date: Mon, 14 Dec 2026 04:14:11 +0200
+Message-ID: <20261214021420.1799762-25-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261214021420.1799762-1-jarkko@kernel.org>
 References: <20261214021420.1799762-1-jarkko@kernel.org>
@@ -83,442 +83,369 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: James Bottomley <James.Bottomley@HansenPartnership.com>
+A TPMKey can carry a sequence of policy commands alongside the sealed
+object. Validate the operands and check the resulting policy digest
+against the public area using the object's name algorithm. Keep the
+unsupported authPolicy field out of the command decoder.
 
-A policy session must use the name algorithm of the object it
-authorizes. A fixed SHA-256 session cannot authorize a SHA-384 key.
+Follow James Bottomley's PCR and counter/timer encoding and the
+TPMKey decoder in tpm2-library. Also accept the length-prefixed PCR
+digest emitted by tpm2sh 1.2.7. Track the effective locality separately
+from the input byte extended into the policy digest.
 
-Dispatch hash and HMAC operations through inline TCG helpers for the
-four name algorithms supported by tpm2_read_public(). Size nonces and
-the session key accordingly. Keep SHA-256 for ordinary HMAC sessions
-and for KDFe, which follows the salting key's name algorithm.
-
-Link: https://lore.kernel.org/r/405e1c4a8c944664fdad8e75d0a5d19798d5227d.camel@HansenPartnership.com
-Signed-off-by: James Bottomley <James.Bottomley@HansenPartnership.com>
-Co-developed-by: Jarkko Sakkinen <jarkko@kernel.org>
+Link: https://www.hansenpartnership.com/draft-bottomley-tpm2-keys.html#section-4.1
+Link: https://lore.kernel.org/r/20240524130459.21510-4-James.Bottomley@HansenPartnership.com
+Link: https://lore.kernel.org/r/20240524130459.21510-6-James.Bottomley@HansenPartnership.com
+Link: https://github.com/jarkkojs/tpm2-library/tree/663d01da970c/crates/tpmkey
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- drivers/char/tpm/tpm2-sessions.c | 213 +++++++++++++------------------
- include/linux/tpm.h              |   2 +-
- 2 files changed, 87 insertions(+), 128 deletions(-)
+ include/linux/tpm_command.h               |   6 +
+ security/keys/trusted-keys/tpm2key.asn1   |  14 +-
+ security/keys/trusted-keys/trusted_tpm2.c | 236 +++++++++++++++++++++-
+ 3 files changed, 237 insertions(+), 19 deletions(-)
 
-diff --git a/drivers/char/tpm/tpm2-sessions.c b/drivers/char/tpm/tpm2-sessions.c
-index 6c364f7eedd2..8d2158bf037a 100644
---- a/drivers/char/tpm/tpm2-sessions.c
-+++ b/drivers/char/tpm/tpm2-sessions.c
-@@ -99,13 +99,8 @@ struct tpm2_auth {
- 	u32 session;
- 	u16 hash_alg;
- 	u16 digest_size;
--	/*
--	 * the size here is variable and set by the size of our_nonce
--	 * which must be between 16 and the name hash length. we set
--	 * the maximum sha256 size for the greatest protection
--	 */
--	u8 our_nonce[SHA256_DIGEST_SIZE];
--	u8 tpm_nonce[SHA256_DIGEST_SIZE];
-+	u8 our_nonce[TPM2_MAX_DIGEST_SIZE];
-+	u8 tpm_nonce[TPM2_MAX_DIGEST_SIZE];
- 	/*
- 	 * the salt is only used across the session command/response
- 	 * after that it can be used as a scratch area
-@@ -115,19 +110,9 @@ struct tpm2_auth {
- 		/* scratch for key + IV */
- 		u8 scratch[AES_KEY_BYTES + AES_BLOCK_SIZE];
- 	};
--	/*
--	 * the session key and passphrase are the same size as the
--	 * name digest (sha256 again).  The session key is constant
--	 * for the use of the session and the passphrase can change
--	 * with every invocation.
--	 *
--	 * Note: these fields must be adjacent and in this order
--	 * because several HMAC/KDF schemes use the combination of the
--	 * session_key and passphrase.
--	 */
--	u8 session_key[SHA256_DIGEST_SIZE];
--	u8 passphrase[SHA256_DIGEST_SIZE];
--	int passphrase_len;
-+	/* sessionValue = sessionKey (empty if unsalted) || authValue */
-+	u8 session_value[2 * TPM2_MAX_DIGEST_SIZE];
-+	u16 session_value_len;
- 	struct aes_enckey aes_key;
- 	/* saved session attributes: */
- 	u8 attrs;
-@@ -143,26 +128,14 @@ struct tpm2_auth {
- 	u16 name_size_tbl[AUTH_MAX_NAMES];
+diff --git a/include/linux/tpm_command.h b/include/linux/tpm_command.h
+index 1e62fcd9a340..0a9f3e1ac8d0 100644
+--- a/include/linux/tpm_command.h
++++ b/include/linux/tpm_command.h
+@@ -231,15 +231,21 @@ enum tpm2_command_codes {
+ 	TPM2_CC_CONTEXT_SAVE		= 0x0162,
+ 	TPM2_CC_FLUSH_CONTEXT		= 0x0165,
+ 	TPM2_CC_NV_READ_PUBLIC		= 0x0169,
++	TPM2_CC_POLICY_AUTH_VALUE	= 0x016B,
++	TPM2_CC_POLICY_COMMAND_CODE	= 0x016C,
++	TPM2_CC_POLICY_COUNTER_TIMER	= 0x016D,
++	TPM2_CC_POLICY_LOCALITY		= 0x016F,
+ 	TPM2_CC_READ_PUBLIC		= 0x0173,
+ 	TPM2_CC_START_AUTH_SESS		= 0x0176,
+ 	TPM2_CC_VERIFY_SIGNATURE	= 0x0177,
+ 	TPM2_CC_GET_CAPABILITY		= 0x017A,
+ 	TPM2_CC_GET_RANDOM		= 0x017B,
+ 	TPM2_CC_PCR_READ		= 0x017E,
++	TPM2_CC_POLICY_PCR		= 0x017F,
+ 	TPM2_CC_PCR_EXTEND		= 0x0182,
+ 	TPM2_CC_EVENT_SEQUENCE_COMPLETE	= 0x0185,
+ 	TPM2_CC_HASH_SEQUENCE_START	= 0x0186,
++	TPM2_CC_POLICY_PASSWORD		= 0x018C,
+ 	TPM2_CC_CREATE_LOADED		= 0x0191,
+ 	TPM2_CC_LAST			= 0x0193, /* Spec 1.36 */
+ };
+diff --git a/security/keys/trusted-keys/tpm2key.asn1 b/security/keys/trusted-keys/tpm2key.asn1
+index d15dfcf593a5..060915ff466d 100644
+--- a/security/keys/trusted-keys/tpm2key.asn1
++++ b/security/keys/trusted-keys/tpm2key.asn1
+@@ -15,16 +15,12 @@ TPMKey ::= SEQUENCE {
+ 	privkey		OCTET STRING ({tpm2_key_priv})
+ 	}
+ 
+-TPMPolicySequence ::= SEQUENCE OF TPMPolicy ({tpm2_key_policy})
++TPMPolicySequence ::= SEQUENCE OF TPMPolicy
+ 
+ TPMPolicy ::= SEQUENCE {
+-	commandCode	[0] EXPLICIT INTEGER,
+-	commandPolicy	[1] EXPLICIT OCTET STRING
++	commandCode	[0] EXPLICIT INTEGER ({tpm2_key_policy_code}),
++	commandPolicy	[1] EXPLICIT OCTET STRING ({tpm2_key_policy_params})
+ 	}
+ 
+-TPMAuthPolicySequence ::= SEQUENCE OF TPMAuthPolicy ({tpm2_key_auth_policy})
+-
+-TPMAuthPolicy ::= SEQUENCE {
+-	name		[0] EXPLICIT UTF8String OPTIONAL,
+-	policy		[1] EXPLICIT TPMPolicySequence
+-	}
++--- Reject authPolicy without invoking the policy command actions.
++TPMAuthPolicySequence ::= SEQUENCE OF ANY ({tpm2_key_auth_policy})
+diff --git a/security/keys/trusted-keys/trusted_tpm2.c b/security/keys/trusted-keys/trusted_tpm2.c
+index fc0ef9965a0d..bbfb2923764c 100644
+--- a/security/keys/trusted-keys/trusted_tpm2.c
++++ b/security/keys/trusted-keys/trusted_tpm2.c
+@@ -9,11 +9,13 @@
+ #include <linux/string.h>
+ #include <linux/err.h>
+ #include <linux/tpm.h>
++#include <linux/tcg_hash.h>
+ 
+ #include <keys/trusted-type.h>
+ #include <keys/trusted_tpm.h>
+ 
+ #include <linux/unaligned.h>
++#include <crypto/utils.h>
+ 
+ #include "tpm2key.asn1.h"
+ 
+@@ -95,33 +97,219 @@ static int tpm2_key_encode(struct trusted_key_payload *payload,
+ 	return work1 - payload->blob;
+ }
+ 
++#define TPM2_MAX_POLICY_COMMANDS	8
++#define TPM2_MAX_POLICY_PCR_BANKS	16
++#define TPM2_MAX_POLICY_PCR_SELECT	4
++
++enum tpm2_policy_auth_mode {
++	TPM2_POLICY_AUTH_NONE,
++	TPM2_POLICY_AUTH_VALUE,
++	TPM2_POLICY_AUTH_PASSWORD,
++};
++
++struct tpm2_policy_cmd {
++	u32 code;
++	u16 len;
++	const u8 *params;
++	const u8 *pcr_digest;
++};
++
++struct tpm2_policy {
++	unsigned int count;
++	enum tpm2_policy_auth_mode auth_mode;
++	u16 hash_alg;
++	u16 digest_size;
++	u8 locality;
++	struct tpm2_policy_cmd cmds[TPM2_MAX_POLICY_COMMANDS];
++};
+ struct tpm2_key_context {
+ 	u32 parent;
+ 	const u8 *pub;
+ 	u32 pub_len;
+ 	const u8 *priv;
+ 	u32 priv_len;
+-	bool has_policy;
++	struct tpm2_policy *policy;
  };
  
--/*
-- * Name Size based on TPM algorithm (assumes no hash bigger than 255)
-- */
- static int name_size(const u8 *name)
- {
--	u16 hash_alg = get_unaligned_be16(name);
--
--	switch (hash_alg) {
--	case TCG_ALG_SHA1:
--		return SHA1_DIGEST_SIZE + 2;
--	case TCG_ALG_SHA256:
--		return SHA256_DIGEST_SIZE + 2;
--	case TCG_ALG_SHA384:
--		return SHA384_DIGEST_SIZE + 2;
--	case TCG_ALG_SHA512:
--		return SHA512_DIGEST_SIZE + 2;
--	default:
--		pr_warn("tpm: unsupported name algorithm: 0x%04x\n", hash_alg);
-+	u16 alg = get_unaligned_be16(name);
-+	unsigned int size = tcg_hash_digestsize(alg);
++static int tpm2_policy_parse_pcr(struct tpm2_policy_cmd *cmd, u16 digest_size)
++{
++	const u8 *params = cmd->params;
++	size_t offset = sizeof(u32);
++	size_t len = cmd->len;
++	u32 count;
++	u8 size;
 +
-+	if (!size)
- 		return -EINVAL;
--	}
-+	return sizeof(alg) + size;
- }
- 
- /**
-@@ -345,7 +318,7 @@ void tpm_buf_append_hmac_session(struct tpm_chip *chip, struct tpm_buf *buf,
- 				 u8 attributes, u8 *passphrase,
- 				 int passphrase_len)
- {
--	u8 nonce[SHA256_DIGEST_SIZE];
-+	u16 key_len;
- 	struct tpm2_auth *auth;
- 	u32 len;
- 
-@@ -366,9 +339,14 @@ void tpm_buf_append_hmac_session(struct tpm_chip *chip, struct tpm_buf *buf,
- 
- 	auth = chip->auth;
- 	auth->attrs = attributes;
--	auth->passphrase_len = passphrase_len;
-+	key_len = auth->salted ? auth->digest_size : 0;
-+	if (WARN_ON_ONCE((unsigned int)passphrase_len > TPM2_MAX_DIGEST_SIZE)) {
-+		buf->flags |= TPM_BUF_INVALID;
-+		return;
++	if (len < digest_size + sizeof(u32))
++		return -EINVAL;
++
++	/* tpm2sh 1.2.7 uses TPM wire order instead of policy hash order. */
++	if (get_unaligned_be16(params) == digest_size) {
++		if (len < sizeof(u16) + digest_size + sizeof(u32))
++			return -EINVAL;
++		cmd->pcr_digest = params + sizeof(u16);
++		params = cmd->pcr_digest + digest_size;
++		len -= sizeof(u16) + digest_size;
++	} else {
++		len -= digest_size;
++		cmd->pcr_digest = params + len;
 +	}
-+	auth->session_value_len = key_len + passphrase_len;
- 	if (passphrase_len)
--		memcpy(auth->passphrase, passphrase, passphrase_len);
-+		memcpy(auth->session_value + key_len, passphrase, passphrase_len);
- 
- 	if (auth->session != tpm_buf_length(buf)) {
- 		/* we're not the first session */
-@@ -379,23 +357,20 @@ void tpm_buf_append_hmac_session(struct tpm_chip *chip, struct tpm_buf *buf,
- 		}
- 
- 		/* add our new session */
--		len += 9 + 2 * SHA256_DIGEST_SIZE;
-+		len += 9 + 2 * auth->digest_size;
- 		put_unaligned_be32(len, &buf->data[auth->session]);
- 	} else {
--		tpm_buf_append_u32(buf, 9 + 2 * SHA256_DIGEST_SIZE);
-+		tpm_buf_append_u32(buf, 9 + 2 * auth->digest_size);
- 	}
- 
--	/* random number for our nonce */
--	get_random_bytes(nonce, sizeof(nonce));
--	memcpy(auth->our_nonce, nonce, sizeof(nonce));
-+	get_random_bytes(auth->our_nonce, auth->digest_size);
- 	tpm_buf_append_u32(buf, auth->handle);
--	/* our new nonce */
--	tpm_buf_append_u16(buf, SHA256_DIGEST_SIZE);
--	tpm_buf_append(buf, nonce, SHA256_DIGEST_SIZE);
-+	tpm_buf_append_u16(buf, auth->digest_size);
-+	tpm_buf_append(buf, auth->our_nonce, auth->digest_size);
- 	tpm_buf_append_u8(buf, auth->attrs);
--	/* and put a placeholder for the hmac */
--	tpm_buf_append_u16(buf, SHA256_DIGEST_SIZE);
--	tpm_buf_append(buf, nonce, SHA256_DIGEST_SIZE);
-+	/* Reserve space for the HMAC. */
-+	tpm_buf_append_u16(buf, auth->digest_size);
-+	tpm_buf_append(buf, auth->our_nonce, auth->digest_size);
- }
- EXPORT_SYMBOL_GPL(tpm_buf_append_hmac_session);
- 
-@@ -557,16 +532,18 @@ static int tpm_buf_append_salt(struct tpm_buf *buf, struct tpm_chip *chip,
- }
- #endif /* CONFIG_TCG_TPM2_HMAC */
- 
--static void tpm2_auth_hmac_init(struct hmac_sha256_ctx *hctx,
--				const struct tpm2_auth *auth)
-+static void tpm2_auth_hmac(const struct tpm2_auth *auth, const u8 *hash,
-+			   const u8 *newer, const u8 *older, u8 attrs, u8 *out)
- {
--	if (auth->salted)
--		hmac_sha256_init_usingrawkey(hctx, auth->session_key,
--					     sizeof(auth->session_key) +
--					     auth->passphrase_len);
--	else
--		hmac_sha256_init_usingrawkey(hctx, auth->passphrase,
--					     auth->passphrase_len);
-+	u16 alg = auth->hash_alg;
-+	union tcg_hmac_ctx hctx;
 +
-+	tcg_hmac_init(alg, &hctx, auth->session_value, auth->session_value_len);
-+	tcg_hmac_update(alg, &hctx, hash, auth->digest_size);
-+	tcg_hmac_update(alg, &hctx, newer, auth->digest_size);
-+	tcg_hmac_update(alg, &hctx, older, auth->digest_size);
-+	tcg_hmac_update(alg, &hctx, &attrs, 1);
-+	tcg_hmac_final(alg, &hctx, out);
- }
- 
- /**
-@@ -594,9 +571,8 @@ int tpm_buf_fill_hmac_session(struct tpm_chip *chip, struct tpm_buf *buf)
- 	off_t offset_s = TPM_HEADER_SIZE, offset_p;
- 	u8 *hmac = NULL;
- 	u32 attrs;
--	u8 cphash[SHA256_DIGEST_SIZE];
--	struct sha256_ctx sctx;
--	struct hmac_sha256_ctx hctx;
-+	u8 cphash[TPM2_MAX_DIGEST_SIZE];
-+	union tcg_hash_ctx sctx;
- 	int ret;
- 
- 	if (!auth)
-@@ -686,11 +662,9 @@ int tpm_buf_fill_hmac_session(struct tpm_chip *chip, struct tpm_buf *buf)
- 		u16 len;
- 
- 		/* need key and IV */
--		tpm2_kdfa(auth, auth->session_key,
--			  SHA256_DIGEST_SIZE + auth->passphrase_len,
--			  "CFB", auth->our_nonce,
--			  auth->tpm_nonce, AES_KEY_BYTES + AES_BLOCK_SIZE,
--			  auth->scratch);
-+		tpm2_kdfa(auth, auth->session_value, auth->session_value_len,
-+			  "CFB", auth->our_nonce, auth->tpm_nonce,
-+			  sizeof(auth->scratch), auth->scratch);
- 
- 		if (!tpm_buf_read_u16(buf, &offset_p, &len)) {
- 			ret = -EIO;
-@@ -706,24 +680,17 @@ int tpm_buf_fill_hmac_session(struct tpm_chip *chip, struct tpm_buf *buf)
- 	}
- #endif
- 
--	sha256_init(&sctx);
--	/* ordinal is already BE */
--	sha256_update(&sctx, (u8 *)&head->ordinal, sizeof(head->ordinal));
--	/* add the handle names */
-+	tcg_hash_init(auth->hash_alg, &sctx);
-+	tcg_hash_update(auth->hash_alg, &sctx, &head->ordinal, sizeof(head->ordinal));
- 	for (i = 0; i < handles; i++)
--		sha256_update(&sctx, auth->name[i], auth->name_size_tbl[i]);
-+		tcg_hash_update(auth->hash_alg, &sctx, auth->name[i],
-+				auth->name_size_tbl[i]);
- 	if (offset_s != tpm_buf_length(buf))
--		sha256_update(&sctx, &buf->data[offset_s],
--			      tpm_buf_length(buf) - offset_s);
--	sha256_final(&sctx, cphash);
--
--	/* now calculate the hmac */
--	tpm2_auth_hmac_init(&hctx, auth);
--	hmac_sha256_update(&hctx, cphash, sizeof(cphash));
--	hmac_sha256_update(&hctx, auth->our_nonce, sizeof(auth->our_nonce));
--	hmac_sha256_update(&hctx, auth->tpm_nonce, sizeof(auth->tpm_nonce));
--	hmac_sha256_update(&hctx, &auth->attrs, 1);
--	hmac_sha256_final(&hctx, hmac);
-+		tcg_hash_update(auth->hash_alg, &sctx, &buf->data[offset_s],
-+				tpm_buf_length(buf) - offset_s);
-+	tcg_hash_final(auth->hash_alg, &sctx, cphash);
-+	tpm2_auth_hmac(auth, cphash, auth->our_nonce, auth->tpm_nonce,
-+		       auth->attrs, hmac);
- 	return 0;
- 
- err:
-@@ -765,10 +732,9 @@ int tpm_buf_check_hmac_response(struct tpm_chip *chip, struct tpm_buf *buf,
- 	struct tpm_header *head = (struct tpm_header *)buf->data;
- 	struct tpm2_auth *auth = chip->auth;
- 	off_t offset_s, offset_p;
--	u8 rphash[SHA256_DIGEST_SIZE];
-+	u8 rphash[TPM2_MAX_DIGEST_SIZE];
- 	u32 attrs, cc;
--	struct sha256_ctx sctx;
--	struct hmac_sha256_ctx hctx;
-+	union tcg_hash_ctx sctx;
- 	u16 tag = be16_to_cpu(head->tag);
- 	u32 parm_len;
- 	int i, handles;
-@@ -825,7 +791,7 @@ int tpm_buf_check_hmac_response(struct tpm_chip *chip, struct tpm_buf *buf,
- 
- 	if (offset_s + len > tpm_buf_length(buf))
- 		goto out;
--	if (len != SHA256_DIGEST_SIZE)
-+	if (len != auth->digest_size)
- 		goto out;
- 	memcpy(auth->tpm_nonce, &buf->data[offset_s], len);
- 	offset_s += len;
-@@ -837,30 +803,21 @@ int tpm_buf_check_hmac_response(struct tpm_chip *chip, struct tpm_buf *buf,
- 
- 	if (offset_s + len != tpm_buf_length(buf))
- 		goto out;
--	if (len != SHA256_DIGEST_SIZE)
-+	if (len != auth->digest_size)
- 		goto out;
- 	/*
- 	 * offset_s points to the HMAC. now calculate comparison, beginning
- 	 * with rphash
- 	 */
--	sha256_init(&sctx);
--	/* yes, I know this is now zero, but it's what the standard says */
--	sha256_update(&sctx, (u8 *)&head->return_code,
--		      sizeof(head->return_code));
--	/* ordinal is already BE */
--	sha256_update(&sctx, (u8 *)&auth->ordinal, sizeof(auth->ordinal));
--	sha256_update(&sctx, &buf->data[offset_p], parm_len);
--	sha256_final(&sctx, rphash);
--
--	/* now calculate the hmac */
--	tpm2_auth_hmac_init(&hctx, auth);
--	hmac_sha256_update(&hctx, rphash, sizeof(rphash));
--	hmac_sha256_update(&hctx, auth->tpm_nonce, sizeof(auth->tpm_nonce));
--	hmac_sha256_update(&hctx, auth->our_nonce, sizeof(auth->our_nonce));
--	hmac_sha256_update(&hctx, &session_attrs, 1);
--	/* we're done with the rphash, so put our idea of the hmac there */
--	hmac_sha256_final(&hctx, rphash);
--	if (crypto_memneq(rphash, &buf->data[offset_s], SHA256_DIGEST_SIZE)) {
-+	tcg_hash_init(auth->hash_alg, &sctx);
-+	tcg_hash_update(auth->hash_alg, &sctx, &head->return_code,
-+			sizeof(head->return_code));
-+	tcg_hash_update(auth->hash_alg, &sctx, &auth->ordinal, sizeof(auth->ordinal));
-+	tcg_hash_update(auth->hash_alg, &sctx, &buf->data[offset_p], parm_len);
-+	tcg_hash_final(auth->hash_alg, &sctx, rphash);
-+	tpm2_auth_hmac(auth, rphash, auth->tpm_nonce, auth->our_nonce,
-+		       session_attrs, rphash);
-+	if (crypto_memneq(rphash, &buf->data[offset_s], auth->digest_size)) {
- 		dev_err(&chip->dev, "TPM: HMAC check failed\n");
- 		goto out;
- 	}
-@@ -870,11 +827,9 @@ int tpm_buf_check_hmac_response(struct tpm_chip *chip, struct tpm_buf *buf,
- #ifdef CONFIG_TCG_TPM2_HMAC
- 	if (auth->attrs & TPM2_SA_ENCRYPT) {
- 		/* need key and IV */
--		tpm2_kdfa(auth, auth->session_key,
--			  SHA256_DIGEST_SIZE + auth->passphrase_len,
--			  "CFB", auth->tpm_nonce,
--			  auth->our_nonce, AES_KEY_BYTES + AES_BLOCK_SIZE,
--			  auth->scratch);
-+		tpm2_kdfa(auth, auth->session_value, auth->session_value_len,
-+			  "CFB", auth->tpm_nonce, auth->our_nonce,
-+			  sizeof(auth->scratch), auth->scratch);
- 
- 		if (!tpm_buf_read_u16(buf, &offset_p, &len) ||
- 		    len > tpm_buf_length(buf) - offset_p) {
-@@ -942,7 +897,7 @@ static int tpm2_parse_start_auth_session(struct tpm_chip *chip,
- 		return -EIO;
- 
- 	if (!tpm_buf_read_u16(buf, &offset, &nonce_len) ||
--	    nonce_len != sizeof(auth->tpm_nonce) ||
-+	    nonce_len != auth->digest_size ||
- 	    offset + nonce_len != tpm_buf_length(buf)) {
- 		tpm2_flush_context(chip, auth->handle);
- 		return -EIO;
-@@ -952,9 +907,8 @@ static int tpm2_parse_start_auth_session(struct tpm_chip *chip,
- #ifdef CONFIG_TCG_TPM2_HMAC
- 	if (auth->salted)
- 		tpm2_kdfa(auth, auth->salt, sizeof(auth->salt), "ATH",
--			  auth->tpm_nonce,
--			  auth->our_nonce, sizeof(auth->session_key),
--			  auth->session_key);
-+			  auth->tpm_nonce, auth->our_nonce, auth->digest_size,
-+			  auth->session_value);
- #endif
- 
- 	return 0;
-@@ -1002,20 +956,24 @@ static int tpm2_load_null(struct tpm_chip *chip, u32 *null_key)
- #endif /* CONFIG_TCG_TPM2_HMAC */
- 
- static int tpm2_start_session(struct tpm_chip *chip, u8 type, bool track,
--			      u32 *handle)
-+			      u16 hash_alg, u32 *handle)
- {
- 	struct tpm_buf *buf __free(kfree) = NULL;
-+	unsigned int size = tcg_hash_digestsize(hash_alg);
- 	struct tpm2_auth *auth;
- 	u32 null_key = TPM2_RH_NULL;
- 	int rc;
- 
-+	if (!size)
++	count = get_unaligned_be32(params);
++	if (!count || count > TPM2_MAX_POLICY_PCR_BANKS)
++		return -EINVAL;
++
++	while (count--) {
++		if (len - offset < sizeof(u16) + sizeof(u8))
++			return -EINVAL;
++		offset += sizeof(u16);
++		size = params[offset++];
++		if (size > TPM2_MAX_POLICY_PCR_SELECT || size > len - offset)
++			return -EINVAL;
++		offset += size;
++	}
++	if (offset != len)
++		return -EINVAL;
++
++	cmd->params = params;
++	cmd->len = len;
++	return 0;
++}
++
++static int tpm2_policy_step(struct tpm2_policy *policy,
++			    struct tpm2_policy_cmd *cmd, u8 *digest)
++{
++	const u8 *params = cmd->params;
++	__be32 code = cpu_to_be32(cmd->code);
++	u16 alg = policy->hash_alg;
++	u16 size = policy->digest_size;
++	union tcg_hash_ctx hash;
++	u8 args[TPM2_MAX_DIGEST_SIZE];
++	int rc;
++
++	if (cmd->code == TPM2_CC_POLICY_PASSWORD)
++		code = cpu_to_be32(TPM2_CC_POLICY_AUTH_VALUE);
++
++	tcg_hash_init(alg, &hash);
++	tcg_hash_update(alg, &hash, digest, size);
++	tcg_hash_update(alg, &hash, &code, sizeof(code));
++
++	switch (cmd->code) {
++	case TPM2_CC_POLICY_PCR:
++		rc = tpm2_policy_parse_pcr(cmd, size);
++		if (rc)
++			return rc;
++		tcg_hash_update(alg, &hash, cmd->params, cmd->len);
++		tcg_hash_update(alg, &hash, cmd->pcr_digest, size);
++		break;
++	case TPM2_CC_POLICY_COMMAND_CODE:
++		if (cmd->len != sizeof(u32))
++			return -EINVAL;
++		tcg_hash_update(alg, &hash, params, cmd->len);
++		break;
++	case TPM2_CC_POLICY_LOCALITY:
++		if (cmd->len != sizeof(u8) || !*params)
++			return -EINVAL;
++		/* Intersect ordinary masks, but hash the input locality. */
++		if (!policy->locality)
++			policy->locality = *params;
++		else if (policy->locality < 32 && *params < 32)
++			policy->locality &= *params;
++		else if (policy->locality != *params)
++			return -EINVAL;
++		if (!policy->locality)
++			return -EINVAL;
++		tcg_hash_update(alg, &hash, params, cmd->len);
++		break;
++	case TPM2_CC_POLICY_COUNTER_TIMER: {
++		union tcg_hash_ctx operand;
++
++		/* operandB || offset || operation, without the TPM2B size. */
++		if (cmd->len < 2 * sizeof(u16) ||
++		    cmd->len - 2 * sizeof(u16) > TPM2_MAX_DIGEST_SIZE)
++			return -EINVAL;
++		tcg_hash_init(alg, &operand);
++		tcg_hash_update(alg, &operand, params, cmd->len);
++		tcg_hash_final(alg, &operand, args);
++		tcg_hash_update(alg, &hash, args, size);
++		break;
++	}
++	case TPM2_CC_POLICY_AUTH_VALUE:
++		if (cmd->len)
++			return -EINVAL;
++		policy->auth_mode = TPM2_POLICY_AUTH_VALUE;
++		break;
++	case TPM2_CC_POLICY_PASSWORD:
++		if (cmd->len)
++			return -EINVAL;
++		if (IS_ENABLED(CONFIG_TCG_TPM2_HMAC))
++			return -EOPNOTSUPP;
++		policy->auth_mode = TPM2_POLICY_AUTH_PASSWORD;
++		break;
++	default:
 +		return -EOPNOTSUPP;
++	}
 +
- 	auth = kzalloc_obj(*auth);
- 	if (!auth)
- 		return -ENOMEM;
- 
- 	auth->session = TPM_HEADER_SIZE;
--	auth->hash_alg = TCG_ALG_SHA256;
--	auth->digest_size = SHA256_DIGEST_SIZE;
-+	auth->hash_alg = hash_alg;
-+	auth->digest_size = size;
- 	auth->salted = track && IS_ENABLED(CONFIG_TCG_TPM2_HMAC);
- 	buf = kzalloc(TPM_BUFSIZE, GFP_KERNEL);
- 	if (!buf) {
-@@ -1035,9 +993,9 @@ static int tpm2_start_session(struct tpm_chip *chip, u8 type, bool track,
- 	tpm_buf_reset(buf, TPM2_ST_NO_SESSIONS, TPM2_CC_START_AUTH_SESS);
- 	tpm_buf_append_u32(buf, null_key);
- 	tpm_buf_append_u32(buf, TPM2_RH_NULL);
--	get_random_bytes(auth->our_nonce, sizeof(auth->our_nonce));
--	tpm_buf_append_u16(buf, sizeof(auth->our_nonce));
--	tpm_buf_append(buf, auth->our_nonce, sizeof(auth->our_nonce));
-+	get_random_bytes(auth->our_nonce, size);
-+	tpm_buf_append_u16(buf, size);
-+	tpm_buf_append(buf, auth->our_nonce, size);
- 
- #ifdef CONFIG_TCG_TPM2_HMAC
- 	if (auth->salted) {
-@@ -1059,7 +1017,7 @@ static int tpm2_start_session(struct tpm_chip *chip, u8 type, bool track,
- 	} else {
- 		tpm_buf_append_u16(buf, TCG_ALG_NULL);
- 	}
--	tpm_buf_append_u16(buf, TCG_ALG_SHA256);
-+	tpm_buf_append_u16(buf, hash_alg);
- 
- 	rc = tpm_ret_to_err(tpm_transmit_cmd(chip, buf, 0, "StartAuthSession"));
- 	if (auth->salted)
-@@ -1093,14 +1051,15 @@ int tpm2_start_auth_session(struct tpm_chip *chip)
- 	if (!IS_ENABLED(CONFIG_TCG_TPM2_HMAC) || chip->auth)
- 		return 0;
- 
--	return tpm2_start_session(chip, TPM2_SE_HMAC, true, NULL);
-+	return tpm2_start_session(chip, TPM2_SE_HMAC, true, TCG_ALG_SHA256, NULL);
- }
- EXPORT_SYMBOL(tpm2_start_auth_session);
- 
- /**
-- * tpm2_start_policy_session() - Start a SHA-256 policy session
-+ * tpm2_start_policy_session() - Start a policy session
-  * @chip: TPM chip
-  * @auth_value: Track the session for PolicyAuthValue HMAC authorization
-+ * @hash_alg: Name algorithm of the object to authorize
-  * @handle: Returned policy session handle
-  *
-  * A tracked session replaces the chip's cached authorization session. It is
-@@ -1111,12 +1070,12 @@ EXPORT_SYMBOL(tpm2_start_auth_session);
-  * Return: 0 on success or a negative errno.
-  */
- int tpm2_start_policy_session(struct tpm_chip *chip, bool auth_value,
--			      u32 *handle)
-+			      u16 hash_alg, u32 *handle)
++	tcg_hash_final(alg, &hash, digest);
++	return 0;
++}
++
++static int tpm2_policy_verify(const struct tpm2_key_context *ctx)
++{
++	/* TPM2B size, type, nameAlg, objectAttributes, authPolicy size. */
++	const size_t auth_policy_offset = 4 * sizeof(u16) + sizeof(u32);
++	struct tpm2_policy *policy = ctx->policy;
++	u8 digest[TPM2_MAX_DIGEST_SIZE] = {};
++	unsigned int i;
++	int rc;
++
++	if (ctx->pub_len < auth_policy_offset || ctx->priv_len < sizeof(u16) ||
++	    get_unaligned_be16(ctx->pub) != ctx->pub_len - sizeof(u16) ||
++	    get_unaligned_be16(ctx->priv) != ctx->priv_len - sizeof(u16))
++		return -EINVAL;
++
++	policy->hash_alg = get_unaligned_be16(ctx->pub + 2 * sizeof(u16));
++	policy->digest_size = tcg_hash_digestsize(policy->hash_alg);
++	if (!policy->digest_size)
++		return -EOPNOTSUPP;
++	if (get_unaligned_be16(ctx->pub + auth_policy_offset - sizeof(u16)) !=
++	    policy->digest_size || ctx->pub_len < auth_policy_offset + policy->digest_size)
++		return -EINVAL;
++
++	for (i = 0; i < policy->count; i++) {
++		rc = tpm2_policy_step(policy, &policy->cmds[i], digest);
++		if (rc)
++			return rc;
++	}
++
++	if (crypto_memneq(digest, ctx->pub + auth_policy_offset, policy->digest_size))
++		return -EINVAL;
++
++	return 0;
++}
++
+ static int tpm2_key_decode(struct trusted_key_payload *payload,
+ 			   struct trusted_key_options *options,
+ 			   u8 **buf, unsigned int *blob_len)
  {
- 	if (auth_value)
- 		tpm2_end_auth_session(chip);
+ 	struct trusted_key_tpm *private = options->private;
+-	int ret;
+-	struct tpm2_key_context ctx;
++	struct tpm2_policy policy = {};
++	struct tpm2_key_context ctx = { .policy = &policy };
+ 	u8 *blob;
+-
+-	memset(&ctx, 0, sizeof(ctx));
++	int ret;
  
--	return tpm2_start_session(chip, TPM2_SE_POLICY, auth_value, handle);
-+	return tpm2_start_session(chip, TPM2_SE_POLICY, auth_value, hash_alg, handle);
+ 	ret = asn1_ber_decoder(&tpm2key_decoder, &ctx, payload->blob,
+ 			       payload->blob_len);
+ 	if (ret < 0)
+ 		return ret;
+ 
+-	if (ctx.has_policy)
++	if (policy.count) {
++		if (private->policyhandle)
++			return -EINVAL;
++		ret = tpm2_policy_verify(&ctx);
++		if (ret)
++			return ret;
+ 		return -EOPNOTSUPP;
++	}
+ 
+ 	if (ctx.priv_len + ctx.pub_len > MAX_BLOB_SIZE)
+ 		return -EINVAL;
+@@ -142,13 +330,41 @@ static int tpm2_key_decode(struct trusted_key_payload *payload,
+ 	return 0;
  }
- EXPORT_SYMBOL_GPL(tpm2_start_policy_session);
  
-diff --git a/include/linux/tpm.h b/include/linux/tpm.h
-index f6869306cb6e..c27f94fc7fb1 100644
---- a/include/linux/tpm.h
-+++ b/include/linux/tpm.h
-@@ -307,7 +307,7 @@ void tpm_buf_append_auth(struct tpm_chip *chip, struct tpm_buf *buf,
+-int tpm2_key_policy(void *context, size_t hdrlen,
+-		    unsigned char tag,
+-		    const void *value, size_t vlen)
++int tpm2_key_policy_code(void *context, size_t hdrlen, unsigned char tag,
++			 const void *value, size_t vlen)
+ {
+ 	struct tpm2_key_context *ctx = context;
++	struct tpm2_policy *policy = ctx->policy;
++	const u8 *v = value;
++	u32 code = 0;
++	size_t i;
++
++	if (policy->count >= ARRAY_SIZE(policy->cmds))
++		return -E2BIG;
++	if (!vlen || vlen > sizeof(code) || (v[0] & 0x80) ||
++	    (vlen > 1 && !v[0] && !(v[1] & 0x80)))
++		return -EINVAL;
  
- int tpm2_start_auth_session(struct tpm_chip *chip);
- int tpm2_start_policy_session(struct tpm_chip *chip, bool auth_value,
--			      u32 *handle);
-+			      u16 hash_alg, u32 *handle);
- int tpm_buf_fill_hmac_session(struct tpm_chip *chip, struct tpm_buf *buf);
- int tpm_buf_check_hmac_response(struct tpm_chip *chip, struct tpm_buf *buf,
- 				int rc);
+-	ctx->has_policy = true;
++	for (i = 0; i < vlen; i++)
++		code = (code << 8) | v[i];
++
++	policy->cmds[policy->count].code = code;
++	return 0;
++}
++
++int tpm2_key_policy_params(void *context, size_t hdrlen, unsigned char tag,
++			   const void *value, size_t vlen)
++{
++	struct tpm2_key_context *ctx = context;
++	struct tpm2_policy *policy = ctx->policy;
++	struct tpm2_policy_cmd *cmd = &policy->cmds[policy->count];
++
++	/* The preceding commandCode action caps the number of entries. */
++	if (vlen > MAX_BLOB_SIZE)
++		return -E2BIG;
++	cmd->params = value;
++	cmd->len = vlen;
++	policy->count++;
+ 	return 0;
+ }
+ 
 -- 
 2.47.3
 
