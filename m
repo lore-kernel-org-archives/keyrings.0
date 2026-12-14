@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.37.111.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797271955;
-	b=1Vwnq5wf8z4egG1re61bpyQ14JZ7oLKrXZ6/N7kAR9RnpZAZIWCXLOmXlGQmVVAEgKK/
-	 PF7GvlxndyZfxvoGul6YfzZ66VBpn3yAyOsFMx6yPK9iSMJbAtphQFbhPjeg065ikv3dw
-	 EITyJealt/8JiOVNrxu97TpTxESC4BjTjL+xxq9npaT5kehRmecLfUhj6V4tSyXqYmh2v
-	 iJE6XRBWIsrSw7mhG0By7ViabzQc6gWleyu/pemNE6RNDKsM47MBlbGDlh94bhH+RPVhH
-	 z7diNDreAoTRokoft0VvsaWKEkn48yWk0Wsbe6/1o2NyXPwg7zzF6Ey5Kgu1umDLueA==
+	t=1797273840;
+	b=eVKjgbGC59HDDzFpOA9P4CQSf9xAWxfrOSznu8wH2vTcKJXu+aM/kFuojqMw2CscUZOw
+	 1hH7B+RwtpFSw7OzHgwcfuVgyrZ15NfgTloAUxU6ebJp1O3npQV7CQz1IAN9NpcKCU8DG
+	 zPJR1ivzVh76Wzp0GXVZDbYOuJ+vb2neoZwSWOFHBBXL7x2uOLzQ8huttmQ/hxc2O3n79
+	 rIrxaHue9zgm9kGJTOgC6j9pqB2vmlxterVGR8TzGpVsxv2+vJUePoVj9RAvt+TlAjIpz
+	 2n4SBzNN/2gx/97tUN/wXb7lpu3GqHcyja+QtpwA/WrnSFDuuZZ/jKJnMAQrVk5r6Xg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797271955;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797273840;
 	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
 	 Date:In-Reply-To:References:Autocrypt:Content-Type:
 	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=o+QfUmX2dMmUz/GfBR9Sg4KygPx6VGQuYuO1Gi0uld4=;
-	b=l9xwuys+OzVoSjYGRel5us6Y91+xbN5/mwGhAZmm4feyLiImyvXkLO1q/CUNDS3vPCNx
-	 8JuXMU3mncQNkuZpFGhBYhPruA6FtFw4FDIAQRCOXlVH8DUPnefL7xknf/n1IJA/911rE
-	 QnerQwG84f0UBPQ4PvpFbe3RB9FGfzO7uES1nhB1GgOnbfKky8rQ5cGcF3Lh9Yzznowt6
-	 waweZy1IB/8wk/OZxDYTRATjdRPsg5tIjky4kQh4Jr5K5VRucmJZtpOxi4fhc60sAqLI8
-	 iJGcDdA0HRiBYuqXMqvLMibXlT5R9M4UudstAIhnwBpw3ewFJYtonAJnHIVKYwahNRg==
+	bh=FEjMrZIulvOu1rsD/tQYl7+CpguABYbD2lKgEg+VXVQ=;
+	b=XrIWBDRVXJuBqXbWmFiY4WCaCexPe0EHtGz+MeHWuJm5Kh6Rr6TjOMasG7Lbi/MCaxrm
+	 qtk6QCwE5//cX3thQwQQ/tyx5jh6MjI6WQtbjXJqQHqif8vwnIZ/cB1B3/16u1J6XzgC6
+	 rApbflTAVq8pYsuGQxVwMdxjDxwNTPnxaprcnC3A2FgjfOJebDqBKYlP7UbyKmtd5QxeG
+	 PTIkjGvLnapqhkkeKhcahLV/r/xP1qhO2TsxXOsyxDrRtE7g5Dxs8LoXmc9o3CxU6sESp
+	 K27kzzgAPgPObnYXa+Y71KadvgD7PqIlDFTmb2M2wPJuBlzogbPA/Ao5B8kLqr8GaIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=HansenPartnership.com;
 	spf=pass smtp.mailfrom=HansenPartnership.com;
-	dkim=pass header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=qFfX8DKX;
+	dkim=pass header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=v6tg9dUp;
 	arc=none smtp.remote-ip=198.37.111.173
 Received: from lamorak.hansenpartnership.com (lamorak.hansenpartnership.com [198.37.111.173])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 144D8606A32D;
-	Mon, 14 Dec 2026 18:12:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 144D8606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60A04606A321;
+	Mon, 14 Dec 2026 18:43:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60A04606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=HansenPartnership.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=HansenPartnership.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=qFfX8DKX
+	dkim=pass (1024-bit key) header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=v6tg9dUp
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-	d=hansenpartnership.com; s=20151216; t=1797271953;
-	bh=EPeU9LIoFH4ksjVaRHLTVVOX6PAMEWoS415Cw4pa4EA=;
+	d=hansenpartnership.com; s=20151216; t=1797273838;
+	bh=0ehfQxAkyWnuFHtgP29KTR2MdOEvl8l+nc3sZB/G4iM=;
 	h=Message-ID:Subject:From:To:Date:In-Reply-To:References:From;
-	b=qFfX8DKXVdjeppfOHN8Msn2beJjyr3dLLq6y3EyDMKZQp4134cY7jRrAG9irDBqTk
-	 d9bLUMQxVorFw4pgUD0vjJJsQq0PyQNsyFuXJ7RPkiuMsZZFwYF64CIJDij5ySmtMK
-	 6KXSMqpuaT24gP9f2RrXcD2SFmACxdKHCa4L3psw=
+	b=v6tg9dUpBaAY3RNe8859no36YhON6T2ZRxCGVKHpuChKL3NpXhKwhAoK/W6U5xuIv
+	 XDT8zuYIP13IzY952pMoW6hlpZweUogVwHh06830y9Mj9xYwSYJSEupF394keYAINp
+	 EKxQIo6yiJs0pCTCN7nnEk1TyuJrLsJ18ac6WZtw=
 Received: from lingrow.int.hansenpartnership.com (unknown [IPv6:2601:5c4:4300:d341::8309])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519MLKEM768 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lamorak.hansenpartnership.com (Postfix) with ESMTPSA id 3DC7B1C00A3;
-	Mon, 14 Dec 2026 13:12:33 -0500 (EST)
-Message-ID: <77858cf00a24057d0162c69af4a79308fb739ea8.camel@HansenPartnership.com>
-Subject: Re: [PATCH v2 24/32] KEYS: trusted: Verify embedded TPMKey policies
+	by lamorak.hansenpartnership.com (Postfix) with ESMTPSA id 5E5C81C033B;
+	Mon, 14 Dec 2026 13:43:57 -0500 (EST)
+Message-ID: <f93c6958f38149d82a46a205e94842cd69209dac.camel@HansenPartnership.com>
+Subject: Re: [PATCH v2 29/32] KEYS: trusted: Support TPMKey PolicyOR branches
 From: James Bottomley <James.Bottomley@HansenPartnership.com>
 To: Jarkko Sakkinen <jarkko@kernel.org>, keyrings@vger.kernel.org
 Cc: linux-doc@vger.kernel.org, linux-integrity@vger.kernel.org, 
@@ -63,10 +63,10 @@ Cc: linux-doc@vger.kernel.org, linux-integrity@vger.kernel.org,
  <roberto.sassu@huawei.com>, Ross Philipson <ross.philipson@gmail.com>,
  "Serge E. Hallyn" <serge@hallyn.com>, Shuah Khan	
  <skhan@linuxfoundation.org>
-Date: Mon, 14 Dec 2026 13:12:32 -0500
-In-Reply-To: <20261214021420.1799762-25-jarkko@kernel.org>
+Date: Mon, 14 Dec 2026 13:43:56 -0500
+In-Reply-To: <20261214021420.1799762-30-jarkko@kernel.org>
 References: <20261214021420.1799762-1-jarkko@kernel.org>
-	 <20261214021420.1799762-25-jarkko@kernel.org>
+	 <20261214021420.1799762-30-jarkko@kernel.org>
 Autocrypt: addr=James.Bottomley@HansenPartnership.com;
  keydata=mQENBE58FlABCADPM714lRLxGmba4JFjkocqpj1/6/Cx+IXezcS22azZetzCXDpm2MfNE
  lecY3qkFjfnoffQiw5rrOO0/oRSATOh8+2fmJ6el7naRbDuh+i8lVESfdlkoqX57H5R8h/UTIp6gn
@@ -108,44 +108,51 @@ Precedence: list
 MIME-Version: 1.0
 
 On Mon, 2026-12-14 at 04:14 +0200, Jarkko Sakkinen wrote:
-[...]
+> A PolicyOR digest alone does not tell the kernel which assertions to
+> execute. Follow the tpm2-library policy compiler: each branch starts
+> with PolicyRestart and the closing PolicyOR supplies the ordered list
+> of branch digests.
+>=20
+> Verify each branch before replay and hash the concatenated digests
+> without their wire lengths. Skip the remaining alternatives after a
+> successful branch and try the next one only on an assertion mismatch.
+> Also accept a single path whose digest is in a PolicyOR list.
+>=20
+> Allocate the branch stack for the root and at most one branch per
+> command. Keeping the digests on the kernel stack exceeds the default
+> frame size limit on i386 with Clang.
 
-> +	if (cmd->code =3D=3D TPM2_CC_POLICY_PASSWORD)
-> +		code =3D cpu_to_be32(TPM2_CC_POLICY_AUTH_VALUE);
-[...]
-> +	case TPM2_CC_POLICY_AUTH_VALUE:
-> +		if (cmd->len)
-> +			return -EINVAL;
-> +		policy->auth_mode =3D TPM2_POLICY_AUTH_VALUE;
-> +		break;
-> +	case TPM2_CC_POLICY_PASSWORD:
-> +		if (cmd->len)
-> +			return -EINVAL;
-> +		if (IS_ENABLED(CONFIG_TCG_TPM2_HMAC))
-> +			return -EOPNOTSUPP;
-> +		policy->auth_mode =3D TPM2_POLICY_AUTH_PASSWORD;
-> +		break;
+The current ASN.1 spec has no PolicyOR statement, largely because it
+already contains Signed policy, which is effectively a mutable
+implementation of PolicyOR ... and you can make it immutable simply by
+shredding the key if that was the desire.  The reason is it's simply
+easier to add single policy strands to existing keys one at a time to
+make up the complete OR policy ... which can't be done with the true
+policyOR because it has to be created all at once because of the lack
+of mutability.
 
-There's a confusion here which seems to permeate the patches.  I
-thought I covered it in section 4.3.1 of the key spec:
+However, if PolicyOR were to be implement, it would be implemented
+identically to how signed policy works using the authPolicy sequence.
 
-https://www.hansenpartnership.com/draft-bottomley-tpm2-keys.html#section-4.=
-3.1
+https://www.hansenpartnership.com/draft-bottomley-tpm2-keys.html#section-5
 
-TPM2_CC_POLICY_PASSWORD isn't a legal value for a TPMKey ASN.1 policy.
-The value is always TPM_CC_POLICY_AUTH_VALUE because that's what the
-policy must hash.  When that does appear in the policy, it's an
-implementation choice what actual policy command code to use because
-that depends on whether the implementation is using HMAC or simple
-passwords.
+except that the prefix in=20
 
-In reality, since using policy costs way more than doing HMAC, usually
-a policy implementation is always using HMACs so there's no real
-choice.  This could be realised, with quite a bit of simplification, in
-the current code simply by making policy processing depend on
-CONFIG_TCG_HMAC, then you wouldn't need to thread the variable that
-sort of represents are we doing HMAC but seems to not quite reflect
-this in all cases leading to a couple of apparent bugs.
+https://www.hansenpartnership.com/draft-bottomley-tpm2-keys.html#section-5.=
+1.2
+
+would allow for the PolicyOR as well as PolicyAuthorize (and the prefix
+would become mandatory).  That way the same mechanisms would easily
+work for both.
+
+You can see how this works (for PolicyAuthorize) in the original policy
+patch posting:
+
+https://lore.kernel.org/linux-integrity/20240524130459.21510-7-James.Bottom=
+ley@HansenPartnership.com/
+
+Where most of the added complexity is processing the signatures and
+looping over the policy strands is quite easy.
 
 Regards,
 
