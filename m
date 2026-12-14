@@ -1,47 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=83.223.78.233
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797242157;
-	b=HuwyHvqnwcM92MEvd6/fIddJXwcFvVaKOKMs2fwVcdXEPxyXoX0h6D5nMe1yD59HRVYm
-	 C2DjQidPNCZt2ZKFjkQcAd7eQvpie4Gljz74McPXbOpkUDX/Lzzbt2Xo1r2mQ0363vh3f
-	 qL+uKoJd1tuBM3mx1kzOiTlXUd6ckV7MRJeONRHDGHl3RPWvqm9NuSDa+zIw1hywCvMhI
-	 4ERUt2cF2juN1fja1NsNvnyaSzm3PjsOnBwkkD9g7z6dn9Gn4XdXi1AGSv+zbkAkj5umg
-	 yUdnQG/Gzu3+xWGViuaqLGBwKWGvpRFIQZ4RgJ08fPTWLahSP5dY2zQ0zysbzTB8l6g==
+	t=1797247177;
+	b=wqwV3AXy72n1kVPdZ6gkmbGb2O3OapezAYvn/5V6ANqGMBaY/2/Xfu3XSlolV/7q6a3Y
+	 Klbq4h+Sx7UXUbki12vlpJ1QqHbiOYteKUtzymeQHY+GEEtpOEIjq0XkqPPxP+DS0nEpt
+	 NwxbBq86JlFfTnJHyiE47admqtRLD1wmuHTsKp2G6qBc94hP2mo1Ipe/FzJHfO8vaZH8X
+	 jY8zJyZLB4O47MwfLxuYaZj1HPGUDsQt6i2RC/NS+oHpPQVkCWMAhFVbC+wB/y2Isw0BA
+	 2XxMKh7CILK/XzM0LuriJdVDQRG32jcv+NkyeHDlJjAkkeZXJjPTxR7dA6pRdAHXRMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797242157;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797247177;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=dL6N6ksOlHQNhtR3EMe8NXBQDu9YYpsB397qa+CZYcU=;
-	b=tx8nhtyGELVJvnJYyIOSWReEU2grZZsle/1VNppG2tbf18D8XoaM4obEhRNCLi0SxMjQ
-	 hNqn+4elexzSsj7CKEwnHm3yzmb9QCukA/dIAzoaQ55RBRTJ9SeMHlwwfngDT3OTuZEuF
-	 iUX3KMgmUmURzSv0N8HSiY9QIVHn4/PILidhGuJfaLihalA76qTYXc8tS1q9WkEydDOmH
-	 6ywMutyFOTNMWkfOZduxxQs5nh2C6rWvbtcjk6sumKWd2oFjVzYXbeaVNgh8WppSwV7z1
-	 +waWDSHphZU8YWcn5UdyRc8qYRa1UB3JFFWoOt739LGsx4jjnIE/apu702BFSqIzwfQ==
+	bh=aaNZ+Kuxz2PKGCl3olnWZFg56U6uS0+PMLy6nxApMHg=;
+	b=HXG7sf2qkYdCEjmCaOtpjx/p+valCl3AHwq7mNNOFfKRj/UIjHsV2bLuscuAHKBZS4cB
+	 63eDExn37xA4A5AbM+QfmEynUS43JbL67a+BBNaYBJRd14ZyL3l0ztdTMhZQGgLEdq9kV
+	 emGVozah4fOEkBVxxC82bVB3HHqKUvAUB5OifySwFK7sEJgdwuo2wQTd6XV8fVN1nzbMM
+	 nJNTsIXrUsabaAQ3KhoUvRF0X0UUYyowdYJtmLh+UW/tI0ugw9anUBwjBn/28dHdOKDP5
+	 peDbkotggN0zzadlXG1uUMmkU+nvMseiljd2gIynwAcqr5sfuAy/0HTHj/QTRg5O1Gw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=wunner.de;
-	spf=pass smtp.mailfrom=wunner.de;
-	arc=none smtp.remote-ip=83.223.78.233
-Received: from mailout2.hostsharing.net (mailout2.hostsharing.net [83.223.78.233])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=loxtRxpX;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06A24606A327;
-	Mon, 14 Dec 2026 09:55:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06A24606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=wunner.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wunner.de
-Received: from h08.hostsharing.net (h08.hostsharing.net [IPv6:2a01:37:1000::53df:5f1c:0])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature ECDSA (secp384r1) server-digest SHA384
-	 client-signature ECDSA (secp384r1) client-digest SHA384)
-	(Client CN "*.hostsharing.net", Issuer "Thawte G5 TLS ECC P-384 SHA384 2022 CA2" (verified OK))
-	by mailout2.hostsharing.net (Postfix) with ESMTPS id 8C0396C7;
-	Mon, 14 Dec 2026 10:55:47 +0100 (CET)
-Received: by h08.hostsharing.net (Postfix, from userid 100393)
-	id 84DB96018CF1; Mon, 14 Dec 2026 10:55:47 +0100 (CET)
-Date: Mon, 14 Dec 2026 10:55:47 +0100
-From: Lukas Wunner <lukas@wunner.de>
-To: Eric Biggers <ebiggers@kernel.org>
-Cc: Jarkko Sakkinen <jarkko@kernel.org>, keyrings@vger.kernel.org,
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 33DA7606A681;
+	Mon, 14 Dec 2026 11:19:37 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=loxtRxpX
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 6ECA41F00936;
+	Mon, 14 Dec 2026 11:19:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797247177;
+	bh=aaNZ+Kuxz2PKGCl3olnWZFg56U6uS0+PMLy6nxApMHg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=loxtRxpXlL3JGTwmAbrDT3VJW09QAMoqXpRImX6zoZfzvXFRs1PrOC4tRYUfxzssb
+	 nfI2rr4gnEJRwB3DpwZ00PzsnQxPZWaNLXYuHmM78CfjHfb4M9SQ3GmoZrdACIzMyp
+	 tFjOvv/18MxtlVrOnQbi4XgeuePuk1o1j4LoZxUBQZOsHniO7h/VP+RXF9wmgiCnnG
+	 gS8Th8Kr+kdDJS0K0dHw5QNxzU5jKk1dMKypY0ilw7vb4XHPOF54g7QAMlIkc/vdvc
+	 fNJGumZcCpD6T0ZD2a7BUIw/v6cOQWSJEDuuBrGfrF6sgZOaZzyV8MSawDpir/edgp
+	 eJSYRA25ezLeA==
+Date: Mon, 14 Dec 2026 13:19:33 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Lukas Wunner <lukas@wunner.de>
+Cc: Eric Biggers <ebiggers@kernel.org>, keyrings@vger.kernel.org,
 	linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org,
 	linux-security-module@vger.kernel.org,
 	David Howells <dhowells@redhat.com>,
@@ -53,10 +54,11 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>, keyrings@vger.kernel.org,
 	"Serge E. Hallyn" <serge@hallyn.com>
 Subject: Re: [PATCH v3] KEYS: keyctl: Introduce optional
  CONFIG_ASYMMETRIC_KEY_PKEY
-Message-ID: <ax-9I9cPMVvCongk@wunner.de>
+Message-ID: <ax_QxYVfp_QHNDsK@kernel.org>
 References: <20261212232652.4115402-1-jarkko@kernel.org>
  <ax5wT1ZmN5pjNR4C@wunner.de>
  <20261214032500.GA2112@sol>
+ <ax-9I9cPMVvCongk@wunner.de>
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -68,27 +70,34 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261214032500.GA2112@sol>
+In-Reply-To: <ax-9I9cPMVvCongk@wunner.de>
 
-On Sun, Dec 13, 2026 at 07:25:00PM -0800, Eric Biggers wrote:
-> TURRIS_SIGNING_KEY is a separate key type that doesn't use
-> ASYMMETRIC_KEY_TYPE or ASYMMETRIC_PUBLIC_KEY_SUBTYPE.  So, KEYCTL_PKEY
-> can't depend on or select ASYMMETRIC_PUBLIC_KEY_SUBTYPE.
+On Mon, Dec 14, 2026 at 10:55:47AM +0100, Lukas Wunner wrote:
+> On Sun, Dec 13, 2026 at 07:25:00PM -0800, Eric Biggers wrote:
+> > TURRIS_SIGNING_KEY is a separate key type that doesn't use
+> > ASYMMETRIC_KEY_TYPE or ASYMMETRIC_PUBLIC_KEY_SUBTYPE.  So, KEYCTL_PKEY
+> > can't depend on or select ASYMMETRIC_PUBLIC_KEY_SUBTYPE.
+> > 
+> > Also, enabling TURRIS_SIGNING_KEY shouldn't silently enable asymmetric
+> > keyctl() operations or CRYPTO_AKCIPHER.
+> > 
+> > Having a hidden KEYCTL_PKEY symbol selected by each provider, as this
+> > patch does, is the right design here.
 > 
-> Also, enabling TURRIS_SIGNING_KEY shouldn't silently enable asymmetric
-> keyctl() operations or CRYPTO_AKCIPHER.
+> Understood, thanks for the explanation.
 > 
-> Having a hidden KEYCTL_PKEY symbol selected by each provider, as this
-> patch does, is the right design here.
+> Aside from splitting out the cleanups, this is
+> Reviewed-by: Lukas Wunner <lukas@wunner.de>
+> 
+> The patch may cause breakage for iwd users who don't know that they need
+> to enable an extra Kconfig item now.  I'm not sure if that's okay.
 
-Understood, thanks for the explanation.
+Thank you, I'll let this rest for a while and think about how to
+do this properly.
 
-Aside from splitting out the cleanups, this is
-Reviewed-by: Lukas Wunner <lukas@wunner.de>
+> 
+> Thanks,
+> 
+> Lukas
 
-The patch may cause breakage for iwd users who don't know that they need
-to enable an extra Kconfig item now.  I'm not sure if that's okay.
-
-Thanks,
-
-Lukas
+Br, Jarkko
