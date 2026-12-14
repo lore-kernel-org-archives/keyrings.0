@@ -1,88 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.194
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.37.111.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797254581;
-	b=0ZNQfjFE0LWBmqYa1cDgUHO/vQzNZOxaaI3IXFE7u9yrDTKDomsZIeAbXz6/jTjFkj6O
-	 QZJSThDA2AUGMbHed8GAKMTJKaKR5SjMpWJkMzCaQbv2SteiyQb9PpL3U3h8HlTNNnWS/
-	 nRSsjnDGXsFWzZNeMA1beffG/sXocUPsmdLvvKJwDoprmu+Dg61jHnHpETn/6YZjff/TY
-	 LnIGhQu6Id0Dsh1DAjTDlfTQG2eEW4ZcZ7vkJ/BNL2xJxdAZu21VQFeyDw84kpNq2JkyF
-	 UxTGtwtWZ5Y9vFXldADRgS24cpbrqnPgM1Kp6gPFUn9dZ9IZyeTE6Eftvb/JkpdcWog==
+	t=1797258276;
+	b=HTkhBHw6/tHajNDjV9c9YRkxYbHPehEhDAjVIqzxiYIWSpp7sm0itj1ZPZyV99uCR/98
+	 ze9OtK/OW1oau+iOiZ5a89YpP+rGKBn7n09BlrwmDBeEOFIIC5wLLip1UWSyY2yb3q0C/
+	 jAZLzzpWe6cQWvPkTdUeTmMHtIgH2t3+XuzzzdWHbkDUR5SHE1re7G0wpczW76NFwla1s
+	 RHd90+ZSE6z09OgM7GMWLW7qHLSG5nJVB8anBfbAQWqiXDwjKTP4LCZyzNpHy9gzPpL12
+	 MZiu5+axNXnzQO1VP0g1X8cBZs0ZF1Rnpsnjf4nbnZgBApsK/cCJ7zJ1+dIxfEEwCtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797254581;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=dZO9QuT6/nCfLQKuWaTc7Xjqj8wCRM9azre59Wqe/DQ=;
-	b=2WN9YSM2kb6vv1lKOmq7xHhXqPF3vOLAhzjG7aMXpDDef4Zh3BclqzqOPHOD1JotkInY
-	 LYWww3YPEsGse8FPZSWS3nv6iYOI/JZPb1XwdxlRe3tYv89iTo3rAiVi4tJKr9hePNmh0
-	 vVx1tTR2xIn8Qoy42QvAzkOxNOyNj+kERjfsFURUPGZTFp4ifmlKVSkKrbIy7Ue1Cw7nI
-	 3mkJrfLMs7t5EK3Q5eDx3jreJwWnovIBEYr1vRccL+jlzTBfTjRJXOnzIlsyL6yRARE3b
-	 hTeHsvbPVIM6+DirwY+iE7k3Th15qunZL4rbrGyINjLeIQJsCo/oKIDuc8DZhN4kSag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797258276;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Autocrypt:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=tu1HoUXNEOpEi8qJPbULRUBYNEmpmah2e10azafO6Hw=;
+	b=RYHTnBaZNRa3uswWJVGAHQsqc+t0wqxVb4/Hb+9sR9HxZfLfVvnqhTYf1WIzWLw6k78V
+	 Jh954RqnpUCTdraeDZQ6kIa5bdzBeWI1t7hLxwYOuU92Dy0D45Zzjqy3pRQvoCNtK7eUR
+	 pdBodlItLLhSEAPnMKaFBi4cXUrD0pfCD2/KXWJeE6ypuuAfDqW02UjQXMuenv0t9X41q
+	 bfCg5S5fwp6Xn7JM/qdorSBYS3syTuQNXPIIzdzqvtnb3KNrq918Iy08IUNqfAM2ySL1T
+	 wcN9UegwE2pG3wn4ZJ/OUbkEVFPmT0cveVlN/g4DoWvgUPOKL/yW1XtmicG74DMMWmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OEXGUTQz;
-	arc=none smtp.remote-ip=209.85.128.194
-Received: from mail-yw1-f194.google.com (mail-yw1-f194.google.com [209.85.128.194])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=HansenPartnership.com;
+	spf=pass smtp.mailfrom=HansenPartnership.com;
+	dkim=pass header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=WtnkFAmW;
+	arc=none smtp.remote-ip=198.37.111.173
+Received: from lamorak.hansenpartnership.com (lamorak.hansenpartnership.com [198.37.111.173])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C60F606A33C
-	for <keyrings@vger.kernel.org>; Mon, 14 Dec 2026 13:23:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C60F606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AB83606A327;
+	Mon, 14 Dec 2026 14:24:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AB83606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=HansenPartnership.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=HansenPartnership.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OEXGUTQz
-Received: by mail-yw1-f194.google.com with SMTP id 00721157ae682-8b51871c5c4so20736907b3.1
-        for <keyrings@vger.kernel.org>; Mon, 14 Dec 2026 05:23:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797254580; x=1797859380; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=dZO9QuT6/nCfLQKuWaTc7Xjqj8wCRM9azre59Wqe/DQ=;
-        b=OEXGUTQzSPSKBpzPyCkgiPxV+/MRZKEzWwvfQ6QxxclW/5LlD7ubTb/6M/pzpORo/+
-         yiQChjNhsVSQ0Tjv7lONGYvVAXnZGy7oQUym3emIGFZxF6n8ghKvOrftGzoKY0SG5Pvo
-         oK/g0ebkte0K3qj2WTIGk0GXy8E3DbXopVXuYHkVq522PWPE1J2KfeN6lQm2GNZbHnR4
-         wR7zBbgyFQCJ0ilh1xsbiqtTdHqIRoRvKgYEL2ZUgGyMzj8CSMNKnigb2bqIkfEC3vOM
-         mjDBW6SI52DFXfyivT8VbS5GiCRvIMDthkchcXme2YfV8J5FgoZ6LRFrXQjrHOma8m4J
-         MhTQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797254580; x=1797859380;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=dZO9QuT6/nCfLQKuWaTc7Xjqj8wCRM9azre59Wqe/DQ=;
-        b=wjLDx7STGaJMHuj4MXc9feoM9k4EPRlr4V+HG5yqcBIhInbp8xzU3zXUa8EWb71snt
-         DZnoE8eCSVQ8S7grSFKGSXEEgx/Y4NDKd+mJyttOZC/zoI7WkRJSiirNWhtx4ZjwVf3B
-         60tP/sksaTuiyQOVOisMXP99/qMd2cOICoFsRiVUoyGlQjqTlVqpM7O9pykjC8Qtt9Rx
-         ZIik7UKUB0kDL2sZA1eRFyVfSM42zbI/5laxLJnROMCgl+JMWoUd2GmUSAOPLFmg0jCQ
-         7CB1nX7a63D7d39QbWuKHJDNek4xHSPWoa5gOGOLBA9GwHCLhpjdly4puUuC1WSVCYT5
-         nCNw==
-X-Forwarded-Encrypted: i=1; AL+hErF+K0xuSeR6ErqVO3CIWPr0jSwpVxRImcOWuij6iA8hkUHdZKGWJR3UHjSACtBLrQQjn5RoOO9idw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uE9jI+0oggvPE5v90G8q1MoHAUO66jKYB6egUQxHG3WKWyT3OJy
-	t11j67eGHFkaXoJGS5RVDmuCHqkFXvVJ6QpOcjXTkO+fQNAM+/3wZq8t
-X-Gm-Gg: AZFdTZd4ssotRQm2WrczRkW/lzXOwyyH/G9q8nIDXHrOopPIqh1YRDzfAyFWaiiMyHS
-	S9Jh7NQLKXUohXNrG6nRAyXkNAA7oodOYmVS/ewo+1oEOK3LwWkjFg46dOsYoyNZ53HBXKDVW1P
-	/wpO5MDgcnB5tJB08hzfIb9ZoxzlZ2BMel0+qbiarfKBpZlgOXCt8SVOsncCaGE0A1ye+WqyFAG
-	EheY6AfTVCg2SA/E6h9mqPoY6A1jDvGNLt90RySxzwXpZL5DN09CxwNrxktprnJ3opYHvx4AX73
-	I6ucm6+WX1lk2t2rZDmlUnbE3Sd3C4qqODcOnpSwVFmkUN3VFhm7oY8rHz834l5rjXAuz0SgqfL
-	A48jKTgCm8V/Lra2nCxIBpNawkbxGy1xU+N5uzwxLnGvx3/7oxHeoi9oHq0vH1X/o0ymnBVnJbF
-	stRgXQrrVVy6GmkirpRzbLIQbiSDmidbEwh59l2flTMLlRRKiDpwrhBBMLQ7tUqruy2nQCcR08C
-	9nqEMXACk8PYyFeD1HYRQMcjYOX4/kVpETjocORDTNdtWmogsEKjfcyfeAF7XedMHJD7sy+/ajJ
-	jzZU6RODwN6MS1bxUPb2mXtY1W5yenApSxTa
-X-Received: by 2002:a05:690c:4983:b0:8b0:a01e:2ce2 with SMTP id 00721157ae682-8b76f34a42amr32289867b3.15.1797254580429;
-        Mon, 14 Dec 2026 05:23:00 -0800 (PST)
-Received: from [10.0.0.48] ([71.69.222.122])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b77b811ffasm25310257b3.16.2026.12.14.05.22.59
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 05:23:00 -0800 (PST)
-Message-ID: <0590a2a4-eb7e-43db-a04c-3530e4ee1d20@gmail.com>
-Date: Mon, 14 Dec 2026 08:22:59 -0500
+	dkim=pass (1024-bit key, unprotected) header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=WtnkFAmW
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	d=hansenpartnership.com; s=20151216; t=1797258273;
+	bh=8JyT+0z6PWOZNTtMu0CjXD/qIXAXLOUplIjtLA7eD9M=;
+	h=Message-ID:Subject:From:To:Date:In-Reply-To:References:From;
+	b=WtnkFAmWa9EM5mstKBTILBEWiLdLCYSOOHlLAztzdNCTNqIjjwJfRhaxwyU8B2Ypl
+	 7FUQ6bdnSYcix2+JQuonVibC7hWrBSbUcZR94xHugTm/Pk39PxJszOoq/2FeAwHM3N
+	 mqPLEkAJPiC5/lRMN3BmpZS0gHxlGGuReS9aLvds=
+Received: from lingrow.int.hansenpartnership.com (unknown [IPv6:2601:5c4:4300:d341::8309])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by lamorak.hansenpartnership.com (Postfix) with ESMTPSA id 2AFF81C00D6;
+	Mon, 14 Dec 2026 09:24:33 -0500 (EST)
+Message-ID: <bdd16bf5cbf9de3eae58be56302f96d8edcb4cf1.camel@HansenPartnership.com>
+Subject: Re: [PATCH v2 02/32] tcg: Add hash and HMAC helpers for TCG
+ algorithm identifiers
+From: James Bottomley <James.Bottomley@HansenPartnership.com>
+To: Jarkko Sakkinen <jarkko@kernel.org>, keyrings@vger.kernel.org
+Cc: linux-doc@vger.kernel.org, linux-integrity@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-security-module@vger.kernel.org, Alec
+ Brown	 <alec.r.brown@oracle.com>, Ard Biesheuvel <ardb@kernel.org>, "Daniel
+ P. Smith"	 <dpsmith@apertussolutions.com>, David Howells
+ <dhowells@redhat.com>, Dmitry Kasatkin <dmitry.kasatkin@gmail.com>, Eric
+ Snowberg <eric.snowberg@oracle.com>, James Morris	 <jmorris@namei.org>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet	 <corbet@lwn.net>, Jonathan
+ McDowell <noodles@meta.com>, Justin Stitt	 <justinstitt@google.com>, Mimi
+ Zohar <zohar@linux.ibm.com>, Paul Moore	 <paul@paul-moore.com>, Peter Huewe
+ <peterhuewe@gmx.de>, Randy Dunlap	 <rdunlap@infradead.org>, Roberto Sassu
+ <roberto.sassu@huawei.com>, Ross Philipson <ross.philipson@gmail.com>,
+ "Serge E. Hallyn" <serge@hallyn.com>, Shuah Khan	
+ <skhan@linuxfoundation.org>
+Date: Mon, 14 Dec 2026 09:24:32 -0500
+In-Reply-To: <20261214021420.1799762-3-jarkko@kernel.org>
+References: <20261214021420.1799762-1-jarkko@kernel.org>
+	 <20261214021420.1799762-3-jarkko@kernel.org>
+Autocrypt: addr=James.Bottomley@HansenPartnership.com;
+ keydata=mQENBE58FlABCADPM714lRLxGmba4JFjkocqpj1/6/Cx+IXezcS22azZetzCXDpm2MfNE
+ lecY3qkFjfnoffQiw5rrOO0/oRSATOh8+2fmJ6el7naRbDuh+i8lVESfdlkoqX57H5R8h/UTIp6gn
+ 1mpNlxjQv6QSZbl551zQ1nmkSVRbA5TbEp4br5GZeJ58esmYDCBwxuFTsSsdzbOBNthLcudWpJZHU
+ RfMc0ew24By1nldL9F37AktNcCipKpC2U0NtGlJjYPNSVXrCd1izxKmO7te7BLP+7B4DNj1VRnaf8
+ X9+VIApCi/l4Kdx+ZR3aLTqSuNsIMmXUJ3T8JRl+ag7kby/KBp+0OpotABEBAAG0N0phbWVzIEJvd
+ HRvbWxleSA8SmFtZXMuQm90dG9tbGV5QEhhbnNlblBhcnRuZXJzaGlwLmNvbT6JAVgEEwEIAEICGw
+ MGCwkIBwMCBhUIAgkKCwQWAgMBAh4BAheAAhkBFiEE1WBuc8i0YnG+rZrfgUrkfCFIVNYFAml2ZBI
+ FCS3GUMIACgkQgUrkfCFIVNZKjQf/deRzlXZClKxTC/Ee2yEPqqS7mm/INUA49KdQQ5oIhSxkUBy0
+ 9J4qjMIo5F8ZFkFTqikBqeL35LKu7O7rn8WETfX8Bxvos3HUsl3jHo34DES4MUFIpoQPgtiLRGwLb
+ K0cVCAArR2u2qj4ABmTRrs1I1kvdjEw6gatOuXtEe/j5O2fvfzTq9GBr0Q3n2IAsFXi4hLlx6VPE8
+ tyWUZ8BWJKtih3JAeUiXFvASL3McV0rV9RnU0VbjEQEhSE7PMYhWpnDC9AyBb0lXJllQRvC3NSkUB
+ 8KVQgNNxRPss0WE/nBoZ4dFA42jTyzTz8lNylxZoAWV7WJb3QxVg4oCodRVrxxrQhSmFtZXMgQm90
+ dG9tbGV5IDxqZWpiQGtlcm5lbC5vcmc+iQFVBBMBCAA/AhsDBgsJCAcDAgYVCAIJCgsEFgIDAQIeA
+ QIXgBYhBNVgbnPItGJxvq2a34FK5HwhSFTWBQJgS5mYBQkbNYS9AAoJEIFK5HwhSFTWBpwIAL5Bk3
+ 5FB34U6iHmDzzgdCbxLTs43T/YQyJpcGIvopBvnI/fDY8oSG6Df64/O6B+1R+A8TDp6ZG5ysUWnCC
+ 6GuIaEHemBYkitMPglR6+sGCMQY7O0mlsPvdssvKK1KI9Bno4VU6ogaF2qVzefSqg1Djmf/DcsxWP
+ rI/jdJ8FB5AYR2rjIdDFc+zRdAJuavo1/anyY2wgpFh/3R8IOYAEfWV9nGgYkf9+tA4EIn1sxE0I3
+ L5oW2N3mbyRrkzuBwO8ztMCwqEPk7moWzhokcZqMXiAIahaZdkashJC+s2X2RZSGCy+g+pvY5NN4B
+ BVG5XwLgVBqbHMTcxE0fbmPqz+q6O0LEphbWVzIEJvdHRvbWxleSA8amVqYkBoYW5zZW5wYXJ0bmV
+ yc2hpcC5jb20+iQFXBBMBCABBFiEE1WBuc8i0YnG+rZrfgUrkfCFIVNYFAmODZ5ACGwMFCRs1hL0F
+ CwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4AACgkQgUrkfCFIVNZu0Af/TzvL2/NdgAcw9uN3x60H8
+ jc4QUq14VpxcFEFEMpcj1morkX/G93V+56HBBaXZj+yK8PhxIA/SIz+sU7C/0YvKuvzakP8ZX/7WJ
+ e32SOUtjfr/VTaqjIBzNj6OxLvZpmNbBw7s6DwhhNpHOWqJ/1ml+PtDRDV71IB58yVqQjp1xlNKVl
+ ZppcJ5908EJzsFnRIVjiQiDSKoppqB2BCibBbrWcln7CiWMyOC/cco6SIn6twH+f7+aivJ3xGcOE2
+ a9gBKF5rNi9TBoX9oyPmshv/TDmnohsVrH7AYXlGYfZTk15SWEiROh1QX8/uD9wl/gcIv5EDUpT/F
+ L2jzOsA5663bw==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2 
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -92,71 +107,33 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 00/15] nvme-auth: switch to use the kernel keyring
-To: Hannes Reinecke <hare@suse.de>, Eric Biggers <ebiggers@kernel.org>,
- Hannes Reinecke <hare@kernel.org>
-Cc: Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
- Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
- Chaitanya Kulkarni <kch@nvidia.com>, David Howells <dhowells@redhat.com>,
- Jarkko Sakkinen <jarkko@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
- "Gustavo A. R. Silva" <gustavoars@kernel.org>,
- linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
- keyrings@vger.kernel.org, linux-doc@vger.kernel.org,
- linux-hardening@vger.kernel.org
-References: <20261208-dhchap-keyring-v4-v8-0-78b559207d47@kernel.org>
- <20261209034938.GE2380@sol> <d434b118-fc9f-4f24-962b-64975b146927@suse.de>
- <0df6c252-2172-490c-8085-3aaa5c158be9@gmail.com>
- <c3c6d04e-4462-480f-96c6-3b3081a249f8@suse.de>
- <11d7af44-74f4-407a-9fdd-3721197baa94@gmail.com>
- <1c025ac9-d69e-4adf-bc3c-85f8dc59f444@suse.de>
-Content-Language: en-US
-From: Martin Belanger <martin.nvme.dev@gmail.com>
-In-Reply-To: <1c025ac9-d69e-4adf-bc3c-85f8dc59f444@suse.de>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
 
+On Mon, 2026-12-14 at 04:13 +0200, Jarkko Sakkinen wrote:
+> From: James Bottomley <James.Bottomley@HansenPartnership.com>
+>=20
+> TPM sessions and trusted keys both need to select a hash by its TCG
+> algorithm identifier. Put the dispatch in linux/tcg_hash.h so users
+> outside the TPM driver need not link against tpm.ko.
+>=20
+> Provide digest sizes and incremental hash and HMAC operations for
+> SHA-1, SHA-256, SHA-384 and SHA-512 using the crypto library.
 
+I think this should also have a selectable Kconfig option somewhere
+(probably in lib or lib/crypto because that's the dumping ground for
+things like this)
 
-On 12/14/26 07:57, Hannes Reinecke wrote:
+config TCG_HASH
+	tristate
+	select CRYPTO_LIB_SHA1
+	select CRYPTO_LIB_SHA256
+	select CRYPTO_LIB_SHA384
+	select CRYPTO_LIB_SHA512
 
-> Yeah, that's the problem with the dhchap keys; host and target
-> implementations have different lifetimes. For the host implementation
-> the current model of using (and updating) keys by reference works
-> nicely, but for the target implementation it doesn't:
-> We can't update the per-controller keys, we can only update the
-> host keys from which all controllers derive their keys.
-> The only chance we have to get to the per-controller keys on the
-> target side is via debugfs, and I'm not sure if we should do that
-> for normal operations.
-> So if have no good way of invalidating the generated keys for the
-> target implementation, and we either risk of invalidating keys
-> while they are still in use or not invalidate the generated keys,
-> causing issues when lookup up these keys.
-
-Hannes,
-
-Thanks. For the host, please keep this model in v9: a reconnect
-after "keyctl update" must use the new secret. If v9 adds a copy per
-controller on the host, please take the copy at the start of each
-authentication, not once at connect.
-
-In my use case the storage side is a storage array with its own
-NVMe stack, not necessarily nvmet. So the nvmet side is your call.
+So any consumer can simply select TCG_HASH to enable all the hashes it
+contains (and we only have one place to update if that changes).  There
+should also probably be a guarded error in the header file to cause a
+build failure if a user forgets to select this.
 
 Regards,
-Martin
 
-> 
-> Hmm. But maybe we can make the generated keys _not_ show up during
-> lookup (ie disable the SEARCH attribute), then we can leave them
-> as they are and wait for the last reference to drop.
-> 
-> Let me check.
-> 
-> Cheers,
-> 
-> Hannes
-
+James
