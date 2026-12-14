@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.37.111.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797258276;
-	b=HTkhBHw6/tHajNDjV9c9YRkxYbHPehEhDAjVIqzxiYIWSpp7sm0itj1ZPZyV99uCR/98
-	 ze9OtK/OW1oau+iOiZ5a89YpP+rGKBn7n09BlrwmDBeEOFIIC5wLLip1UWSyY2yb3q0C/
-	 jAZLzzpWe6cQWvPkTdUeTmMHtIgH2t3+XuzzzdWHbkDUR5SHE1re7G0wpczW76NFwla1s
-	 RHd90+ZSE6z09OgM7GMWLW7qHLSG5nJVB8anBfbAQWqiXDwjKTP4LCZyzNpHy9gzPpL12
-	 MZiu5+axNXnzQO1VP0g1X8cBZs0ZF1Rnpsnjf4nbnZgBApsK/cCJ7zJ1+dIxfEEwCtw==
+	t=1797268761;
+	b=kDt3Ndvhi5EBpMBi8WnSNuWCx/swuYZ3XEElXkKf/2D3upD5TkFHdo0clXD+BFk/D2nS
+	 Jl4wFolizCotyYA6ppkvBlRSpk7TvgM+wYsVnGuqA3Kz+ndWcgPvirXH80kR4mb0SNLN0
+	 WvtnEtK3csAYANgitPCt5fO0SyhK6DEAhVmv0s3gYQGzBC3LuNQc2oO9Qp+o/1Zh1C6zw
+	 Ht8fkZmHBRaEv5KVWMc49ar2R29oQlB+4xGhXp02KcN3SqZldyi+IaAEOSeK/XId5k+2Y
+	 AelmuzZVHHs5BXZTaufW40Tw/jl6GvjPFa8j0fxC4YBvFFQNHqZOY4mu8YGLwFm/CKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797258276;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797268761;
 	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
 	 Date:In-Reply-To:References:Autocrypt:Content-Type:
 	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=tu1HoUXNEOpEi8qJPbULRUBYNEmpmah2e10azafO6Hw=;
-	b=RYHTnBaZNRa3uswWJVGAHQsqc+t0wqxVb4/Hb+9sR9HxZfLfVvnqhTYf1WIzWLw6k78V
-	 Jh954RqnpUCTdraeDZQ6kIa5bdzBeWI1t7hLxwYOuU92Dy0D45Zzjqy3pRQvoCNtK7eUR
-	 pdBodlItLLhSEAPnMKaFBi4cXUrD0pfCD2/KXWJeE6ypuuAfDqW02UjQXMuenv0t9X41q
-	 bfCg5S5fwp6Xn7JM/qdorSBYS3syTuQNXPIIzdzqvtnb3KNrq918Iy08IUNqfAM2ySL1T
-	 wcN9UegwE2pG3wn4ZJ/OUbkEVFPmT0cveVlN/g4DoWvgUPOKL/yW1XtmicG74DMMWmQ==
+	bh=yBDc0VkmQaqhDUmUmq8N/UqEBOHd0/267Rjr1vcJRoI=;
+	b=xFEhaHFxzYcFEQGH0gLiFyFMl44b6Fhd34zIco4pX8FPM/F/1Nr95JNWvaxtWKJhck/S
+	 zjc2yDeS/rbHcBptcjR6wPXp1fSKJaO74LioWfEkOiqHoa8P0xlOt1rRtOz9IfZSlYQCO
+	 CEqeKB53GKEkt7BRn8nzdBTLSJNmIhqGIDe8TCOHyTwBmtEGM1/T2HpVhaquOty+ol/h3
+	 G43IiKYSkTcKhcGAuoLcTHPlASWgucj6+6WP8t6m8p2OKsBwiLzq5Wv54V3Y8I70SW7Pg
+	 P06CKKGAf/coevIH2ZuGdiDny3KOpWv+lLpytRg1aFTlkkUmaixN3UyB+TdYEC/OPkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=HansenPartnership.com;
 	spf=pass smtp.mailfrom=HansenPartnership.com;
-	dkim=pass header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=WtnkFAmW;
+	dkim=pass header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=h1zZ+tVe;
 	arc=none smtp.remote-ip=198.37.111.173
 Received: from lamorak.hansenpartnership.com (lamorak.hansenpartnership.com [198.37.111.173])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AB83606A327;
-	Mon, 14 Dec 2026 14:24:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AB83606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42E0D60A2605;
+	Mon, 14 Dec 2026 17:19:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42E0D60A2605
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=HansenPartnership.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=HansenPartnership.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=WtnkFAmW
+	dkim=pass (1024-bit key) header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=h1zZ+tVe
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-	d=hansenpartnership.com; s=20151216; t=1797258273;
-	bh=8JyT+0z6PWOZNTtMu0CjXD/qIXAXLOUplIjtLA7eD9M=;
+	d=hansenpartnership.com; s=20151216; t=1797268759;
+	bh=yBDc0VkmQaqhDUmUmq8N/UqEBOHd0/267Rjr1vcJRoI=;
 	h=Message-ID:Subject:From:To:Date:In-Reply-To:References:From;
-	b=WtnkFAmWa9EM5mstKBTILBEWiLdLCYSOOHlLAztzdNCTNqIjjwJfRhaxwyU8B2Ypl
-	 7FUQ6bdnSYcix2+JQuonVibC7hWrBSbUcZR94xHugTm/Pk39PxJszOoq/2FeAwHM3N
-	 mqPLEkAJPiC5/lRMN3BmpZS0gHxlGGuReS9aLvds=
+	b=h1zZ+tVe9KI4BcrTXwBkF7c+zLbulSEUV960/EiLPrmVu8FNtK89dyIwXTbOJ8VwQ
+	 bOzvf0JzAx8EOne7Gv8f16UNo5kkoN1Re23j5gSbOSuVWCLUb56CwZaVk1LUH4VMey
+	 8U1J7MCagW/Ukoe5eGEBwvZlq6luKAVr4Cu5YMwM=
 Received: from lingrow.int.hansenpartnership.com (unknown [IPv6:2601:5c4:4300:d341::8309])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519MLKEM768 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lamorak.hansenpartnership.com (Postfix) with ESMTPSA id 2AFF81C00D6;
-	Mon, 14 Dec 2026 09:24:33 -0500 (EST)
-Message-ID: <bdd16bf5cbf9de3eae58be56302f96d8edcb4cf1.camel@HansenPartnership.com>
-Subject: Re: [PATCH v2 02/32] tcg: Add hash and HMAC helpers for TCG
- algorithm identifiers
+	by lamorak.hansenpartnership.com (Postfix) with ESMTPSA id 741F71C01FE;
+	Mon, 14 Dec 2026 12:19:18 -0500 (EST)
+Message-ID: <32a8d3f585f08d3f19a591c456fc6cf597627dd8.camel@HansenPartnership.com>
+Subject: Re: [PATCH v2 13/32] tpm2-sessions: Authenticate the session
+ attributes in the response
 From: James Bottomley <James.Bottomley@HansenPartnership.com>
 To: Jarkko Sakkinen <jarkko@kernel.org>, keyrings@vger.kernel.org
 Cc: linux-doc@vger.kernel.org, linux-integrity@vger.kernel.org, 
@@ -64,10 +64,10 @@ Cc: linux-doc@vger.kernel.org, linux-integrity@vger.kernel.org,
  <roberto.sassu@huawei.com>, Ross Philipson <ross.philipson@gmail.com>,
  "Serge E. Hallyn" <serge@hallyn.com>, Shuah Khan	
  <skhan@linuxfoundation.org>
-Date: Mon, 14 Dec 2026 09:24:32 -0500
-In-Reply-To: <20261214021420.1799762-3-jarkko@kernel.org>
+Date: Mon, 14 Dec 2026 12:19:17 -0500
+In-Reply-To: <20261214021420.1799762-14-jarkko@kernel.org>
 References: <20261214021420.1799762-1-jarkko@kernel.org>
-	 <20261214021420.1799762-3-jarkko@kernel.org>
+	 <20261214021420.1799762-14-jarkko@kernel.org>
 Autocrypt: addr=James.Bottomley@HansenPartnership.com;
  keydata=mQENBE58FlABCADPM714lRLxGmba4JFjkocqpj1/6/Cx+IXezcS22azZetzCXDpm2MfNE
  lecY3qkFjfnoffQiw5rrOO0/oRSATOh8+2fmJ6el7naRbDuh+i8lVESfdlkoqX57H5R8h/UTIp6gn
@@ -108,31 +108,14 @@ List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-On Mon, 2026-12-14 at 04:13 +0200, Jarkko Sakkinen wrote:
-> From: James Bottomley <James.Bottomley@HansenPartnership.com>
->=20
-> TPM sessions and trusted keys both need to select a hash by its TCG
-> algorithm identifier. Put the dispatch in linux/tcg_hash.h so users
-> outside the TPM driver need not link against tpm.ko.
->=20
-> Provide digest sizes and incremental hash and HMAC operations for
-> SHA-1, SHA-256, SHA-384 and SHA-512 using the crypto library.
+On Mon, 2026-12-14 at 04:14 +0200, Jarkko Sakkinen wrote:
+> The response HMAC covers the attributes returned by the TPM. Using
+> the command attributes instead assumes that the two bytes are always
+> identical. Use the byte read from the response for HMAC verification.
 
-I think this should also have a selectable Kconfig option somewhere
-(probably in lib or lib/crypto because that's the dumping ground for
-things like this)
-
-config TCG_HASH
-	tristate
-	select CRYPTO_LIB_SHA1
-	select CRYPTO_LIB_SHA256
-	select CRYPTO_LIB_SHA384
-	select CRYPTO_LIB_SHA512
-
-So any consumer can simply select TCG_HASH to enable all the hashes it
-contains (and we only have one place to update if that changes).  There
-should also probably be a guarded error in the header file to cause a
-build failure if a user forgets to select this.
+Actually, there's a security reason for the current behaviour: the TPM
+isn't allowed to change the attributes in a response, so if it tries
+the hmac should fail, which is why the command attributes are used.
 
 Regards,
 
