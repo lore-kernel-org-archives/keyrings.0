@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797360620;
-	b=Vszbn59fxsIdhtErTvRkYK5ErJUR2rl6CUws0M/Lh0pxCfbK1uFqPfV7DsLHQboPGfoh
-	 hmkcu3+mktoxvv7gVUjOpIogb7TSCriLB0dTUKT49kOiWypG27IQhvjUMNDmtT511ncbG
-	 ozKRECcPBbuNHf97VmXe0+HRicKwPP79NfWFG1sfdaUhwWSuG4BlePFPRAzVVP9nnrJ/2
-	 5FMZFrLH53RNWKGESAMMNXqvN4YaAbeCqzR5f9GhKI2Z/BKaxr/n26PO7uB1NkM6YFfIu
-	 fdQ3d5IQjrG59j6K34b4o7SGH2QDHNZ0cKSQ7MTBwX0VMcMX7OpecO9Wn5bjvbYXY7A==
+	t=1797360936;
+	b=wgcwb9IvfdLb9WURlbFI850YFTklvchmjReTAYDP2BtIduN0gN30kAo6Fl7C9LK9UwIX
+	 s2LJEEQs7adZwiSH3L+jt0zS9ZhjcKmilnL+MAf/f8Ieh1tGLUPM0cBcN/QsQqcFtouwX
+	 sQ83VYYWLEf+TDuKNf+/3uU5YTeFh4BmX2IuILjywsIdHcBC0AWgcrmuDs+2VP1hTdQUd
+	 HhmMDxBibzutSLw+LlQuh1MLln9RNckmJwjBo7FUofxC0fDhLCKPCdl1HfrEgcV6GY/aI
+	 /0Pzuurx8n5sWfN3+cCZxerY6923gshLUQPO7L/sq0OlQW9XsCRJ95p8xkmrCTJYHew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797360620;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797360936;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=+V6BT2FoU6fb2aQ47bSuOWbx3CCnjvkPm1j4R6KrH4o=;
-	b=jOfQHb97FGANJlI73voH3d7xFT/xo8pZxHtP9cHpkNFv+2f0ztNM+Z7w+KfCcaqpT8QU
-	 Ec0UrDEgOPz+FZvd7iasEu5fp1/ZDXpiqo+XHfp+ZwxdNjiVTh58oD98xob0dZLRjENhu
-	 DeUzwjz1Y0OAVGve6uJOnhBDgVHU7XIqMvUItcmX1otl3OsJd+BimVy7sSB6yhpBCVkcu
-	 JPD2KMm+Qoh2kQxsv1LG8foKZphqDmSQrM1damKTkLpVPfiJ1kVWaIgHj8IDUnd975cUu
-	 M+8C0aWpVcRRqy3c+Y27/G/0N/QiHACNQDquYz+4d3Y8VHlrImjcyi5emyvdOfT/Kbw==
+	bh=UtnzGzGU4ZRGxCF8m6mWplFUvZaznZR33+pCwdAxm9U=;
+	b=47kpRZGcvhuvv8d3KLQc6VfLUyTcLR4T8dZWK/97sZIPqvcuLsy3CD/HFwqWUX+rZIuE
+	 sa9f8lkIDritFZY1OuiHlEXYel0BrfYXwaeLmDgZ2h5Nbl6fscKTTX/py0tQHpPEuaEkm
+	 OuaYrvFOhyv+K5Fmo8tRQFGR9XcUY3U89k2S/sscbn9h96V0YjVB9OY5WB4e1Pl6IiT+m
+	 GWmrxM57lYI2MPDTQyxx+kWb4LIXZfLIyUb4FS062Wi10z2qtT3Pb+EbUKPpwEqHaAn50
+	 XDMDAZzvs8ClQ47ekz8ljDm3m9MelOg41AHTkfI4GQi7cXjQX/20gwqbGtNuIULLkKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UVFqvz2z;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OBAGUaav;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5708606A327;
-	Tue, 15 Dec 2026 18:50:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CB38606A31D
+	for <keyrings@vger.kernel.org>; Tue, 15 Dec 2026 18:55:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UVFqvz2z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ECEC41F01567;
-	Tue, 15 Dec 2026 18:50:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OBAGUaav
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D4051F00936;
+	Tue, 15 Dec 2026 18:55:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797360620;
-	bh=+V6BT2FoU6fb2aQ47bSuOWbx3CCnjvkPm1j4R6KrH4o=;
+	s=k20260515; t=1797360936;
+	bh=UtnzGzGU4ZRGxCF8m6mWplFUvZaznZR33+pCwdAxm9U=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=UVFqvz2zMvf5Npp2Qwgl11ADWs/kDaim0xDTdezhI3uEMuQJ1qpdO1sAa0nHQWH9c
-	 bl2OIKQjULRdUv6XefC0haU3GjfqUtmxOpdQQWZ6RiQaRBTt+fcMdpjk9dTD0XtOTl
-	 J8fBYhOdKbPr/keZrNrDKYJO92JQWI+C7C9xC65RVa5sJcA6S5bxRBCuRTq4AS+q/+
-	 h6jDM3Jmj46CmudJfKD5hSclfBQgYZmANp9ZOVpvJ9rsD8uZDW7Y0ccHinHc2gShzB
-	 r18CCzMsHP52XzwyJscJdQE0GXX/AcAxbR8KHpGlH5EtyDONuqlipBUDwRRknt09Cd
-	 tWEmbA+aqDUxA==
-Message-ID: <sashiko-outbox-271276@kernel.org>
+	b=OBAGUaav/IJBAsGAm2CT6frutPZAEN8/rRH+ylYl+LXEnbRLhDxo+jiB002LdFqO+
+	 LjOAjmiN2IEtuXyVGsjH80EuDW9tq/ILqPUSnd8p2s/MP5KI1toN0Nnf1NnpWiDAX/
+	 +gVSnMB4CkHlXY287BfWvZnarITJ0hA4jHbOHd6TCK4qiN9W7W9tDkcTMz9zJyw4QE
+	 nsWDOZA2ZWCszJmu1ldp5EAOe302WA/vc0pYzRU8aNa4aG45N4BTu4qx0PJtiHV9Xb
+	 wkG9TtqtaUF5jwgqICkOrpXNgSZ1GUHLVgi5Rm+nNU3ZgrQQsjAj5fotCTUMkIsjki
+	 oSyqaenrTwdpQ==
+Message-ID: <sashiko-outbox-271289@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] KEYS: encrypted: Add soft dependency on aes
+Subject: Re: [PATCH 6.18.y] KEYS: encrypted: Add soft dependency on aes
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Volker Diels-Grabsch" <v@njh.eu>, "Mimi Zohar" <zohar@linux.ibm.com>, "David
- Howells" <dhowells@redhat.com>, "Jarkko Sakkinen" <jarkko@kernel.org>
-Cc: "Paul Moore" <paul@paul-moore.com>, "James Morris" <jmorris@namei.org>, "Serge
- E. Hallyn" <serge@hallyn.com>, "Eric Biggers" <ebiggers@kernel.org>, "Dan
- Williams" <djbw@kernel.org>, keyrings@vger.kernel.org, linux-security-module@vger.kernel.org, linux-crypto@vger.kernel.org, nvdimm@lists.linux.dev
-In-Reply-To: <ayGJVuk8EZ_9y6We@6153f789-1cf1-4ca3-8cea-6fa7ae195a8b.njh.eu>
+To: "Volker Diels-Grabsch" <v@njh.eu>
+Cc: "Mimi Zohar" <zohar@linux.ibm.com>, "David Howells" <dhowells@redhat.com>, "Jarkko
+ Sakkinen" <jarkko@kernel.org>, "Eric Biggers" <ebiggers@kernel.org>, keyrings@vger.kernel.org
+In-Reply-To: <ayGKzOJxIhg_xBmg@6153f789-1cf1-4ca3-8cea-6fa7ae195a8b.njh.eu>
 References: <ayGJVuk8EZ_9y6We@6153f789-1cf1-4ca3-8cea-6fa7ae195a8b.njh.eu>
+ <ayGKzOJxIhg_xBmg@6153f789-1cf1-4ca3-8cea-6fa7ae195a8b.njh.eu>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: keyrings@vger.kernel.org
@@ -62,27 +61,31 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 18:50:19 +0000
+Date: Tue, 15 Dec 2026 18:55:35 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [High] KEYS: encrypted: missing Signed-off-by trailer in commit
-  message
-- [Medium] KEYS: encrypted: pre: aes softdep bypasses arch-accelerated
-  AES modules
+- [High] keys: missing Signed-off-by trailer in commit message
+- [Medium] keys: encrypted: MODULE_SOFTDEP omits ecb needed for generic
+  cbc(aes)
 --
 
-commit 8359b90fffc8e9eedd597c3e279fc01011189b50
+commit cebd61979692fcbe4d74deead5c49fc25349c45e
 Author: Volker Diels-Grabsch <v@njh.eu>
 
 > KEYS: encrypted: Add soft dependency on aes
+>
+> [ Not in mainline yet, so there is no upstream commit id to give here.
+>   This is the 6.18.y version of the mainline patch with the same
+>   subject, to which this mail is a reply. Please do not apply this
+>   patch before that patch has been merged. ]
 >
 > init_encrypted() allocates "cbc(aes)" and fails the module init if that
 > does not succeed. With CONFIG_CRYPTO_AES=3Dm the cipher is in aes.ko, and
 > because it is looked up by name, neither modules.dep nor
 > modules.softdep says so. The crypto API falls back on request_module(),
 > which cannot help where modprobe or aes.ko is missing, as in an
-> initramfs or VM image whose module set was computed ahead of time:
+> initramfs or guest image whose module set was computed ahead of time:
 >
 >   (aes not loaded yet)
 >
@@ -121,39 +124,56 @@ Author: Volker Diels-Grabsch <v@njh.eu>
 > Fixes: 7e70cb497850 ("keys: add new key-type encrypted")
 > Cc: <stable@vger.kernel.org> # see patch description, needs adjustments f=
 or <=3D 7.2
+> [ 6.18.y: declare "pre: aes cbc", as described above. Both names are in
+>   one MODULE_SOFTDEP() because kmod 31 follows only the first softdep
+>   entry of a module. ]
 
 [Severity: High]
-This commit is missing a Signed-off-by trailer from the author
-(Volker Diels-Grabsch <v@njh.eu>), which is required for kernel patches.
+The commit message is missing a Signed-off-by: trailer, which is
+required by Documentation/process/submitting-patches.rst before a patch
+can be merged.
 
 > diff --git a/security/keys/encrypted-keys/encrypted.c b/security/keys/enc=
 rypted-keys/encrypted.c
-> index fca809819f8e9..32768ec216616 100644
+> index babd9171b00d6..62913da425f5a 100644
 > --- a/security/keys/encrypted-keys/encrypted.c
 > +++ b/security/keys/encrypted-keys/encrypted.c
-> @@ -1008,3 +1008,4 @@ module_exit(cleanup_encrypted);
+> @@ -1007,3 +1007,4 @@ module_exit(cleanup_encrypted);
 > =20
 >  MODULE_DESCRIPTION("Encrypted key type");
 >  MODULE_LICENSE("GPL");
-> +MODULE_SOFTDEP("pre: aes");
+> +MODULE_SOFTDEP("pre: aes cbc");
 
 [Severity: Medium]
-Can preloading aes.ko bypass architecture-accelerated AES modules on
-architectures like arm64?
+Does this also need ecb in MODULE_SOFTDEP for generic cbc(aes) on 6.18.y?
 
-Loading aes.ko registers generic skciphers (including cbc-aes-lib and
-xts-aes-lib) at priority 110 on arm64, arm, powerpc, and s390.  Once
-registered, crypto_larval_lookup() finds them via crypto_alg_lookup() and
-skips request_module("crypto-%s", name).
+In 6.18.y, crypto_cbc_create() calls lskcipher_alloc_instance_simple(),
+which looks up an lskcipher for "aes" and falls back to "ecb(aes)" when
+only a legacy CRYPTO_ALG_TYPE_CIPHER like aes_generic is registered:
 
-Accelerated modules without module_cpu_feature_match(), such as
-aes-neon-bs.ko on arm64, rely on that modalias to autoload.  If
-encrypted-keys loads first with CONFIG_CRYPTO_AES=3Dm, they never load and
-dm-crypt is stuck on single-block library loops for the system uptime.
+crypto/lskcipher.c:lskcipher_alloc_instance_simple() {
+    ...
+	if (err =3D=3D -ENOENT && !!memcmp(tmpl->name, "ecb", 4)) {
+		err =3D -ENAMETOOLONG;
+		if (snprintf(ecb_name, CRYPTO_MAX_ALG_NAME, "ecb(%s)",
+			     cipher_name) >=3D CRYPTO_MAX_ALG_NAME)
+			goto err_free_inst;
 
-Using crypto-cbc(aes) instead of aes in MODULE_SOFTDEP() would avoid
-preloading only aes.ko.
+		err =3D crypto_grab_lskcipher(spawn,
+					    lskcipher_crypto_instance(inst),
+					    ecb_name, 0, mask);
+	}
+    ...
+}
+
+Because CONFIG_CRYPTO_ECB is tristate and crypto/cbc.c has no softdep on
+ecb, building with CONFIG_CRYPTO_CBC=3Dm and CONFIG_CRYPTO_ECB=3Dm leaves
+ecb.ko out of an initramfs.  init_encrypted() -> aes_get_sizes() then
+still fails with -ENOENT when request_module() cannot load it.
+
+Adding ecb to MODULE_SOFTDEP here (or declaring MODULE_SOFTDEP("pre: ecb")
+in crypto/cbc.c) would cover this case.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/ayGJVuk8EZ_9y6We@61=
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/ayGKzOJxIhg_xBmg@61=
 53f789-1cf1-4ca3-8cea-6fa7ae195a8b.njh.eu?part=3D1
