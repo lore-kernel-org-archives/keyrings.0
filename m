@@ -1,53 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.133.104
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797330374;
-	b=aIM15xuyAvfwxfJfLX9dJxQCXe3gW/Pqzl/v/ib+HqNgEY1S3bC33tsXdVzGnRSE7hb5
-	 kHywbN2lsB1a55xQsGBxqnnhYA3d2DVolwNqORW+ruf40dlJQORRoQFd8mxgixB18T3TT
-	 pmO6sg1cMG7vUoMpJUbf/I0g4l+EhpSEoL4+JBYH+W2Pz1SXOli8OJM5EvuB7zth5wBqs
-	 yX7aryIhaqqY3ohI+p4oPH7RLIL4dID9BZNokfT3gFIp6zhkJqfTF2kW/GtP1AgTto1Hp
-	 8QLSZ3e4U+xfcDu8F8mNWqyh0cOMpt9KdhNlcLL042wFomILQultNWD7/ICMSSiCqMA==
+	t=1797346100;
+	b=rkjmPDmbsJ9JQo4KMDSJTYEkfg6UTSdngB1wW/xWP+y/D/xZK8fiFFw0HbqRyk7TEemk
+	 9fQD1L4n0Ccp0exsliqkFSPYJSfpSfJP1139CyuD5uFuHcDtPWaizNN7Q0r3Pbz+pc1I5
+	 FKfbpKdeEYCwmKbW9bZpTNuVOmGrzmmwYj3NaovoFQIRNngK0mcozQle6tt2hS0Ooww7C
+	 RfVZhoCYUtsrC5hTCaNASe4qcYgz+HHDyzrou8k8baaUvnEdaJ2CFUlNEvl2nNF73e9iv
+	 uSnMW1GedD6tTFYGPBzZC9e/zoWfdYhDlO0gRJokdXAbT8fXzqcvLIu+WwPclWHLwRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797330374;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=9hIUX3lOvtv1d4PHN3GKwrVOg3kpcPinQCKKa8O3orY=;
-	b=SP6dJCtOl76XFnwUJf+n5XdnMM9slchjaahOUpQ+IFPMVUJnaoEGuoNw7YNhS5x4gk1y
-	 t8+xOaQhaHBiKzE9FG512uXp/K9LUMsjyXl3Oc89k4GBsDYPUXdRdPYrf4au7B7jf98KM
-	 Q9HatnDzG2w2hTSzIOtPb7fzgAUlxtfWTg8qYqmKXWNtqnkHcp7mBT7BxP4ApBxjOZq+E
-	 7PcTrcXAacLcMB3F1+6/5bMFLu5bLTTuF1HsPkrwJwNmxNdWXWUBFguh/yeVrwmSF9QQk
-	 gp4VOyEDh165SSX2/YsxHW9ITvNIJ2zNdFFxiwhkagw9kk2rxa9vlZtsekTetoE3PnQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797346100;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Subject:From:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
+	 MIME-Version:User-Agent:X-TM-AS-GCONF:X-Proofpoint-Reinject:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=8GQGDLmKmrtuMqJX/xA9BHz9de/ekhGTCzjuWWp2d9w=;
+	b=uA/C/vnQxvfS67lajcpQD05/EjgYUkAnrgLXN9H5+nF8AgSM7ukNY5W/8C5tD3h0+XHB
+	 RuPXfj1HJ58Se957wjDFC/Q1CE1FjgTGIgiU6wV6omWPwoX//SCZ05VGtuMsjJBMvrOD9
+	 0+9CJ/HxVOVVICapRrwrGnSoPa9/3nbukI+7J2tnM1TDft4YPixQlz+ZUovtic6T7I4kt
+	 bBNUVRkoPcgQN4eZV+TMPP7FZlbwci+0sZvwl351PfhpJsDAAk8Pt8PUgVUft/ZNBTj+u
+	 KbD3lj+aG3t0wgcVEua6GYxKUjNBesxaYoUDAkcs3rfKpFDYM/ro0tUObNSAMOcE3ug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=wunner.de;
-	spf=pass smtp.mailfrom=wunner.de;
-	arc=none smtp.remote-ip=144.76.133.104
-Received: from mailout3.hostsharing.net (mailout3.hostsharing.net [144.76.133.104])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=QK35bcmP;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF375606A31D;
-	Tue, 15 Dec 2026 10:26:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF375606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=wunner.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wunner.de
-Received: from h08.hostsharing.net (h08.hostsharing.net [IPv6:2a01:37:1000::53df:5f1c:0])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature ECDSA (secp384r1) server-digest SHA384
-	 client-signature ECDSA (secp384r1) client-digest SHA384)
-	(Client CN "*.hostsharing.net", Issuer "Thawte G5 TLS ECC P-384 SHA384 2022 CA2" (verified OK))
-	by mailout3.hostsharing.net (Postfix) with ESMTPS id B0D18C04;
-	Tue, 15 Dec 2026 11:26:10 +0100 (CET)
-Received: by h08.hostsharing.net (Postfix, from userid 100393)
-	id 8A36C600E61A; Tue, 15 Dec 2026 11:26:10 +0100 (CET)
-Date: Tue, 15 Dec 2026 11:26:10 +0100
-From: Lukas Wunner <lukas@wunner.de>
-To: =?iso-8859-1?Q?=D8rjan_K=2E?= Albriktsen <orjan.albriktsen@gmail.com>
-Cc: keyrings@vger.kernel.org, linux-crypto@vger.kernel.org,
-	dhowells@redhat.com, ignat@linux.win
-Subject: Re: [BUG] X.509: Subject Key Identifier parsing assumes short-form
- DER length
-Message-ID: <ayEVwgQM3XPN3Sjg@wunner.de>
-References: <CABz-JeFfmjWqqdRMTc3wXFUYyqWh-A8VqzEAmrhYEc0Rc3ciPg@mail.gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14809606A321;
+	Tue, 15 Dec 2026 14:48:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14809606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=QK35bcmP
+Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFD0cL6607832;
+	Tue, 15 Dec 2026 14:48:17 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=8GQGDL
+	mKmrtuMqJX/xA9BHz9de/ekhGTCzjuWWp2d9w=; b=QK35bcmPTccloIU5xRpGxh
+	A+hx9BFqTXxIHQQ52lO2+4r107rBeEMpftmiTVVz5Cu/jyzQ3Wz+8GBV+URFvluh
+	VEojL4d9xO94l9hpGO0UT8dbTxxVnp9PRIp20FYKAIa1L/YmoQ5OCE7qmpzNzBab
+	kEeaZSn2SLUGTsxuTzRq4bzwrlX2XHrQgp1eIrPI5to151XYJl8LDQXdQtVESQGe
+	ekeCjg3Hcd3yNIrh6tp7Y6wDEUjZngtrxcQy/K2Gn+nJe8jDfhhGAMPB414aEDor
+	3ASkcZwRXgnGEZGzFjwrIvfcxcYAHn0mcF9RgTsfNJlJUIUybxta1TicxNwVGzGA
+	==
+Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyjbfb1u-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 15 Dec 2026 14:48:16 +0000 (GMT)
+Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFD4JTo3958439;
+	Tue, 15 Dec 2026 14:48:16 GMT
+Received: from smtprelay03.wdc07v.mail.ibm.com ([172.16.1.70])
+	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jk3k30y2f-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Tue, 15 Dec 2026 14:48:16 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com [10.241.53.103])
+	by smtprelay03.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BFElL7Z23003792
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Tue, 15 Dec 2026 14:47:22 GMT
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 97E6A58063;
+	Tue, 15 Dec 2026 14:48:15 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id C96025805E;
+	Tue, 15 Dec 2026 14:48:14 +0000 (GMT)
+Received: from li-43857255-d5e6-4659-90f1-fc5cee4750ad.ibm.com (unknown [9.61.56.121])
+	by smtpav04.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Tue, 15 Dec 2026 14:48:14 +0000 (GMT)
+Message-ID: <50f7ba733502b3541753216768b894be13976c74.camel@linux.ibm.com>
+Subject: Re: [PATCH] integrity: ignore non-volatile MokListRT and
+ MokListXRT variables
+From: Mimi Zohar <zohar@linux.ibm.com>
+To: =?ISO-8859-1?Q?=D6zg=FCn_K=FCltekin?= <ozgunkultekin@gmail.com>,
+        Jarkko Sakkinen <jarkko@kernel.org>
+Cc: linux-integrity@vger.kernel.org, keyrings@vger.kernel.org
+In-Reply-To: <CAP2AQ-DuijHebgOkODLTxxqj-0ZTaA=fyi9VPBqS44bHxvkfGw@mail.gmail.com>
+References: 
+	<CAP2AQ-DuijHebgOkODLTxxqj-0ZTaA=fyi9VPBqS44bHxvkfGw@mail.gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 15 Dec 2026 09:47:41 -0500
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -57,142 +97,58 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CABz-JeFfmjWqqdRMTc3wXFUYyqWh-A8VqzEAmrhYEc0Rc3ciPg@mail.gmail.com>
+User-Agent: Evolution 3.62.2 (3.62.2-1.fc45) 
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-ORIG-GUID: mPVd7Op011ROYnnfceSQ0up6SiibUR8F
+X-Authority-Analysis: v=2.4 cv=aJZlOr9m c=1 sm=1 tr=0 ts=6b215331 cx=c_pps
+ a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=UcIPNWw2L-B5ROmWE6MA:9
+ a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA1NyBTYWx0ZWRfX0jgviCoQtD5N
+ rt9Gtq5J6hDJLlVI+4d0mhFkWQ5wxCpsAFKY0kJ0FezKZ7jDfbQoGBWHL4US1cE50kcGZCnlOp0
+ 4wZi75ZCTe+iizR2i7Ra5IJ9U1eWt9OFng2SJP76QYxsUwoDqui/gAurSBMKk7SnpUoGE5m0F5U
+ 7GRpRRBefncdajfjRPelnqV4PfHn12gpMienW6R7XUkDwJFErnDebUo7URM1ZABie8JFYmgdG8R
+ OZO4fZFWFNfEhEgwNBJmo677acAKS4+stVJMubnf2xvjU6fhqFDY2dMGEn7FAHLzzMd3EE53CJg
+ +uPdZiZXr6ED61zkJO1vC86KeFneNFqfb3eF0rQOOf0OI7clUwMUOd9B5t5O/rnOEjBF3BsW/Rd
+ hCYx/EfxOFsDe1SkUuLgKFIf+0iu9fCgmAxdejsI6HBAKM2EYWzkJ0TYnsqwy6riQAJv9Y3Z3VF
+ 1ul45r9PsCt8WQRXtyQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA1NyBTYWx0ZWRfX9gJcdcPI607/
+ nMIJYKcyYOW7WS9HZqqBn+WwCPlqQyWyAn804pdy8g0hSs0GVJ2vOsz5pkJd+a85LDYsgc8mO0A
+ KJVvCUDhRKRv15BwEqqGgF9Oa7SbLUc=
+X-Proofpoint-GUID: _yY0hyZBW09dWlnsmmdFxXwaEgvWHN_2
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-15_02,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 clxscore=1015 lowpriorityscore=0 adultscore=0 phishscore=0
+ priorityscore=1501 malwarescore=0 spamscore=0 impostorscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150057
 
-On Tue, Dec 08, 2026 at 08:11:40PM +0100, Ørjan K. Albriktsen wrote:
-> On a Lenovo Yoga Pro 7 14IMH9 (83E2), running Fedora Kinoite 45 with
-> kernel 7.3.8-300.fc45.x86_64, the following messages appear during
-> boot:
-> 
-> integrity: Loading X.509 certificate: UEFI:db
-> integrity: Problem loading X.509 certificate -74
+Hi =C3=96zg=C3=BCn,
 
-Thanks for the report.  Does the patch below resolve the issue?
+The patch description needs to be briefer, re-written.  If the following wo=
+rks
+for you, I'll update the patch description.
 
--- >8 --
+shim creates MokListRT and MokListXRT at boot as volatile mirrors of its ow=
+n MOK
+variables, so they never carry EFI_VARIABLE_NON_VOLATILE. Since a non-volat=
+ile
+variable persists across reboots, it could be used to inject certificates.
 
-From: Lukas Wunner <lukas@wunner.de>
-Subject: [PATCH] X.509: Support Subject Key Identifier longer than 127 bytes
+Request the variable attributes from efi.get_variable() in get_cert_list() =
+and
+add a volatile_only parameter. When it is set, refuse any variable that has
+EFI_VARIABLE_NON_VOLATILE. Set it for MokListRT and MokListXRT.
 
-Ørjan reports that an X.509 certificate provided by the UEFI firmware on
-a Lenovo Yoga Pro 7 14IMH9 cannot be parsed by x509_process_extension()
-because it incorrectly assumes that the Subject Key Identifier never
-exceeds 127 bytes.  Larger sizes are encoded in ASN.1 "long form", which
-the function does not support.
+db and dbx are authenticated variables and are not affected, so they pass f=
+alse.
 
-Overcome this limitation by introducing an asn1_decode_length() helper
-supporting both "short form" and "long form" length encoding and use it
-in x509_process_extension() to determine the length of the Subject Key
-Identifier.
+Fixes: 15ea0e1e3e18 ("efi: Import certificates from UEFI Secure Boot")
 
-Reported-by: "Ørjan K. Albriktsen" <orjan.albriktsen@gmail.com>
-Closes: https://lore.kernel.org/r/CABz-JeFfmjWqqdRMTc3wXFUYyqWh-A8VqzEAmrhYEc0Rc3ciPg@mail.gmail.com/
-Signed-off-by: Lukas Wunner <lukas@wunner.de>
----
- crypto/asymmetric_keys/x509_cert_parser.c | 14 +++++---
- include/linux/asn1_decoder.h              |  3 ++
- lib/asn1_decoder.c                        | 39 +++++++++++++++++++++++
- 3 files changed, 51 insertions(+), 5 deletions(-)
+thanks!
 
-diff --git a/crypto/asymmetric_keys/x509_cert_parser.c b/crypto/asymmetric_keys/x509_cert_parser.c
-index bfd10f0195e0..c14fbbffb4a4 100644
---- a/crypto/asymmetric_keys/x509_cert_parser.c
-+++ b/crypto/asymmetric_keys/x509_cert_parser.c
-@@ -574,6 +574,7 @@ int x509_process_extension(void *context, size_t hdrlen,
- 	struct x509_parse_context *ctx = context;
- 	struct asymmetric_key_id *kid;
- 	const unsigned char *v = value;
-+	size_t llen, _vlen;
- 
- 	pr_debug("Extension: %u\n", ctx->last_oid);
- 
-@@ -581,14 +582,17 @@ int x509_process_extension(void *context, size_t hdrlen,
- 		/* Get hold of the key fingerprint */
- 		if (ctx->cert->skid || vlen < 3)
- 			return -EBADMSG;
--		if (v[0] != ASN1_OTS || v[1] != vlen - 2)
-+		if (v[0] != ASN1_OTS)
- 			return -EBADMSG;
--		v += 2;
--		vlen -= 2;
-+		if (asn1_decode_length(v, vlen, &llen, &_vlen))
-+			return -EBADMSG;
-+		if (vlen != 1 + llen + _vlen)
-+			return -EBADMSG;
-+		v += 1 + llen;
- 
--		ctx->cert->raw_skid_size = vlen;
-+		ctx->cert->raw_skid_size = _vlen;
- 		ctx->cert->raw_skid = v;
--		kid = asymmetric_key_generate_id(v, vlen, "", 0);
-+		kid = asymmetric_key_generate_id(v, _vlen, "", 0);
- 		if (IS_ERR(kid))
- 			return PTR_ERR(kid);
- 		ctx->cert->skid = kid;
-diff --git a/include/linux/asn1_decoder.h b/include/linux/asn1_decoder.h
-index b41bce82a191..e69934fb4cb1 100644
---- a/include/linux/asn1_decoder.h
-+++ b/include/linux/asn1_decoder.h
-@@ -18,4 +18,7 @@ extern int asn1_ber_decoder(const struct asn1_decoder *decoder,
- 			    const unsigned char *data,
- 			    size_t datalen);
- 
-+int asn1_decode_length(const unsigned char *data, size_t datalen, size_t *llen,
-+		       size_t *vlen);
-+
- #endif /* _LINUX_ASN1_DECODER_H */
-diff --git a/lib/asn1_decoder.c b/lib/asn1_decoder.c
-index 5738ae286b41..530956994109 100644
---- a/lib/asn1_decoder.c
-+++ b/lib/asn1_decoder.c
-@@ -518,5 +518,44 @@ int asn1_ber_decoder(const struct asn1_decoder *decoder,
- }
- EXPORT_SYMBOL_GPL(asn1_ber_decoder);
- 
-+/**
-+ * asn1_decode_length - Decode length of an ASN.1 TLV triplet
-+ * @data: Pointer to the TLV triplet
-+ * @datalen: Length of @data buffer
-+ * @llen: Returns the length of the TLV's Length component
-+ * @vlen: Returns the length of the TLV's Value component
-+ *
-+ * Decode the length of an ASN.1 Type/Length/Value triplet and return it in
-+ * @llen and @vlen.  Supports short and long form encoding, but not indefinite
-+ * length encoding for simplicity.  Supports only a @vlen up to 4 GBytes.
-+ * Caller must ensure that @datalen is >= 2.
-+ *
-+ * Return 0 on success or -EBADMSG on insufficient @datalen or overflow.
-+ */
-+int asn1_decode_length(const unsigned char *data, size_t datalen, size_t *llen,
-+		       size_t *vlen)
-+{
-+	u32 longform = 0;
-+
-+	if (data[1] < 128) {
-+		*vlen = data[1];
-+		*llen = 1;
-+		return 0;
-+	}
-+
-+	*llen = data[1] & 0x7f;
-+	if (*llen + 2 > datalen)
-+		return -EBADMSG;
-+	if (*llen > sizeof(longform))
-+		return -EBADMSG;
-+
-+	memcpy(&longform + sizeof(longform) - *llen, data + 2, *llen);
-+	*vlen = be32_to_cpu(longform);
-+	*llen += 1;
-+
-+	return 0;
-+}
-+EXPORT_SYMBOL_GPL(asn1_decode_length);
-+
- MODULE_DESCRIPTION("Decoder for ASN.1 BER/DER/CER encoded bytestream");
- MODULE_LICENSE("GPL");
--- 
-2.53.0
-
+Mimi
