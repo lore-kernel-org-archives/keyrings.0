@@ -1,48 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=85.10.199.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797360336;
-	b=qnF0IBwXFuUj6OukETSiszfFn8A3cyLHg4ZFgZSD4ahjwlKj8068xilpRpQGVLDJyb58
-	 1/K9F5KsEHmWhqWAR5ldUuofrCF3aRtAtZ0dYYGz07Ouxv0rp4oxkwIy/bfLhyc7V0BEc
-	 Fxk813ghII7qtXcjFxJO56MSdXSZxjuU0cu++6UxMEQ6BIGyzX2JZecy/ovqvQPWPTt3a
-	 Y5BBuKGuXld3/kKMxK23x0A3XCM5ZbO8+MOg6V+axv48kpOPEN9U2r+F4IPXhaCSNDcg+
-	 FZfJ6RVDagWtjfcc0E8yZ2hpK+b6TvgfaozL+0j2OddveO0VtFJpwz4Vd07TXJQ2+Mg==
+	t=1797360620;
+	b=Vszbn59fxsIdhtErTvRkYK5ErJUR2rl6CUws0M/Lh0pxCfbK1uFqPfV7DsLHQboPGfoh
+	 hmkcu3+mktoxvv7gVUjOpIogb7TSCriLB0dTUKT49kOiWypG27IQhvjUMNDmtT511ncbG
+	 ozKRECcPBbuNHf97VmXe0+HRicKwPP79NfWFG1sfdaUhwWSuG4BlePFPRAzVVP9nnrJ/2
+	 5FMZFrLH53RNWKGESAMMNXqvN4YaAbeCqzR5f9GhKI2Z/BKaxr/n26PO7uB1NkM6YFfIu
+	 fdQ3d5IQjrG59j6K34b4o7SGH2QDHNZ0cKSQ7MTBwX0VMcMX7OpecO9Wn5bjvbYXY7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797360336;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=zaPfyJz+cOJa6dVogLhAW400x2dK//czKfVSUvA0pt4=;
-	b=LTzq+30W6YSMc5m5JCmLXTIt7Sz3mLTtVITBPwy6qtEVhuJLcRKxW94OeWQkwmI6kzqq
-	 5C9Qtv5j/rNNN5CV8/YEP4mdE88SFo4kEpBaxM25eAB9hLCvx5tUQX9RZ8zqlxn2aYGGG
-	 CBYdFXb308HqWmYcZN5IfcceTVXqlGzJVoZEl3HG2tMZfAdQWzCrrwWsqf3mWMGxT7GjG
-	 7ts2fZNCZTYHuvjwvkz448rAG4cqNIaww1MKmQqPzcFYhx7rJ8lc7SJ0nG/bciAr1cF6w
-	 XqP6aVJO+8MKyg9n/VahCNR1nueRIqbx6J4MhdpLdqn4e0gkky2i/d5by/qwNZ9HRGw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797360620;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=+V6BT2FoU6fb2aQ47bSuOWbx3CCnjvkPm1j4R6KrH4o=;
+	b=jOfQHb97FGANJlI73voH3d7xFT/xo8pZxHtP9cHpkNFv+2f0ztNM+Z7w+KfCcaqpT8QU
+	 Ec0UrDEgOPz+FZvd7iasEu5fp1/ZDXpiqo+XHfp+ZwxdNjiVTh58oD98xob0dZLRjENhu
+	 DeUzwjz1Y0OAVGve6uJOnhBDgVHU7XIqMvUItcmX1otl3OsJd+BimVy7sSB6yhpBCVkcu
+	 JPD2KMm+Qoh2kQxsv1LG8foKZphqDmSQrM1damKTkLpVPfiJ1kVWaIgHj8IDUnd975cUu
+	 M+8C0aWpVcRRqy3c+Y27/G/0N/QiHACNQDquYz+4d3Y8VHlrImjcyi5emyvdOfT/Kbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=njh.eu;
-	spf=pass smtp.mailfrom=njh.eu;
-	arc=none smtp.remote-ip=85.10.199.6
-Received: from mail.notjusthosting.com (mail.notjusthosting.com [85.10.199.6])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UVFqvz2z;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1D6C606A31F;
-	Tue, 15 Dec 2026 18:45:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1D6C606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=njh.eu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=njh.eu
-Received: from dynamic-2a02-3100-1ace-8b00-f606-adec-f3fd-b6f9.310.pool.telefonica.de ([2a02:3100:1ace:8b00:f606:adec:f3fd:b6f9] helo=vlap)
-	by mail.notjusthosting.com with esmtpsa (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
-	(Exim 4.89)
-	(envelope-from <v@njh.eu>)
-	id 1xdXWm-0003eY-Re; Tue, 15 Dec 2026 19:45:32 +0100
-Date: Tue, 15 Dec 2026 19:45:32 +0100
-From: Volker Diels-Grabsch <v@njh.eu>
-To: stable@vger.kernel.org
-Cc: Mimi Zohar <zohar@linux.ibm.com>, David Howells <dhowells@redhat.com>,
-	Jarkko Sakkinen <jarkko@kernel.org>,
-	Eric Biggers <ebiggers@kernel.org>, keyrings@vger.kernel.org,
-	linux-integrity@vger.kernel.org
-Subject: [PATCH 6.18.y] KEYS: encrypted: Add soft dependency on aes
-Message-ID: <ayGKzOJxIhg_xBmg@6153f789-1cf1-4ca3-8cea-6fa7ae195a8b.njh.eu>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5708606A327;
+	Tue, 15 Dec 2026 18:50:20 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UVFqvz2z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ECEC41F01567;
+	Tue, 15 Dec 2026 18:50:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797360620;
+	bh=+V6BT2FoU6fb2aQ47bSuOWbx3CCnjvkPm1j4R6KrH4o=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=UVFqvz2zMvf5Npp2Qwgl11ADWs/kDaim0xDTdezhI3uEMuQJ1qpdO1sAa0nHQWH9c
+	 bl2OIKQjULRdUv6XefC0haU3GjfqUtmxOpdQQWZ6RiQaRBTt+fcMdpjk9dTD0XtOTl
+	 J8fBYhOdKbPr/keZrNrDKYJO92JQWI+C7C9xC65RVa5sJcA6S5bxRBCuRTq4AS+q/+
+	 h6jDM3Jmj46CmudJfKD5hSclfBQgYZmANp9ZOVpvJ9rsD8uZDW7Y0ccHinHc2gShzB
+	 r18CCzMsHP52XzwyJscJdQE0GXX/AcAxbR8KHpGlH5EtyDONuqlipBUDwRRknt09Cd
+	 tWEmbA+aqDUxA==
+Message-ID: <sashiko-outbox-271276@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] KEYS: encrypted: Add soft dependency on aes
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Volker Diels-Grabsch" <v@njh.eu>, "Mimi Zohar" <zohar@linux.ibm.com>, "David
+ Howells" <dhowells@redhat.com>, "Jarkko Sakkinen" <jarkko@kernel.org>
+Cc: "Paul Moore" <paul@paul-moore.com>, "James Morris" <jmorris@namei.org>, "Serge
+ E. Hallyn" <serge@hallyn.com>, "Eric Biggers" <ebiggers@kernel.org>, "Dan
+ Williams" <djbw@kernel.org>, keyrings@vger.kernel.org, linux-security-module@vger.kernel.org, linux-crypto@vger.kernel.org, nvdimm@lists.linux.dev
+In-Reply-To: <ayGJVuk8EZ_9y6We@6153f789-1cf1-4ca3-8cea-6fa7ae195a8b.njh.eu>
 References: <ayGJVuk8EZ_9y6We@6153f789-1cf1-4ca3-8cea-6fa7ae195a8b.njh.eu>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -52,104 +62,98 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayGJVuk8EZ_9y6We@6153f789-1cf1-4ca3-8cea-6fa7ae195a8b.njh.eu>
+Date: Tue, 15 Dec 2026 18:50:19 +0000
 
-[ Not in mainline yet, so there is no upstream commit id to give here.
-  This is the 6.18.y version of the mainline patch with the same
-  subject, to which this mail is a reply. Please do not apply this
-  patch before that patch has been merged. ]
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] KEYS: encrypted: missing Signed-off-by trailer in commit
+  message
+- [Medium] KEYS: encrypted: pre: aes softdep bypasses arch-accelerated
+  AES modules
+--
 
-init_encrypted() allocates "cbc(aes)" and fails the module init if that
-does not succeed. With CONFIG_CRYPTO_AES=m the cipher is in aes.ko, and
-because it is looked up by name, neither modules.dep nor
-modules.softdep says so. The crypto API falls back on request_module(),
-which cannot help where modprobe or aes.ko is missing, as in an
-initramfs or guest image whose module set was computed ahead of time:
+commit 8359b90fffc8e9eedd597c3e279fc01011189b50
+Author: Volker Diels-Grabsch <v@njh.eu>
 
-  (aes not loaded yet)
+> KEYS: encrypted: Add soft dependency on aes
+>
+> init_encrypted() allocates "cbc(aes)" and fails the module init if that
+> does not succeed. With CONFIG_CRYPTO_AES=3Dm the cipher is in aes.ko, and
+> because it is looked up by name, neither modules.dep nor
+> modules.softdep says so. The crypto API falls back on request_module(),
+> which cannot help where modprobe or aes.ko is missing, as in an
+> initramfs or VM image whose module set was computed ahead of time:
+>
+>   (aes not loaded yet)
+>
+>   # echo /bin/false > /proc/sys/kernel/modprobe
+>   # modprobe encrypted-keys
+>
+>   trusted_key: encrypted_key: failed to alloc_cipher (-2)
+>
+> With NVDIMM_KEYS enabled, libnvdimm needs key_type_encrypted, so it
+> cannot be loaded either, nor can nd_pmem, nd_btt and virtio_pmem. A
+> pmem device is then unusable although no encrypted key is involved:
+>
+>   libnvdimm: Unknown symbol key_type_encrypted (err -2)
+>
+> Add a soft dependency on aes, so that modprobe loads it before
+> encrypted-keys and image builders that follow soft dependencies include
+> it. Tools that read only modules.dep are not helped by this.
+>
+> Backporting note: before commit
+>
+>   20df21a482aa ("crypto: aes - Add CBC and CBC-CTS support using library")
+>
+> in v7.3, the generic "cbc(aes)" was built from the cbc template, so
+> v7.2 and earlier need "pre: aes cbc", even with
+> CONFIG_CRYPTO_AES=3Dy. That is how the problem was found, in a 6.18 VM
+> that could not use its virtio-pmem device. This patch applies to those
+> trees unchanged but does not fix them. 7.3.y can take it as it is.
+>
+> Tested in QEMU (x86_64) on v7.4-rc7 with CRYPTO_AES=3Dm: the commands
+> above fail without this patch and succeed with it, and virtio_pmem then
+> loads as well. dracut 060 puts aes.ko into an initramfs for virtio_pmem
+> only with this patch. With CRYPTO_AES=3Dy the problem does not occur.
+>
+> Not tested on real hardware or on other architectures.
+>
+> Fixes: 7e70cb497850 ("keys: add new key-type encrypted")
+> Cc: <stable@vger.kernel.org> # see patch description, needs adjustments f=
+or <=3D 7.2
 
-  # echo /bin/false > /proc/sys/kernel/modprobe
-  # modprobe encrypted-keys
+[Severity: High]
+This commit is missing a Signed-off-by trailer from the author
+(Volker Diels-Grabsch <v@njh.eu>), which is required for kernel patches.
 
-  trusted_key: encrypted_key: failed to alloc_cipher (-2)
+> diff --git a/security/keys/encrypted-keys/encrypted.c b/security/keys/enc=
+rypted-keys/encrypted.c
+> index fca809819f8e9..32768ec216616 100644
+> --- a/security/keys/encrypted-keys/encrypted.c
+> +++ b/security/keys/encrypted-keys/encrypted.c
+> @@ -1008,3 +1008,4 @@ module_exit(cleanup_encrypted);
+> =20
+>  MODULE_DESCRIPTION("Encrypted key type");
+>  MODULE_LICENSE("GPL");
+> +MODULE_SOFTDEP("pre: aes");
 
-With NVDIMM_KEYS enabled, libnvdimm needs key_type_encrypted, so it
-cannot be loaded either, nor can nd_pmem, nd_btt and virtio_pmem. A
-pmem device is then unusable although no encrypted key is involved:
+[Severity: Medium]
+Can preloading aes.ko bypass architecture-accelerated AES modules on
+architectures like arm64?
 
-  libnvdimm: Unknown symbol key_type_encrypted (err -2)
+Loading aes.ko registers generic skciphers (including cbc-aes-lib and
+xts-aes-lib) at priority 110 on arm64, arm, powerpc, and s390.  Once
+registered, crypto_larval_lookup() finds them via crypto_alg_lookup() and
+skips request_module("crypto-%s", name).
 
-Add a soft dependency on aes, so that modprobe loads it before
-encrypted-keys and image builders that follow soft dependencies include
-it. Tools that read only modules.dep are not helped by this.
+Accelerated modules without module_cpu_feature_match(), such as
+aes-neon-bs.ko on arm64, rely on that modalias to autoload.  If
+encrypted-keys loads first with CONFIG_CRYPTO_AES=3Dm, they never load and
+dm-crypt is stuck on single-block library loops for the system uptime.
 
-Backporting note: before commit
+Using crypto-cbc(aes) instead of aes in MODULE_SOFTDEP() would avoid
+preloading only aes.ko.
 
-  20df21a482aa ("crypto: aes - Add CBC and CBC-CTS support using library")
-
-in v7.3, the generic "cbc(aes)" was built from the cbc template, so
-v7.2 and earlier need "pre: aes cbc", even with
-CONFIG_CRYPTO_AES=y. That is how the problem was found, in a 6.18 VM
-that could not use its virtio-pmem device. This patch applies to those
-trees unchanged but does not fix them. 7.3.y can take it as it is.
-
-Tested in QEMU (x86_64) on v7.4-rc7 with CRYPTO_AES=m: the commands
-above fail without this patch and succeed with it, and virtio_pmem then
-loads as well. dracut 060 puts aes.ko into an initramfs for virtio_pmem
-only with this patch. With CRYPTO_AES=y the problem does not occur.
-
-Not tested on real hardware or on other architectures.
-
-Fixes: 7e70cb497850 ("keys: add new key-type encrypted")
-Cc: <stable@vger.kernel.org> # see patch description, needs adjustments for <= 7.2
-[ 6.18.y: declare "pre: aes cbc", as described above. Both names are in
-  one MODULE_SOFTDEP() because kmod 31 follows only the first softdep
-  entry of a module. ]
----
-This is an advance copy for 6.18.y, sent as a reply to the mainline
-patch so that both can be reviewed together. Please do not queue it
-before the mainline patch has been merged. I will then reply here with
-the commit id, or resend with the "Upstream commit" line filled in,
-whichever you prefer.
-
-Tested in QEMU on v6.18.68, with CRYPTO_AES=y and with CRYPTO_AES=m:
-
-  unpatched:             fails as shown above
-  "pre: aes" (mainline): fails with CRYPTO_AES=y, no cbc.ko
-  "pre: cbc":            fails with CRYPTO_AES=m, no aes_generic.ko
-  "pre: aes cbc":        all modules load
-
-dracut 060 puts cbc.ko into an initramfs for virtio_pmem only with this
-patch.
-
-<Result on the NixOS 26.11 guest (6.18.67, CRYPTO_AES=y, CRYPTO_CBC=m)
-where I ran into this.>
-
-If the mainline version has been applied to 6.18.y by the time this is
-picked up, the equivalent change is to turn "pre: aes" into
-"pre: aes cbc".
-
-This covers 6.18.y only. encrypted.c allocates "cbc(aes)" in the same
-way in 6.12.y and older, but I have not tested those trees.
-
-Tool use: as described in the notes of the mainline patch.
-
- security/keys/encrypted-keys/encrypted.c | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/security/keys/encrypted-keys/encrypted.c b/security/keys/encrypted-keys/encrypted.c
-index babd9171b00d..62913da425f5 100644
---- a/security/keys/encrypted-keys/encrypted.c
-+++ b/security/keys/encrypted-keys/encrypted.c
-@@ -1007,3 +1007,4 @@ module_exit(cleanup_encrypted);
- 
- MODULE_DESCRIPTION("Encrypted key type");
- MODULE_LICENSE("GPL");
-+MODULE_SOFTDEP("pre: aes cbc");
-
-base-commit: a3c82e3f4eda6662daba4bc5b67b4078cc76aa60
--- 
-2.43.0
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/ayGJVuk8EZ_9y6We@61=
+53f789-1cf1-4ca3-8cea-6fa7ae195a8b.njh.eu?part=3D1
