@@ -1,57 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.133.104
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797326453;
-	b=g+m4QguZKvJQYcqQEFepXfyBtilSLK+AIPkrwQC9a89Bf1Yfwrra69O+BQlRC445r1Fa
-	 Z0KbIeZfxdePdGHQ/iFE8QoWQyapB1AYbTfUceIhzN5kzmoIpvO25X2zPeLEvClXl926A
-	 KNm08M7Fzb8rSL/oXKAhyXQjVE50kUrvl9DIPoHZQZvYozM+2zyoSyJu8sluafyBDhTRv
-	 ticXwgXYKgL/lgVAwXGOgKKbjfqI7o+bkT0wbrxpfh7MzxEcnNFT2rXk8/M+Vvsj+I9BK
-	 oFTWE693VuG+QhJ+bG0bPajpQsgp4GtK2J0w5IC7Sn/ysrgzJtbsR7z6CeEkAa38JQA==
+	t=1797330374;
+	b=aIM15xuyAvfwxfJfLX9dJxQCXe3gW/Pqzl/v/ib+HqNgEY1S3bC33tsXdVzGnRSE7hb5
+	 kHywbN2lsB1a55xQsGBxqnnhYA3d2DVolwNqORW+ruf40dlJQORRoQFd8mxgixB18T3TT
+	 pmO6sg1cMG7vUoMpJUbf/I0g4l+EhpSEoL4+JBYH+W2Pz1SXOli8OJM5EvuB7zth5wBqs
+	 yX7aryIhaqqY3ohI+p4oPH7RLIL4dID9BZNokfT3gFIp6zhkJqfTF2kW/GtP1AgTto1Hp
+	 8QLSZ3e4U+xfcDu8F8mNWqyh0cOMpt9KdhNlcLL042wFomILQultNWD7/ICMSSiCqMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797326453;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=/a3n8Lmvj2IsUqA6mzUch7u6jaj6meo5o/ymzJYsGx4=;
-	b=Kd4Ymm1hTsmhaGBg8BF3Tc9rY+kk/rhiZwcVqHYLJ0HFGU+Zn3G6i6Vy1KVSn3wZNTDQ
-	 juZMnSyBPolsh1KB9nuX2/l6ATlEUnV7Fl0vtQPf+Y18oD6qdyXbZBrgiwjt4AboKBOyS
-	 LBHNbdNeye+V/I3GGY+wWtxQgLr3+y6aedbXjOoiMZu64047iKNZa5OD6T8sZYfHN6ij3
-	 pVNekFAyj9EWXE4Sd2fhqWTHUcwTOg6EtUnxJBDYhyjVMKKj6Tr3Vn+MLowRBSVpGuRfs
-	 wOtFxkmee6v3zlLg2vfUMxBhVvouMDkfd3MCuCv/yepVsaCb/Na6Hlh+EgEWiVkJH4g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797330374;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=9hIUX3lOvtv1d4PHN3GKwrVOg3kpcPinQCKKa8O3orY=;
+	b=SP6dJCtOl76XFnwUJf+n5XdnMM9slchjaahOUpQ+IFPMVUJnaoEGuoNw7YNhS5x4gk1y
+	 t8+xOaQhaHBiKzE9FG512uXp/K9LUMsjyXl3Oc89k4GBsDYPUXdRdPYrf4au7B7jf98KM
+	 Q9HatnDzG2w2hTSzIOtPb7fzgAUlxtfWTg8qYqmKXWNtqnkHcp7mBT7BxP4ApBxjOZq+E
+	 7PcTrcXAacLcMB3F1+6/5bMFLu5bLTTuF1HsPkrwJwNmxNdWXWUBFguh/yeVrwmSF9QQk
+	 gp4VOyEDh165SSX2/YsxHW9ITvNIJ2zNdFFxiwhkagw9kk2rxa9vlZtsekTetoE3PnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b6crCzS9;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=wunner.de;
+	spf=pass smtp.mailfrom=wunner.de;
+	arc=none smtp.remote-ip=144.76.133.104
+Received: from mailout3.hostsharing.net (mailout3.hostsharing.net [144.76.133.104])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00A01606A31D;
-	Tue, 15 Dec 2026 09:20:52 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b6crCzS9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F376D1F00936;
-	Tue, 15 Dec 2026 09:20:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797326452;
-	bh=/a3n8Lmvj2IsUqA6mzUch7u6jaj6meo5o/ymzJYsGx4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=b6crCzS9dWzFqkMdCe2e3DHYkZxppqpruHNQsOm5l6N1ez6Hf2g/49Ht6TZUK9dgD
-	 yhxxtELvLJ+Qv/d+GIkvp2gx93PkIdPrYxzAuecDQ9wr0U6kDEOeh++/zaza5vzm7n
-	 ijZhxO3IGM4fmp+936a6TTSpaVjyMD2thXv0SeSGyd0CenRghudAHnRfbNvXEKikkR
-	 Ni+de20mOb/rMPZjmahZlrmKE28WtnF3Xo9APERxo9WoZj200+wOCA3JYTFvy9jM0C
-	 GqT4PA1WSG/M+S1tkVF50hvt/YD0YrNQsTgtrbk6MmIrWDB18u/EromDIDHPvX4V/7
-	 UWDZrcv3L+/Bw==
-Message-ID: <sashiko-outbox-270292@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 7/9] pseries/plpks: add HCALLs for PKWM wrapping key
- life cycle management
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Srish Srinivasan" <ssrish@linux.ibm.com>, keyrings@vger.kernel.org
-Cc: maddy@linux.ibm.com, ritesh.list@gmail.com, sshegde@linux.ibm.com, mpe@ellerman.id.au, npiggin@gmail.com, christophe.leroy@csgroup.eu, James.Bottomley@HansenPartnership.com, jarkko@kernel.org, zohar@linux.ibm.com, linux-security-module@vger.kernel.org, nayna@linux.ibm.com, rnsastry@linux.ibm.com
-In-Reply-To: <20261215084516.445037-8-ssrish@linux.ibm.com>
-References: <20261215084516.445037-1-ssrish@linux.ibm.com>
- <20261215084516.445037-8-ssrish@linux.ibm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF375606A31D;
+	Tue, 15 Dec 2026 10:26:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF375606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=wunner.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wunner.de
+Received: from h08.hostsharing.net (h08.hostsharing.net [IPv6:2a01:37:1000::53df:5f1c:0])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature ECDSA (secp384r1) server-digest SHA384
+	 client-signature ECDSA (secp384r1) client-digest SHA384)
+	(Client CN "*.hostsharing.net", Issuer "Thawte G5 TLS ECC P-384 SHA384 2022 CA2" (verified OK))
+	by mailout3.hostsharing.net (Postfix) with ESMTPS id B0D18C04;
+	Tue, 15 Dec 2026 11:26:10 +0100 (CET)
+Received: by h08.hostsharing.net (Postfix, from userid 100393)
+	id 8A36C600E61A; Tue, 15 Dec 2026 11:26:10 +0100 (CET)
+Date: Tue, 15 Dec 2026 11:26:10 +0100
+From: Lukas Wunner <lukas@wunner.de>
+To: =?iso-8859-1?Q?=D8rjan_K=2E?= Albriktsen <orjan.albriktsen@gmail.com>
+Cc: keyrings@vger.kernel.org, linux-crypto@vger.kernel.org,
+	dhowells@redhat.com, ignat@linux.win
+Subject: Re: [BUG] X.509: Subject Key Identifier parsing assumes short-form
+ DER length
+Message-ID: <ayEVwgQM3XPN3Sjg@wunner.de>
+References: <CABz-JeFfmjWqqdRMTc3wXFUYyqWh-A8VqzEAmrhYEc0Rc3ciPg@mail.gmail.com>
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -61,254 +57,142 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 09:20:51 +0000
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CABz-JeFfmjWqqdRMTc3wXFUYyqWh-A8VqzEAmrhYEc0Rc3ciPg@mail.gmail.com>
 
-Thank you for your contribution! Sashiko AI review found 8 potential
-issues to consider:
-- [Medium] pseries/plpks: missing flush confirmation on revoke and
-  unrevoke
-- [Medium] pseries/plpks: 64KB order-4 alloc in
-  plpks_is_wrapping_key_revoked()
-- [Low] pseries/plpks: plpks_get_object_labels() leaks raw format,
-  returns count len
-- [Low] pseries/plpks: plpks_get_object_labels() aborts on short OS
-  object labels
-- [Low] pseries/plpks: plpks_get_object_labels() lacks H_CONTINUE
-  progress check
-- [Low] pseries/plpks: plpks_get_object_labels() over-allocates and
-  churns buffers
-- [Low] pseries/plpks: _plpks_get_config() sets revokesupport before
-  validation
-- [Low] pseries/plpks: data race on revokesupport in _plpks_get_config()
---
+On Tue, Dec 08, 2026 at 08:11:40PM +0100, Ørjan K. Albriktsen wrote:
+> On a Lenovo Yoga Pro 7 14IMH9 (83E2), running Fedora Kinoite 45 with
+> kernel 7.3.8-300.fc45.x86_64, the following messages appear during
+> boot:
+> 
+> integrity: Loading X.509 certificate: UEFI:db
+> integrity: Problem loading X.509 certificate -74
 
-commit 1b065aff58c72be2be1845e8c9a8cadf4e391dc7
-Author: Srish Srinivasan <ssrish@linux.ibm.com>
+Thanks for the report.  Does the patch below resolve the issue?
 
-pseries/plpks: add HCALLs for PKWM wrapping key life cycle management
+-- >8 --
 
-This commit adds hypervisor call definitions and PLPKS wrapper functions
-for revoking, unrevoking, deleting, and checking the revocation state of
-PKWM wrapping keys, as well as retrieving object labels via
-H_PKS_GET_OBJECTLABELS.
+From: Lukas Wunner <lukas@wunner.de>
+Subject: [PATCH] X.509: Support Subject Key Identifier longer than 127 bytes
 
-> diff --git a/arch/powerpc/include/asm/plpks.h b/arch/powerpc/include/asm/=
-plpks.h
-> index 8b2ffb27db5a6..707c9ce14365e 100644
-> --- a/arch/powerpc/include/asm/plpks.h
-> +++ b/arch/powerpc/include/asm/plpks.h
-[ ... ]
-> @@ -123,6 +124,20 @@ int plpks_wrap_object(u8 **input_buf, u64 input_len,=
- u16 wrap_flags,
-> =20
->  int plpks_unwrap_object(u8 **input_buf, u64 input_len,
->  			u8 **output_buf, u64 *output_len);
-> +
-> +int plpks_revoke_wrapping_key(struct plpks_var *var);
-> +
-> +int plpks_unrevoke_wrapping_key(struct plpks_var *var);
-> +
-> +int plpks_del_wrapping_key(struct plpks_var *var);
-> +
-> +int plpks_is_wrapping_key_revoked(const struct plpks_var *var);
-> +
-> +int plpks_get_object_labels(u8 **output_buf, u64 *output_len,
-> +			    char *comp_prefix);
+Ørjan reports that an X.509 certificate provided by the UEFI firmware on
+a Lenovo Yoga Pro 7 14IMH9 cannot be parsed by x509_process_extension()
+because it incorrectly assumes that the Subject Key Identifier never
+exceeds 127 bytes.  Larger sizes are encoded in ASN.1 "long form", which
+the function does not support.
 
-[Severity: Low]
-Should plpks_get_object_labels() avoid exposing the raw hypervisor wire
-format and overloading output_len as an entry count?
+Overcome this limitation by introducing an asn1_decode_length() helper
+supporting both "short form" and "long form" length encoding and use it
+in x509_process_extension() to determine the length of the Subject Key
+Identifier.
 
-In the sibling plpks_wrap_object() and plpks_unwrap_object() APIs,
-output_len is a byte length, whereas plpks_get_object_labels() stores
-the number of matching labels in output_len and discards
-output_buf_offset.  Callers receive raw H_PKS_GET_OBJECTLABELS records
-embedding the file-private struct label_attr without a byte-length bound
-or documented layout.  Returning parsed entries (for example via struct
-plpks_var_name_list) or exposing an explicit count and byte length would
-keep the internal wire format inside plpks.c.
+Reported-by: "Ørjan K. Albriktsen" <orjan.albriktsen@gmail.com>
+Closes: https://lore.kernel.org/r/CABz-JeFfmjWqqdRMTc3wXFUYyqWh-A8VqzEAmrhYEc0Rc3ciPg@mail.gmail.com/
+Signed-off-by: Lukas Wunner <lukas@wunner.de>
+---
+ crypto/asymmetric_keys/x509_cert_parser.c | 14 +++++---
+ include/linux/asn1_decoder.h              |  3 ++
+ lib/asn1_decoder.c                        | 39 +++++++++++++++++++++++
+ 3 files changed, 51 insertions(+), 5 deletions(-)
 
-> diff --git a/arch/powerpc/platforms/pseries/plpks.c b/arch/powerpc/platfo=
-rms/pseries/plpks.c
-> index d5adc563f71f0..1338f264cce5f 100644
-> --- a/arch/powerpc/platforms/pseries/plpks.c
-> +++ b/arch/powerpc/platforms/pseries/plpks.c
-[ ... ]
-> @@ -315,6 +336,7 @@ static int _plpks_get_config(void)
->  	signedupdatealgorithms =3D be64_to_cpu(config->signedupdatealgorithms);
->  	wrappingfeatures =3D be64_to_cpu(config->wrappingfeatures);
->  	wrapsupport =3D config->flags & PPC_BIT8(PLPKS_WRAP_INTERFACE_BIT);
-> +	revokesupport =3D config->flags & PPC_BIT8(PLPKS_REVOKE_INTERFACE_BIT);
-> =20
->  	// Validate that the numbers we get back match the requirements of the =
-spec
->  	if (maxpwsize < 32) {
+diff --git a/crypto/asymmetric_keys/x509_cert_parser.c b/crypto/asymmetric_keys/x509_cert_parser.c
+index bfd10f0195e0..c14fbbffb4a4 100644
+--- a/crypto/asymmetric_keys/x509_cert_parser.c
++++ b/crypto/asymmetric_keys/x509_cert_parser.c
+@@ -574,6 +574,7 @@ int x509_process_extension(void *context, size_t hdrlen,
+ 	struct x509_parse_context *ctx = context;
+ 	struct asymmetric_key_id *kid;
+ 	const unsigned char *v = value;
++	size_t llen, _vlen;
+ 
+ 	pr_debug("Extension: %u\n", ctx->last_oid);
+ 
+@@ -581,14 +582,17 @@ int x509_process_extension(void *context, size_t hdrlen,
+ 		/* Get hold of the key fingerprint */
+ 		if (ctx->cert->skid || vlen < 3)
+ 			return -EBADMSG;
+-		if (v[0] != ASN1_OTS || v[1] != vlen - 2)
++		if (v[0] != ASN1_OTS)
+ 			return -EBADMSG;
+-		v += 2;
+-		vlen -= 2;
++		if (asn1_decode_length(v, vlen, &llen, &_vlen))
++			return -EBADMSG;
++		if (vlen != 1 + llen + _vlen)
++			return -EBADMSG;
++		v += 1 + llen;
+ 
+-		ctx->cert->raw_skid_size = vlen;
++		ctx->cert->raw_skid_size = _vlen;
+ 		ctx->cert->raw_skid = v;
+-		kid = asymmetric_key_generate_id(v, vlen, "", 0);
++		kid = asymmetric_key_generate_id(v, _vlen, "", 0);
+ 		if (IS_ERR(kid))
+ 			return PTR_ERR(kid);
+ 		ctx->cert->skid = kid;
+diff --git a/include/linux/asn1_decoder.h b/include/linux/asn1_decoder.h
+index b41bce82a191..e69934fb4cb1 100644
+--- a/include/linux/asn1_decoder.h
++++ b/include/linux/asn1_decoder.h
+@@ -18,4 +18,7 @@ extern int asn1_ber_decoder(const struct asn1_decoder *decoder,
+ 			    const unsigned char *data,
+ 			    size_t datalen);
+ 
++int asn1_decode_length(const unsigned char *data, size_t datalen, size_t *llen,
++		       size_t *vlen);
++
+ #endif /* _LINUX_ASN1_DECODER_H */
+diff --git a/lib/asn1_decoder.c b/lib/asn1_decoder.c
+index 5738ae286b41..530956994109 100644
+--- a/lib/asn1_decoder.c
++++ b/lib/asn1_decoder.c
+@@ -518,5 +518,44 @@ int asn1_ber_decoder(const struct asn1_decoder *decoder,
+ }
+ EXPORT_SYMBOL_GPL(asn1_ber_decoder);
+ 
++/**
++ * asn1_decode_length - Decode length of an ASN.1 TLV triplet
++ * @data: Pointer to the TLV triplet
++ * @datalen: Length of @data buffer
++ * @llen: Returns the length of the TLV's Length component
++ * @vlen: Returns the length of the TLV's Value component
++ *
++ * Decode the length of an ASN.1 Type/Length/Value triplet and return it in
++ * @llen and @vlen.  Supports short and long form encoding, but not indefinite
++ * length encoding for simplicity.  Supports only a @vlen up to 4 GBytes.
++ * Caller must ensure that @datalen is >= 2.
++ *
++ * Return 0 on success or -EBADMSG on insufficient @datalen or overflow.
++ */
++int asn1_decode_length(const unsigned char *data, size_t datalen, size_t *llen,
++		       size_t *vlen)
++{
++	u32 longform = 0;
++
++	if (data[1] < 128) {
++		*vlen = data[1];
++		*llen = 1;
++		return 0;
++	}
++
++	*llen = data[1] & 0x7f;
++	if (*llen + 2 > datalen)
++		return -EBADMSG;
++	if (*llen > sizeof(longform))
++		return -EBADMSG;
++
++	memcpy(&longform + sizeof(longform) - *llen, data + 2, *llen);
++	*vlen = be32_to_cpu(longform);
++	*llen += 1;
++
++	return 0;
++}
++EXPORT_SYMBOL_GPL(asn1_decode_length);
++
+ MODULE_DESCRIPTION("Decoder for ASN.1 BER/DER/CER encoded bytestream");
+ MODULE_LICENSE("GPL");
+-- 
+2.53.0
 
-[Severity: Low]
-Does _plpks_get_config() leave revokesupport set to true if the
-subsequent configuration validation checks fail?
-
-When any validation check returns -EIO during pseries_plpks_init(),
-initialization aborts before PLPKS is set up, yet
-plpks_revoke_is_supported() still returns true and bypasses the support
-gate in plpks_revoke_wrapping_key() and plpks_unrevoke_wrapping_key().
-Assigning revokesupport only after validation succeeds avoids leaking
-stale state on the error path.
-
-[ ... ]
-
-> @@ -910,6 +929,23 @@ bool plpks_wrapping_is_supported(void)
->  }
->  EXPORT_SYMBOL_GPL(plpks_wrapping_is_supported);
-[ ... ]
-> +bool plpks_revoke_is_supported(void)
-> +{
-> +	return revokesupport;
-> +}
-
-[Severity: Low]
-Is there a data race on revokesupport between _plpks_get_config() and
-plpks_revoke_is_supported()?
-
-CPU0                                 CPU1
-used_space_show()                    plpks_revoke_wrapping_key()
-  plpks_get_usedspace()                plpks_revoke_is_supported()
-    _plpks_get_config()                  return revokesupport;  <-- data ra=
-ce
-      revokesupport =3D ...;
-
-_plpks_get_config() runs at runtime without locking whenever userspace
-reads /sys/firmware/plpks/config/used_space, doing a plain store to
-revokesupport concurrently with plain loads here.  Using
-READ_ONCE()/WRITE_ONCE() or initializing capability flags only once at
-boot avoids KCSAN data race reports.
-
-[ ... ]
-
-> @@ -1205,6 +1241,475 @@ int plpks_unwrap_object(u8 **input_buf, u64 input=
-_len, u8 **output_buf,
-[ ... ]
-> +int plpks_revoke_wrapping_key(struct plpks_var *var)
-> +{
-[ ... ]
-> +	rc =3D plpar_hcall(H_PKS_REVOKE_OBJECT, retbuf, virt_to_phys(auth),
-> +			 virt_to_phys(label), label->size, objrevokeflags);
-> +
-> +	pseries_status =3D rc;
-> +	rc =3D pseries_status_to_err(rc);
-
-[Severity: Medium]
-Should plpks_revoke_wrapping_key() and plpks_unrevoke_wrapping_key()
-call plpks_confirm_object_flushed(label, auth) after the hcall succeeds?
-
-Every other persistent object mutation in plpks.c
-(plpks_signed_update_var(), plpks_write_var(), plpks_remove_var(), and
-plpks_gen_wrapping_key()) waits for non-volatile flush confirmation via
-plpks_confirm_object_flushed().  Returning immediately risks losing a
-revocation or unrevocation across an unexpected crash or power loss
-before the hypervisor finishes flushing the policy change.
-
-Note that plpks_confirm_object_flushed() already returns a Linux errno,
-so its return value should not be passed through pseries_status_to_err().
-
-[ ... ]
-
-> +int plpks_is_wrapping_key_revoked(const struct plpks_var *var)
-> +{
-[ ... ]
-> +	rc =3D plpks_read_var(PLPKS_OS_OWNER, &read_var);
-
-[Severity: Medium]
-Can calling plpks_read_var() here trigger costly 64KB allocations and
-unnecessary zeroing on every revocation check?
-
-plpks_is_wrapping_key_revoked() only inspects the 4-byte policy returned
-alongside -EPERM, yet plpks_read_var() unconditionally allocates
-kzalloc(maxobjsize, GFP_KERNEL) and wipes it again in kfree_sensitive().
-On PLPKS v3 systems with large object support, maxobjsize is 0xFFFF
-(65,535 bytes), which is an order-4 allocation on CONFIG_PPC_4K_PAGES
-(exceeding PAGE_ALLOC_COSTLY_ORDER) and can fail with -ENOMEM under
-fragmentation, breaking wrapping key deletion.  Even with 64KB pages,
-every check zeroes 128KB of memory unnecessarily.
-
-Passing a small scratch buffer directly to H_PKS_READ_OBJECT when only
-the policy is needed would avoid this.
-
-[ ... ]
-
-> +int plpks_get_object_labels(u8 **output_buf, u64 *output_len,
-> +			    char *comp_prefix)
-> +{
-[ ... ]
-> +			continuetoken =3D retbuf[1];
-> +
-> +			labels_count =3D retbuf[0];
-> +			if (!labels_count) {
-> +				kfree(labels_buf);
-> +				labels_buf =3D NULL;
-> +				/* H_CONTINUE with no labels cannot progress */
-> +				if (rc =3D=3D -EAGAIN) {
-> +					rc =3D -EIO;
-> +					goto out_free_output_buf;
-> +				}
-> +				break;
-> +			}
-
-[Severity: Low]
-Can plpks_get_object_labels() loop until memory exhaustion if H_CONTINUE
-does not advance continuetoken?
-
-The loop checks for labels_count =3D=3D 0 on H_CONTINUE, but overwrites
-continuetoken with retbuf[1] without verifying that retbuf[1] is
-non-zero and different from the previous token.  A non-conforming
-hypervisor returning H_CONTINUE with labels_count > 0 and a zero or
-repeated token would grow *output_buf via krealloc() on every iteration
-until allocation fails or OOM is triggered.
-
-[ ... ]
-
-> +			output_buf_len +=3D PLPKS_OBJLABEL_BUF_SIZE;
-> +
-> +			tmp_buf =3D krealloc(*output_buf, output_buf_len,
-> +					   GFP_KERNEL);
-
-[Severity: Low]
-Does plpks_get_object_labels() unnecessarily churn labels_buf and
-over-allocate *output_buf?
-
-labels_buf is allocated with kzalloc() and freed on every H_CONTINUE
-iteration instead of being reused across the loop.  In addition,
-*output_buf grows linearly by 4KB on every non-empty batch before prefix
-filtering and is never shrunk when *output_len > 0; on a keystore with
-many objects from other components, this wastes physically contiguous
-kmalloc space and causes quadratic spare-byte zeroing in __do_krealloc()
-when init_on_alloc is enabled.
-
-Allocating labels_buf once before the loop and growing *output_buf only
-when matching entries need space avoids both issues.
-
-[ ... ]
-
-> +				if (label_len < sizeof(struct label_attr) ||
-> +				    labels_buf_offset + obj_label_entry_size >
-> +				    PLPKS_OBJLABEL_BUF_SIZE) {
-> +					rc =3D -EIO;
-> +					goto out_free_labels_buf;
-> +				}
-
-[Severity: Low]
-Should an OS-owned object with a label shorter than
-sizeof(struct label_attr) be skipped rather than aborting the entire
-enumeration?
-
-H_PKS_GET_OBJECTLABELS returns all PLPKS_OS_OWNER objects, while struct
-label_attr is a Linux-internal convention rather than a PAPR minimum
-label length.  If any non-Linux or hypervisor-provisioned OS object has
-a label shorter than 16 bytes, returning -EIO here discards all
-previously matched labels.  Once the buffer bounds check passes,
-advancing labels_buf_offset and continuing would skip non-matching short
-labels cleanly.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215084516.4450=
-37-1-ssrish@linux.ibm.com?part=3D7
