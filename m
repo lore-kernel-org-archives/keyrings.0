@@ -1,21 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=85.10.199.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797363010;
-	b=26lw4nzCuDWbGoUkOI8JASvHkpPnJ/pn2JJy6ymgEJHOwaMbYAm8Yew5SqIbkAqvpApP
-	 WyrLtXD6dvrJebSP3apTDTVDSNIjUtfMPpZVjI9dPJ/C8kCw0RaiAqLnAzXlP8VI+PW28
-	 KYAVCLB9tRsg0ncKl+3xbKJ2Zd0sxrf05GCvKzQ3CTJvmCjZShT1VGKWgzdlpGEQjoJ3G
-	 drl21JCyu3zcVvTULxidn9cwTHIRAxFKE/IqV/vu4FMixyjS6WlyB4r7lTsrChDENQj5o
-	 5Zd2GRT/GXe7VESLoOeGITEw3rO8Sdi7HzPc4ytKH5405RXtCYXNMktRuL7+276GKrw==
+	t=1797363108;
+	b=vMkUr1BgSHCCt+UO8q6Bd1nPNo1SFZOCDqZWboO0apaJ7HRJP1+uJeNveDtR2miYpGnL
+	 jlGJuAAeAdcB/owZ1668BXsYa/IFOj0v6wU9nyie9ym7eqPJrWSLv0RkdUUI4onBjAwfH
+	 C+b63l/f4Un7lKPFAqSRVVXcxoOYOvDPrdzz1Zn8hiB4XrNhjIfbWqOwsLDtSTUjpXwZf
+	 9/Hn06nVFJ6n6d+7PG7nfNs2YhYdYmZ0iqZmW3NskCQ3MRbzli5ZkZDvvMELpx1yViqOA
+	 ptPshkNq4na4Iui3EIYAIJ+b6ZpzR0B02fcxj+dzWqB4SSl+hkOiZkEA6DcKuJHfDMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797363010;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797363108;
 	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
 	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=JOL233ed6K9pHSUe2K8RohSM0EIP00Ch9y/HWpFzRBY=;
-	b=o9Kdpq0unV2tuTtDjC4HXePs3qMTKxImola6HKkvv7wwfZVFMMF6ztegAhnAp8Lc1GtF
-	 VAIpm9jMpdyPqlIF916ckZGcdS5W0yfp+SnESwV7fOAiIx+IEfDAGcupxPAsDTvUB7+go
-	 H1RJRoRh4eVOyXCcq/FcwadOhgBYLCJZCpwwAGSrka8qBPdCfoBRf+NEqXHMTBYwt5dJE
-	 hUHtIq8PpK8zAKGfB7AwmO1pxm2Lb1oY0kIRLl46rJw/l65d10ZmPglVwbaPqj8rr5ZM/
-	 JtUM+laWcy3mGHTHPyVe3BdQTpk3wps9srBES1ZeG4a32mTyjKvkKTwBizepzEmLKqA==
+	bh=WRHHwMU7YCWZtA2A38hp4GLYx0p4QH1axkMUN3xH86g=;
+	b=QhOJ8E6l1dlB2xp1CQ4hDo1oEahJj/j8uRxuETmvmjAyNraliMI7Qsd8d0iXhm1HVL64
+	 23ZqY6/xLV7mrmJIfdfPKK43MqWPfDsOM/rx/pTa40TpOxnBhSX/gOuwrRs6gzRPk2mhw
+	 za+T8vnO+6ONlhADlhYkW08nYF8X0SCLz62rJn5yp77Vdr9MuW8dZjiDRsQES1qvdL5VS
+	 1zkFLX67zcIvc4AfYG0UQG9rqY8XglMBtzGbuoYVfhTo1H2tZG9/QCi3L26ABooF4RlVv
+	 AYx+KAH94RpmWVxMHlulNWfpD2Bsw4aCpJs3SwL6RL/8YWR/VU/v5b1OIXTD9qQFY/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=njh.eu;
 	spf=pass smtp.mailfrom=njh.eu;
@@ -23,27 +23,30 @@ ARC-Authentication-Results: i=1; smtp.subspace.kernel.org;
 Received: from mail.notjusthosting.com (mail.notjusthosting.com [85.10.199.6])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93238606A331;
-	Tue, 15 Dec 2026 19:30:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93238606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6513D606A31D;
+	Tue, 15 Dec 2026 19:31:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6513D606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=njh.eu
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=njh.eu
 Received: from dynamic-2a02-3100-1ace-8b00-f606-adec-f3fd-b6f9.310.pool.telefonica.de ([2a02:3100:1ace:8b00:f606:adec:f3fd:b6f9] helo=vlap)
 	by mail.notjusthosting.com with esmtpsa (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
 	(Exim 4.89)
 	(envelope-from <v@njh.eu>)
-	id 1xdYDu-0003pe-H1; Tue, 15 Dec 2026 20:30:06 +0100
-Date: Tue, 15 Dec 2026 20:30:05 +0100
+	id 1xdYFM-0003q4-J5; Tue, 15 Dec 2026 20:31:36 +0100
+Date: Tue, 15 Dec 2026 20:31:35 +0100
 From: Volker Diels-Grabsch <v@njh.eu>
 To: sashiko-reviews@lists.linux.dev
 Cc: Mimi Zohar <zohar@linux.ibm.com>, David Howells <dhowells@redhat.com>,
 	Jarkko Sakkinen <jarkko@kernel.org>,
-	Eric Biggers <ebiggers@kernel.org>, keyrings@vger.kernel.org
-Subject: Re: [PATCH 6.18.y] KEYS: encrypted: Add soft dependency on aes
-Message-ID: <ayGVPXVnZFwD74y6@6153f789-1cf1-4ca3-8cea-6fa7ae195a8b.njh.eu>
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Eric Biggers <ebiggers@kernel.org>, Dan Williams <djbw@kernel.org>,
+	keyrings@vger.kernel.org, linux-security-module@vger.kernel.org,
+	linux-crypto@vger.kernel.org, nvdimm@lists.linux.dev
+Subject: Re: [PATCH] KEYS: encrypted: Add soft dependency on aes
+Message-ID: <ayGVlxJxiM6HTS8d@6153f789-1cf1-4ca3-8cea-6fa7ae195a8b.njh.eu>
 References: <ayGJVuk8EZ_9y6We@6153f789-1cf1-4ca3-8cea-6fa7ae195a8b.njh.eu>
- <ayGKzOJxIhg_xBmg@6153f789-1cf1-4ca3-8cea-6fa7ae195a8b.njh.eu>
- <sashiko-outbox-271289@kernel.org>
+ <sashiko-outbox-271276@kernel.org>
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -55,24 +58,32 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-271289@kernel.org>
+In-Reply-To: <sashiko-outbox-271276@kernel.org>
 
 sashiko-bot@kernel.org wrote:
-> - [High] keys: missing Signed-off-by trailer in commit message
+> - [High] KEYS: encrypted: missing Signed-off-by trailer in commit
+>   message
 
-Whoops, that was my mistake. v2 will carry it.
+My mistake.
 
-> - [Medium] keys: encrypted: MODULE_SOFTDEP omits ecb needed for generic
->   cbc(aes)
+> - [Medium] KEYS: encrypted: pre: aes softdep bypasses arch-accelerated
+>   AES modules
 
-Confirmed. On v6.18.68 with CRYPTO_ECB=m, "pre: aes cbc" still ends in
-"failed to alloc_cipher (-2)", and "pre: aes cbc ecb" loads. My test
-configurations all had ECB built in.
+Correct. aes-neonbs on arm and arm64 is registered with module_init()
+and is only loaded through request_module() for "crypto-cbc(aes)",
+which crypto_larval_lookup() skips once aes.ko has registered
+cbc-aes-lib.
 
-Together with the finding on the mainline patch, this shows that a
-list of soft dependencies is too fragile here. v2 of the mainline
-patch will remove the allocation from init_encrypted() instead and
-apply to 6.18.y unchanged, so please disregard this 6.18.y patch.
+Alas, I have no arm64 setup to confirm this.
+
+The suggested "pre: crypto-cbc(aes)" does work with kmod 31 and dracut
+060 on x86, but the review of the 6.18.y version found a second gap in
+the list there, so I will not go on with soft dependencies.
+
+v2 will remove the allocation from init_encrypted() instead: the IV
+size and block size it reads are AES_BLOCK_SIZE for "cbc(aes)", and
+without it the module no longer depends on the cipher being available
+at load time.
 
 
 Best regards,
