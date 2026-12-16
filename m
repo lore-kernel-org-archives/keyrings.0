@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797454938;
-	b=zVS0VBn/B5LvSnSjU4VMgYTm2MYYN/W8t32EMqfbE+cXv5Ck1GYab8LLew7Ooh45Z0Ng
-	 CnGmfnk/Qqc9SbNI+kwBF+LbvO6Y+DxNUBEQvCV8VmCZa1DFLxy6eKAh4qIpKcKBOU0RF
-	 vomzECRH/tCv2s454coM9zhJQGu29J1VeyHl8VCZF+AOWMI3t0BAbB5MI9Uy46lc/JL81
-	 Iadi8HeI2Hn+QywlU8hqfMwypXOU91UyfbC53sjpAPFayBMGs3e32NfkV/3vzQAnb8oAv
-	 At6IAnRMIpZfap1oyYhhAyhf1iNb3+SWaGUSpxvFEniFsHto255OFIqg3iDDmMSHhMg==
+	t=1797454942;
+	b=oMF70EplAFkG7syjQE66Ze7wCn3T6dcNNfCLj7+kJHnCpWQjHyDAI09t/Qhk3ljNv+wq
+	 5qfkQm9PGncZv+w7q7U1aTZ9u9prvbXyi3yR4bqTSWNHe0DmBLgaTmSMST8s6uhygWDJ0
+	 MsMWQu1SATE9mp76MX+Y8xpMYZbMeNu9/S7Of7IuDswJb39/3uI1JFN3Zwy2T1PzmGyP0
+	 iEeluQXkk8krUjEgiVJiRc6OqWd/C557qogqgAueJHwGsYTrRUPbCyq4JLqpyJp8bcj+6
+	 yWSFz/XjWhXXazknlhkwYqcRcQzON5BxN0vJ3xj5waeJt4wbhcEhQe+8zb1WeXJBhog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797454938;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797454942;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=jFwISrLI6cu9ClVDTh5Uy02vIlmFfCPrYvvsS5zIk7U=;
-	b=rg8sNr46JRAn20HWbk3RsKAuMJsT5CSqDBgUUhGXFW9Nh/71sMtRBsfFLMOmLpdnWkLE
-	 aUCdVTebpFDJ5gZuzwtttnjRFyZqEgknl3eMMYtL97q+AH1PYI+iRgVg25DWEG0PDj1p+
-	 PIToCw9pEwdZzpXxjmqGgd0qkx/3ZSkFq3Xhs7+ejqjdA+RYjHtg0WA5vRIp/ttLQKjWK
-	 SODKcwK+Rac1KllmUaXxbgUld6Br9piUZEeKhH4rcp2Rry1MfqeuKXBPpZh4kRkoh3C93
-	 3ZgpsZ8bU8kt5ZGKhE6y3Qud4BUVRCDx28xNd4G5RZsXPixBEXi10CO8s9sewNH91MQ==
+	bh=jHkte7ghUqf4EWudbL2qYcSMLJ1J81+o6y2Mi6r0q0I=;
+	b=lysGrymz3Tek7xlpaEQiY/9fTREjxVVt2hXCLLc9Q5MKAt/saOKgqUoWGfr/K/wCURLF
+	 wWp7UmI4igW2YnNgEzaPQqcPSWzfNnh1mBp6rnuEVFPwobNFDoVZ8uLyXr2AmMWVld9qp
+	 Cpiow+AJUpASJ9pIHrEhLlugyYON/fFYGY+6gR6Z3sJwIjVjko7v5qb68YLNNYqpnzDDR
+	 tSr0N3x/2vRs4ENL7F/9xKKesjYGB1wC0urVFTOM7hFvg/lerHQONYV6YyYhvrhWYFDgd
+	 mgOwqnGGNQMkw4hxQbiLED8ndVpiSJIM4bU34McAahVs+SEkcpMpYlzPpCUsEy+N8nA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W7gnw58D;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GVGFHeE+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 9045960A2634;
-	Wed, 16 Dec 2026 21:02:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 4231760A2627;
+	Wed, 16 Dec 2026 21:02:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W7gnw58D
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id B56A81F01569;
-	Wed, 16 Dec 2026 21:02:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GVGFHeE+
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 5CB8F1F00936;
+	Wed, 16 Dec 2026 21:02:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797454938;
-	bh=jFwISrLI6cu9ClVDTh5Uy02vIlmFfCPrYvvsS5zIk7U=;
+	s=k20260515; t=1797454941;
+	bh=jHkte7ghUqf4EWudbL2qYcSMLJ1J81+o6y2Mi6r0q0I=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=W7gnw58DUk5nJqq7gqwgUkmB5GQNScxXwzHeKpH5rk0Qigib7gtDyRoJ73lt2nj2I
-	 hFAYilIas3S7jS/ZigoTTzlmsLwC6XyLlap/jK2w+XLZoZtxefyy4vA1+cRdpaENp7
-	 0Sjbqzh616F/bR4DBGiKsJm722+nL/W+AHZwtGXUpZR4Lu+NRJSA1+CVL8xC1gMtkD
-	 FKfHWNwvAvnPi3JFHdWkMYLWcZ+iWhaIr7mKDlDtPkyJXM2Uulhg+fq4Q+3iPFQScm
-	 5r7qNEEuLXZo2RETJow7UmHacAQtwdPjLQAapUwdGD4SIw+9v0UkVi/WmrRt4pisuK
-	 EJyWPRgZVAiJA==
+	b=GVGFHeE+dEJ8jXILzHYQVQIQ0Zl3H3DKQUGYCYVRXhdPTMQZNJ34eMIFobdg8WJ1J
+	 yUJY3U7sDvAoH1OQUdw49gVUB8w/UeBMmjfq2LLPHcF4uBZYRPH/psYrRxo7opQjKc
+	 A4c4jnsUhcLyBzaV3aJvxZxiaJMT7jijTk7XGwRdIM/BB0alq9eN5VsXLzFLWGcKI2
+	 VdckDXTY2/+GurQ8QaQfTK4zzRUNLX4cF0CAjYK8YkchniZf9O+OeNw9GQJ/2HRnaT
+	 dNZMhITTNuZl8TDjFCPuuNvfTAEx0ZjMwCF+Wum8nEv/0lRGCagkLkn8JLnv5z5mdW
+	 7QFxYxgX5+XCw==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: keyrings@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -73,9 +73,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Shuah Khan <skhan@linuxfoundation.org>,
 	sigma star Kernel Team <upstream+dcp@sigma-star.at>,
 	Sumit Garg <sumit.garg@kernel.org>
-Subject: [PATCH v3 15/37] tpm2-sessions: Reject mismatched response session attributes
-Date: Wed, 16 Dec 2026 23:00:49 +0200
-Message-ID: <20261216210111.2704474-16-jarkko@kernel.org>
+Subject: [PATCH v3 16/37] KEYS: trusted: Validate the TPM2_Unseal response parameter area
+Date: Wed, 16 Dec 2026 23:00:50 +0200
+Message-ID: <20261216210111.2704474-17-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261216210111.2704474-1-jarkko@kernel.org>
 References: <20261216210111.2704474-1-jarkko@kernel.org>
@@ -90,30 +90,90 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The response HMAC uses the command's session attributes without checking
-the byte returned by the TPM. Reject mismatched attributes before computing
-the HMAC.
+The unseal path reads the data length at a fixed offset without
+checking the response tag or parameter size. Use the fallible buffer
+readers and require the parameter area to contain exactly one sized
+payload. Strip the legacy migratable flag before copying the data.
 
-Link: https://lore.kernel.org/r/32a8d3f585f08d3f19a591c456fc6cf597627dd8.camel@HansenPartnership.com
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- drivers/char/tpm/tpm2-sessions.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ security/keys/trusted-keys/trusted_tpm2.c | 52 ++++++++++-------------
+ 1 file changed, 23 insertions(+), 29 deletions(-)
 
-diff --git a/drivers/char/tpm/tpm2-sessions.c b/drivers/char/tpm/tpm2-sessions.c
-index 67554d027da0..0debed43a97b 100644
---- a/drivers/char/tpm/tpm2-sessions.c
-+++ b/drivers/char/tpm/tpm2-sessions.c
-@@ -679,7 +679,8 @@ static int tpm_buf_check_hmac_response(struct tpm_chip *chip, struct tpm_buf *bu
- 		goto out;
- 	memcpy(auth->tpm_nonce, &buf->data[offset_s], len);
- 	offset_s += len;
--	if (!tpm_buf_read_u8(buf, &offset_s, &session_attrs))
-+	if (!tpm_buf_read_u8(buf, &offset_s, &session_attrs) ||
-+	    session_attrs != auth->attrs)
- 		goto out;
+diff --git a/security/keys/trusted-keys/trusted_tpm2.c b/security/keys/trusted-keys/trusted_tpm2.c
+index fe17834effc1..b6320afc9df0 100644
+--- a/security/keys/trusted-keys/trusted_tpm2.c
++++ b/security/keys/trusted-keys/trusted_tpm2.c
+@@ -435,11 +435,13 @@ static int tpm2_unseal_cmd(struct tpm_chip *chip,
+ 			   struct trusted_key_options *options,
+ 			   u32 blob_handle)
+ {
++	unsigned int min_len = payload->old_format ? MIN_KEY_SIZE : 1;
+ 	struct trusted_key_tpm *private = options->private;
+ 	struct tpm_buf *buf = tpm_chip_buf(chip);
+ 	u8 blob_name[TPM2_MAX_NAME_SIZE];
+-	u16 blob_name_size = 0;
+-	unsigned int data_len;
++	u16 blob_name_size = 0, data_len;
++	off_t offset = TPM_HEADER_SIZE;
++	u32 param_len;
+ 	u8 *data;
+ 	int rc;
  
- 	if (!tpm_buf_read_u16(buf, &offset_s, &len))
+@@ -489,34 +491,26 @@ static int tpm2_unseal_cmd(struct tpm_chip *chip,
+ 	}
+ 
+ 	rc = tpm_transmit_cmd(chip, 6, "TPM2_Unseal");
+-	if (!rc) {
+-		unsigned int min_len = payload->old_format ? MIN_KEY_SIZE : 1;
+-
+-		data_len = be16_to_cpup(
+-			(__be16 *)&buf->data[TPM_HEADER_SIZE + 4]);
+-		if (data_len < min_len || data_len > MAX_KEY_SIZE)
+-			return -EFAULT;
+-
+-		if (tpm_buf_length(buf) < TPM_HEADER_SIZE + 6 + data_len)
+-			return -EFAULT;
+-		data = &buf->data[TPM_HEADER_SIZE + 6];
+-
+-		if (payload->old_format) {
+-			/* migratable flag is at the end of the key */
+-			memcpy(payload->key, data, data_len - 1);
+-			payload->key_len = data_len - 1;
+-			payload->migratable = data[data_len - 1];
+-		} else {
+-			/*
+-			 * migratable flag already collected from key
+-			 * attributes
+-			 */
+-			memcpy(payload->key, data, data_len);
+-			payload->key_len = data_len;
+-		}
++	if (rc)
++		return tpm_ret_to_err(rc);
++
++	if (get_unaligned_be16(buf->data) != TPM2_ST_SESSIONS ||
++	    !tpm_buf_read_u32(buf, &offset, &param_len) ||
++	    !tpm_buf_read_u16(buf, &offset, &data_len) ||
++	    data_len < min_len || data_len > MAX_KEY_SIZE ||
++	    param_len != sizeof(data_len) + data_len ||
++	    offset + data_len > tpm_buf_length(buf))
++		return -EFAULT;
++
++	data = &buf->data[offset];
++	if (payload->old_format) {
++		/* The migratable flag is at the end of the legacy payload. */
++		data_len--;
++		payload->migratable = data[data_len];
+ 	}
+-
+-	return tpm_ret_to_err(rc);
++	memcpy(payload->key, data, data_len);
++	payload->key_len = data_len;
++	return 0;
+ }
+ 
+ /**
 -- 
 2.47.3
 
