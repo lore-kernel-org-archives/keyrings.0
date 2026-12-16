@@ -1,78 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797418248;
-	b=IWfH1X8Ut8CdERzJLL9fupQ0yoc3og7rI5PBOHSIyWd+HR0WlxiO4nZLYuxK+KLP3pG3
-	 m39TSohC5vTJ4p29gBbs7F5E2H6qHKzhxawXed4VVUkScmaCyej3s72I2txoIEN8m8ad1
-	 dr9VKiojDOx1y+TXJ2flb1D5Ovk3KN5GVphJLELhzZh7j8GLxtu1y89FiIZ6VOC7tDCDH
-	 rKgRlHPLyps6ri9kD072Nm4K1Wf0uNQLW46LDqKAoeLOVw512QjbHPdl39AdKwi5SHorS
-	 A25dTn7mV7QgRx+r++4m2pj2ADXPgOYM4Cni4NmWx03GO2mfC7vBhRTX5Rt3O9tKp8A==
+	t=1797418256;
+	b=Ih8Zpko3cRhJ9YNOK9K0TLeHIe/KyIsWnwTSzMghiomGm48/1feUpTlvVZYBKIZAW42/
+	 yWWslkcvujY+YFnRblk6WiAGNTGnf1VkOUd92r1RCxgEO+WT3eGff+Biczz1jBPLossEZ
+	 +1+wtuVO/oz9SNE4R6WTdI9zLRM/weo5pjZSso0s14+1YamsoXFk2lX2FH958KA8s+NWD
+	 i60E40ke/OQMbT5i9Jw9SH9LOGSMee9rw314M6QtbOF3Si8n7R2j27OrDu5pnLXa03c8B
+	 wW+6IEjRy7di7Mq/+Byv+9eJiGyexykrB0UaClhVKEiqRFdcYx0PmtuzdAhfYg9nqyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797418248;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797418256;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
 	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-TM-AS-GCONF:X-Proofpoint-Reinject:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=68lSw8uGm1Dm76PM3LXZUlLWAsDH3iArHkBXKVmW+UY=;
-	b=PlV8YRGD/BLRATDUvSw1BuY8K85iilWH7nuXHGWyo568HF+PJ7equ2theo6Do73tmaMA
-	 SnUWbj3AQxeXpIJ5g8wYS/jk09yV2gNzRz8ItdOM0u/grPKBq4tbX1seE7Ao/O2zpM4hc
-	 MYMRZa65DAAZy0orQvdsb6jb60pOYmX1F8tt0+e5RdQzzIJS/FtqMNAp4nCmgCyppqFDg
-	 GJwfkitLtkX9Z49UalVExLmEVfvDcln2kHMXWJEcIcoxz2R7cOYZzqlUYL2u+D9XCyB7J
-	 +pBI6yRJKYDk5GC5Dm65ecenuZyVUzVDUkd2c6l9yZ4jhgpEoOokmDNfUcUJAPJZHjw==
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Reinject:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=wkIkLjsYil4uqf1v4UsE98HDXeYkMvaznjRJo9MFP3s=;
+	b=LA6tIxJzCVV3m/Grqfkl57bSYpZ0uOkJsC+YU+RHxUZkMCoPGb4ES1hwUHgLnvZLk8kH
+	 4seIs3FzKvVJhc1/wQeYvQPTIxy/6nmVZmk6UeZcjtWNDrF7OE/uM0C/ZkurNChVEV4Hq
+	 B1/KFkXEMt6Y6mO+NbJ3h7DRdO0pOmJBnVRLzl9JKBbcMEBC+xVVjvSeroTC2kQalxaFI
+	 66nZVLYOcebUYqFIlHiAYFGV3go+RNcHqohW5sQgIQBDL1HHxYMKEm2vTzqxJ9JDl13Kl
+	 rgSSVNzg0YCi9Jiz3MaamB3eetn7nI2goiENRmJd5T+FQ/99B0uraVAHt6qNQexdFRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.ibm.com;
 	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ov5GkSIp;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=XyVlMuZD;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97383606A329;
-	Wed, 16 Dec 2026 10:50:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97383606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EF11606A327;
+	Wed, 16 Dec 2026 10:50:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8EF11606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ov5GkSIp
-Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG8UTYQ3191459;
-	Wed, 16 Dec 2026 10:50:32 GMT
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=XyVlMuZD
+Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG8UJV01941663;
+	Wed, 16 Dec 2026 10:50:39 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=pp1; bh=68lSw8uGm1Dm76PM3LXZUlLWAsDH3iArHkBXKVmW+
-	UY=; b=ov5GkSIpoAwjIVtCj0wFMJlVbytHqosuI4rPVq69cl+OgXSS8wFLx11GY
-	puoSGkeoKXpBuMa2ajFjIwqJy7VV1whCBXbCKUV2kf65xHfPkbsTT0ifw7ueZPQV
-	F3MY2Bc69KFiHJkYzI19jZGAqRlGPoYAtsB2j9W5NVzRVIREZXPki3OIGqStYqef
-	IBpA6bLOPsIDNFsED5hAHG+gQH5T/XQ4eESH8xrrYsewzO3uKm6bnCznbh2MRwju
-	m5GWV9eYZWlbgwpFW2rqlPX4FLftjhgJMwul+aLS/RXVbgsbhGntuawvqsr8b+3e
-	5vhjwa2hl+IzjefZmZamoSYj4QvOQ==
-Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyfwdb0h-1
+	:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=pp1; bh=wkIkLjsYil4uqf1v4
+	UsE98HDXeYkMvaznjRJo9MFP3s=; b=XyVlMuZDkTMBnLzD3QQjaz/ZZlKfA9cPa
+	T2rHfg+DhnFBtDaVxlnQUE9NdutofeGZ6PtderpB1110Mkt5nwIGZD0AhGKZeHCI
+	QVj9XUbt/83CmgnZyuFw7BHqtleNPmkF2yqoOKrm4IEjTDJVC1Dqi1eQyzTYJSW1
+	tBAWxHTGkwxtx9LeB+SGtIg5CBU1g7oMItdowsYGlbplXnzrh7u5dxJpZd5uQ/+U
+	lu9b7gdPwfjaX9n7bYZU28IKxIE15QDWy6Hh+mv6kjXNhUN68u1+rNhTcQlLjahd
+	MmjBbiXqRkMSCmeNSMm6ZdXnULhbd9KVt2eZ5sJ/to9INGwL0iKyQ==
+Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgygfvkm5-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 16 Dec 2026 10:50:31 +0000 (GMT)
-Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG8JHOO2672943;
-	Wed, 16 Dec 2026 10:50:30 GMT
-Received: from smtprelay07.dal12v.mail.ibm.com ([172.16.1.9])
-	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jkdcbad12-1
+	Wed, 16 Dec 2026 10:50:39 +0000 (GMT)
+Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG8JOHI714926;
+	Wed, 16 Dec 2026 10:50:38 GMT
+Received: from smtprelay06.wdc07v.mail.ibm.com ([172.16.1.73])
+	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jhj3h5xxt-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 16 Dec 2026 10:50:30 +0000 (GMT)
+	Wed, 16 Dec 2026 10:50:38 +0000 (GMT)
 Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com [10.241.53.100])
-	by smtprelay07.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BGAoTJo23462480
+	by smtprelay06.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BGAobvw22872766
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Wed, 16 Dec 2026 10:50:29 GMT
+	Wed, 16 Dec 2026 10:50:37 GMT
 Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id B375D5805D;
-	Wed, 16 Dec 2026 10:50:29 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id F2B0458066;
+	Wed, 16 Dec 2026 10:50:36 +0000 (GMT)
 Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 1406558058;
-	Wed, 16 Dec 2026 10:50:24 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id 42E5B58058;
+	Wed, 16 Dec 2026 10:50:31 +0000 (GMT)
 Received: from li-fc74f8cc-3279-11b2-a85c-ef5828687581.ibm.com (unknown [9.67.109.149])
 	by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Wed, 16 Dec 2026 10:50:23 +0000 (GMT)
+	Wed, 16 Dec 2026 10:50:30 +0000 (GMT)
 From: Srish Srinivasan <ssrish@linux.ibm.com>
 To: linux-integrity@vger.kernel.org, keyrings@vger.kernel.org,
         linuxppc-dev@lists.ozlabs.org
@@ -81,11 +81,13 @@ Cc: maddy@linux.ibm.com, ritesh.list@gmail.com, sshegde@linux.ibm.com,
         James.Bottomley@HansenPartnership.com, jarkko@kernel.org,
         zohar@linux.ibm.com, linux-kernel@vger.kernel.org,
         linux-security-module@vger.kernel.org, nayna@linux.ibm.com,
-        rnsastry@linux.ibm.com, ssrish@linux.ibm.com
-Subject: [PATCH v8 0/9] Extend PKWM to support user-created wrapping keys
-Date: Wed, 16 Dec 2026 16:20:10 +0530
-Message-ID: <20261216105019.981823-1-ssrish@linux.ibm.com>
+        rnsastry@linux.ibm.com, ssrish@linux.ibm.com, stable@vger.kernel.org
+Subject: [PATCH v8 1/9] keys/trusted_keys: propagate wrapping key generation errors
+Date: Wed, 16 Dec 2026 16:20:11 +0530
+Message-ID: <20261216105019.981823-2-ssrish@linux.ibm.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261216105019.981823-1-ssrish@linux.ibm.com>
+References: <20261216105019.981823-1-ssrish@linux.ibm.com>
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -98,145 +100,61 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-TM-AS-GCONF: 00
 X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Authority-Analysis: v=2.4 cv=Rb4FmFtv c=1 sm=1 tr=0 ts=6b226cf7 cx=c_pps
- a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
+X-Proofpoint-ORIG-GUID: KinqEpm2SQOkPriu4wU0pGBckkQyywun
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA0MSBTYWx0ZWRfX/aChcrCnmrCP
+ GS927H/KKp9J7Udnbg7stZVh5vTJcvhsAuoTKJn7aVp8csGXMN+UpPQ4G/Gxq5A6maLOPW5cf1M
+ m7n3XXoakvhUaE7QPt9q5gk3cEBwsqg=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA0MSBTYWx0ZWRfX1ugYRyKqdNhM
+ oV2LpF5oyx6WCu0c44C8OO9CVCcQQfKrFYFrBUGf1IU/sfWs4zr5ibuwXX2qVMtkNPUEM0/I8Wt
+ 03VNvxte/xXy958JCtcTrjy3fCQ9HNjKBClcFJUOfm3iwmhpHdPd5PZb5y/m8nV3aIW8B+aG6VC
+ etui9B5uDdz2q7IlbDeG+oXGZXlk6QNWoOqK9ibcW+RmLEpQy8ndlqrB5TEjXiT81lCmuuiTyza
+ t3KMD4Pxh+jSvEp7OpDw9H8FWhF0WyFxG9ZwbGCC8BNujr1AESWdVgQ6DmD56wtRAyNj8IrZXza
+ eGbDw9e33/I3Ua/21VnDs6jgzVayz7rbgHyRdQvtGf/AA+XCl91il27+H4QtJy5pJhCHedm4cRr
+ +ENXVjTMBXicm5Tia23nOXZBZVvpChNMXelSUHM3IeRhjkqD+xXIQxqnzdDSnA0QA7v9Ni8e+5e
+ lUHoR0XuaL+lZjAgO3Q==
+X-Authority-Analysis: v=2.4 cv=PdVqFShd c=1 sm=1 tr=0 ts=6b226cff cx=c_pps
+ a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
  a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=U7nrCbtTmkRpXpFmAIza:22 a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8
- a=EXf1E-1SCksvYwJBXGEA:9
-X-Proofpoint-ORIG-GUID: v_CxBoGsw-tMz1HOXW2CR9mOSNXDWWTy
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA0MSBTYWx0ZWRfX8hyd49CcbeG8
- GLFZIDtjrkLoxLvgH7fVMhw8qi5xEynj39tLersbrSnv/i9FSjEM/sypfpv0uyMt3QUMCF1aE/F
- 6v9TknSZrjmu2pQ1j0qO9VGVWjWrwlM=
-X-Proofpoint-GUID: 82aY12mBVPkix-xjfwyWF-LM1Ce3Ivyc
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA0MSBTYWx0ZWRfX809iA6W83aPQ
- R2KhS8UDFK3PsvQ9Uj356h+SqLvnVZJhmxPDtyjP8A164BmbhCoCCdTNkPcb2BSV2SJJ4gkk49S
- 9fN/i+UggEOc//5WUYDb4I6JK1DE6DrehhoNEzXam8mMxlSplY3xhDgZQccnupHdxnfDRbeoNl5
- ydY6uV+a2gYMQMKd40ibV2u4ME0MMVN4IgX140gx6g0MF+RfONYLnsk+wB+TclIndnBJaD25TP+
- BP/ptWOKQBKPe++KLkk5rdFLe553Ir38GUOo9/OseyF/8e0Vwfk0RkvUl1E0B6JyIrtepGUo87C
- 74HR3lNFCHljVLLivS6xOQmZJQNDnJwDbaXkel53n1lio+lbxDQ5K0aKuqqoJvubqxxMZTOkV22
- tPMYtQDKCijL3jNHywnlyqpjjM8qSsG5dAWw/PsLwEIlWzlR4dOTp6ib0bFsHYuvDEw7QCh70T2
- gv2QlEzfhPZ/A10EA0g==
+ a=V8glGbnc2Ofi9Qvn3v5h:22 a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8
+ a=lcsrKwFQpPVmGjjwOa4A:9
+X-Proofpoint-GUID: Dv17ZQCZPJkSLJrBo3eFnx4HUWKcbvhM
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-16_02,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 spamscore=0 impostorscore=0 phishscore=0 clxscore=1015
- priorityscore=1501 malwarescore=0 adultscore=0 bulkscore=0 suspectscore=0
+ impostorscore=0 phishscore=0 malwarescore=0 priorityscore=1501 spamscore=0
+ lowpriorityscore=0 suspectscore=0 clxscore=1015 bulkscore=0 adultscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160041
 
-The PKWM trusted source currently uses a single default wrapping key per
-LPAR. This key is created during trusted source initialization, and all
-trusted keys backed by PKWM are sealed and unsealed using it.
+plpks_gen_wrapping_key() returns a negative errno when default wrapping key
+generation fails. However, trusted_pkwm_init() returns -EINVAL for all such
+failures, discarding the original error.
 
-Recent versions of PKWM allow users to create and manage their own wrapping
-keys through a set of lifecycle operations. This patch series brings these
-PKWM capabilities into the kernel, allowing users to create, manage, and
-select wrapping keys for sealing their trusted keys, rather than requiring
-all trusted keys to use the default wrapping key.
+Propagate the error returned by plpks_gen_wrapping_key() unchanged.
 
-This series extends PKWM to support user-created wrapping keys. It adds
-the required HCALLs, allows users to select a wrapping key by label when
-creating PKWM-backed trusted keys, and introduces a sysfs interface for
-managing wrapping keys from userspace.
+Fixes: c99fcb0d735b ("keys/trusted_keys: establish PKWM as a trusted source")
+Cc: stable@vger.kernel.org # 7.0
+Tested-by: R Nageswara Sastry <rnsastry@linux.ibm.com>
+Reviewed-by: Jarkko Sakkinen <jarkko@kernel.org>
+Signed-off-by: Srish Srinivasan <ssrish@linux.ibm.com>
+---
+ security/keys/trusted-keys/trusted_pkwm.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-This patchset also includes six preparatory fixes. These correct double
-conversion of PLPKS write, remove, and wrapping key flush errors; align
-wrapping length types with the underlying HCALL interfaces; preserve the
-original error returned when default wrapping key generation fails;
-initialize PKWM output buffer pointers before cleanup; and clear sensitive
-PKWM seal and unseal buffers before freeing them.
-
-Changelog:
-
-v7 -> v8:
-- Addressed issues reported by Sashiko:
-  - Hardened PLPKS object label retrieval against malformed responses
-  - Hardened wrapkey sysfs initialization and key deletion
-
-v6 -> v7:
-- Addressed issues reported by Sashiko:
-  - Fixed handling of no-match and empty H_CONTINUE responses in
-    plpks_get_object_labels()
-  - Replaced the PAGE_SIZE-limited list_active and list_revoked
-    attributes with per-key directories
-  - Serialized wrapping key lifecycle operations to prevent races
-    between deletion and state changes
-- Replaced the revoke and unrevoke attributes with a per-key state
-  attribute
-- Excluded the default wrapping key from the sysfs interface
-
-v5 -> v6:
-- Hardened wrapping key lifecycle HCALL helpers
-  - Default wrapping key check
-  - Component prefix and wrapping key handling
-  - Label length validation
-  - -ENXIO when revoke/unrevoke are unsupported
-- Rejected non-ASCII characters in wrapping key labels
-- Added stable prerequisite to the wrapping key flush error fix
-- Re-ordered the stable fixes
-
-v4 -> v5:
-- Addressed issues reported by Sashiko
-  - Added HCALL-defined length validation for wrapping operations
-  - Cleared stale PLPKS sysfs kobject pointers on initialization failure
-  - Documented "default-wrapping-key" as a reserved label without assuming
-    it exists
-- Dropped Tested-by tags from modified patches
-
-v3 -> v4:
-- Addressed issues reported by Sashiko
-  - Fixed double conversion of PLPKS object flush errors
-  - Initialized PKWM output buffer pointers before cleanup
-  - Corrected the documented H_PKS_GET_OBJECTLABELS output field order
-  - Prevented stale policy use and caller data modification during
-    revocation checks
-  - Fixed wrapping key sysfs kobject cleanup
-  - Restricted wrapping key sysfs initialization to pseries
-- Dropped Tested-by tags from modified patches
-
-v2 -> v3:
-- Moved most of the refactoring and hardening patches into a separate
-  series:
-  https://lore.kernel.org/all/20260923182816.151451-1-ssrish@linux.ibm.com/
-- Added a fix to clear sensitive PKWM seal and unseal buffers before
-  freeing them
-- Added Nageswara's Tested-by tag
-- Refined error handling and documented default wrapping key restrictions
-
-v1 -> v2:
-- Addressed parameter validation issues reported by Nageswara
-- Tweaked PLPKS_WRAPKEY_SYSFS Kconfig help text
-- Added two preparatory bug-fix patches
-- Cc'd stable@vger.kernel.org where applicable
-
-Srish Srinivasan (9):
-  keys/trusted_keys: propagate wrapping key generation errors
-  keys/trusted_keys: fix PKWM output buffer cleanup
-  keys/trusted_keys: clear sensitive PKWM buffers
-  pseries/plpks: fix double conversion of write and remove flush errors
-  pseries/plpks: fix double conversion of wrapping key flush errors
-  pseries/plpks: fix length types for wrapping operations
-  pseries/plpks: add HCALLs for PKWM wrapping key life cycle management
-  keys/trusted_keys: enable PKWM wrapping key selection by label
-  pseries/plpks: expose PKWM wrapping key management to userspace via
-    sysfs
-
- .../ABI/testing/sysfs-firmware-plpks          |  97 +++
- Documentation/arch/powerpc/papr_hcalls.rst    |  33 +
- .../security/keys/trusted-encrypted.rst       |   4 +-
- arch/powerpc/include/asm/hvcall.h             |   5 +-
- arch/powerpc/include/asm/plpks.h              |  40 +-
- arch/powerpc/platforms/pseries/Kconfig        |  15 +
- arch/powerpc/platforms/pseries/Makefile       |   1 +
- arch/powerpc/platforms/pseries/plpks-sysfs.c  |  14 +
- .../platforms/pseries/plpks-wrapkey-sysfs.c   | 389 +++++++++++
- arch/powerpc/platforms/pseries/plpks.c        | 612 ++++++++++++++++--
- include/keys/trusted_pkwm.h                   |   3 +
- security/keys/trusted-keys/trusted_pkwm.c     |  52 +-
- 12 files changed, 1203 insertions(+), 62 deletions(-)
- create mode 100644 arch/powerpc/platforms/pseries/plpks-wrapkey-sysfs.c
-
+diff --git a/security/keys/trusted-keys/trusted_pkwm.c b/security/keys/trusted-keys/trusted_pkwm.c
+index bf42c6679245..422f752598e1 100644
+--- a/security/keys/trusted-keys/trusted_pkwm.c
++++ b/security/keys/trusted-keys/trusted_pkwm.c
+@@ -170,7 +170,7 @@ static int trusted_pkwm_init(void)
+ 	ret = plpks_gen_wrapping_key();
+ 	if (ret) {
+ 		pr_err("Failed to generate default wrapping key\n");
+-		return -EINVAL;
++		return ret;
+ 	}
+ 
+ 	return register_key_type(&key_type_trusted);
 -- 
 2.52.1
 
