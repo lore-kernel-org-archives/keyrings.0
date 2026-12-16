@@ -1,48 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438923;
-	b=5Fk/ew3BVhh0+lFgAMy6txQ6pMrgGJfW8loqTmz/OUCcp5d29Q/sij18uWk2fpwCKcei
-	 VS9gfyiLVinuIbXR7ZJXKDsAfjY0Tyd2Ch87GLiWVc4A8WJzADyG4P0Qvh2ULrAe8P9ly
-	 Mcu0NZOqQoKuH1CSj3fVF2UvI96B6n+iL+u++/Y5YQYyNpj7Bkl/7l8oD7+3ccrH8k1NH
-	 61fFmHp+vuLLjlfINPvbI1QRVc/YqpWgS7y7zCBkHUkv9H12buBE2FHe4RW57Z42HHjYV
-	 ByxSeF8Ks5HB/5xRNttjKY2BhclImT+830KGWYMJwXfxd4CNIQ8AVgdMpN2WCr0cnFA==
+	t=1797438927;
+	b=ane0yGoqgE/fRmQcKtEJ76Brqk/WWg/HfMZ7vKiY11Z5XJAjVFbcEgKKs6tRJTbFRKbJ
+	 ik55Ok4kncZz5Qw/y5dYsXVSrmcIScULSF6dTccsBo7irpTIRMP/zyK1J98SbtEH9x7Vu
+	 g0gUqze4ZjCHiZFSPoIFf4Ob83Q10xRoPJZUbrICTt7f56TAtt98eeQ6Xzlpn4oqcLQZT
+	 RsRHpvYfaYL4adgWdoj6/SJmpKxIGZ1Gbl4edk44CifHACH7l8kzYsVoCpOw1whcK1ZPl
+	 qzN2k8ctLqFU1RFp1NzJCccg97Q0HR3lZcNbkzvNfX5XzdnncpKTO0sSBpERYXe71mg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438923;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438927;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=LYH/RuGe2aPlDUYuIjnhsmnOEU9dOO/cT5aSku50wtw=;
-	b=WfF1PeWrbBuTPBeVVHYjMnf8TOfvHo/UXEcQ7jfkUEUM5cTv2an9fIme2TqNSMLbI59t
-	 EwjPiAOUWEDn7SBJPV3JirPXS3B7Myvz2w5Q4JTAOxhkHAk/YvRLH0HntKW59EXOxc0ko
-	 zu9HqNTjYbc5CcvIZy1FQvi8dbybLhypY1gVmi6tUchUxlvN17RVGmOjDXqxKtKqQnEud
-	 nZHV8u4sjQjVnEydqSJ/6D9bmsKdJ2DdyCjU+4N4Jk+pH27A2DWTi7lodfcAlF9KSvoj6
-	 t4oC2udUo4K3U7uOBjp7nj1nUzfBQ0n5TEmDJU+4DmpxQcynkDr8Bz9Jx6tzdx6j/tA==
+	bh=qcg+71zfnkb2++L72HMyUfC/EreuCwwkJVzHpZ441+g=;
+	b=qPKhv2kHSI97iKAcJ7gdED+TfB7r4Dx5JaC4TwdVOeRvDwGPnQ+FbpqfPymOYZZxQjbT
+	 cgW/jAWhKnoonnWmGTb5nOD8nW8GRtm0RT9anQ81LcP9PSWHIZCB4dSDJjlvaoRPtvKT0
+	 CDAxtU/cevZqbqv+1lJ69YC8IA9sdLXTyJAHj4T4ylTUoGYzSzMudtynCQ/O6228EMoV4
+	 1l6Kl7S5Qtcvotm1z0VDugb8mmjGqMWJkhhREJqQHWdWP4vpAXsheTJ3KyAl1VhY17Ifv
+	 cUAGKCw6Bigijjj3RngaI6vKKQkHkNvWEpNMfhPogFm5frKLuhMEpEFgdt0GOMIwlGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ecLEkixa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XQLOxXy7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 798D1606A321;
-	Wed, 16 Dec 2026 16:35:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0EB9606A321;
+	Wed, 16 Dec 2026 16:35:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ecLEkixa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 753461F01562;
-	Wed, 16 Dec 2026 16:35:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XQLOxXy7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5D081F01562;
+	Wed, 16 Dec 2026 16:35:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797438923;
-	bh=LYH/RuGe2aPlDUYuIjnhsmnOEU9dOO/cT5aSku50wtw=;
+	s=k20260515; t=1797438927;
+	bh=qcg+71zfnkb2++L72HMyUfC/EreuCwwkJVzHpZ441+g=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=ecLEkixab3HJ/5TQViJxd17Xal+I2lN/QFUS4C5PkTqwCUs8ZYblauf65ZBSGQnfG
-	 nq/CiuLxMZah23GgWvmUN+30AVmsGnIjbGw9VgtUoT6cBV9dSEq8JFnXfhvsT0VUCn
-	 BPQdODcw5j3LXisfe0AK63VAlmS8et9rwN4TuM8f822cAg8J5HLCPy0UGk7Xu5vjlW
-	 kSi4XNE/LOpztjVabYOe1lqcaG0dpJdVza8552XyCthizimaem6or5ZeYpV+ekyFnH
-	 MPep5kaJ5TD1m21V6Y1RFRDIYo5BwQh3P87j107O6VHD82J3M+jmQIS5VbUczlAsCI
-	 PQf555fsDaX+A==
+	b=XQLOxXy7wQPpofjlN8J6ZFZrGfFHBNW72htHJYj25e3oV80dlDyJry6Bf98zf82j8
+	 jVsM7el8FB4vQbW5nX69xNB9On9ZVbn15kEaUcvPjn3RCL8THiNr+ffEPRi8O7gynb
+	 2clTUOlrE9m8gmk8et3XqNgnllrjXbTHRKagokOMJdHpFU8Tmac1zTzNzQSN+rnZgd
+	 iL9h/CLKo4dyzfKER3063eiqRlYrLDHvYghq6ZR5kvi3H11zyiViTbXWcVVftK69Pd
+	 5/o7jhrW0T+0/+ofiZYdCrtjhnpFwgiD+os5FRh2m9v4Tv+dy7rJBdwN7aIJkebZrn
+	 ZPOiLuIS9Wsjg==
 From: Hannes Reinecke <hare@kernel.org>
-Date: Wed, 16 Dec 2026 17:34:59 +0100
-Subject: [PATCH v10 04/11] Documentation/security/keys: fixup function name
+Date: Wed, 16 Dec 2026 17:35:00 +0100
+Subject: [PATCH v10 05/11] nvme-auth: wait for authentication to finish
+ when changing keys
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -54,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-dhchap-keyring-v4-v10-4-2aa8028e00fa@kernel.org>
+Message-Id: <20261216-dhchap-keyring-v4-v10-5-2aa8028e00fa@kernel.org>
 References: <20261216-dhchap-keyring-v4-v10-0-2aa8028e00fa@kernel.org>
 In-Reply-To: <20261216-dhchap-keyring-v4-v10-0-2aa8028e00fa@kernel.org>
 To: Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>, 
@@ -69,34 +70,46 @@ Cc: linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
  keyrings@vger.kernel.org, linux-doc@vger.kernel.org, 
  linux-hardening@vger.kernel.org, Hannes Reinecke <hare@kernel.org>
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797438901; l=880;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797438901; l=1303;
  i=hare@kernel.org; s=20260619; h=from:subject:message-id;
- bh=yIHvpiweIAuxxVqephqS1I279bBXE9X6X4rNhWIZIWw=;
- b=d7pNguu256l6ZgmsnVJwwqpx/6O4xb0fU1tfPR6FYwNXTfMG+pAWb8lWVCZ5CUqXPtduKi68Z
- 6ZsZ6Gz1hHRBNlmjeM6D9s9pphtRzdaFMNqbff7Ulwsas6khIZswNz2
+ bh=E+43cMAVsgZBl8BwOu5/VXadqDqfp+4+NW8uk0mvpR8=;
+ b=zhtfHMosLX1zavNr00jmnWPtcWluRvYtleVjdfPveFrNlKHcnVFTD5efMUN4nElnOvDwMmnJc
+ +Fwhdzcobs5ARHXEtSC8BElS2Kh+BkdQGSARGnMuDre7a4MKxIPJeeJ
 X-Developer-Key: i=hare@kernel.org; a=ed25519;
  pk=iekPF4ZZFva3sutm7d1ryPNR1G/WFfUgHaDB423JXho=
 
-The function is called 'key_validate()', not 'validate_key()'.
+When changing DH-HMAC-CHAP keys in sysfs we need to wait for authentication
+to complete on all queues. Otherwise the user might change the keys while
+authentication is in progress, causing the authentication to fail and
+I/O to be interrupted.
 
+Fixes: f50fff73d620 ("nvme: implement In-Band authentication")
 Signed-off-by: Hannes Reinecke <hare@kernel.org>
+Reviewed-by: Sagi Grimberg <sagi@grimberg.me>
 ---
- Documentation/security/keys/core.rst | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/nvme/host/sysfs.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/Documentation/security/keys/core.rst b/Documentation/security/keys/core.rst
-index 37ed42382f1672a5c822e7a042b077ffb84c7abd..c0f69e93e0c5f0efe0ae2e7a45a3a40391346423 100644
---- a/Documentation/security/keys/core.rst
-+++ b/Documentation/security/keys/core.rst
-@@ -1306,7 +1306,7 @@ payload contents" for more information.
+diff --git a/drivers/nvme/host/sysfs.c b/drivers/nvme/host/sysfs.c
+index 35f871e3e0c0ae49b390f0fb64c538796207a98f..45aeb858bb23af19f12653680d422391eab08a95 100644
+--- a/drivers/nvme/host/sysfs.c
++++ b/drivers/nvme/host/sysfs.c
+@@ -865,6 +865,7 @@ static ssize_t dhchap_secret_store(struct device *dev,
+ 	/* Start re-authentication */
+ 	dev_info(ctrl->device, "re-authenticating controller\n");
+ 	queue_work(nvme_wq, &ctrl->dhchap_auth_work);
++	flush_work(&ctrl->dhchap_auth_work);
  
-  *  To check the validity of a key, this function can be called::
+ 	return count;
+ }
+@@ -922,6 +923,7 @@ static ssize_t dhchap_ctrl_secret_store(struct device *dev,
+ 	/* Start re-authentication */
+ 	dev_info(ctrl->device, "re-authenticating controller\n");
+ 	queue_work(nvme_wq, &ctrl->dhchap_auth_work);
++	flush_work(&ctrl->dhchap_auth_work);
  
--	int validate_key(struct key *key);
-+	int key_validate(struct key *key);
- 
-     This checks that the key in question hasn't expired or and hasn't been
-     revoked. Should the key be invalid, error EKEYEXPIRED or EKEYREVOKED will
+ 	return count;
+ }
 
 -- 
 2.51.0
