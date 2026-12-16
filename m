@@ -1,99 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.143
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797452233;
-	b=QIMJnqazU9DzoTCVSd0c/95N8rCdh3uHeGyqMoPzpL/YbEoGjCXEQDltnjcMIWTD1/8Y
-	 xcm44fLvW2cAInSzJrp2Zo7ZsD3+jydsv5Mh/Psy2Zw4aRmrPLZdg73WW48x4Cel8mzP/
-	 kip47cg3BhKbvMxC3uJfSm4fnedZMl5tXuO575MwoLFyqQIQObMMNLW6l6X+uIHKgF/Gx
-	 5FIcLi29CwWlODCBbEOSyt6ARZlGj6HT5UrhqjzAH0e1hERVL74qB6svhtEijE/i8qKDL
-	 /q7o+Y+qsm4JrdeY8bT1d9V+M/xdQGJqkYb6MqL2t8SdAiZ67w8ePxmC5wdwcijocdA==
+	t=1797452451;
+	b=UL8/twILZm3NFmThRIBrNuUH14v1IwsPfF+uUxstXtqPCy0m4MrL6iOpDhiVN9GuEC3I
+	 tfzliI/pOouKKJDB6qjgR7Soh6Ll9A72RiIHL7H91vJaUnopL+o61o1SBSnbpoilFCl3l
+	 KnA8cI+hfreCCiq9QOzAZJwtow+P1asrnXrsjDZdyTrgQAdiAcNmlfVW/6vJlVFytvgvo
+	 6i28zQouidYnNqRDQ5LbnCKy+4Gdcg3G2RYwQWy9futwUxqKc+wdmCNNT2nyO3PK56t1/
+	 O1Xx5PIMbGKwyUgSyQoOZyjLVwGU1UWJEj1AvWBMKoSwA4aCFMP3mr/KyRcXNKAC7IQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797452233;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Subject:From:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
-	 MIME-Version:User-Agent:X-TM-AS-GCONF:X-Proofpoint-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=TN0mkQbOZgH8wmU2zMG7c8gbfFBWH4oPWaciqGXC4bk=;
-	b=c0O1FMyv05vCs9lq/Lshk1o9WP3FzbWUDBM/B9IYrBpPaNttcS5qOSc6G2hZH7/61121
-	 9mWSQ6lKvGT7RrO34mscFmJiKIuzTQe4AiGu0SQHyWrJTunAN8Phe0fdD0/8yHUq6tLxD
-	 0K+sRjWqZV65YqPHbRNEy9p3QeL05MrXfZknjh3yZtMXppyAlvtzYya5g9RFPPiGKMuVJ
-	 rdVy+cdss4xywWfOLJ+bjPufC6lWwl2R8UYkwCUPV01fMIix8IzqIeW+T/YCDoQ9NzHdG
-	 Nf/WpSGkX2iI2Ysplb/yNrrZv4Yx7IhADccl5ZlAuL+lpIevwpUvhxBUGBZ1wYRpGPQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797452451;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:Subject:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=XiYdidOBXeMz6ATsAmWZLsx0k9e6mEpmEME70AQJNEQ=;
+	b=oSjQpD6eNeABwxPIqcDnGy5JR/kM9kzcnKyKluIqiinGvmF1hczNVazOzIGjnmYQudcR
+	 jZmKEqOOzWQ1SHsBeNR2JXHCuQk1gFcn3u5zdCtqzlScH6JZ17Gjuie6AXNKx7pUlxFVA
+	 3uCfQ4ujAvQs8bk/9WnQlUUmp7vVNYsGXEuP0gz6P94+WRH0vntEbpnRQiyhQc1di4DBl
+	 +9qi+iNnPEiTVmj+koO2id+SMK8arT5sjZzWzwh8MJ1Rr7VZdJWnPwD2+p0sDLiFDG8hP
+	 XEdiCR7J9yDTfkyJC+PkgsNI7vn0taBPm8X0DJdh9yR0vz92yq5TZO1kWr8lBpb9GCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=BtKnpIqW;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	dmarc=pass header.from=bacik.io;
+	spf=pass smtp.mailfrom=bacik.io;
+	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b="mIfUU+u/";
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="nwIs/jG2";
+	arc=none smtp.remote-ip=202.12.124.143
+Received: from flow-b8-smtp.messagingengine.com (flow-b8-smtp.messagingengine.com [202.12.124.143])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAA7160A2607;
-	Wed, 16 Dec 2026 20:17:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAA7160A2607
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2BA5606A687
+	for <keyrings@vger.kernel.org>; Wed, 16 Dec 2026 20:20:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2BA5606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=BtKnpIqW
-Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGG0A51054487;
-	Wed, 16 Dec 2026 20:16:57 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=TN0mkQ
-	bOZgH8wmU2zMG7c8gbfFBWH4oPWaciqGXC4bk=; b=BtKnpIqWeSCoRnOaWswK65
-	MX07/1ynhuK82IcyOvyLlJ/970VacsMwRaSgoAm5wf3Zft7hplWGm0vT3KouReu4
-	Ebwa+DA6J2u9kzbXGMPdJHjRXYefpKZH9vn7Yv5Z7pHOgRk8rNP4hxBUocZr2fxK
-	y45TH08W2A5k3r9vKdzZ+7T5hjncotBjf5mQpQb/88uYymqmoFUWE6leR0frayC4
-	c0ELalTFLheUSnLl75VVk/b4XYLUw3CF7GupYIKDiap3iKsOpszkEnN+zlzVpPqb
-	lRikxwD/eDugKgtMmxBaj0Yrfn0XKnUzlA2SPj4v7+GJeuR2Dgk4qiAoxhv+v8uQ
-	==
-Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jhhjpv874-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 16 Dec 2026 20:16:57 +0000 (GMT)
-Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGK8QZG1504620;
-	Wed, 16 Dec 2026 20:16:56 GMT
-Received: from smtprelay02.dal12v.mail.ibm.com ([172.16.1.4])
-	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jhj3h7xrd-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 16 Dec 2026 20:16:56 +0000 (GMT)
-Received: from smtpav06.wdc07v.mail.ibm.com (smtpav06.wdc07v.mail.ibm.com [10.39.53.233])
-	by smtprelay02.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BGKGt5o61997564
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Wed, 16 Dec 2026 20:16:55 GMT
-Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 5D2B25804E;
-	Wed, 16 Dec 2026 20:16:55 +0000 (GMT)
-Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id DAB0A5803F;
-	Wed, 16 Dec 2026 20:16:53 +0000 (GMT)
-Received: from li-43857255-d5e6-4659-90f1-fc5cee4750ad.ibm.com (unknown [9.61.106.89])
-	by smtpav06.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Wed, 16 Dec 2026 20:16:53 +0000 (GMT)
-Message-ID: <e9e7c29f0bf5725adf4522017f05905d84b5947f.camel@linux.ibm.com>
-Subject: Re: [PATCH v2] KEYS: encrypted: Don't fail module init if cbc(aes)
- is unavailable
-From: Mimi Zohar <zohar@linux.ibm.com>
-To: Eric Biggers <ebiggers@kernel.org>
-Cc: Jarkko Sakkinen <jarkko@kernel.org>, Volker Diels-Grabsch <v@njh.eu>,
-        David Howells <dhowells@redhat.com>, Paul Moore <paul@paul-moore.com>,
-        James Morris <jmorris@namei.org>,
-        "Serge E. Hallyn"	 <serge@hallyn.com>, Dan Williams <djbw@kernel.org>,
-        keyrings@vger.kernel.org, linux-integrity@vger.kernel.org,
-        linux-security-module@vger.kernel.org, linux-crypto@vger.kernel.org,
-        nvdimm@lists.linux.dev, linux-kernel@vger.kernel.org
-In-Reply-To: <20261216193144.GA2008@quark>
-References: <ayGX-DLLSRHTFDHe@6153f789-1cf1-4ca3-8cea-6fa7ae195a8b.njh.eu>
-	 <20261215201803.GC3183571@google.com> <ayGvDIXL4yrTgF5U@kernel.org>
-	 <7e091cac789b1d580e0eb938eb534be8334f77f4.camel@linux.ibm.com>
-	 <20261216193144.GA2008@quark>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Date: Wed, 16 Dec 2026 15:16:53 -0500
+	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=mIfUU+u/;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=nwIs/jG2
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailflow.stl.internal (Postfix) with ESMTP id 69F6113006A5
+	for <keyrings@vger.kernel.org>; Wed, 16 Dec 2026 15:20:48 -0500 (EST)
+Received: from phl-imap-04 ([10.202.2.82])
+  by phl-compute-02.internal (MEProxy); Wed, 16 Dec 2026 15:20:48 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:message-id:mime-version:reply-to
+	:subject:subject:to:to; s=fm1; t=1797452443; x=1797456043; bh=Xi
+	YdidOBXeMz6ATsAmWZLsx0k9e6mEpmEME70AQJNEQ=; b=mIfUU+u/7kw+/F7he+
+	8DC0S3yAlhY6u6RGr2ogPV5eosYnUQiark2GFS6HYzB2IdzVc9Je9C9Yt4eOn8ej
+	ykynu0HRWkx512NpwSeQCmXlt9+UykPKvs4TtXIngC3UvauZ8b4VoRXoqmH4ag5m
+	hmNLVW63zt6Y54zUOzrfS39LGNo9GWqEmD/o51ofOfJ1KjKgGBEPlkCGk3SnjHtE
+	AJ4pGezBrFZiRQDB15TZ4c9iBkxh+3KmM/J8wnVX9ZXazMG8MvK6MGBy30kAcAZl
+	iUZGVQ8n7efCkXgS5mQBz2JomZtlCRfaPU0lnbsr5yxWZMe9mtI3kPZeJnHVOCHp
+	7xQw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
+	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
+	fm1; t=1797452443; x=1797456043; bh=XiYdidOBXeMz6ATsAmWZLsx0k9e6
+	mEpmEME70AQJNEQ=; b=nwIs/jG2mYJxaoC9KlCqhin6uWKywtOCUCgrlWR1bmis
+	tT+OtW1m9eBSV04jgEoWB0bqimrmFcoIpoweUwSVaSlLgPOColrpcqQqIIn69/L7
+	2o7234mnDtTpMv20CWeCUtGxGYToouux05zsjFHh/09N8Z07yF103e8DT5JnjTsq
+	25Lu60EKR+KLVOyCCizXyS6+5OURgAJz2px2Zx5fAg4VtQvsDcegT3aYGoSaJNKs
+	hgl8nKvsMRRWXd+qC+wzCIWNjplu+v4zvE7eJvQ0vPKuAUB05FdwC2414/c83LGA
+	RWdBIzMHhswbGzTp9efOqlbhYk/8zQK5JQlSG50YzA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=bacik.io a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797452443; d=bacik.io;
+	mf=PGpvc2VmQGJhY2lrLmlvPg==;
+	rt=PGtleXJpbmdzQHZnZXIua2VybmVsLm9yZz4=;
+	s=fm1:rsa-sha256:L3J+2x8RsA3Fd6gyjatT6hJpHL4aT3qdKSqoaYsPDtT35Lg
+	al4II8KC+6ZDSjEk5BRqAWpMI/LvkdkYtFS1f1Qsl9NPQc2m3o5aVRBjbjYEZqS6
+	3Jzd/fDksl6FXpx4xGV3V1ZX9zgkF8CUYIgGw7eaUVUEL6qzdhtyYc+EXLrc3e+g
+	+njyjhLacOSdicnKot+FlIUp6n6xvyC3uL1io8r4TfNEfhpxXnP21IB+6kVsgN+K
+	7SqLEfCaVqDHthqskcHpg0NDePhBSbwweAl3agRHkink618bVGYgCE5Re2r5R0Wc
+	D/4aW3rOr9DQfieths58CwjWM0zRyNywZZer3qg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=10;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:lSJGwFlWcsaUEA8EUaPP1KfSiEErPFXpGeAnZHvqJB8=:jKrOu3KxrLNRLgt80ZNY3xRhkUxd4eVtNp+HSDcIE9w=;
+X-ME-Sender: <xms:mvIia-xFebpznol4cYyyV_Q7z8LrE2t2sxM_a6aDY-OaDgoDk9QqtQ>
+    <xme:mvIia1Ghk1NKG3PyoCozkXzTfYnD8mMbTRd_V-BztpfwSEe7esEjxNgOEnS_8PMMe
+    ql9b8Udfwu42JOSBBS9s5K6LCspvxE8jZdVtjQ1C-NL7cUBEJm8Pws>
+X-ME-Proxy-Cause: dmFkZTFhLD3mR6dZyKc/ansS/oq4AwnjqV3Y5T+Flqu8BprF08QMrM2bBhq9JeNd7OjIqN
+    1F4Ud0kX4gqnv4sdOr1Dw7fy+uLFEUY3Dgx/QXVOWKA61ItienW6T5HUApbOm17IrKZg19
+    sjamEblVL07sGWKQIEZxWJpIa6xtC+vytFD/8u2Pt4DgjUC0x9nu/qpjNefmVS0vwkHoPq
+    lz8TyabZg+uu/DbrnD+yr+u5xbHbOTmGn/H9E8mOmaBG/HTm3WcJjWi6YXyvF1aHNWKdV1
+    FQtdfu8vADGWU0clnOhr95NOiItWz3wFuiiW1pV9luFDHyfH0X3+B/3UoSiLjiy/doJTrr
+    PncQJd8ZVUJTsOkqdhj4aEkTpO7ThU4ujSYL0niWJM66WiMh7WDVdDZmu6paQ3cMJ+qmzb
+    TheYEOPdDeK84dB0BEJaLqmk0W7XiMwQcBcTFnurpdk7XxuI4jb35uC6j4FE2Q8ivTWkoh
+    ec5Ir2K/FGSsfzDyrw5O9uuXRAn82YMbWHLnMOHFI0Qcz3hn3+ehPM3WJApdqSK5+AHwv4
+    pynn9o4EYy6b/fioKLOu7X1UDbrXijhK7y29ajhebse/Iz8OISZcH7KbBWBsQ4HyehYe57
+    PRTw8vY6t46kj5ZBUluo2/FXIgG17y9Q5TgpQDJOtXaUFnAmgBGMNFSZYInA
+X-ME-Proxy: <xmx:mvIia8HVZUHo_MZWOTyrREb8Kyek98tjpj-AqS5h5sD5mX20j2QuOw>
+    <xmx:mvIia3ZvBO9TOJohN8tlUQBbiI0z24ZWWG75WwIIDIzxcd9T4WSCMQ>
+    <xmx:mvIiawPBOkm5f9mR8LFf9IozOKiEks4P1FhK5uw6ZIqxGGdwDqS6Wg>
+    <xmx:mvIia4zL2YU2QxOFST_ggygT3X_JIrT6b504WveHnhDtzi5GzxYeUQ>
+    <xmx:m_Iia70E2pNQVq8wMtT6GU8Mkn6MbpWv8XDMknTUs625yanlleHsirPz>
+Feedback-ID: i236e4a9b:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id 6473EB6006E; Wed, 16 Dec 2026 15:20:42 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -103,85 +114,230 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Evolution 3.62.2 (3.62.2-1.fc45) 
-X-TM-AS-GCONF: 00
-X-Proofpoint-GUID: n9P0KsxAnuBah8pXF3TSnqRIAau65FTq
-X-Authority-Analysis: v=2.4 cv=cZZHPXDM c=1 sm=1 tr=0 ts=6b22f1b9 cx=c_pps
- a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=VwQbUJbxAAAA:8
- a=VOdsjU0jnwBH3M77D2AA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA3OSBTYWx0ZWRfX7qOUgwvjNY6V
- UYo0x5ue3ir7nGejH2GWYAxKKhPPQUk72+oypBYFPykIAE0MPzAVKwImPcPd4j03kV6hFbCKjUF
- qRLi9baVrb0/FoFmdaJPkfe69+jVyvE=
-X-Proofpoint-ORIG-GUID: n9P0KsxAnuBah8pXF3TSnqRIAau65FTq
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA3OSBTYWx0ZWRfX7JXkBcM0+1L4
- GdeftH1IbZt6LI4a5Ok4gLRP9P5HXTZsmB96B3+u8lBm2v4dLx4D6X/CENQhVDnkM5k/B/oz6DZ
- Gc/k8Zvij/Jn4BE2K7L+q0Q36ZkGA7qHa11L3GWZOdcOdtSXH+yc9Io6WPdkY5qmdHSySnQAD+f
- 8OTBZGhb162l0XhuoVaZcjKTGWoeKI2x0y+VUPeEnULiBvmAclh/oW0laJYnJT2hcQ3aBHd8uWQ
- sSpjFvtfaMkXCVKO/iHwPOVgG9Uz9ejSPdSGPSQeZvE+vTv8TIbXjOofS9Yf8sD8WXHd21bu1Xv
- 05LRMUVikw1ubYy6zjkJxgmgpjI8rGGfxjLxJ/ugw3xZ4ZvD8waEBd7fXv8XSyZWv/PIGAY5PX8
- u/VarATghKbqYOG6lQPxou090XkknjhwFBMsBIIXnwXG6RS4MzoQdmvN141WxAo4svhuzotaQso
- ojWT/+c8Yv3zD8LNzCQ==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-16_04,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 lowpriorityscore=0 phishscore=0 priorityscore=1501 adultscore=0
- spamscore=0 impostorscore=0 bulkscore=0 suspectscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160079
+X-ThreadId: Ag91wvT7BWfZ
+Date: Wed, 16 Dec 2026 15:20:22 -0500
+From: "Josef Bacik" <josef@bacik.io>
+To: "Christian Brauner" <brauner@kernel.org>,
+ "Alexander Viro" <viro@zeniv.linux.org.uk>
+Cc: "Jan Kara" <jack@suse.cz>, "Jeff Layton" <jlayton@kernel.org>,
+ "Chuck Lever" <cel@kernel.org>, "Amir Goldstein" <amir73il@gmail.com>,
+ "Miklos Szeredi" <miklos@szeredi.hu>, "Aleksa Sarai" <aleksa@amutable.com>,
+ "Alexander Mikhalitsyn" <alexander@mihalicyn.com>,
+ "Jann Horn" <jannh@google.com>, "Kees Cook" <kees@kernel.org>,
+ "Andy Lutomirski" <luto@kernel.org>,
+ =?UTF-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>,
+ =?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>,
+ "Colin Walters" <walters@verbum.org>, "Paul Moore" <paul@paul-moore.com>,
+ "Serge Hallyn" <sergeh@kernel.org>, "David Howells" <dhowells@redhat.com>,
+ "Jarkko Sakkinen" <jarkko@kernel.org>, "Jens Axboe" <axboe@kernel.dk>,
+ "Eric Dumazet" <eric.dumazet@gmail.com>,
+ "Kuniyuki Iwashima" <kuniyu@google.com>, "Paolo Abeni" <pabeni@redhat.com>,
+ "Willem de Bruijn" <willemb@google.com>,
+ "David S. Miller" <davem@davemloft.net>, "Jakub Kicinski" <kuba@kernel.org>,
+ "Simon Horman" <horms@kernel.org>,
+ "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
+ "Jiri Slaby" <jirislaby@gmail.com>, linux-fsdevel@vger.kernel.org,
+ linux-api@vger.kernel.org, linux-security-module@vger.kernel.org,
+ keyrings@vger.kernel.org, netdev@vger.kernel.org, io-uring@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Message-Id: <20261216-b4-ofd-seals-v2-0-96cfcda62dbf@bacik.io>
+Subject: [PATCH RFC v2 00/15] fs: add seals to open files
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, 2026-12-16 at 11:31 -0800, Eric Biggers wrote:
-> On Wed, Dec 16, 2026 at 11:58:07AM -0500, Mimi Zohar wrote:
-> > With this patch, encrypted-keys can load even when "cbc(aes)" isn't ava=
-ilable at
-> > init time, and cipher allocation happens later when encrypting or decry=
-pting a
-> > key. However, if a system loads encrypted-keys and then enables
-> > kernel.modules_disabled=3D1 before those crypto modules are loaded (and=
- they
-> > aren't built in), wouldn't "cbc(aes)" remain unloaded =E2=80=94 potenti=
-ally breaking
-> > existing setups when an encrypted key is actually used?
->=20
-> kernel.modules_disabled=3D1 is rarely used, and anyone using it is surely
-> quite used to maintaining the list of modules that they explicitly load
-> at boot.  So I would be surprised if this issue is blocking.  I don't
-> recall people raising this with any of the other uses of the traditional
-> crypto API, which is fundamentally based on dynamic loading.  There are
-> many other examples where crypto allocations in initcalls have been
-> removed, and this issue hasn't gotten raised.
->=20
-> If it's truly a real problem though, then this is just yet another
-> example of why directly-linked library functions are better...
->=20
-> Note that the AES-CBC library is available in 7.3 and later.  So we
-> could go ahead and switch encrypted-keys to it on mainline, but with two
-> caveats:
->=20
-> * The change won't be backportable to earlier kernels, as the AES-CBC
->   library has a lot of dependencies.
->=20
-> * The AES-CBC library is currently slower than crypto_skcipher on some
->   platforms, as not all the arch-optimized AES-CBC code has been
->   integrated yet.  (I am working on it; x86 for instance was done in
->   7.4.)  This might be acceptable for encrypted-keys, though.
->=20
-> One option is two commits on mainline: one that adds module softdeps on
-> "aes" and "cbc", and the next which switches to the AES-CBC library (and
-> drops the module softdeps added by the previous commit).
->=20
-> I wrote an experimental patch for the library conversion earlier:
-> https://lore.kernel.org/linux-crypto/20260707053503.209874-20-ebiggers@ke=
-rnel.org/
-> (It may still need some work, and it would need to be resent.)
+v1: https://lore.kernel.org/all/20261214-b4-ofd-seals-v1-0-568b92b95aa7@=
+bacik.io/
 
-What do you think about a hybrid approach that can be easily backported for=
- now?
-Keep the existing aes_get_sizes() so early loading still happens when avail=
-able,
-without failing init_encrypted() or needing the AES-CBC library backported.
-Going forward, we can switch to the AES-CBC library once it's ready.
+v1->v2:
+- Added F_OFD_ADD_SEALS and F_OFD_GET_SEALS instead of using F_ADD_SEALS=
+, as
+  Jeff suggested.
+- Kept F_OFD_SEAL_ALL, but in a patch of its own, and F_OFD_GET_SEALS do=
+esn't
+  return it anymore.  Jeff and G=C3=BCnther would rather not have it, bu=
+t a container
+  manager that passes files to something it doesn't trust should get new=
+ seals
+  without having to be updated.
+- Only the process that opened a file can seal it now, instead of everyb=
+ody
+  with the same uid.  Otherwise a child could use it against its parent
+  (G=C3=BCnther).
+- Dropped F_OFD_SEAL_SEAL, which isn't needed anymore.
+- Added FMODE_SEALED, so ioctl(), sendto() and so on don't have to read
+  another cache line if the file doesn't have seals.
+- Made mount_setattr() fail for a sealed directory.
+- Made getsockopt() fail for SCTP's options with F_OFD_SEAL_SOCKOPT, bec=
+ause
+  one of them connects the socket.
+- Said below that fchdir() and so on fail for a sealed directory (Andy).
+- Fixed what I said about Landlock below (G=C3=BCnther).
 
-Mimi
+--- Original email ---
+
+Hello,
+
+If you pass an fd to another task, it can do a lot more with it than you
+might want.  It can open the file again through /proc/self/fd with a
+different mode, do any ioctl, fchmod() it, connect a socket to something
+else, or leave a directory with "..".  There's no way to tell it "this i=
+s a
+handle, use it, but don't change what it is".
+
+I want this for cells [1], which get their files from whoever creates th=
+em,
+but I think it's useful for everybody who passes fds to something that t=
+hey
+don't trust.  So this adds seals to struct file, a bit like those of a
+memfd.  Each of them takes something away from everybody who has the fil=
+e,
+and nobody can remove it:
+
+    F_OFD_SEAL_REOPEN    opening it again through /proc or an empty path
+    F_OFD_SEAL_FLAGS     changing its flags, except for O_NONBLOCK
+    F_OFD_SEAL_META      changing its mode, owner, xattrs and so on
+    F_OFD_SEAL_IOCTL     all ioctls, except for a few that don't hurt
+    F_OFD_SEAL_BENEATH   leaving the directory
+    F_OFD_SEAL_ADDR      binding or connecting the socket
+    F_OFD_SEAL_SOCKOPT   changing the options of the socket
+    F_OFD_SEAL_ALL       everything above, and what we add later
+
+A sealed directory still works as a dirfd, openat() and so on just can't=
+ leave
+it.  A directory that you open with it gets the seals too.  But fchdir(),
+open_tree() and everything else that turns it into a path fails, because=
+ a
+path doesn't have seals.
+
+Landlock and seccomp are for tasks, so you'd have to set them up in every
+task that gets the file.  The only things that Landlock remembers for an
+open file are if it can be truncated and if device ioctls are allowed.
+
+FreeBSD has Capsicum and FD_RESOLVE_BENEATH for this, which are on the f=
+d.
+The seals are in struct file, so dup(), SCM_RIGHTS and so on don't have =
+to
+know about them.  The downside is that they're also for the task that ad=
+ds
+them, so if that still wants to do any of this, it has to open the file
+twice.
+
+struct file grows from 176 to 184 bytes.  That's still three cache lines=
+, and
+a bit in f_mode says if there are any seals, so nobody has to read the t=
+hird
+one for files that don't have them.
+
+struct cred grows from 184 to 192 bytes, for a cookie that says which pr=
+ocess
+opened a file.
+
+I'd like to know what you think about the whole idea, and also about:
+
+- Who can add seals.  That's the process that opened the file, also afte=
+r an
+  execve(), or one with CAP_SYS_ADMIN in the user namespace that it was =
+opened
+  in.  So an unprivileged service can't seal a socket that it got from s=
+ystemd.
+
+- /proc/pid/map_files, which F_OFD_SEAL_REOPEN doesn't cover, because you
+  need CAP_CHECKPOINT_RESTORE for it and tracers use it.
+
+Patch 12 has the details of what each seal covers.  The selftests pass w=
+ith
+KASAN and lockdep.
+
+[1] https://lore.kernel.org/all/20261105-b4-cells-v3-0-bc9095937a84@toxi=
+cpanda.com/
+
+This is against vfs.all.  Thanks,
+
+Josef
+
+---
+Josef Bacik (15):
+      cred: add a cookie for the process
+      fs: add F_OFD_ADD_SEALS and F_OFD_GET_SEALS
+      fs: add F_OFD_SEAL_REOPEN
+      fs: add F_OFD_SEAL_FLAGS
+      fs: add F_OFD_SEAL_META
+      fs: add F_OFD_SEAL_IOCTL
+      fs: take mount_lock in path_is_under() only if needed
+      fs: add F_OFD_SEAL_BENEATH
+      net: add F_OFD_SEAL_ADDR
+      net: add F_OFD_SEAL_SOCKOPT
+      fs: add F_OFD_SEAL_ALL
+      Documentation: describe the seals of open files
+      selftests: test the seals of open files
+      selftests: test F_OFD_SEAL_BENEATH
+      selftests: test the seals of sockets
+
+ Documentation/userspace-api/index.rst              |    1 +
+ Documentation/userspace-api/ofd-seals.rst          |  267 +++++
+ drivers/tty/tty_io.c                               |   13 +
+ fs/Makefile                                        |    2 +-
+ fs/autofs/autofs_i.h                               |    4 +
+ fs/exec.c                                          |   13 +-
+ fs/fcntl.c                                         |   52 +
+ fs/fhandle.c                                       |    4 +
+ fs/file_attr.c                                     |    7 +
+ fs/file_table.c                                    |    1 +
+ fs/fuse/dev.c                                      |    5 +
+ fs/ioctl.c                                         |   61 +-
+ fs/namei.c                                         |  144 ++-
+ fs/namespace.c                                     |   21 +-
+ fs/ofd_seals.c                                     |  111 ++
+ fs/open.c                                          |   15 +
+ fs/overlayfs/params.c                              |    6 +
+ fs/proc/fd.c                                       |    1 +
+ fs/stat.c                                          |    4 +-
+ fs/utimes.c                                        |    3 +
+ fs/write_streams.c                                 |    3 +
+ fs/xattr.c                                         |   11 +-
+ include/linux/cred.h                               |    1 +
+ include/linux/fs.h                                 |    5 +-
+ include/linux/namei.h                              |    5 +-
+ include/linux/ofd_seals.h                          |   26 +
+ include/linux/tty.h                                |    3 +
+ include/uapi/linux/fcntl.h                         |   16 +
+ io_uring/uring_cmd.c                               |    6 +
+ kernel/cred.c                                      |    8 +
+ kernel/sys.c                                       |    5 +
+ net/socket.c                                       |   95 +-
+ security/keys/process_keys.c                       |    1 +
+ tools/testing/selftests/Makefile                   |    1 +
+ tools/testing/selftests/ofd_seals/.gitignore       |    9 +
+ tools/testing/selftests/ofd_seals/Makefile         |    7 +
+ tools/testing/selftests/ofd_seals/addr.c           |  366 ++++++
+ tools/testing/selftests/ofd_seals/beneath.c        | 1219 +++++++++++++=
++++++++
+ tools/testing/selftests/ofd_seals/config           |   12 +
+ tools/testing/selftests/ofd_seals/flags.c          |  414 +++++++
+ tools/testing/selftests/ofd_seals/ioctl.c          |  436 +++++++
+ tools/testing/selftests/ofd_seals/meta.c           |  589 ++++++++++
+ tools/testing/selftests/ofd_seals/ofd_seals_test.h |  371 ++++++
+ tools/testing/selftests/ofd_seals/reopen.c         |  607 ++++++++++
+ tools/testing/selftests/ofd_seals/seals.c          |  523 +++++++++
+ tools/testing/selftests/ofd_seals/sock_util.h      |   68 ++
+ tools/testing/selftests/ofd_seals/sockopt.c        |  473 ++++++++
+ 47 files changed, 5985 insertions(+), 30 deletions(-)
+ create mode 100644 Documentation/userspace-api/ofd-seals.rst
+ create mode 100644 fs/ofd_seals.c
+ create mode 100644 include/linux/ofd_seals.h
+ create mode 100644 tools/testing/selftests/ofd_seals/.gitignore
+ create mode 100644 tools/testing/selftests/ofd_seals/Makefile
+ create mode 100644 tools/testing/selftests/ofd_seals/addr.c
+ create mode 100644 tools/testing/selftests/ofd_seals/beneath.c
+ create mode 100644 tools/testing/selftests/ofd_seals/config
+ create mode 100644 tools/testing/selftests/ofd_seals/flags.c
+ create mode 100644 tools/testing/selftests/ofd_seals/ioctl.c
+ create mode 100644 tools/testing/selftests/ofd_seals/meta.c
+ create mode 100644 tools/testing/selftests/ofd_seals/ofd_seals_test.h
+ create mode 100644 tools/testing/selftests/ofd_seals/reopen.c
+ create mode 100644 tools/testing/selftests/ofd_seals/seals.c
+ create mode 100644 tools/testing/selftests/ofd_seals/sock_util.h
+ create mode 100644 tools/testing/selftests/ofd_seals/sockopt.c
+---
+base-commit: 534b41ecc78558cd4c5bd32b4f92f8ba20666eae
+change-id: 20261214-b4-ofd-seals-491a8522e764
