@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797423393;
-	b=BjkXy9uonIDrQJs1VHNtGqqnma66t1wc1uico7O5wJKw/xkzYLTKvTBjRz/E2Y2JwdV0
-	 1Zf0hTXQHdXCFBvWM2KtGZYSAB9mlbJh/omM0SJxt8yGziWrpcqxta5dFiUilyEicOEOg
-	 X2S5V2WFQ+Og7qczWKqXX++N426WI58dd2ob+7rKtvyiP7fliud5nMSc/wl135o3ethI/
-	 D0LjTteMnk5catGCRXaqlZzIGNxKwJXM0GnQ0ulHqYrUT4qvNNVPHRsaTDLXQHxvb6tgG
-	 3tCW5KllbmPVdmHU/E6/HmFO86LJR48rbbqc4gNBLbiosgoaMoIU79aLICd28crQwVg==
+	t=1797423440;
+	b=EpPMKolszmv8zSh8S770zSx8oJGCqVnlgWqcc2RGlSc+KF5XnpvBkhkpu6cvgxJKGG0p
+	 lnvwfHzw/nl0lUsqND9vOh2sxo4btb7QfkcjHqUruVX/YlGZcVLQbuKx1BEKi6o1rssY7
+	 S4Dd6WZS7OPFse7whKS82Ic0Pxl2ATjFby2/ehfcsdXtOpzIzGMsOghUeSJbXZ+pG4eOb
+	 EsPK0h02GYZGc0Tjx1EsU34LuhWHaf/LmhzfXuywMLgg+Xqm3z91GeazQJ8s//lyf83Eu
+	 l7/947Scawe3poMoPz3uhU4gbD2tgJAgB/PG9hHoL777hOFWkcqfxPm3D1tktt/vxnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797423393;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797423440;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=5eKPwcK3GzknQd1xmZxl/OlT8PoKfOQox7IpujBIvJw=;
-	b=yYpBqdLELuLeZ5w5VNgffY3jzzY7MJLLjEa0zwzoLTlwJ1TzOCgZOYSJvWyTJTwbUqHg
-	 b9GRk66XIeQvfZ9mOXLghq5RCDjOgyZXdg0hyBA7pq5Eoch6KCLi7VFuSmJUdXqtbdRiA
-	 +J3Jfpg6a5LKPXOM20uHCJ3vfAL3rOIMyhOB+IITENkWlWCOdvsP4MQiP7PLi7uXfZYxB
-	 H0rykw55WEonybsAO0vj9CdEH8kxNT7v/bi+438rRt3FkG14dSpj+2LjQeG5VH8cpH4UQ
-	 +fMgMt+d+MUYZErwf4n0ucWHiIDWI5xERuLp12rNoo5m0qO0gU0w7r+TW4RLp4tA5Hg==
+	bh=e/LfcgS9D/dMJFNO9OgOKx/9XvN3oAKf5jRyrs9abdQ=;
+	b=GFqB+LQZ2zFDMUAVDSZbk2tUofNuNto+AWUFnXvHywFVdvFoFLA/wMIcHdpOITlj1+86
+	 g25Rzb+4wxFkSEBLVthopkQa9sfBoy9sbkEfCfpw6gCfexDO7ejfHUXJGbvdLQwxPRPuQ
+	 sPHH2wvSRKBjfV95FVN67JU5/n8Bi3OZRiKgNHUh8lYvgmu66iq7R1IpBUz6bvOtK+vOl
+	 7zEfTkqJ8kjg7AL6ssfXgqxGM6D+lzaK/xps5JFjalPoAQ7o9GxH2PqIQh6oFGN8/JVzo
+	 coTX2o8J9jYFRkcZiJpvBBL0EgN4aGz7fCUxRg0ROAmfB0m6WJifnDSNrbG005CJw2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A954W35h;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AwbPKaPh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF2C5606A31D
-	for <keyrings@vger.kernel.org>; Wed, 16 Dec 2026 12:16:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3D11606A31D
+	for <keyrings@vger.kernel.org>; Wed, 16 Dec 2026 12:17:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A954W35h
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C4E061F00936;
-	Wed, 16 Dec 2026 12:16:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AwbPKaPh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A36CC1F00936;
+	Wed, 16 Dec 2026 12:17:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797423393;
-	bh=5eKPwcK3GzknQd1xmZxl/OlT8PoKfOQox7IpujBIvJw=;
+	s=k20260515; t=1797423440;
+	bh=e/LfcgS9D/dMJFNO9OgOKx/9XvN3oAKf5jRyrs9abdQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=A954W35hjpcMXc7mbjJtk+qb2Vom/TSfIKzARN4NSNJHg5yjCgKpiN/IFTEVT93ei
-	 RQ8uUIYtwJq4UIze7uJJPcacd1Vdod0qW7Gpiz1xUSslBuauc3hwqQrVzW+y6wLBFg
-	 K2KsiSpq2vYX9s0nbOENPk+GyMASkZL7Qspr2JHn+VrcCV6kZJGUJF9qWD58/78TGc
-	 X2rYOJKK7jc146AmW90a4PS0AgS4UgJi5CqD1mII+1uyhB19gXvveW5gU1x2xF3c3O
-	 70XGBKd33jq++yJ6Zlo/qM+OBApeYY2OOE90CVCqK6Dd79fA6+JYQCIPtHOfRzZ7JK
-	 y8dSNVWp8/Mzg==
-Message-ID: <sashiko-outbox-272994@kernel.org>
+	b=AwbPKaPhrqeFLofCUtNfvszqcEkj+yrs52ulmAq7KS4RiXa2JKo8RNh+dFMGsbZPp
+	 pbSvYCenrtKJMI31aIfTNdurwWJE/U5JHIN4prNdJJoOBFNf+KtwG1v6uaIJ4FiFvB
+	 oru2lHSLXDsY53bnfulpnLgyry4y+SScVIjQlEZdDzmDLvdCu1kEofA5c8hmBmhKAq
+	 U+HUNxjLUu63PLYrOsiRoZiKHc+rb5TNBnFjmFBIlmGpvBsulEByWojO/eiiNGkxds
+	 4rHr/1KRL7ATNZPAfgLTAJLOHLe7hhlrKhBIYoRUn6ub1s60E/3itOUoVeUoS5smrq
+	 pPtQoQbwdpYXg==
+Message-ID: <sashiko-outbox-272997@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 03/11] nvme-keyring: drop nvme_tls_psk_revoked()
+Subject: Re: [PATCH v9 06/11] nvme-common: Separate out keytype 'psk'
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Hannes Reinecke" <hare@kernel.org>, "Keith Busch" <kbusch@kernel.org>, "Jens
  Axboe" <axboe@kernel.dk>, "Christoph Hellwig" <hch@lst.de>, "Sagi Grimberg" <sagi@grimberg.me>, "Hannes
@@ -52,9 +52,9 @@ To: "Hannes Reinecke" <hare@kernel.org>, "Keith Busch" <kbusch@kernel.org>, "Jen
  Khan" <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Kees
  Cook" <kees@kernel.org>, "Gustavo A. R. Silva" <gustavoars@kernel.org>
 Cc: linux-nvme@lists.infradead.org, keyrings@vger.kernel.org
-In-Reply-To: <20261216-dhchap-keyring-v4-v9-3-6fa48550137d@kernel.org>
+In-Reply-To: <20261216-dhchap-keyring-v4-v9-6-6fa48550137d@kernel.org>
 References: <20261216-dhchap-keyring-v4-v9-0-6fa48550137d@kernel.org>
- <20261216-dhchap-keyring-v4-v9-3-6fa48550137d@kernel.org>
+ <20261216-dhchap-keyring-v4-v9-6-6fa48550137d@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: keyrings@vger.kernel.org
@@ -66,151 +66,150 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 12:16:32 +0000
+Date: Wed, 16 Dec 2026 12:17:19 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [High] nvme-fabrics: nvmf_parse_key() rejects valid keyrings on
-  NVMF_OPT_KEYRING
-- [Medium] nvme-tcp: nvme_tcp_tls_done() breaks reconnect stop on
-  expired TLS PSKs
-- [Low] nvme-keyring: commit message omits material behavioral changes
-  in diff
+- [High] nvme-common: Kconfig inversion breaks vmlinux link on
+  nvme_tls_psk_lookup()
+- [High] nvme-common: uninitialized ret in nvme_tls_psk_validate_key()
+- [High] nvme-fabrics: NVMF_OPT_KEYRING rejects keyrings via
+  nvme_tls_psk_validate_key()
+- [Low] nvme-common: MAINTAINERS typo keytype-psk.c instead of
+  keytype_psk.c
+- [Low] nvme-common: unnecessary select CRC32 in config NVME_KEYTYPE_PSK
 --
 
-commit b32a4b66f51c9e8fa4adf1c50dbad1851a01276a
+commit 53121c3a7f3e9d434168969da0a26660fa0eb182
 Author: Hannes Reinecke <hare@kernel.org>
 
-> nvme-keyring: drop nvme_tls_psk_revoked()
->
-> Replace nvme_tls_psk_revoked() with the built-in function key_validate()
-> and implement nvme_tls_psk_validate_key() to separate lookup from
-> validation of TLS PSK keys. With that the original nvme_tls_key_lookup()
-> function can be dropped, and callers use key_lookup() followed by
-> nvme_tls_psk_validate_key().
->
-> Signed-off-by: Hannes Reinecke <hare@kernel.org>
+nvme-common: Separate out keytype 'psk'
+
+This commit moves the 'psk' key_type definition along with its lookup and
+validation helpers out of drivers/nvme/common/keyring.c into a separate
+nvme-keytype-psk module to avoid circular references with the keystore
+rework.
+
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index 93abbb315065d..5a329c4d10c42 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -20051,6 +20051,7 @@ NVM EXPRESS FABRICS AUTHENTICATION
+>  M:	Hannes Reinecke <hare@suse.de>
+>  L:	linux-nvme@lists.infradead.org
+>  S:	Supported
+> +F:	drivers/nvme/common/keytype-psk.c
+>  F:	drivers/nvme/host/auth.c
+>  F:	drivers/nvme/target/auth.c
+>  F:	drivers/nvme/target/fabrics-cmd-auth.c
 
 [Severity: Low]
-Should the commit message also describe the behavioral changes in this
-patch?  In addition to separating lookup from validation, the diff stops
-reconnect retries on -EKEYREVOKED in nvmf_should_reconnect(), restricts
-key->type to &nvme_tls_psk_key_type in nvme_tls_psk_validate_key(), and
-propagates the exact validation error into queue->tls_err in
-nvme_tcp_tls_done() instead of mapping failures to -ENOKEY.
+This path uses a hyphen (keytype-psk.c), whereas the new source file is
+named drivers/nvme/common/keytype_psk.c.
 
-[ ... ]
-
-> diff --git a/drivers/nvme/host/fabrics.c b/drivers/nvme/host/fabrics.c
-> index 5ed91557f0706..54b934b9eb3b4 100644
-> --- a/drivers/nvme/host/fabrics.c
-> +++ b/drivers/nvme/host/fabrics.c
-
-[ ... ]
-
-> @@ -660,17 +662,25 @@ static struct nvmf_transport_ops *nvmf_lookup_trans=
-port(
->  static struct key *nvmf_parse_key(int key_id)
->  {
->  	struct key *key;
-> +	int ret;
+> diff --git a/drivers/nvme/common/Kconfig b/drivers/nvme/common/Kconfig
+> index f1639db65fd38..6c93ecd984ba4 100644
+> --- a/drivers/nvme/common/Kconfig
+> +++ b/drivers/nvme/common/Kconfig
+> @@ -4,6 +4,12 @@ config NVME_KEYRING
+>         tristate
+>         select KEYS
 > =20
->  	if (!IS_ENABLED(CONFIG_NVME_TCP_TLS)) {
->  		pr_err("TLS is not supported\n");
->  		return ERR_PTR(-EINVAL);
->  	}
-> =20
-> -	key =3D nvme_tls_key_lookup(key_id);
-> -	if (IS_ERR(key))
-> +	key =3D key_lookup(key_id);
-> +	if (IS_ERR(key)) {
->  		pr_err("key id %08x not found\n", key_id);
-> -	else
-> -		pr_debug("Using key id %08x\n", key_id);
-> +		return ERR_CAST(key);
-> +	}
-> +	ret =3D nvme_tls_psk_validate_key(key);
-> +	if (ret < 0) {
-> +		pr_err("key id %08x invalid\n", key_id);
-> +		key_put(key);
-> +		return ERR_PTR(ret);
-> +	}
-> +	pr_debug("Using key id %08x\n", key_serial(key));
->  	return key;
->  }
+> +config NVME_KEYTYPE_PSK
+> +       tristate
+> +       select KEYS
+> +       select CRC32
+
+[Severity: Low]
+Is select CRC32 needed here?  drivers/nvme/common/keytype_psk.c does not
+use any CRC32 helpers.
+
+> +       select NVME_KEYRING
 
 [Severity: High]
-Does this reject valid keyrings passed via the keyring=3D<id> option?
+Can this Kconfig dependency cause a vmlinux link failure on
+nvme_tls_psk_lookup()?
 
-nvmf_parse_options() calls nvmf_parse_key() for both NVMF_OPT_KEYRING
-and NVMF_OPT_TLS_KEY.  Keyrings have key->type =3D=3D &key_type_keyring, so
-nvme_tls_psk_validate_key() now rejects them with -EKEYREJECTED and
-breaks /dev/nvme-fabrics connects that specify keyring=3D<id>.
+drivers/nvme/common/keyring.c calls nvme_tls_psk_lookup() inside
+nvme_tls_psk_default() under #if IS_ENABLED(CONFIG_NVME_KEYTYPE_PSK), while
+keytype_psk.c does not call into keyring.c.  Because NVME_KEYTYPE_PSK
+selects NVME_KEYRING instead of the reverse, a configuration with built-in
+CONFIG_BLK_DEV_NVME=3Dy and CONFIG_NVME_HOST_AUTH=3Dy (forcing
+CONFIG_NVME_KEYRING=3Dy) paired with modular CONFIG_NVME_TCP=3Dm and
+CONFIG_NVME_TCP_TLS=3Dy (selecting CONFIG_NVME_KEYTYPE_PSK=3Dm) fails to li=
+nk
+vmlinux with an undefined reference to nvme_tls_psk_lookup().
 
-Conversely, passing a TLS PSK serial to keyring=3D<id> now passes
-validation and stores a non-keyring key in opts->keyring.  Validating
-keyring options against key_type_keyring and using
-nvme_tls_psk_validate_key() only for NVMF_OPT_TLS_KEY would avoid both
-problems.
+Switching IS_ENABLED() to IS_REACHABLE() in keyring.c would silently
+compile out nvme_tls_psk_default() and nvme_tls_psk_refresh() for modular
+TLS transports, so Kconfig or the function placement needs to prevent
+CONFIG_NVME_KEYRING=3Dy with CONFIG_NVME_KEYTYPE_PSK=3Dm.
 
-> diff --git a/drivers/nvme/host/tcp.c b/drivers/nvme/host/tcp.c
-> index 62a594b8ab9bf..55710558b4ea7 100644
-> --- a/drivers/nvme/host/tcp.c
-> +++ b/drivers/nvme/host/tcp.c
-> @@ -2028,6 +2028,7 @@ static void nvme_tcp_tls_done(void *data, int statu=
-s, key_serial_t pskid)
->  	struct nvme_tcp_ctrl *ctrl =3D queue->ctrl;
->  	int qid =3D nvme_tcp_queue_id(queue);
->  	struct key *tls_key;
+[ ... ]
+
+> diff --git a/drivers/nvme/common/keytype_psk.c b/drivers/nvme/common/keyt=
+ype_psk.c
+> new file mode 100644
+> index 0000000000000..b6edad0667413
+> --- /dev/null
+> +++ b/drivers/nvme/common/keytype_psk.c
+
+[ ... ]
+
+> +int nvme_tls_psk_validate_key(struct key *key)
+> +{
 > +	int ret;
-> =20
->  	dev_dbg(ctrl->ctrl.device, "queue %d: TLS handshake done, key %x, statu=
-s %d\n",
->  		qid, pskid, status);
-> @@ -2037,18 +2038,26 @@ static void nvme_tcp_tls_done(void *data, int sta=
-tus, key_serial_t pskid)
->  		goto out_complete;
->  	}
-> =20
-> -	tls_key =3D nvme_tls_key_lookup(pskid);
-> +	tls_key =3D key_lookup(pskid);
->  	if (IS_ERR(tls_key)) {
-> -		dev_warn(ctrl->ctrl.device, "queue %d: Invalid key %x\n",
-> +		dev_warn(ctrl->ctrl.device, "queue %d: key %08x not found\n",
->  			 qid, pskid);
->  		queue->tls_err =3D -ENOKEY;
-> -	} else {
-> -		queue->tls_enabled =3D true;
-> -		if (qid =3D=3D 0)
-> -			ctrl->ctrl.tls_pskid =3D key_serial(tls_key);
-> +		goto out_complete;
-> +	}
-> +	ret =3D nvme_tls_psk_validate_key(tls_key);
-> +	if (ret) {
->  		key_put(tls_key);
-> -		queue->tls_err =3D 0;
-> +		dev_warn(ctrl->ctrl.device, "queue %d: key %08x invalid\n",
-> +			 qid, pskid);
-> +		queue->tls_err =3D ret;
-> +		goto out_complete;
->  	}
+> +
+> +	if (IS_ERR_OR_NULL(key))
+> +		return -ENOKEY;
+> +	down_read(&key->sem);
+> +	if (key_is_negative(key))
+> +		ret =3D -EKEYEXPIRED;
+> +	if (!ret)
+> +		ret =3D key_validate(key);
 
-[Severity: Medium]
-Can propagating -EKEYEXPIRED here cause reconnect loops on an expired
-TLS PSK?
+[Severity: High]
+Is ret uninitialized when key_is_negative(key) is false?
 
-nvme_tls_psk_validate_key() calls key_validate(), which returns
--EKEYEXPIRED once a key reaches its expiry time.  Because
-nvmf_should_reconnect() only stops retries for -EKEYREJECTED,
--EKEYREVOKED, and -ENOKEY, an expired PSK will keep triggering
-reconnect attempts up to max_reconnects (or indefinitely when
-ctrl_loss_tmo is -1).
+For any normal positive key, if (!ret) reads stack garbage and skips
+key_validate() and the key->type check whenever it is non-zero.  This
+breaks valid TLS handshakes on both host and target, and in
+nvmf_parse_key() -> nvmf_parse_options() a negative stack value below
+-MAX_ERRNO wrapped in ERR_PTR(ret) bypasses IS_ERR() and stores a wild
+pointer in opts->tls_key.
 
-Since nvme_tcp_consume_tls_record() also returns -EKEYEXPIRED on
-TLS_HANDSHAKE_KEYUPDATE where a reconnect is expected, mapping expired
-PSK validation failures to -ENOKEY in nvme_tcp_tls_done() would stop
-pointless retries without breaking KeyUpdate recovery.
+The commit message also does not mention the new key_is_negative(key)
+check, and checking key_is_negative() instead of !key_is_positive() still
+allows uninstantiated keys through once ret is initialized to 0.
+
+> +	if (!ret && key->type !=3D &nvme_tls_psk_key_type)
+> +		ret =3D -EKEYREJECTED;
+> +	up_read(&key->sem);
+> +	return ret;
+> +}
+
+[Severity: High]
+Does this key->type check break the keyring=3D (NVMF_OPT_KEYRING) option?
+
+In drivers/nvme/host/fabrics.c, nvmf_parse_options() still calls
+nvmf_parse_key() for NVMF_OPT_KEYRING, which commit "nvme-keyring: drop
+nvme_tls_psk_revoked()" changed to call nvme_tls_psk_validate_key():
+
+drivers/nvme/host/fabrics.c:nvmf_parse_options() {
+	...
+	case NVMF_OPT_KEYRING:
+		if (match_int(args, &key_id) || key_id <=3D 0) {
+			ret =3D -EINVAL;
+			goto out;
+		}
+		key =3D nvmf_parse_key(key_id);
+	...
+}
+
+Because a keyring has key->type =3D=3D &key_type_keyring rather than
+&nvme_tls_psk_key_type, every valid keyring serial ID passed via keyring=3D
+is rejected with -EKEYREJECTED once ret is initialized.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-dhchap-key=
-ring-v4-v9-0-6fa48550137d@kernel.org?part=3D3
+ring-v4-v9-0-6fa48550137d@kernel.org?part=3D6
