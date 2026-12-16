@@ -1,69 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797458865;
-	b=BQvaOJ4dqP9FS26BWJcKPklQbbK4MKxcXBt66bQMmAmgGaxSkRD4ELcujXnKTeMIGcU+
-	 2RVxkr3vKHbCAb8F11CBItkg2ciyBX22u4z9pqV8HNMOdJI2M5cPyxtt5eaXIpjp30u0K
-	 bMhnvKM7PYkau1DMjoi9I0xzNlHOHso1yNbj+QOvGoxFP7Cst5jbbUE6ng2wChtY2BKjv
-	 q36Iv3s5uxkTHza6UI8AolU98H799XPEqa7kjjbDL7rVPErsM26F1aRrNtJ00p91KdBEn
-	 sT0Now7nzDd5psZpIP5C6J8yXVwlubdh7ng9z1CKkx8wyesMXhVlaBpJKIqBC1ilU0Q==
+	t=1797459952;
+	b=AQCGoLGDCSWZBPb36f3U6TQczV3FX5Ke902os0CzHMCPHxT7X35g4kttOeXqAM4iimlA
+	 w0uHrqf+eERP/oF95N86pZ24JUouxkbZb1ZLKi4PtrojoUgtIPxMaWy4+rBLxTUGJWidV
+	 GEAme/uhoPBSz9+5r8K0TWEGrlpm3w/NOBAnqD272iiBDST05eOwoamvs3iSm+V4e6Chn
+	 U1rql7maj55P+BIWbF7SL26NcNhh00Lfl1fa+gwnLLjQuuX56AICt724hvMHqJkqAUEcF
+	 qOFGTN4PzD4uh1g7ofFKMb8faI56PrlwQqvkJh0Wfi8xLN/wq8fZaGJCqF8qemx7D0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797458865;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=rASB7Auu1Zdw0DLoCmQlf5E7VMHEtzNHhO2rd7PB8UQ=;
-	b=KqtmRjteZhykG5HSb31MPYgdONR9pMLJEreZIGhc5BEtXqvKwgTKNq9eFgKUMT6Fgju8
-	 09vqGU66mInCI4XA2zMNCY9qojJD8jwsuhJbop4M1PJQEpCFCw13Dzs36qNUtqAEnnm++
-	 XIm96Jb+ilHVx8eNBvKcCar+GhVxkMsWDLa+vvNOazniLf5HinLL6o2C9xh6hbtmZw/LZ
-	 nLyiT2ERFd9hIVuvFdNauaXmJUoa3W/AaOu+0yY/0rvUzKXSg13AFdodMjbgYriW28Bnv
-	 IVrco6hq1BKZ3pICOfykjRvoY3qVdwS88j8s7p3WvaI/heB4LcoLhhN2J80daBcEDJw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797459952;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=RjyyCEXlD79xUdc/vCZZM7nOxcXXPE/U8OULsn8GfEE=;
+	b=c1EpC6CjvEhWa013ys+btwIRX+lXx9BA2fBJD0eES067f8rupfWeF7v4jPziyaDEraiG
+	 GuOiP42/hTIyp9QyGunuq3RL8KkZMtNEwZEQjgZlHGQBdSluNdePtxaK/CaApoYcqLPOw
+	 X4YJ6AUQIp4hinKYqDiMZxHUUdgCNsLznkiGGcw53JONq7Eci+xmSWDZrnFr7WAri63Hu
+	 IXqgnBJ+ReskanwGvF7ghJdr4F7RK1o7FmDEmb93vHseeIWAH7z5+AgfvOXe3KhzIUwbT
+	 GPgPQey4USUcPKLAlP2xqjtdiM6042FAqAwhz1Dhcag+Wisx4MYVs2oq8bifzrmwKtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iNwNHj4J;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=npEhjdDL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93744606A329;
-	Wed, 16 Dec 2026 22:07:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12937606A31D
+	for <keyrings@vger.kernel.org>; Wed, 16 Dec 2026 22:25:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iNwNHj4J
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F4A31F00936;
-	Wed, 16 Dec 2026 22:07:44 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=npEhjdDL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4D2F1F01565
+	for <keyrings@vger.kernel.org>; Wed, 16 Dec 2026 22:25:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797458865;
-	bh=rASB7Auu1Zdw0DLoCmQlf5E7VMHEtzNHhO2rd7PB8UQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=iNwNHj4J1u7WjnOeFdaEMLAOqkscQ39sFKt8tCQTIr6faiJl+59VjaohJ4vKjr1xE
-	 oVfL9ZeFr5VGwpkHRQKLKMst999WeTHvGvYfw/hjqnBzTZxFoT558DcoqlYRZ6Bp+o
-	 0Z4QizLODOhUzeB1kV/TouxqJ8lTkFx1DnGoZ/iQlMtyj2B8y0/T259pGjU1Gxf/1t
-	 gdgAmOL5V9SmY6cAnVeoB92alyE+0l+FdOVxA/P5+p7phrkyXG+rDclgJhVyCEVcJ7
-	 3bKFVeE/2GckSDaScb80KVEzTCs3lVMYdMeDKb01ucGkaN6LHlgAQJS0mMix1VtgXN
-	 eDYTjaz9lol+Q==
-Message-ID: <sashiko-outbox-274088@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 37/37] selftests: trusted-keys: Exercise TPMKey
- policies and key recovery
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jarkko Sakkinen" <jarkko@kernel.org>, keyrings@vger.kernel.org
-Cc: linux-crypto@vger.kernel.org, linux-security-module@vger.kernel.org, "Ahmad
- Fatoum" <a.fatoum@pengutronix.de>, "Ard Biesheuvel" <ardb@kernel.org>, "David
- Gstir" <david@sigma-star.at>, "David Howells" <dhowells@redhat.com>, "Dmitry
- Kasatkin" <dmitry.kasatkin@gmail.com>, "Eric Biggers" <ebiggers@kernel.org>, "Eric
- Snowberg" <eric.snowberg@oracle.com>, "Gustavo A. R. Silva" <gustavoars@kernel.org>, "James
- Bottomley" <James.Bottomley@HansenPartnership.com>, "James Morris" <jmorris@namei.org>, "Jason
- A. Donenfeld" <Jason@zx2c4.com>, "Jason Gunthorpe" <jgg@ziepe.ca>, "Jonathan
- Corbet" <corbet@lwn.net>, "Kees Cook" <kees@kernel.org>, "Mimi Zohar" <zohar@linux.ibm.com>, "Paul
- Moore" <paul@paul-moore.com>, "Pengutronix Kernel Team" <kernel@pengutronix.de>, "Peter
- Huewe" <peterhuewe@gmx.de>, "Randy Dunlap" <rdunlap@infradead.org>, "Roberto
- Sassu" <roberto.sassu@huawei.com>, "Serge E. Hallyn" <serge@hallyn.com>, "Shuah
- Khan" <skhan@linuxfoundation.org>, "sigma star Kernel Team" <upstream+dcp@sigma-star.at>, "Sumit
- Garg" <sumit.garg@kernel.org>
-In-Reply-To: <20261216210111.2704474-38-jarkko@kernel.org>
-References: <20261216210111.2704474-1-jarkko@kernel.org>
- <20261216210111.2704474-38-jarkko@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797459951;
+	bh=RjyyCEXlD79xUdc/vCZZM7nOxcXXPE/U8OULsn8GfEE=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=npEhjdDL3Sl/vBsR22lhSASvKE6biLzMoc3jRwyMcnOnvzLrOEr4F0xPMcbWq1koD
+	 caFYpAMgMXyZuqtfyuopB94uVF7pzk5cpoQzNjCSIspHw2F4P1erNhdkY5gjKGvG9e
+	 5ivSj0Dl7oKYmApeJJmHnaqq7w3XOQJ59+VX5ouYrch7wsx1lsTbPnDPEJnb4sA4Fn
+	 zY13yjl9BsvYUznFt74j8ODlT39VNYLtvRpvcoFwgkCAuYzxO0ldnyYve/kzxBV+GR
+	 4JSTYN1juiogOxA8++Eh3AODCMISVzvm8GVC+FJXuHhy8XMIde8QiC1S1EN0teVLhq
+	 FApG1xUb/MkxA==
+Received: by mail-lj1-f179.google.com with SMTP id 38308e7fff4ca-3b471f641e1so1708821fa.1
+        for <keyrings@vger.kernel.org>; Wed, 16 Dec 2026 14:25:51 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHSPzPctuc9suoA7uQpWB+N4AiNEw+PNQXVWlF7Oj5MMALTEy5ktjWYyO69ijLKN4pdwopxbql9YQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHndDcqq6cZacaNOArl95LNyd21pIDqzYcc3tiBzoBSq3jln6mq
+	N6CJVYqOukMc8ETeo/zRAtCH56YyneuFLsJa7EK/L6mpzQA1hyG7gueLdyWncMsnaRpasKAJBtp
+	1PvIUZ2o0Nuepn3f0WFTI/DzZ8cykH3IZ+Y+5EKPH
+X-Received: by 2002:a05:6512:110c:b0:5c3:3ec5:8ee3 with SMTP id
+ 2adb3069b0e04-5c55ae8ecaamr2557e87.37.1797459950309; Wed, 16 Dec 2026
+ 14:25:50 -0800 (PST)
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -73,290 +59,110 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 22:07:43 +0000
+References: <20261216-b4-ofd-seals-v2-0-96cfcda62dbf@bacik.io>
+ <20261216-b4-ofd-seals-v2-1-96cfcda62dbf@bacik.io> <CALCETrUXPdxGt4ziCtn5hkWByap58WSxZXuWRgxx-P0uOCjQhA@mail.gmail.com>
+ <1797454996.4f95cbce3746e521@bacik.io>
+In-Reply-To: <1797454996.4f95cbce3746e521@bacik.io>
+From: Andy Lutomirski <luto@kernel.org>
+Date: Wed, 16 Dec 2026 14:25:38 -0800
+X-Gmail-Original-Message-ID: <CALCETrXEJdQLaQyiQR5+OejbfB2StSH9dzFg8ioXfOat2e2NEw@mail.gmail.com>
+X-Gm-Features: Aa3M54q8_CAz7oI2GbTaECX2GWbboLLaJpZ6M_wAkbivgXSxjvLfUIuTodJUa9o
+Message-ID: <CALCETrXEJdQLaQyiQR5+OejbfB2StSH9dzFg8ioXfOat2e2NEw@mail.gmail.com>
+Subject: Re: [PATCH RFC v2 01/15] cred: add a cookie for the process
+To: Josef Bacik <josef@bacik.io>
+Cc: Andy Lutomirski <luto@kernel.org>, Christian Brauner <brauner@kernel.org>, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, Jeff Layton <jlayton@kernel.org>, 
+	Chuck Lever <cel@kernel.org>, Amir Goldstein <amir73il@gmail.com>, Miklos Szeredi <miklos@szeredi.hu>, 
+	Aleksa Sarai <aleksa@amutable.com>, Alexander Mikhalitsyn <alexander@mihalicyn.com>, 
+	Jann Horn <jannh@google.com>, Kees Cook <kees@kernel.org>, =?UTF-8?B?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, 
+	=?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
+	Colin Walters <walters@verbum.org>, Paul Moore <paul@paul-moore.com>, 
+	Serge Hallyn <sergeh@kernel.org>, David Howells <dhowells@redhat.com>, 
+	Jarkko Sakkinen <jarkko@kernel.org>, Jens Axboe <axboe@kernel.dk>, 
+	Eric Dumazet <eric.dumazet@gmail.com>, Kuniyuki Iwashima <kuniyu@google.com>, 
+	Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, 
+	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Simon Horman <horms@kernel.org>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jiri Slaby <jirislaby@gmail.com>, 
+	linux-fsdevel@vger.kernel.org, linux-api@vger.kernel.org, 
+	linux-security-module@vger.kernel.org, keyrings@vger.kernel.org, 
+	netdev@vger.kernel.org, io-uring@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 9 potential
-issues to consider:
-- [Medium] selftests: trusted-keys: policy.c requires OpenSSL 3.0+ APIs
-- [Medium] selftests: trusted-keys: DM_DEV_REMOVE races with udev in
-  volume_io()
-- [Low] selftests: trusted-keys: -Wsign-compare warnings under -Wextra
-- [Low] selftests: trusted-keys: dm-crypt tests fail instead of skipping
-- [Low] selftests: trusted-keys: missing CAP_SYS_ADMIN skip in
-  validate.c
-- [Low] selftests/trusted-keys: require_modular_tpm() depends on kernel
-  config files
-- [Low] selftests/trusted-keys: rebind_tpm() hardcodes
-  /sys/class/tpm/tpm0 path
-- [Low] selftests/trusted-keys: private harness APIs and result macro
-  interposition
-- [Low] selftests/trusted-keys: hand-rolled argv pre-scan mishandles -c,
-  -h, and -l
---
-
-commit 9198bdd94757402633ce97c93de47e571c0ae9b7
-Author: Jarkko Sakkinen <jarkko@kernel.org>
-
-selftests: trusted-keys: Exercise TPMKey policies and key recovery
-
-This commit adds a trusted-keys selftest suite covering TPMKey parent handle
-validation, PolicyAuthValue, PolicyAuthorize, and PolicyOR policies, as well
-as dm-crypt, EVM, module reload, and TPM driver rebind roundtrips.
-
-Link: https://lore.kernel.org/r/20261214021420.1799762-1-jarkko@kernel.org/
-Link: https://lore.kernel.org/r/f93c6958f38149d82a46a205e94842cd69209dac.ca=
-mel@HansenPartnership.com/
-
-[ ... ]
-
-> diff --git a/tools/testing/selftests/trusted-keys/dm-crypt.c b/tools/test=
-ing/selftests/trusted-keys/dm-crypt.c
-> new file mode 100644
-> index 0000000000000..e29187f9ef44b
-> --- /dev/null
-> +++ b/tools/testing/selftests/trusted-keys/dm-crypt.c
-
-[ ... ]
-
-> +	n =3D pread(fd, readback, sizeof(readback), 0);
-> +	if (n !=3D sizeof(readback))
-> +		return n < 0 ? -errno : -EIO;
-
-[Severity: Low]
-Does comparing signed ssize_t n with unsigned sizeof(readback) trigger
--Wsign-compare under the -Wextra flag set in the Makefile?
-
-The same signed/unsigned comparison also appears in crypt_roundtrip()
-(n !=3D sizeof(vol.sector)) and validate.c:check_keyring() (n !=3D sizeof(i=
-d)),
-which breaks selftest builds with USERCFLAGS=3D-Werror.
-
-[ ... ]
-
-> +	error->operation =3D "load dm-crypt table";
-> +	rc =3D dm_load_crypt(vol);
-> +	if (!rc) {
-> +		error->operation =3D "activate dm-crypt mapping";
-> +		rc =3D dm_ioctl(vol->dm, DM_DEV_SUSPEND, vol->name, dev);
-> +	}
-
-[Severity: Low]
-Can tests 0x08 and 0x09 fail instead of skipping when CONFIG_DM_CRYPT,
-CONFIG_CRYPTO_XTS, or CONFIG_CRYPTO_AES is disabled?
-
-When /dev/mapper/control and /dev/loop-control exist, open_control() succee=
-ds
-and dm_load_crypt() returns -EINVAL if the crypt target is absent
-(dm_table_add_target()) or -ENOENT if xts(aes) is unavailable
-(crypt_alloc_tfms()). Because error->unavailable stays false, check_key()
-reports KSFT_FAIL instead of KSFT_SKIP. Probing DM_LIST_VERSIONS or marking
-missing target and cipher errors as unavailable would skip cleanly.
-
-[ ... ]
-
-> +remove:
-> +	ret =3D dm_ioctl(vol->dm, DM_DEV_REMOVE, vol->name, NULL);
-> +	return key_cleanup(error, rc, "remove dm-crypt mapping", ret);
-
-[Severity: Medium]
-Can DM_DEV_REMOVE race with udevd or blkid probing the newly activated or
-written /dev/dm-N device and fail with a spurious -EBUSY?
-
-dm_ioctl() sets DM_DEFERRED_REMOVE on DM_DEV_REMOVE and immediately converts
-a returned DM_DEFERRED_REMOVE flag into -EBUSY with no retry loop:
-
-volume_io()                       udevd / blkid
-dm_ioctl(..., DM_DEV_SUSPEND)
-  do_resume() -> KOBJ_CHANGE
-open("/dev/dm-N", O_RDWR)
-pwrite() / close()                open("/dev/dm-N", ...)
-dm_ioctl(..., DM_DEV_REMOVE)
-  dm_lock_for_deletion()
-    dm_open_count(md) !=3D 0        <-- sets DM_DEFERRED_REMOVE
-  dm.flags & DM_DEFERRED_REMOVE   <-- returns -EBUSY
-
-Retrying DM_DEV_REMOVE on -EBUSY or synchronizing with udev before teardown
-would avoid flaky failures in tests 0x08 and 0x09.
-
-[ ... ]
-
-> diff --git a/tools/testing/selftests/trusted-keys/keys.h b/tools/testing/=
-selftests/trusted-keys/keys.h
-> new file mode 100644
-> index 0000000000000..9298f17fa3cd5
-> --- /dev/null
-> +++ b/tools/testing/selftests/trusted-keys/keys.h
-
-[ ... ]
-
-> +static inline int seal_key(const char *name, const char *payload, struct=
- key_error *error)
-> +{
-> +	int id;
-> +
-> +	error->operation =3D "seal trusted key";
-> +	id =3D add_key("trusted", name, payload);
-> +	error->unavailable =3D id =3D=3D -ENODEV || id =3D=3D -ENOKEY;
-> +	return id;
-> +}
-
-[Severity: Low]
-Should unprivileged runs skip when sealing under a hierarchy parent returns
--EPERM?
-
-tpm2_prepare_parent() requires CAP_SYS_ADMIN for permanent hierarchy handles
-such as 0x40000001 and returns -EPERM otherwise. Because neither seal_key()
-nor validate.c:run_test() treats missing CAP_SYS_ADMIN as unavailable, tests
-0x05 through 0x07, 0x0a, and 0x0b (as well as 0x0c and 0x0d under
-TRUSTED_KEYS_TEST_VM=3D1) fail with EPERM instead of skipping when run with=
-out
-CAP_SYS_ADMIN.
-
-> diff --git a/tools/testing/selftests/trusted-keys/lifecycle.c b/tools/tes=
-ting/selftests/trusted-keys/lifecycle.c
-> new file mode 100644
-> index 0000000000000..c81135361f533
-> --- /dev/null
-> +++ b/tools/testing/selftests/trusted-keys/lifecycle.c
-
-[ ... ]
-
-> +	config =3D popen("if test -r /proc/config.gz; then zcat /proc/config.gz=
-; "
-> +		       "else cat /boot/config-$(uname -r); fi", "r");
-
-[Severity: Low]
-Does require_modular_tpm() unnecessarily skip tests 0x0c and 0x0d in minimal
-test VMs that lack /proc/config.gz and /boot/config-$(uname -r)?
-
-CONFIG_IKCONFIG_PROC is disabled in defconfig and omitted from
-tools/testing/selftests/trusted-keys/config, so the shell command fails and
-pclose() turns it into a misleading -EIO skip even when CONFIG_TRUSTED_KEYS=
-=3Dm,
-CONFIG_TRUSTED_KEYS_TPM=3Dy, and CONFIG_MODULE_UNLOAD=3Dy are enabled. Prob=
+On Wed, Dec 16, 2026 at 2:07=E2=80=AFPM Josef Bacik <josef@bacik.io> wrote:
+>
+> On Wed, Dec 16, 2026 at 12:32:30PM -0800, Andy Lutomirski wrote:
+> > Doesn't the fact that execve doesn't change it (and setuid doesn't
+> > change it, etc) seem like a further indication that this design is
+> > problematic?
+>
+> You're right about execve().  The new program didn't open the file, it
+> inherited it, just like a child does.  It already gets a new process keyr=
 ing
-runtime state via /sys/module/trusted/refcnt, modprobe, and add_key() would
-avoid depending on kernel config files.
+> there, so in v3 it'll get a new cookie too.
+>
+> setuid() should keep it.  That's still the same program, and it did open =
+the
+> file.
 
-[ ... ]
+I don't get it.
 
-> +	rc =3D key_cleanup(error, rc, "bind TPM driver", write_device(bind, nam=
-e));
-> +	if (!rc && access(TPM "/device/driver", F_OK)) {
-> +		error->operation =3D "find rebound TPM";
-> +		rc =3D -errno;
-> +	}
+Scenario A:
 
-[Severity: Low]
-Can rebind_tpm() fail with -ENOENT after a successful rebind if the rebound
-TPM is assigned a minor number other than 0?
+fd =3D open(whatever);
+if (fork() =3D=3D 0) {
+  //  hey, I'm the child
+  seal;  <- not allowed
+}
 
-tpm_del_char_device() leaves dev_num 0 reserved in dev_nums_idr until
-tpm_dev_release() drops the final reference to the old chip->dev:
+Okay, I guess if I open it, I'd better be the one to seal it.
 
-rebind_tpm()                      concurrent opener (e.g., udevd)
-                                  open("/dev/tpm0") -> holds chip->dev ref
-write(unbind, name)
-  tpm_del_char_device()
-    idr_replace(..., NULL, 0)     <-- slot 0 stays reserved until release
-write(bind, name)
-  tpm_chip_alloc()
-    idr_alloc(...) -> dev_num 1   <-- registers /sys/class/tpm/tpm1
-access("/sys/class/tpm/tpm0/device/driver")  <-- fails with -ENOENT
+Scenario B:
 
-Checking the driver symlink under the already-resolved device path instead =
-of
-hardcoding /sys/class/tpm/tpm0 avoids this failure.
+fd =3D open(whatever);
+if (fork() > 0) {
+  //  hey, I'm the parent
+  seal;  <- allowed!
+}
 
-[ ... ]
+Okay, maybe, but surely the right thing to do is to seal the file
+right after opening it.
 
-> diff --git a/tools/testing/selftests/trusted-keys/policy.c b/tools/testin=
-g/selftests/trusted-keys/policy.c
-> new file mode 100644
-> index 0000000000000..5aeca432ef181
-> --- /dev/null
-> +++ b/tools/testing/selftests/trusted-keys/policy.c
+Scenario C:
 
-[ ... ]
+fd =3D open(whatever);
+int pid =3D fork();
+if (pid > 0) {
+  setuid(10);  // drop privileges (and check return value!)
 
-> +	error->operation =3D "decode TPMKey";
-> +	if (!OPENSSL_hexstr2buf_ex(der, sizeof(der), &len, payload, 0))
-> +		return -EBADMSG;
+  // I'm the now-unprivileged parent!
+  seal;  <-- allowed!
+} else if (pid =3D=3D 0) {
+  // I'm the privileged child.
+  // use the fd.
+}
 
-[Severity: Medium]
-Does policy.c break default kselftest builds on hosts with OpenSSL older
-than 3.0?
+To me, this makes no sense at all.  You could check the whole cred,
+but I think this is getting a bit silly.
 
-tools/testing/selftests/Makefile adds trusted-keys unconditionally to
-TARGETS, while Documentation/process/changes.rst specifies OpenSSL/libcrypto
-1.0.0 as the minimum supported version. policy.c uses OPENSSL_hexstr2buf_ex=
-()
-and OPENSSL_buf2hexstr_ex() (OpenSSL 3.0+) as well as
-DEFINE_SPECIAL_STACK_OF() and ASN1_EXP_EMBED() with UINT32 (OpenSSL 1.1.0+),
-and kselftest_deps.sh only checks linking an empty main() against -lcrypto.
-Using local hex helpers or gating the target on the OpenSSL version in the
-Makefile would avoid breaking older supported build hosts.
+I still think that there are two models that actually make sense:
 
-[ ... ]
+1. If you want a restricted OFD, use a new syscall/API to create a
+restricted OFD.  This completely sidesteps all possible issues where
+we need to understand what happens if you seal an OFD that someone
+else is using.
 
-> diff --git a/tools/testing/selftests/trusted-keys/validate.c b/tools/test=
-ing/selftests/trusted-keys/validate.c
-> new file mode 100644
-> index 0000000000000..19f2292df38c0
-> --- /dev/null
-> +++ b/tools/testing/selftests/trusted-keys/validate.c
+2. Only allow sealing an OFD if it has no other users.
 
-[ ... ]
+The issues in #1 are actually real, IMO.  If I seal metadata, then
+read the metadata, then I would like to be able to rely on the
+metadata not subsequently changing via the OFD.  But if we allow
+seal-after-create, then I don't think this actually holds, as the
+fchmod caller might check the seal, sleep, and then update metadata.
 
-> +/* Decorate the final KTAP result, including setup failures and timeouts=
-. */
-> +#define ksft_test_result_code(code, name, ...) \
-> +	do { \
-> +		int status =3D (code); \
-> +		ksft_test_result_code(status, result_name(name, status), __VA_ARGS__);=
- \
-> +	} while (0)
-> +#include "../kselftest_harness.h"
-> +#undef ksft_test_result_code
 
-[Severity: Low]
-Does interposing ksft_test_result_code() break consistency with
-kselftest_harness.h logs and -r filtering?
+There's a reason that my brain dump does not permit actually mutating
+an *existing* capability into a more restrictive capability.
 
-result_name() strips the fixture prefix from the KTAP result line, while
-__run_test() prints # RUN and # OK using fixture.name and test_enabled()
-matches -r against fixture.name. main() also populates private struct
-__test_metadata fields and calls internal __register_fixture() and
-__register_test() helpers directly instead of using FIXTURE()/TEST_F(), whi=
-ch
-no other in-tree selftest does and makes validate.c fragile against harness
-changes.
-
-[ ... ]
-
-> +	bool list =3D argc =3D=3D 2 && !strcmp(argv[1], "-l");
-> +	unsigned int i;
-> +	int arg;
-> +
-> +	for (arg =3D 1; arg < argc; arg++) {
-> +		if (!strcmp(argv[arg], "-c"))
-> +			argv[arg] =3D "-f";
-> +		else if (!strcmp(argv[arg], "-h"))
-> +			fprintf(stderr, "\t-c keyword  run category (see -l)\n");
-> +	}
-
-[Severity: Low]
-Can this hand-rolled argv scan mishandle -c, -h, and -l when combined with
-standard kselftest harness flags?
-
-Because test_harness_argv_check() parses options with getopt(), attached or
-bundled forms such as -cpolicy or -dc policy are not rewritten and fail as
-unknown options. The loop also does not stop at -- or skip option arguments
-(so -t -c or -- -c gets rewritten to -f), prints the -c help line before
-Usage on -h, and falls through to test_harness_list_tests() (different form=
-at
-and KSFT_SKIP exit status) when -l is combined with another flag like -d.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216210111.2704=
-474-1-jarkko@kernel.org?part=3D37
+--Andy
