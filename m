@@ -1,55 +1,75 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797459952;
-	b=AQCGoLGDCSWZBPb36f3U6TQczV3FX5Ke902os0CzHMCPHxT7X35g4kttOeXqAM4iimlA
-	 w0uHrqf+eERP/oF95N86pZ24JUouxkbZb1ZLKi4PtrojoUgtIPxMaWy4+rBLxTUGJWidV
-	 GEAme/uhoPBSz9+5r8K0TWEGrlpm3w/NOBAnqD272iiBDST05eOwoamvs3iSm+V4e6Chn
-	 U1rql7maj55P+BIWbF7SL26NcNhh00Lfl1fa+gwnLLjQuuX56AICt724hvMHqJkqAUEcF
-	 qOFGTN4PzD4uh1g7ofFKMb8faI56PrlwQqvkJh0Wfi8xLN/wq8fZaGJCqF8qemx7D0g==
+	t=1797461461;
+	b=ifbYO2rQ9aVU532AzJOADRVpxF3UQfImI9y4ecetfUGz3814VmzQwFKh4yxfync1SD5S
+	 T6pM0iJ+wDg9Rln4ixg/OKzCB7b1Zlm/WwbaeizRmbnldmuHXyw31iP9ITaUF18sF/XVp
+	 D2JGkGYQmZKsGVz0UDWGqU9zeDWhP2ZpR2zUtlOl/HqPwwma+tivqhHBoKAYDnNjZ346y
+	 usnzUIuIyhHQ1fJO0VD+gp8n/PEkxkkSYRsy0nuTQ2bZWR+OxWLHWKy4pVM3HRXGaJJ+o
+	 ErrZknPns00P0+sfsoPNT5TKDWAYHsc6oopiSin1pyHBVeBK1mTG27kWZy7AB4312Zg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797459952;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=RjyyCEXlD79xUdc/vCZZM7nOxcXXPE/U8OULsn8GfEE=;
-	b=c1EpC6CjvEhWa013ys+btwIRX+lXx9BA2fBJD0eES067f8rupfWeF7v4jPziyaDEraiG
-	 GuOiP42/hTIyp9QyGunuq3RL8KkZMtNEwZEQjgZlHGQBdSluNdePtxaK/CaApoYcqLPOw
-	 X4YJ6AUQIp4hinKYqDiMZxHUUdgCNsLznkiGGcw53JONq7Eci+xmSWDZrnFr7WAri63Hu
-	 IXqgnBJ+ReskanwGvF7ghJdr4F7RK1o7FmDEmb93vHseeIWAH7z5+AgfvOXe3KhzIUwbT
-	 GPgPQey4USUcPKLAlP2xqjtdiM6042FAqAwhz1Dhcag+Wisx4MYVs2oq8bifzrmwKtQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797461461;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=aPYV7lMvOgcNCvvcKpLczBeGKfpXUC9pKgDr19joHRw=;
+	b=kKbFL1h10VG8NMpdMqYkmtGcyUpykv4pJ+AI6eLKVZYJPrpxxkRSxRJ4iCVfldh2d1Ru
+	 nKeh/MgvP1WYu1jUbmr615g1ColhXigdCJDQZMQYOco3qY8hqt/L2jSpVZkE7p0SYQRLe
+	 eT1KlI2pWFPLvHJNDJckgcIHRYI0tPb0q7M2b2Kh3/IewGsJJl7TNYwkZ5cIoW1Aruo93
+	 JB0oW4YfukiPr5Ts+8wGnPaHeoLvbD3G7DsJa0an0M16+UTyhdembnRghfhDjJVS5RcXq
+	 oGG8nWy66i0L6zuCFM8FFnpCVyp1R/I/UDLNLsYhjBO1jNzj6MMbU5sUmItjEc22UYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=npEhjdDL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MwlSlhJ5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12937606A31D
-	for <keyrings@vger.kernel.org>; Wed, 16 Dec 2026 22:25:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 22FEF606A31D;
+	Wed, 16 Dec 2026 22:51:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=npEhjdDL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4D2F1F01565
-	for <keyrings@vger.kernel.org>; Wed, 16 Dec 2026 22:25:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MwlSlhJ5
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 796C31F01562;
+	Wed, 16 Dec 2026 22:51:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797459951;
-	bh=RjyyCEXlD79xUdc/vCZZM7nOxcXXPE/U8OULsn8GfEE=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=npEhjdDL3Sl/vBsR22lhSASvKE6biLzMoc3jRwyMcnOnvzLrOEr4F0xPMcbWq1koD
-	 caFYpAMgMXyZuqtfyuopB94uVF7pzk5cpoQzNjCSIspHw2F4P1erNhdkY5gjKGvG9e
-	 5ivSj0Dl7oKYmApeJJmHnaqq7w3XOQJ59+VX5ouYrch7wsx1lsTbPnDPEJnb4sA4Fn
-	 zY13yjl9BsvYUznFt74j8ODlT39VNYLtvRpvcoFwgkCAuYzxO0ldnyYve/kzxBV+GR
-	 4JSTYN1juiogOxA8++Eh3AODCMISVzvm8GVC+FJXuHhy8XMIde8QiC1S1EN0teVLhq
-	 FApG1xUb/MkxA==
-Received: by mail-lj1-f179.google.com with SMTP id 38308e7fff4ca-3b471f641e1so1708821fa.1
-        for <keyrings@vger.kernel.org>; Wed, 16 Dec 2026 14:25:51 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHSPzPctuc9suoA7uQpWB+N4AiNEw+PNQXVWlF7Oj5MMALTEy5ktjWYyO69ijLKN4pdwopxbql9YQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHndDcqq6cZacaNOArl95LNyd21pIDqzYcc3tiBzoBSq3jln6mq
-	N6CJVYqOukMc8ETeo/zRAtCH56YyneuFLsJa7EK/L6mpzQA1hyG7gueLdyWncMsnaRpasKAJBtp
-	1PvIUZ2o0Nuepn3f0WFTI/DzZ8cykH3IZ+Y+5EKPH
-X-Received: by 2002:a05:6512:110c:b0:5c3:3ec5:8ee3 with SMTP id
- 2adb3069b0e04-5c55ae8ecaamr2557e87.37.1797459950309; Wed, 16 Dec 2026
- 14:25:50 -0800 (PST)
+	s=k20260515; t=1797461461;
+	bh=aPYV7lMvOgcNCvvcKpLczBeGKfpXUC9pKgDr19joHRw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=MwlSlhJ5DsTHrCnzNXLmk40DsUJlq9P6M+SDODN5D6fNUooxF0Fj3GOsnwfi1BhKv
+	 80ZEybxmHXYDud/v16vk/mHTCQBM6BzRMlcV8iU5EGdcSTCp1eyJEtA0KAVBgCEN1H
+	 xbQL8IB9GgquVmOcyyA6i46SUftCL77saU2lsFCh4EzJxxIsaIjV9IH7XjSoPMlYTM
+	 SPAzpUIYLJdLQh89t6ZLVwKjcELABwmtK/O9b3kjeJ5Jc/Ujo1P/q4PHzfCYA0pyBk
+	 swFewJd6Geg6Ig9RplEdrvntMzTzJU22BYi/nC9VWkX0v/Eef8TQWK0xMASlWp2ZOJ
+	 LT8SuGNgEU/9A==
+Date: Thu, 17 Dec 2026 00:50:57 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: keyrings@vger.kernel.org
+Cc: keyrings@vger.kernel.org, linux-crypto@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	Ahmad Fatoum <a.fatoum@pengutronix.de>,
+	Ard Biesheuvel <ardb@kernel.org>, David Gstir <david@sigma-star.at>,
+	David Howells <dhowells@redhat.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
+	James Bottomley <James.Bottomley@hansenpartnership.com>,
+	James Morris <jmorris@namei.org>,
+	"Jason A. Donenfeld" <Jason@zx2c4.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>,
+	Kees Cook <kees@kernel.org>, Mimi Zohar <zohar@linux.ibm.com>,
+	Paul Moore <paul@paul-moore.com>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Peter Huewe <peterhuewe@gmx.de>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	sigma star Kernel Team <upstream+dcp@sigma-star.at>,
+	Sumit Garg <sumit.garg@kernel.org>
+Subject: Re: [PATCH v3 08/37] tpm: Reuse a per-chip command buffer
+Message-ID: <ayMV0Q6d3YnyF-dm@kernel.org>
+References: <20261216210111.2704474-1-jarkko@kernel.org>
+ <20261216210111.2704474-9-jarkko@kernel.org>
+ <sashiko-outbox-273962@kernel.org>
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -59,110 +79,57 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261216-b4-ofd-seals-v2-0-96cfcda62dbf@bacik.io>
- <20261216-b4-ofd-seals-v2-1-96cfcda62dbf@bacik.io> <CALCETrUXPdxGt4ziCtn5hkWByap58WSxZXuWRgxx-P0uOCjQhA@mail.gmail.com>
- <1797454996.4f95cbce3746e521@bacik.io>
-In-Reply-To: <1797454996.4f95cbce3746e521@bacik.io>
-From: Andy Lutomirski <luto@kernel.org>
-Date: Wed, 16 Dec 2026 14:25:38 -0800
-X-Gmail-Original-Message-ID: <CALCETrXEJdQLaQyiQR5+OejbfB2StSH9dzFg8ioXfOat2e2NEw@mail.gmail.com>
-X-Gm-Features: Aa3M54q8_CAz7oI2GbTaECX2GWbboLLaJpZ6M_wAkbivgXSxjvLfUIuTodJUa9o
-Message-ID: <CALCETrXEJdQLaQyiQR5+OejbfB2StSH9dzFg8ioXfOat2e2NEw@mail.gmail.com>
-Subject: Re: [PATCH RFC v2 01/15] cred: add a cookie for the process
-To: Josef Bacik <josef@bacik.io>
-Cc: Andy Lutomirski <luto@kernel.org>, Christian Brauner <brauner@kernel.org>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, Jeff Layton <jlayton@kernel.org>, 
-	Chuck Lever <cel@kernel.org>, Amir Goldstein <amir73il@gmail.com>, Miklos Szeredi <miklos@szeredi.hu>, 
-	Aleksa Sarai <aleksa@amutable.com>, Alexander Mikhalitsyn <alexander@mihalicyn.com>, 
-	Jann Horn <jannh@google.com>, Kees Cook <kees@kernel.org>, =?UTF-8?B?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, 
-	=?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
-	Colin Walters <walters@verbum.org>, Paul Moore <paul@paul-moore.com>, 
-	Serge Hallyn <sergeh@kernel.org>, David Howells <dhowells@redhat.com>, 
-	Jarkko Sakkinen <jarkko@kernel.org>, Jens Axboe <axboe@kernel.dk>, 
-	Eric Dumazet <eric.dumazet@gmail.com>, Kuniyuki Iwashima <kuniyu@google.com>, 
-	Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, 
-	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Simon Horman <horms@kernel.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jiri Slaby <jirislaby@gmail.com>, 
-	linux-fsdevel@vger.kernel.org, linux-api@vger.kernel.org, 
-	linux-security-module@vger.kernel.org, keyrings@vger.kernel.org, 
-	netdev@vger.kernel.org, io-uring@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-273962@kernel.org>
 
-On Wed, Dec 16, 2026 at 2:07=E2=80=AFPM Josef Bacik <josef@bacik.io> wrote:
->
-> On Wed, Dec 16, 2026 at 12:32:30PM -0800, Andy Lutomirski wrote:
-> > Doesn't the fact that execve doesn't change it (and setuid doesn't
-> > change it, etc) seem like a further indication that this design is
-> > problematic?
->
-> You're right about execve().  The new program didn't open the file, it
-> inherited it, just like a child does.  It already gets a new process keyr=
-ing
-> there, so in v3 it'll get a new cookie too.
->
-> setuid() should keep it.  That's still the same program, and it did open =
-the
-> file.
+On Wed, Dec 16, 2026 at 09:35:56PM +0000, sashiko-bot@kernel.org wrote:
+> CPU0                              CPU1
+> st33zp24_pm_resume()
+>   tpm_pm_resume(dev)
+>     /* clears SUSPENDED flag */
+>   tpm1_do_selftest(chip)          tpm_dev_async_work()
+>     tpm1_continue_selftest()        tpm_try_get_ops(chip)
+>       tpm_buf_init(...)             ...
+>                                     tpm_put_ops(chip)
+>                                       memzero_explicit(chip->buf, ...)
+>       tpm_transmit_cmd(...)  <-- data race on chip->buf
 
-I don't get it.
+Both of the issues can be trivially addressed.
 
-Scenario A:
+diff --git a/drivers/char/tpm/st33zp24/st33zp24.c b/drivers/char/tpm/st33zp24/st33zp24.c
+index 91d1278fe95a..40b0557d1748 100644
+--- a/drivers/char/tpm/st33zp24/st33zp24.c
++++ b/drivers/char/tpm/st33zp24/st33zp24.c
+@@ -574,8 +574,11 @@ int st33zp24_pm_resume(struct device *dev)
+                                &tpm_dev->read_queue, false);
+        } else {
+                ret = tpm_pm_resume(dev);
+-               if (!ret)
++               /* Serialize chip->buf with other users once resumed. */
++               if (!ret && !tpm_try_get_ops(chip)) {
+                        tpm1_do_selftest(chip);
++                       tpm_put_ops(chip);
++               }
+        }
+        return ret;
+ }
 
-fd =3D open(whatever);
-if (fork() =3D=3D 0) {
-  //  hey, I'm the child
-  seal;  <- not allowed
-}
+> [Severity: Medium]
+> Does this loop swallow positive TPM2_RC_* errors from
+> tpm2_init_bank_info()?
 
-Okay, I guess if I open it, I'd better be the one to seal it.
+diff --git a/drivers/char/tpm/tpm2-cmd.c b/drivers/char/tpm/tpm2-cmd.c
+index 2a8a9946fb10..8d55c5c46ea9 100644
+--- a/drivers/char/tpm/tpm2-cmd.c
++++ b/drivers/char/tpm/tpm2-cmd.c
+@@ -531,7 +531,7 @@ ssize_t tpm2_get_pcr_allocation(struct tpm_chip *chip)
 
-Scenario B:
+        for (i = 0; i < nr_alloc_banks; i++) {
+                rc = tpm2_init_bank_info(chip, i);
+-               if (rc < 0)
++               if (rc)
+                        return rc;
+        }
 
-fd =3D open(whatever);
-if (fork() > 0) {
-  //  hey, I'm the parent
-  seal;  <- allowed!
-}
-
-Okay, maybe, but surely the right thing to do is to seal the file
-right after opening it.
-
-Scenario C:
-
-fd =3D open(whatever);
-int pid =3D fork();
-if (pid > 0) {
-  setuid(10);  // drop privileges (and check return value!)
-
-  // I'm the now-unprivileged parent!
-  seal;  <-- allowed!
-} else if (pid =3D=3D 0) {
-  // I'm the privileged child.
-  // use the fd.
-}
-
-To me, this makes no sense at all.  You could check the whole cred,
-but I think this is getting a bit silly.
-
-I still think that there are two models that actually make sense:
-
-1. If you want a restricted OFD, use a new syscall/API to create a
-restricted OFD.  This completely sidesteps all possible issues where
-we need to understand what happens if you seal an OFD that someone
-else is using.
-
-2. Only allow sealing an OFD if it has no other users.
-
-The issues in #1 are actually real, IMO.  If I seal metadata, then
-read the metadata, then I would like to be able to rely on the
-metadata not subsequently changing via the OFD.  But if we allow
-seal-after-create, then I don't think this actually holds, as the
-fchmod caller might check the seal, sleep, and then update metadata.
-
-
-There's a reason that my brain dump does not permit actually mutating
-an *existing* capability into a more restrictive capability.
-
---Andy
+Br, Jarkko
