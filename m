@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439737;
-	b=iukpIyHfD9zi3PtgCQNo98keM3pwgcmVRwX+uq5qzoDw0/dxydXYl62Qj95wVEgIxVxF
-	 nn/CjK84MtD8yfrl40iQtEA0g0LSWajXOlkAJjK6IQlbjD8tszyBOpfZwdYHySu4QqKW7
-	 BpDKV/YX7E7SR4RItGjz3dBDNhywQi3WEw1oeSdkADGg3D3UIB2NrzeG4j2BhOAPYaUde
-	 qC68j/fT7VNVgOZ0SaCF3IeIzhhuF62TXykKXuP0/RJC9i9/ni4PXON9ogvEvhwEUQ0MI
-	 7Db1bixiBjt4icY6U2lw5A+GMGWNluWu/cy7w8xcgAl+W/SUWqYQFIO0w6JpK5Q01aQ==
+	t=1797439758;
+	b=J2A9jPXCJuXl1Hx2oNCX252/73gZRVDv1ZTZRcIOGRlJvwkeBOGJxZwm112t8Rpwf1kM
+	 3aiuX/xBAEEJUQUiuWkWIOXMoviTrYTXKQAdzFilINmqAjmGiF+mrR1qAWmKhB5lONOm1
+	 hgtMY8JDuqylk7XCgaaIKFJHTxRfHi6WOu+gZ2zOOSg3kE5GjI338vx8OaclvpLSlyKTz
+	 rZAS3cRBzVOVQvYhOdOpF6OkSoKVEeNtfV1cWcXL0ZylN2z3eH99l71qjxhWkDnEvVEy2
+	 nz2qtDt9qjYQO/uN3KTVv3PaQC4ZI8Qp2VPWOpJlvhhl//15OacasLbsR04WyOnhiRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439737;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439758;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=PWuTwQTtXYXULuXOKTj5BvMW/VYxqPLgrUhYEkT7Dc4=;
-	b=QXkrJqpp5FYTPUd9pYLkWgKxUDwKm6p1BQcK+8FICDN5Uj2lq/WZJ2WNO7z7R9MZL8Ky
-	 BRKSXcFy63eZok+6PQhN5sNIT+yhZs5xsruhiD/+v5TocWWTL5Zj3Nxo+AGF0sRv/RXOM
-	 d0afZSKIrUre36W3hhSDcp1VhPHlcVrVvlRPOdqIDZmfCG4bQ9c5gDh1u/+4ZUwcJD6lu
-	 RXLHvy8d+F7KKBT8pX6HxCbuU5prz9BB64Dbqir5Ekf4tRWP5IlMGBACoNbq5zLdJqJv7
-	 YdBXDx1HCfOIa4XDHQELtCDx/TtvCojdzVc9E4hwqVUf35g9HSZ67XuGc13xdaqTbsQ==
+	bh=Q9FGZ6qfoEP8IETowtnPATPQLOnGnxCci7MiIPfSPyI=;
+	b=GJLeKqCOsONqkPrXnDvNfHg3UTf0Oo1TSrue9//DoKrln10O6V4Nk7BGGBPNskd1wjja
+	 M3PPy3Ac5KLTC/J9ZexS7OYClFFH3Ayu2exMDj4Fd92nNzOT2dEcpsejBk2Jd/WdWjBGI
+	 bEDf5A/EjavTIyZd1Yktb7eidB8DOQSJEIwNeXMrkV/rhCl/aQ8biumzLDatVmQCUGuOo
+	 3irNTa1NvYQurg4JvQxlw108I2y/y59Yl90NI3AJxg5deDFR4ArZpKx9gl7QiGFhMcHN1
+	 ifjtlTZGlCPJdo81O3CYqdLJUYF7so65oWWj1/yTGrQHb0dteC0QIU9YufEdUpwBC+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oWQIB0rZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cIWYUGmT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 341F6606A31D
-	for <keyrings@vger.kernel.org>; Wed, 16 Dec 2026 16:48:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1966606A31D
+	for <keyrings@vger.kernel.org>; Wed, 16 Dec 2026 16:49:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oWQIB0rZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48A961F01565;
-	Wed, 16 Dec 2026 16:48:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cIWYUGmT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B65321F00936;
+	Wed, 16 Dec 2026 16:49:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797439737;
-	bh=PWuTwQTtXYXULuXOKTj5BvMW/VYxqPLgrUhYEkT7Dc4=;
+	s=k20260515; t=1797439758;
+	bh=Q9FGZ6qfoEP8IETowtnPATPQLOnGnxCci7MiIPfSPyI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=oWQIB0rZaBwMW9uGfEwx1xUrMeUwzFcE8Wid5hoIMveykWrF5vtlrKtQjKgry2zll
-	 YsoJREeAbaMDAT9Am5nQzsX9V3jMh98RQHMLilhOCQgwXhADqyGvBM9ohDScGCwL3j
-	 M2ZvnWa6cv5Hjh9E52eLxkayBLRKfdAmE3FL3gHEWlI1APcLmROw0n+/b8Ymi2ThKw
-	 o53qPgJym136J8l3XjjHb5BjSWXS0xiqCk4DjQzeK9HInpvF8HBLJoWBZpRK9391sd
-	 D342/UU1xKCylcoc2IIqjekT30g1SiXA6TIUoQXxS3JFS0vHN2OpensZxFtdEY1DlQ
-	 XP1ZvEJpuJ9SA==
-Message-ID: <sashiko-outbox-273531@kernel.org>
+	b=cIWYUGmTYLxWazk2RTM3J7njEBVk7zl5Ds0Mfmb51TbECsTDl8K1kNjbz+3MXIkKH
+	 qZJoq62m7BMocJWknkom2mmh4D80/+2J3wNhIV2ENUskbllfGCqYiYZd7v6PutZADp
+	 weClpNpJfvUYNUcFq/e5y9XX8VzwlcqwzSYmkyIcjgwkgrGL0XiYLK3QsM1oBypyeF
+	 Z9tJLBC3sbClHg1z8SBRX1DQp7p/PvckZFcVUNSCf6iYpKE6YCzt2W83mmjfIuI1Ph
+	 mmIghWM2NbRdzjtKwmo7oH6kuI/JJ8hKC2hMHLsBegzArQEvlNyD1n13uZGE49zMRy
+	 nQJbaNvl93eYw==
+Message-ID: <sashiko-outbox-273532@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v10 07/11] nvme-keyring: add 'dhchap' key type
+Subject: Re: [PATCH v10 03/11] nvme-keyring: drop nvme_tls_psk_revoked()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Hannes Reinecke" <hare@kernel.org>, "Keith Busch" <kbusch@kernel.org>, "Jens
  Axboe" <axboe@kernel.dk>, "Christoph Hellwig" <hch@lst.de>, "Sagi Grimberg" <sagi@grimberg.me>, "Hannes
@@ -52,9 +52,9 @@ To: "Hannes Reinecke" <hare@kernel.org>, "Keith Busch" <kbusch@kernel.org>, "Jen
  Khan" <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Kees
  Cook" <kees@kernel.org>, "Gustavo A. R. Silva" <gustavoars@kernel.org>
 Cc: linux-nvme@lists.infradead.org, keyrings@vger.kernel.org
-In-Reply-To: <20261216-dhchap-keyring-v4-v10-7-2aa8028e00fa@kernel.org>
+In-Reply-To: <20261216-dhchap-keyring-v4-v10-3-2aa8028e00fa@kernel.org>
 References: <20261216-dhchap-keyring-v4-v10-0-2aa8028e00fa@kernel.org>
- <20261216-dhchap-keyring-v4-v10-7-2aa8028e00fa@kernel.org>
+ <20261216-dhchap-keyring-v4-v10-3-2aa8028e00fa@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: keyrings@vger.kernel.org
@@ -66,106 +66,119 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 16:48:55 +0000
+Date: Wed, 16 Dec 2026 16:49:17 +0000
 
 Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] nvme-keyring: quota and datalen mismatch in
-  nvme_dhchap_psk_update()
-- [Low] nvme-keyring: sscanf() accepts whitespace in dhchap key header
-- [Low] nvme-keyring: memchr() and strlen() truncate dhchap keys at NUL
+- [Medium] nvme-keyring: nvme_keyring_validate() omits key_is_positive()
+  check
+- [Medium] nvme-keyring: missing inline on nvme_keyring_validate() stub
+- [Low] nvme-keyring: commit message omits material behavioral changes
+  in diff
 --
 
-commit bfef6c90c59e8225e240b33f444450e4daef7185
+commit 856911fac17ae68b9a4aa0ce910efdda771ceaa6
 Author: Hannes Reinecke <hare@kernel.org>
 
-nvme-keyring: add 'dhchap' key type
-
-This commit adds the 'dhchap' key type in a separate module to store
-DH-HMAC-CHAP secret keys using a user-type compatible payload, with
-base64 decoding on preparse and encoding on read.
-
-> diff --git a/drivers/nvme/common/keytype-dhchap.c b/drivers/nvme/common/k=
-eytype-dhchap.c
-> new file mode 100644
-> index 0000000000000..6f775908a039a
-> --- /dev/null
-> +++ b/drivers/nvme/common/keytype-dhchap.c
-> @@ -0,0 +1,279 @@
-
-[ ... ]
-
-> +static int nvme_dhchap_psk_preparse(struct key_preparsed_payload *prep)
-> +{
-
-[ ... ]
-
-> +	if (sscanf(data, "DHHC-%01hhu:%02hhu:%n",
-> +		   &version, &hmac, &offset) !=3D 2 || offset !=3D 10) {
-> +		pr_debug("%s: invalid key header\n", __func__);
-> +		goto out_free_data;
-> +	}
+> nvme-keyring: drop nvme_tls_psk_revoked()
+>
+> Replace nvme_tls_psk_revoked() with the built-in function key_validate()
+> and implement nvme_tls_psk_validate_key() to separate lookup from
+> validation of TLS PSK keys. With that the original nvme_tls_key_lookup()
+> function can be dropped, and callers should key_lookup() followed by
+> nvme_tls_psk_validate_key().
+> It changes the return values of ->tls_err to carry the actual error
+> codes from key validation instead of the generic -ENOKEY.
+>
+> Signed-off-by: Hannes Reinecke <hare@kernel.org>
 
 [Severity: Low]
-Can sscanf() accept malformed headers with embedded whitespace here?
+Should the commit message mention the other behavioral and API changes
+in this patch?
 
-vsscanf() skips leading whitespace before parsing integer conversions, so
-10-byte prefixes like "DHHC- 1:1:" or "DHHC-1: 1:" parse version and hmac
-with offset =3D=3D 10 and are accepted instead of returning -EINVAL.
+The diff also enforces key->type =3D=3D &nvme_tls_psk_key_type in
+nvme_tls_psk_validate_key() and remaps -EKEYEXPIRED to -ENOKEY, adds
+nvme_keyring_validate() and nvmf_parse_keyring() to validate
+NVMF_OPT_KEYRING against key_type_keyring, and adds -EKEYREVOKED to
+nvmf_should_reconnect().
 
-[ ... ]
-
-> +	datalen =3D prep->datalen - offset;
-> +	p =3D memchr(data + offset, ':', datalen);
-> +	if (p) {
-> +		*p =3D '\0';
-> +		datalen =3D strlen(data);
-> +		datalen -=3D offset;
-> +	}
-
-[Severity: Low]
-Does mixing memchr() with strlen() silently truncate payloads at embedded
-NUL bytes?
-
-Because memchr() scans past NUL bytes while strlen() stops at the first
-one, an input like "DHHC-1:01:<valid-base64>\0garbage:" is accepted
-instead of returning -EINVAL.  Any trailing bytes after the ':' delimiter
-are also ignored rather than rejected.
+> diff --git a/drivers/nvme/common/keyring.c b/drivers/nvme/common/keyring.c
+> index 04dc2f6007f25..cd86cb74d1aad 100644
+> --- a/drivers/nvme/common/keyring.c
+> +++ b/drivers/nvme/common/keyring.c
 
 [ ... ]
 
-> +	upayload->datalen =3D ret;
-> +	prep->quotalen =3D ret + 6;
-
-[ ... ]
-
-> +static int nvme_dhchap_psk_update(struct key *key, struct key_preparsed_=
-payload *prep)
+> @@ -246,6 +244,21 @@ key_serial_t nvme_tls_psk_default(struct key *keyrin=
+g,
+>  }
+>  EXPORT_SYMBOL_GPL(nvme_tls_psk_default);
+> =20
+> +int nvme_keyring_validate(struct key *keyring)
 > +{
-> +	struct user_key_payload *upayload =3D NULL;
 > +	int ret;
 > +
-> +	/*
-> +	 * Check the quota against the length of the key data,
-> +	 * excluding the 4 bytes of CRC and version and hmac bytes.
-> +	 */
-> +	ret =3D key_payload_reserve(key, prep->quotalen - 6);
-> +	if (ret < 0)
-> +		return ret;
+> +	if (IS_ERR_OR_NULL(keyring))
+> +		return -ENOKEY;
+> +	down_read(&keyring->sem);
+> +	ret =3D key_validate(keyring);
+> +	if (!ret && keyring->type !=3D &key_type_keyring)
+> +		ret =3D -EKEYREJECTED;
+> +	up_read(&keyring->sem);
+> +	return ret;
+> +}
+> +EXPORT_SYMBOL_GPL(nvme_keyring_validate);
 
 [Severity: Medium]
-Should nvme_dhchap_psk_update() reserve the same quota length as
-generic_key_instantiate()?
+Can nvme_keyring_validate() accept an uninstantiated keyring?
 
-generic_key_instantiate() reserves prep->quotalen (ret + 6), so updating a
-key with the same payload drops its quota charge and key->datalen (shown
-by user_describe() via KEYCTL_DESCRIBE and /proc/keys) by 6 bytes.  Near
-the quota limit, add_key() can also fail with -EDQUOT where update works.
+nvmf_parse_keyring() looks up the keyring directly via key_lookup(),
+which can return a key in KEY_IS_UNINSTANTIATED state, and
+key_validate() only checks flags and expiry rather than key->state.
 
-Both paths should reserve the same length, either by passing
-prep->quotalen here or by setting prep->quotalen =3D ret in
-nvme_dhchap_psk_preparse().
+Once stored in opts->keyring, nvme_tls_psk_refresh() can insert PSK
+keys into keyring->keys via key_create_or_update().  If instantiation
+fails, key_gc_unused_keys() skips keyring_destroy() on non-positive
+keys and leaks the assoc_array nodes and key references.
+
+Checking key_is_positive(keyring) avoids both this leak and a data race
+if keyring_instantiate() later calls assoc_array_init() without
+keyring->sem.
+
+In this patch, nvme_tls_psk_validate_key() has the same omission,
+though it is fixed later in commit "nvme-common: Separate out keytype
+'psk'".
+
+[ ... ]
+
+> diff --git a/include/linux/nvme-keyring.h b/include/linux/nvme-keyring.h
+> index ab8971afa9734..5db12c4de1b07 100644
+> --- a/include/linux/nvme-keyring.h
+> +++ b/include/linux/nvme-keyring.h
+
+[ ... ]
+
+> @@ -34,9 +35,13 @@ static inline key_serial_t nvme_keyring_id(void)
+>  {
+>  	return 0;
+>  }
+> -static inline struct key *nvme_tls_key_lookup(key_serial_t key_id)
+> +static inline int nvme_tls_psk_validate_key(struct key *key)
+>  {
+> -	return ERR_PTR(-ENOTSUPP);
+> +	return -EKEYREJECTED;
+> +}
+> +static int nvme_keyring_validate(struct key *keyring)
+> +{
+> +	return -EKEYREJECTED;
+>  }
+
+[Severity: Medium]
+Is inline missing on this stub?  When CONFIG_NVME_KEYRING is disabled,
+translation units that include linux/nvme-keyring.h without calling
+nvme_keyring_validate() (such as drivers/nvme/host/tcp.c) will emit
+-Wunused-function warnings and fail to build under CONFIG_WERROR=3Dy.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-dhchap-key=
-ring-v4-v10-0-2aa8028e00fa@kernel.org?part=3D7
+ring-v4-v10-0-2aa8028e00fa@kernel.org?part=3D3
