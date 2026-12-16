@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797423535;
-	b=RIRmVHEP8qp9W7zNbkT9wvYJbK7mge6dv2CNh+yfLSamHTeNMTqGQaSwPDBG9fAEv3wQ
-	 Fi3Kx32SUnwCx4oR6DwfrrDz1rEdS34AVbsX+2N2MwfLJ4RAtOY/cvD+l9Tmc2CfF4fWe
-	 9rLir9pX8MaWJNHDhuiIYIpwMwm+fCgdQHjYnk3t4MnP/boQyYfQsUpKDKAORZUyQ4O3z
-	 lTkI4RsLTEm03xTrzevsFZx2itYC41cQNj8s8iN5Vj9oGeohe7Ahnk73XsrYmzKgg1d8X
-	 buuTjScrgRQaejYzChZ2xqWGqP4ZxdHoXPvmltczNXljnbk6reFpyvCPStvts0Go9ow==
+	t=1797423693;
+	b=c+PJF67uOGzwOGZpo/kNeuRbr5X0uaty50qJe3GQCX1Oi0W3jMBCQLXDFxgwzRPVgXnN
+	 br8KYl+f8vQwS7tX0jLInkmUdUx5ivXqgmApuNBwtXrXiwkqLAixez/G09cb5O3p7L4if
+	 tiGWN4xus7zv8gJI+FQn5GDku+TNk3Buk8t9VRiAqX/upJ993yXQkDI2m5iGSdDINVomC
+	 6+Ro/DVjSDPjhu+frng/NTiRrxn6xLhmamoLv1GDFV9mnU2MUNJsd6CeZsnBNTnUZBS0+
+	 fM9ycnhKU6aYEBMyvcUihW53opxKZ7sFqHHiOXamhGMwH1iAP8OdQxyAB0lrcE/5VWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797423535;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797423693;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=LUQk3CI1d5Sat5ejzmHYxhQiyH1ESxkzyTkVx02Fl7w=;
-	b=IEXnUppElQclhnEcjL27wHfwxEpiQPL7ajPGB5K6nyZju/jWompxKlnk6kK9h0hXzx8u
-	 OlC8+mHQWQOQEXhfcOY8/ynz1KGaiz4H/2uKjS2TurxeMHZWjd0C7tjAWkU4R50iUpPnB
-	 bLJQdJObQ58nZQCjHAx3JWBbPc5foltpqT9FnwMmk4bi+x3HfX+kGOdTTlgIl5EAOzbBx
-	 JFqGnNljsql2y/rGYWIESP3dV8YMOUH+esIfGgyn2WXl+EbLXjF1YkDbSIrkp8ZLzZONo
-	 ZaHP4Sy3K6hQt0sP6VyKpfsKIh8HSgBUhSCqXUpBDCORmDbwQjW16hDoYRyqRhx+tTA==
+	bh=F3qTaUi1jtD8VV+QFbSUMK0v9fjYxuEPsqNml7llNow=;
+	b=nISlRFcwmf2WOfZdcIhAzQLcCTJ4HGmLk/jrxRaEVQ/3Go9OJ5S6oiMd4xrsEl7UWgi4
+	 Q1BVFiWS1PinotHgybdc6PlTSSxfWwAXtMJ9Nwd/DJhKClzyF/uB5Bpqgjsf02WMeU0ql
+	 hgJ5HhSEWlaNtQTycqSxHwk0VnRKs/LbReYaqELA+nJEqowCxZiiFKmbjeqsYOUdDYFgK
+	 YWaNmEMfDJw8ESSbO7p8vjlHUDr+9yy69kUA4lfx8Bq/8nhwqwGenG6Gfrv1nFkIC/WF9
+	 6AZX8rLUGmvjM9qMaVHUUIkJJxeO38LCVRdl6xd0IWcio8Y0JazrAGW9uF19g5Z2X5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cjqc5I28;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FhOqb87A;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4FD3606A327
-	for <keyrings@vger.kernel.org>; Wed, 16 Dec 2026 12:18:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45393606A337
+	for <keyrings@vger.kernel.org>; Wed, 16 Dec 2026 12:21:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cjqc5I28
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8DE041F00936;
-	Wed, 16 Dec 2026 12:18:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FhOqb87A
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1844F1F01566;
+	Wed, 16 Dec 2026 12:21:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797423535;
-	bh=LUQk3CI1d5Sat5ejzmHYxhQiyH1ESxkzyTkVx02Fl7w=;
+	s=k20260515; t=1797423692;
+	bh=F3qTaUi1jtD8VV+QFbSUMK0v9fjYxuEPsqNml7llNow=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Cjqc5I289Kt1j9iNEdVCA7SMqK5fVnzfk0L5Z0L6p5UVS2YlrkRe9/usAHCJf7FvI
-	 c4lxONSNPNN0w0m3jN6d/iAGimiGSM6I4XzjDhWicAXocw883ZLKwJIvYhTFsZy26b
-	 TdIcRDK++MycawVE/XEIs1j4G/v2VAtB+gxyynC3RqX7bkmqapwcxXS6sL7Uvf/QT0
-	 yEw0aYMIa7NlkZ09TGglGPULwTCI8d8EUAevulsogIDrDYFpyFtd9w84pMikZuyprw
-	 5ciQnc/Ob6KmKZhddziVWJzvXEpo8ZWRd7QOUU84l8Em0IZY4exVF57CUQYY7H8HrB
-	 ogX9ApoCdVwfg==
-Message-ID: <sashiko-outbox-273002@kernel.org>
+	b=FhOqb87A61M19hBRgDdpkLXkJSxGGXIRpAag8mzHUsgrWqtIuxyJVQ9Lfha4X5k1H
+	 4XYMTZ4MqKxwIlD30QMVpL83z+sHHZrxTRfpW6zojvMr5vItNGwtjpBQo2Hrt4ZYD9
+	 wf0IwkNmgqNl9rARnlZDLysmJKDFXnv6QOCwO0nKUWctPrjxrjjLP850EPnbfFBMMt
+	 JVJdDuJ9jXIR7D+3KRciw0tzm/PBOXuST9zbWrhUp+37eXsTt0CVqwdB/oZ1Mr4hQW
+	 1Sk/H8D/a991kVbsShJLG2e2kW3I+fFQJupUluXy6K/gg1BZs9vOz7br7yh0vpq6zL
+	 uhfwI3ofNPh5A==
+Message-ID: <sashiko-outbox-273007@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 05/11] nvme-auth: wait for authentication to finish
- when changing keys
+Subject: Re: [PATCH v9 08/11] nvme-auth: switch to use 'struct key'
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Hannes Reinecke" <hare@kernel.org>, "Keith Busch" <kbusch@kernel.org>, "Jens
  Axboe" <axboe@kernel.dk>, "Christoph Hellwig" <hch@lst.de>, "Sagi Grimberg" <sagi@grimberg.me>, "Hannes
@@ -53,9 +52,9 @@ To: "Hannes Reinecke" <hare@kernel.org>, "Keith Busch" <kbusch@kernel.org>, "Jen
  Khan" <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Kees
  Cook" <kees@kernel.org>, "Gustavo A. R. Silva" <gustavoars@kernel.org>
 Cc: linux-nvme@lists.infradead.org, keyrings@vger.kernel.org
-In-Reply-To: <20261216-dhchap-keyring-v4-v9-5-6fa48550137d@kernel.org>
+In-Reply-To: <20261216-dhchap-keyring-v4-v9-8-6fa48550137d@kernel.org>
 References: <20261216-dhchap-keyring-v4-v9-0-6fa48550137d@kernel.org>
- <20261216-dhchap-keyring-v4-v9-5-6fa48550137d@kernel.org>
+ <20261216-dhchap-keyring-v4-v9-8-6fa48550137d@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: keyrings@vger.kernel.org
@@ -67,97 +66,189 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 12:18:54 +0000
+Date: Wed, 16 Dec 2026 12:21:31 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Medium] nvme-auth: nvme_auth_stop() moved after key swap in
-  dhchap_*_secret_store()
-- [Low] nvme-auth: missing Fixes trailer for commit f50fff73d620
+- [High] nvme-auth: unmet NET dependency for NVME_KEYTYPE_DHCHAP causes
+  NULL deref
+- [High] nvme-auth: NULL deref on optional secrets/unwind in
+  nvme_auth_init_ctrl()
+- [High] nvme-target: NULL dereference in nvmet_setup_auth() via
+  key_invalidate()
+- [Low] nvme-target: nvme_dhchap_psk_hash() called unlocked under
+  AUTH_DEBUG
 --
 
-commit 21daf0c8dc4ff7bfd4c0ec6789edaa94adc3f8b9
+commit f293bffe3c88ad23cb39c3293fb844273fa3b6d3
 Author: Hannes Reinecke <hare@kernel.org>
 
-> nvme-auth: wait for authentication to finish when changing keys
->
-> When changing DH-HMAC-CHAP keys in sysfs we need to wait for authenticati=
-on
-> to complete on all queues. Otherwise the user might change the keys while
-> authentication is in progress, causing the authentication to fail and
-> I/O to be interrupted.
->
-> Signed-off-by: Hannes Reinecke <hare@kernel.org>
-> Reviewed-by: Sagi Grimberg <sagi@grimberg.me>
+nvme-auth: switch to use 'struct key'
 
-[Severity: Low]
-This fixes a bug where dhchap_secret_store() and dhchap_ctrl_secret_store()
-returned without waiting for ctrl->dhchap_auth_work to finish.  Should this
-include:
+This commit converts NVMe host and target DH-HMAC-CHAP authentication
+from the internal struct nvme_dhchap_key representation to the kernel
+key subsystem using the dhchap key type, and removes the old key
+helpers.
 
-  Fixes: f50fff73d620 ("nvme: implement In-Band authentication")
-
-> diff --git a/drivers/nvme/host/sysfs.c b/drivers/nvme/host/sysfs.c
-> index 35f871e3e0c0a..6097a6795bba8 100644
-> --- a/drivers/nvme/host/sysfs.c
-> +++ b/drivers/nvme/host/sysfs.c
-> @@ -843,7 +843,6 @@ static ssize_t dhchap_secret_store(struct device *dev,
->  	if (!dhchap_secret)
->  		return -ENOMEM;
->  	memcpy(dhchap_secret, buf, count);
-> -	nvme_auth_stop(ctrl);
->  	if (strcmp(dhchap_secret, opts->dhchap_secret)) {
->  		struct nvme_dhchap_key *key, *host_key;
->  		int ret;
-> @@ -864,7 +863,9 @@ static ssize_t dhchap_secret_store(struct device *dev,
->  		kfree_sensitive(dhchap_secret);
->  	/* Start re-authentication */
->  	dev_info(ctrl->device, "re-authenticating controller\n");
-> +	nvme_auth_stop(ctrl);
->  	queue_work(nvme_wq, &ctrl->dhchap_auth_work);
-> +	flush_work(&ctrl->dhchap_auth_work);
+> diff --git a/drivers/nvme/common/Kconfig b/drivers/nvme/common/Kconfig
+> index 2531bd1e6e591..e9e4904726afa 100644
+> --- a/drivers/nvme/common/Kconfig
+> +++ b/drivers/nvme/common/Kconfig
+> @@ -24,6 +24,7 @@ config NVME_AUTH
+>  	select CRYPTO_DH_RFC7919_GROUPS
+>  	select CRYPTO_LIB_SHA256
+>  	select CRYPTO_LIB_SHA512
+> +	select NVME_KEYTYPE_DHCHAP
 > =20
->  	return count;
+>  config NVME_AUTH_KUNIT_TEST
+>  	tristate "KUnit tests for NVMe authentication" if !KUNIT_ALL_TESTS
+
+[Severity: High]
+Does selecting NVME_KEYTYPE_DHCHAP here violate its "depends on NET"
+dependency when CONFIG_NET is disabled?
+
+NVME_AUTH, NVME_HOST_AUTH, and NVME_TARGET_AUTH do not depend on NET
+(for example, drivers/nvme/common/.kunitconfig enables NVME_HOST_AUTH
+without NET).  Because nvme_dhchap_psk_key_type sets
+KEY_TYPE_NET_DOMAIN, creating a dhchap key on a CONFIG_NET=3Dn kernel
+triggers a NULL pointer dereference in key_set_index_key() when
+reading current->nsproxy->net_ns->key_domain, since
+init_nsproxy.net_ns is NULL.
+
+[ ... ]
+
+> diff --git a/drivers/nvme/host/auth.c b/drivers/nvme/host/auth.c
+> index 295e0a9533c89..ebb5031ca5c36 100644
+> --- a/drivers/nvme/host/auth.c
+> +++ b/drivers/nvme/host/auth.c
+> @@ -1038,13 +1038,21 @@ int nvme_auth_init_ctrl(struct nvme_ctrl *ctrl)
+>  	INIT_WORK(&ctrl->dhchap_auth_work, nvme_ctrl_auth_work);
+>  	if (!ctrl->opts)
+>  		return 0;
+> -	ret =3D nvme_auth_parse_key(ctrl->opts->dhchap_secret, &ctrl->host_key);
+> -	if (ret)
+> +	ctrl->host_key =3D nvme_auth_extract_key(ctrl->opts->dhchap_secret,
+> +				strlen(ctrl->opts->dhchap_secret));
+> +	if (IS_ERR(ctrl->host_key)) {
+> +		ret =3D PTR_ERR(ctrl->host_key);
+> +		ctrl->host_key =3D NULL;
+>  		return ret;
+> -	ret =3D nvme_auth_parse_key(ctrl->opts->dhchap_ctrl_secret,
+> -				  &ctrl->ctrl_key);
+> -	if (ret)
+> +	}
+> +
+> +	ctrl->ctrl_key =3D nvme_auth_extract_key(ctrl->opts->dhchap_ctrl_secret,
+> +				strlen(ctrl->opts->dhchap_ctrl_secret));
+> +	if (IS_ERR(ctrl->ctrl_key)) {
+> +		ret =3D PTR_ERR(ctrl->ctrl_key);
+> +		ctrl->ctrl_key =3D NULL;
+>  		goto err_free_dhchap_secret;
+> +	}
+> =20
+>  	if (!ctrl->opts->dhchap_secret && !ctrl->opts->dhchap_ctrl_secret)
+>  		return 0;
+> @@ -1065,10 +1073,12 @@ int nvme_auth_init_ctrl(struct nvme_ctrl *ctrl)
+> =20
+>  	return 0;
+>  err_free_dhchap_ctrl_secret:
+> -	nvme_auth_free_key(ctrl->ctrl_key);
+> +	key_invalidate(ctrl->ctrl_key);
+> +	key_put(ctrl->ctrl_key);
+>  	ctrl->ctrl_key =3D NULL;
+>  err_free_dhchap_secret:
+> -	nvme_auth_free_key(ctrl->host_key);
+> +	key_invalidate(ctrl->host_key);
+> +	key_put(ctrl->host_key);
+>  	ctrl->host_key =3D NULL;
+>  	return ret;
 >  }
 
-[Severity: Medium]
-Does moving nvme_auth_stop(ctrl) after the key swap allow ctrl->host_key
-and opts->dhchap_secret to be replaced while authentication is already in
-progress?
+[Severity: High]
+Can strlen(ctrl->opts->dhchap_secret) or
+strlen(ctrl->opts->dhchap_ctrl_secret) dereference NULL here?
 
-ctrl->dhchap_auth_work can already be running when a sysfs write arrives,
-for example after __nvme_complete_rq() queues it on NVME_SC_AUTH_REQUIRED:
+Both options are optional, so any NVMe-oF connection without
+DH-HMAC-CHAP secrets (or with unidirectional authentication) crashes
+before reaching the NULL check below.
 
-CPU0                            kworker
-dhchap_secret_store()           nvme_ctrl_auth_work()
-                                  nvme_auth_negotiate(ctrl, 0)
-                                    (admin queue uses old host_key)
-  ctrl->host_key =3D key;
-  nvme_auth_free_key(host_key);
-                                  nvme_auth_negotiate(ctrl, 1)
-                                    <-- I/O queue uses new host_key
-  nvme_auth_stop(ctrl);
+In the error unwind below, key_invalidate() also dereferences NULL
+when ctrl->ctrl_key or ctrl->host_key is unset, since unlike key_put()
+it accesses key->flags unconditionally.  This is fixed later in the
+series by commit "nvme: parse dhchap keys during option parsing", but
+breaks git bisect at this commit.
 
-The same regression applies to dhchap_ctrl_secret_store(), where
-ctrl->ctrl_key can change between nvme_auth_set_dhchap_reply_data() and
-nvme_auth_dhchap_setup_ctrl_response() within a single handshake, and both
-nvme_auth_negotiate() and nvme_auth_set_dhchap_reply_data() read the key
-pointers without holding ctrl->dhchap_auth_mutex.  Mixing old and new keys
-causes authentication to fail and interrupts I/O.
+[ ... ]
 
-Because nothing serializes concurrent sysfs writers across the key swap and
-flush_work(&ctrl->dhchap_auth_work), a second writer entering while the
-first is waiting in flush_work() can also swap the key before reaching
-nvme_auth_stop(ctrl).  In addition, nvmf_connect_admin_queue() and
-nvmf_connect_io_queue() run chap->auth_work directly rather than through
-ctrl->dhchap_auth_work, so nvme_auth_stop(ctrl) and flush_work() do not
-synchronize with them.
+> diff --git a/drivers/nvme/target/auth.c b/drivers/nvme/target/auth.c
+> index 150818d7009d8..d505b357d239c 100644
+> --- a/drivers/nvme/target/auth.c
+> +++ b/drivers/nvme/target/auth.c
 
-Parsing the new key before nvme_auth_stop(ctrl) avoids disturbing active
-authentication on invalid input, while stopping authentication and
-serializing writers before replacing ctrl->host_key or ctrl->ctrl_key would
-prevent mid-handshake key changes.
+[ ... ]
+
+> @@ -188,42 +191,42 @@ u8 nvmet_setup_auth(struct nvmet_ctrl *ctrl, struct=
+ nvmet_sq *sq, bool reset)
+
+[ ... ]
+
+> -	nvme_auth_free_key(ctrl->host_key);
+> +	key_invalidate(ctrl->host_key);
+> +	key_put(ctrl->host_key);
+>  	ctrl->host_key =3D host_key;
+> -	nvme_auth_free_key(ctrl->ctrl_key);
+> +	key_invalidate(ctrl->ctrl_key);
+> +	key_put(ctrl->ctrl_key);
+>  	ctrl->ctrl_key =3D ctrl_key;
+
+[Severity: High]
+Will key_invalidate() dereference NULL on initial connection or
+unidirectional re-authentication?
+
+Unlike key_put(), key_invalidate() does not check for NULL before
+accessing key->flags.  During nvmet_alloc_ctrl() ->
+nvmet_setup_auth(), both ctrl->host_key and ctrl->ctrl_key are NULL,
+causing an immediate NULL pointer dereference on every authenticated
+target connection.  This is fixed later in the series by commit
+"nvmet-auth: parse dhchap key from configfs attribute", but breaks
+git bisect here.
+
+>  	ctrl->shash_id =3D host->dhchap_hash_id;
+>  #ifdef CONFIG_NVME_TARGET_AUTH_DEBUG
+> -	pr_debug("%s: using hash %s key %*ph\n", __func__,
+> -		 ctrl->host_key->hash > 0 ?
+> -		 nvme_auth_hmac_name(ctrl->host_key->hash) : "none",
+> -		 (int)ctrl->host_key->len, ctrl->host_key->key);
+> -	if (ctrl->ctrl_key)
+> -		pr_debug("%s: using ctrl hash %s key %*ph\n", __func__,
+> -			 ctrl->ctrl_key->hash > 0 ?
+> -			 nvme_auth_hmac_name(ctrl->ctrl_key->hash) : "none",
+> -			 (int)ctrl->ctrl_key->len, ctrl->ctrl_key->key);
+> +	host_hash =3D nvme_dhchap_psk_hash(ctrl->host_key);
+> +	pr_debug("%s: using hash %s key %u\n", __func__,
+> +		 host_hash > 0 ?
+> +		 nvme_auth_hmac_name(host_hash) : "none",
+> +		 key_serial(ctrl->host_key));
+> +	if (ctrl->ctrl_key) {
+> +		ctrl_hash =3D nvme_dhchap_psk_hash(ctrl->ctrl_key);
+> +		pr_debug("%s: using ctrl hash %s key %u\n", __func__,
+> +			 ctrl_hash > 0 ?
+> +			 nvme_auth_hmac_name(ctrl_hash) : "none",
+> +			 key_serial(ctrl->ctrl_key));
+> +	}
+>  #endif
+
+[Severity: Low]
+Is nvme_dhchap_psk_hash() called without holding key->sem here?
+
+nvme_dhchap_psk_hash() calls user_key_payload_locked(), which expects
+key->sem to be held and the key validated.  Calling it with only
+nvmet_config_sem held triggers a lockdep RCU warning under
+CONFIG_NVME_TARGET_AUTH_DEBUG and CONFIG_PROVE_RCU, and can read a
+NULL or freed payload if the key is concurrently revoked.  This is
+fixed later in the series by commit "nvmet-auth: parse dhchap key
+from configfs attribute".
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-dhchap-key=
-ring-v4-v9-0-6fa48550137d@kernel.org?part=3D5
+ring-v4-v9-0-6fa48550137d@kernel.org?part=3D8
