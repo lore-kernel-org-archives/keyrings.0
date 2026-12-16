@@ -1,57 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797423859;
-	b=CDeEi4FE706C25Ga8TFxtntXOqCai8WS2Fsh7FvlgLP6yFeaKjtIF3Ld1w6aHzlYt6GK
-	 GgRUuYdqYKY7YD179vic7ZbtLl1Jz3Akvy29RV7N+VQBaF5lkpeD9MEzjrOumGhxTHJb/
-	 QYyiu0T5FeA62OhyCOET0Dpph4AQUi24cNMHNAMcZQ2UhU3sy6Z5HTUUF/sEK6WfacIPH
-	 ngxoX5egw5gjhKp6j8yua0SoZX7s+8zRIzNHNSQT72niL3SuwrjEmb0ADT1EX1TyDGTzi
-	 VztGymMnzetK0AQ4G66uvle4xQfUVHIIrBG9QFA4Pzkr/88SLXKse+1dhh6To+Et+cQ==
+	t=1797423969;
+	b=SUgVtWWSZDaI3Xrix6CshrK8Zz5aaF9KCvYGu1dbZTWRZtq9VKK3BgKFmiTzEwyG2qHf
+	 /ly8SHdT7zS78ZRBCsSLlSZZAT+LJ06q1VzrKv9lDJS2CJ0M2+jpTPkEbwwqzbU3lK3M+
+	 27l6O9yaHsMRTR/8AStUs7VguoZsJ+RTocTO8Mb//kmIvfGeD36ynPUsSDMl7ENmYSWdE
+	 9hJWD1k7CEtfOimod7ouacYTYL1V363vWH1+eLpdltSV5s9RqM/4WWuQSJJgPXr06NooJ
+	 bGnxm8KUYSysTYclCDv4rqgV0UEaEfRihYzXWUhlO9F1ysIBF+k3444s/hxJk9TN0pw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797423859;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Jyfc4teKI6FUJx0z4WwEzr2kMTgPGDaV/qQ3pwYrYes=;
-	b=2599TrA1oQ4BLGUFNix+GuDWNqJYOl89880JOSxp9NwxRqoP2hqSZ/r2oSikeg9nnU9e
-	 bd0vaSJ456F/IFEIc4+VFPO75s1t7fvZFUiHkAWBUHdW71taaqXcCQ8uuyaWUl4u5LAW6
-	 K5FXWyypzcQfQOiA57wIkLw2I93K3xn/3sbhBA6DKV4q8mBjVh6GkoKGb84e6wSMK5ILP
-	 KetcUavlXyRQasqX1rg4DrbcspNCxA2XA4Er8dbuUTOH+iPPOK5hh8ZJkwWbw8JQ4oNzq
-	 qoCg0HWZQXZlCC/zmPI5gg1YQlSs4eF+ctpBJuxsnUKHQ2lNK18eG1vyD0ijbY+C2ag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797423969;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Spamd-Result:X-Spam-Score:
+	 X-Spam-Flag:X-Spam-Level;
+	bh=gTqH6ozZ8Ikgp3M/YT14uhIdCAWYBbEtldfTf38mouw=;
+	b=zo91VtKX66OVeMIXANEYoucIfbQ73pavDjhsWuN/VW19qRmtDezgWO/4BB5hntaVMf1Q
+	 eCgFJJxw8DWfqOz2K5CbKQUvYzFGeC7Bdpkrh1YBJ3RZIYNO4WWz3wB75/23VRFhpTM1t
+	 nseBUjzH7y/qTdafx5d4peT6CaEM05KXlh2IFUrRKN0SDiSRCa1UEgM4zLgkaCC0a2tgM
+	 dvJ5Ui9pP3pxACBVvFXiwOLv9X1vSx1zspU9VJDF4SiZ7SLBHksVKorQqLTqu3n17vuSp
+	 wYNjA5XlwA7CdsAXcwj93y0KC0esOtUH9uhA0VLwgvaaCP1Y2x0AHaOIjsFhFYQWghw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HlkNuxwm;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=NHk2BxcB;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=rZb5KPIj;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=Tedc8ggp;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=JZ3vB4We;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25FF8606A31D;
-	Wed, 16 Dec 2026 12:24:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EA00606A329
+	for <keyrings@vger.kernel.org>; Wed, 16 Dec 2026 12:26:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1EA00606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HlkNuxwm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 681331F00936;
-	Wed, 16 Dec 2026 12:24:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797423859;
-	bh=Jyfc4teKI6FUJx0z4WwEzr2kMTgPGDaV/qQ3pwYrYes=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=HlkNuxwmEjjxHWA2XAt43ASPfo1n0r0t5/e8uC9e0+kil9LYwHfFED374KqRbe/F6
-	 uHxQSG67YNETDYNqk5N0xLnH3sIgft4InDUrDXKaPka1pjoXqqmiB0XxMTtDjd3tfs
-	 WQJ2SbqAjtXJBYDyQ3KJsgAq8ycXJ7BsZDLIN7+UOZld0oT2v7bFkEIDZ0CGvCleXa
-	 Do72fZSCHkhOGmL+8ToH4Tg1w+GReJjYLCXCpjoZhS0Dl0wQkrKJ1KwQgavtdkjCWi
-	 YMHsQhPWtobChqO27v2vHP42YwOGkmu7jBSOzohJw7eK0X8bTylQ3XPR/WlWWcjpce
-	 w9RSsYLJAAVTg==
-Message-ID: <sashiko-outbox-273010@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 9/9] pseries/plpks: expose PKWM wrapping key
- management to userspace via sysfs
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Srish Srinivasan" <ssrish@linux.ibm.com>, keyrings@vger.kernel.org
-Cc: maddy@linux.ibm.com, ritesh.list@gmail.com, sshegde@linux.ibm.com, mpe@ellerman.id.au, npiggin@gmail.com, christophe.leroy@csgroup.eu, James.Bottomley@HansenPartnership.com, jarkko@kernel.org, zohar@linux.ibm.com, linux-security-module@vger.kernel.org, nayna@linux.ibm.com, rnsastry@linux.ibm.com
-In-Reply-To: <20261216105019.981823-10-ssrish@linux.ibm.com>
-References: <20261216105019.981823-1-ssrish@linux.ibm.com>
- <20261216105019.981823-10-ssrish@linux.ibm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=NHk2BxcB;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=rZb5KPIj;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=Tedc8ggp;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=JZ3vB4We
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id A5C7E1F78E;
+	Wed, 16 Dec 2026 12:26:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797423967; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=gTqH6ozZ8Ikgp3M/YT14uhIdCAWYBbEtldfTf38mouw=;
+	b=NHk2BxcBuw0/xIda4jhCWd2hs50VCLx+R5Ib5769tPG+ACSCWLzV0hTEt8o3aNWM5JRgBf
+	GU3P3nFHdCSFPvWFimpZHg+ewVuJNP/T1K6XKuoQ1YIGIZyfG/zVgTFywOcSo2hnRYo95E
+	OhTn61oAhFlhsEeeVgKSyaR/4Y+JKIs=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797423967;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=gTqH6ozZ8Ikgp3M/YT14uhIdCAWYBbEtldfTf38mouw=;
+	b=rZb5KPIjAXDLUhH626LMMHZ0763gHgtTlCN77zjK3Qe6aQSX3LD26Z8s8iIl/DM/OWpDUv
+	Uk+TMpPdX92feMBw==
+Authentication-Results: smtp-out2.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797423966; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=gTqH6ozZ8Ikgp3M/YT14uhIdCAWYBbEtldfTf38mouw=;
+	b=Tedc8ggpFvsyw7K/HgGkpZwEGJz7305xqcGEr6BHwZQoneSiUolSAOXZH8B407mAp8kY54
+	XGkjRImGnt3v1hTS4UVjHbV4xmVKNbnvZuMc+RhEe4eKU7Ab33Lpf3u69V91S5Uhp4vmG0
+	UXVoym9CgYSytWyM7uPpNTvBhauZdik=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797423966;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=gTqH6ozZ8Ikgp3M/YT14uhIdCAWYBbEtldfTf38mouw=;
+	b=JZ3vB4We9VsPgH5UQYV/Xf9POAZKCO4Qef1Vy+u1TBNryhXatj9WvSS095oL116AJPT6Mz
+	liYcz/3MQ6n9xsAA==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 6E81313505;
+	Wed, 16 Dec 2026 12:26:06 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id NSTdFV6DImt8JgAAD6G6ig
+	(envelope-from <hare@suse.de>); Wed, 16 Dec 2026 12:26:06 +0000
+Message-ID: <d10a2cac-fe9b-449d-abb3-18e0c648ed03@suse.de>
+Date: Wed, 16 Dec 2026 13:26:06 +0100
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -61,180 +106,94 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 12:24:18 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v9 02/11] nvme-keyring: use user_describe()
+To: sashiko-reviews@lists.linux.dev, Hannes Reinecke <hare@kernel.org>,
+ Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+ Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
+ Chaitanya Kulkarni <kch@nvidia.com>, Eric Biggers <ebiggers@kernel.org>,
+ David Howells <dhowells@redhat.com>, Jarkko Sakkinen <jarkko@kernel.org>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
+ "Gustavo A. R. Silva" <gustavoars@kernel.org>
+Cc: linux-nvme@lists.infradead.org, keyrings@vger.kernel.org
+References: <20261216-dhchap-keyring-v4-v9-0-6fa48550137d@kernel.org>
+ <20261216-dhchap-keyring-v4-v9-2-6fa48550137d@kernel.org>
+ <sashiko-outbox-272979@kernel.org>
+Content-Language: en-US
+From: Hannes Reinecke <hare@suse.de>
+In-Reply-To: <sashiko-outbox-272979@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Spamd-Result: default: False [-13.29 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	NEURAL_HAM_LONG(-1.00)[-0.999];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	XM_UA_NO_VERSION(0.01)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	RCPT_COUNT_TWELVE(0.00)[17];
+	ARC_NA(0.00)[];
+	MID_RHS_MATCH_FROM(0.00)[];
+	RCVD_TLS_ALL(0.00)[];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	FROM_HAS_DN(0.00)[];
+	TO_DN_SOME(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.de:email]
+X-Spam-Score: -13.29
+X-Spam-Flag: NO
+X-Spam-Level: 
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] pseries/plpks: unvalidated label metadata/length in
-  wrapkey_populate_keys()
-- [Medium] pseries/plpks: missing rollback in create_store() on flush
-  timeout
-- [Low] pseries/plpks: missing kobject_del() in wrapkey_sysfs_init()
-  error path
---
+On 12/16/26 1:11 PM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] nvme-keyring: unused linux/seq_file.h include in keyring.c
+> --
+> 
+> commit 1b762d0a23aa2a50fe409ab24c45491dd66224ca
+> Author: Hannes Reinecke <hare@kernel.org>
+> 
+> nvme-keyring: use user_describe()
+> 
+> This commit removes the custom nvme_tls_psk_describe() callback and switches
+> nvme_tls_psk_key_type to use the generic user_describe() function.
+> 
+>> diff --git a/drivers/nvme/common/keyring.c b/drivers/nvme/common/keyring.c
+>> index 87cb51e1f5a7f..f3b6fb60b312b 100644
+>> --- a/drivers/nvme/common/keyring.c
+>> +++ b/drivers/nvme/common/keyring.c
+>> @@ -42,12 +42,6 @@ struct key *nvme_tls_key_lookup(key_serial_t key_id)
+>>   }
+>>   EXPORT_SYMBOL_GPL(nvme_tls_key_lookup);
+>>   
+>> -static void nvme_tls_psk_describe(const struct key *key, struct seq_file *m)
+>> -{
+>> -	seq_puts(m, key->description);
+>> -	seq_printf(m, ": %u", key->datalen);
+>> -}
+>> -
+>>   static bool nvme_tls_psk_match(const struct key *key,
+>>   			       const struct key_match_data *match_data)
+>>   {
+> 
+> [Severity: Low]
+> Can #include <linux/seq_file.h> also be removed from
+> drivers/nvme/common/keyring.c?  nvme_tls_psk_describe() was the only user of
+> seq_puts() and seq_printf() in this file, and include/linux/key.h already
+> forward-declares struct seq_file for key_type.describe and user_describe().
+> 
+Yeah, we can do that.
 
-commit b8ca3dd9312ac9a68634314ae163c1710a4daa00
-Author: Srish Srinivasan <ssrish@linux.ibm.com>
+Cheers,
 
-pseries/plpks: expose PKWM wrapping key management to userspace via sysfs
-
-This commit adds a sysfs interface under /sys/firmware/plpks/wrapkey to
-create, list, revoke, unrevoke, and delete user-created PKWM wrapping
-keys.
-
-> diff --git a/arch/powerpc/platforms/pseries/plpks-wrapkey-sysfs.c b/arch/=
-powerpc/platforms/pseries/plpks-wrapkey-sysfs.c
-> new file mode 100644
-> index 0000000000000..e838f9896d12d
-> --- /dev/null
-> +++ b/arch/powerpc/platforms/pseries/plpks-wrapkey-sysfs.c
-> @@ -0,0 +1,389 @@
-
-[ ... ]
-
-> +static int wrapkey_populate_keys(void)
-> +{
-> +	u8 *obj_labels_buf =3D NULL, *entry;
-> +	u64 obj_labels_count =3D 0, i;
-> +	u16 obj_label_len, namelen;
-> +	const char *label;
-> +	int rc;
-> +
-> +	rc =3D plpks_get_object_labels(&obj_labels_buf, &obj_labels_count,
-> +				     PLPKS_WRAPKEY_COMPONENT);
-> +	if (rc) {
-> +		pr_err("Retrieving object labels failed. rc=3D%d\n", rc);
-> +		return rc;
-> +	}
-> +
-> +	entry =3D obj_labels_buf;
-> +	for (i =3D 0; i < obj_labels_count; i++) {
-> +		obj_label_len =3D get_unaligned_be16(entry);
-> +		namelen =3D obj_label_len - PLPKS_MAX_LABEL_ATTR_SIZE;
-> +		label =3D (const char *)entry + PLPKS_OBJLABEL_LEN_FIELD_SIZE +
-> +			PLPKS_MAX_LABEL_ATTR_SIZE;
-> +		entry +=3D PLPKS_OBJLABEL_LEN_FIELD_SIZE + obj_label_len;
-> +
-> +		if (!namelen)
-> +			continue;
-> +
-> +		if (namelen =3D=3D strlen(PLPKS_DEFAULT_WRAPKEY_LABEL) &&
-> +		    !memcmp(label, PLPKS_DEFAULT_WRAPKEY_LABEL, namelen))
-> +			continue;
-> +
-> +		if (!is_wrapkey_label_alnum(label, namelen))
-> +			continue;
-> +
-> +		rc =3D wrapkey_key_add(label, namelen);
-> +		if (rc)
-> +			pr_err("Failed to add <%.*s>. rc=3D%d\n", namelen, label,
-> +			       rc);
-> +	}
-> +
-> +	kfree(obj_labels_buf);
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Should wrapkey_populate_keys() validate the label_attr metadata and check
-namelen against PLPKS_MAX_NAME_SIZE before calling wrapkey_key_add()?
-
-plpks_get_object_labels() filters entries only by metadata->prefix, while
-state_show(), state_store(), and delete_store() all hardcode
-PLPKS_VAR_LINUX and construct_label() assumes PLPKS_LABEL_VERSION and
-PLPKS_MAX_LABEL_ATTR_SIZE.  A PLPKSWR-prefixed object with a different
-metadata->os (such as PLPKS_VAR_COMMON) or header attributes would still
-be exposed under keys/<label>, causing state and delete operations to fail
-with -ENOENT or collide with a Linux key, and blocking create_store() with
--EEXIST.
-
-In addition, if an alphanumeric label exceeds PLPKS_MAX_NAME_SIZE, it
-creates a keys/<label> directory whose state attribute fails with -EINVAL
-in construct_label() and which cannot be removed because
-wrapkey_prepare_var() rejects it with -ENAMETOOLONG.
-
-[ ... ]
-
-> +	rc =3D plpks_gen_wrapping_key(&var);
-> +	if (rc) {
-> +		pr_err("creation of wrapping key <%s> failed. rc =3D %d\n",
-> +		       (char *)var.name, rc);
-> +		goto out_unlock;
-> +	}
-> +
-> +	rc =3D wrapkey_key_add((char *)var.name, var.namelen);
-> +	if (rc) {
-> +		pr_err("adding sysfs entry for wrapping key <%s> failed. rc =3D %d\n",
-> +		       (char *)var.name, rc);
-> +
-> +		/* Do not leave a key that cannot be managed behind. */
-> +		if (plpks_revoke_wrapping_key(&var) ||
-> +		    plpks_del_wrapping_key(&var))
-> +			pr_err("rollback of wrapping key <%s> failed\n",
-> +			       (char *)var.name);
-> +		goto out_unlock;
-> +	}
-
-[Severity: Medium]
-Does create_store() strand an active wrapping key in PLPKS when
-plpks_gen_wrapping_key() returns -ETIMEDOUT?
-
-plpks_gen_wrapping_key() only returns -ETIMEDOUT from
-plpks_confirm_object_flushed() after H_PKS_GEN_KEY has already created the
-key.  Skipping rollback leaves the key active in PLPKS (and still usable
-by trusted_pkwm_seal()) without a keys/<label> directory, so userspace
-cannot revoke it, delete_store() fails with -EPERM, and retrying
-create_store() fails with -EEXIST until reboot.
-
-Rolling back via plpks_revoke_wrapping_key() and plpks_del_wrapping_key()
-on -ETIMEDOUT, as done for wrapkey_key_add() failures, would avoid leaving
-an unmanageable key behind.
-
-[ ... ]
-
-> +	rc =3D plpks_init_child_kobj(wrapkey_kobj, &wrapkey_ktype, "wrapkey");
-> +	if (rc)
-> +		goto out_put;
-> +
-> +	wrapkey_keys_kset =3D kset_create_and_add("keys", NULL, wrapkey_kobj);
-> +	if (!wrapkey_keys_kset) {
-> +		rc =3D -ENOMEM;
-> +		goto out_put;
-> +	}
-> +
-> +	rc =3D wrapkey_populate_keys();
-> +	if (rc)
-> +		goto out_unregister;
-> +
-> +	return 0;
-> +
-> +out_unregister:
-> +	kset_unregister(wrapkey_keys_kset);
-> +	wrapkey_keys_kset =3D NULL;
-> +out_put:
-> +	kobject_put(wrapkey_kobj);
-> +	wrapkey_kobj =3D NULL;
-> +	return rc;
-> +}
-
-[Severity: Low]
-Can the wrapkey_sysfs_init() error paths leave /sys/firmware/plpks/wrapkey
-exposed with wrapkey_keys_kset set to NULL under
-CONFIG_DEBUG_KOBJECT_RELEASE?
-
-After plpks_init_child_kobj() registers wrapkey_kobj and its create and
-delete attributes, both failure paths jump to out_put and call
-kobject_put(wrapkey_kobj) without kobject_del(wrapkey_kobj).  With
-CONFIG_DEBUG_KOBJECT_RELEASE enabled, kobject_release() defers
-kobject_cleanup() and sysfs removal by 1 to 4 seconds.
-
-Because wrapkey_sysfs_init() runs at machine_late_initcall, a write to
-create or delete in that window reaches kset_find_obj(wrapkey_keys_kset,
-...) with a NULL kset and triggers a NULL pointer dereference on
-kset->list_lock.  Calling kobject_del(wrapkey_kobj) before kobject_put()
-once plpks_init_child_kobj() has succeeded removes the sysfs entries
-synchronously.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216105019.9818=
-23-1-ssrish@linux.ibm.com?part=3D9
+Hannes
+-- 
+Dr. Hannes Reinecke                  Kernel Storage Architect
+hare@suse.de                                +49 911 74053 688
+SUSE Software Solutions GmbH, Frankenstr. 146, 90461 Nürnberg
+HRB 36809 (AG Nürnberg), GF: I. Totev, A. McDonald, W. Knoblich
