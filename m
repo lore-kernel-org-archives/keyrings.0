@@ -1,86 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445865;
-	b=F0Xn4+aay7SUPel85be/mb2s/bLkuv5CGFKOXb9ceNlSzjGx0HhlDZ+eEdnU0w1jIRTy
-	 PxjjKbO+laPZ+WjlBu4gsdPcdgmc7fOdNksZC2M9jJes1ovTDLBGLT9YjmtlSZY0rcHpl
-	 FupXHCU8yU/DQAb63pRrfnpvOEqvlTaHm7jV1evQivpYmneyiGKTNvAC765ORbcSbRN1I
-	 YIP8xtWhgrigsbYmxPWUOtCyYGLKbsiSbVpWxhmkHlzMJKNEk2hLelIQFpuMVN5/sN6Eh
-	 kwjscdO04ihf0KIgOysNZ1oBr/ueaEuGJIpUFpFq554/Nyq1+ezWrFRegffbnex/D8w==
+	t=1797446800;
+	b=hyjwUsmBkOI5O9VTEXR7LpqinfW7VnLszaPsLxF21w6e4iq87sT9ChROnaUiyQ8HskXX
+	 4juH4u2V6Hnv5muMvhk3YuwdMiZa0L/E3i7QJ1fdxKhrzzX8uQBfe071p/H7iRO4yScX1
+	 PaZMa6hIeZeFhvneJb+pPkhP36V9+WhkJoSLuJ3lHp7ABSzLtQDjKhwvbb+4vE7oKVVnr
+	 AarFlMfIwfSB0bQDbYek8+gn82ilrd6EtL1DJzGdAHAcVDifz2akpTgg8XHV7eOOwRtsD
+	 EXB9zM8CnfSZEuPYA1oUykhkFoTrpHS6UxTUsftZ8EwCLXD7gQHed8+4KAgDY4y6hyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445865;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797446800;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=bi8fw5mIkx00XcuXpPnGLQ6jlWgAytYUdyfvaWXsc4U=;
-	b=sYNShzBm0CTiqXFx/LTAab92zuvW0gdLkMMnUPNawi2+ncl+E/dRAAb6cQypljh+JomR
-	 /UfiGH9r8V4nO1xyP653MmVGVlz41Zeb3PdRv0uQp217TAu4xZMRMgNQjpkCfXeA62pZw
-	 ymrn6mdP4gL+sYfJXWEozQ8747g7Uwa7K9JjdbAkCHE01WJcDLjXQEpn6u52rv9VXK9Nl
-	 64FpdgaFs7y46h5CzbrP8/NZgn4WVu4v57URxYM6axv+cWmiyHSovleAe7G2ZjoDf8Kym
-	 SpY3KqnYxjQ4kwLZs015DMnovv6gsS/LxwX462Frlg/pHnxtkIKpc7Ei9dxp98vbmZw==
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=13UxcpFatvFJFbG+tu+ZfV5+zVLx6aawz2OPcqGoXn8=;
+	b=ra9c9yNaygUTQjW51Ie0VCaDBTnKt/zjcYk7Z1WU56nGAowrPjzjzcAd6S+pRtlYJnlD
+	 wTIDC0SfjdIQ0lVUonqXubLO8vrRIfi0kHSUWqxeKVsvTcDE3+CbL90yru8PiUvZkHUiX
+	 KlDyCuX/eYJPLg4KYsOuoLtIXcxpp1lv3SjwZJOskWRKtHg0C9QbPNxAjqO/AbM21Aild
+	 mMldYdmGIW5xDBqNB4Q6jNtF400AcKurLtTK7Mr/Q4KGsvxJ2J8kU/G+8Jna6KkXq0AXi
+	 K1mCQi9I8Y6FbKtXNE82dErb2K2EfXt4HX+OKlIThV+Dpvxl2+WTxpVNlN95nWP4tnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f15cgY7+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AmuwGY7n;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id B6E15606A33B;
-	Wed, 16 Dec 2026 18:31:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id BCFFB606A31D;
+	Wed, 16 Dec 2026 18:46:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f15cgY7+
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id ADA0A1F00936;
-	Wed, 16 Dec 2026 18:31:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AmuwGY7n
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 191C21F00936;
+	Wed, 16 Dec 2026 18:46:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797445865;
-	bh=bi8fw5mIkx00XcuXpPnGLQ6jlWgAytYUdyfvaWXsc4U=;
+	s=k20260515; t=1797446800;
+	bh=13UxcpFatvFJFbG+tu+ZfV5+zVLx6aawz2OPcqGoXn8=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=f15cgY7+YrCAGwvS9V2vNNnuNPNip29+bjpSfbAQMkjoFsdg7l3vg/ob1KsTmzIhF
-	 r4rv8R1ziwVDGU95PREhqyc1Bry6j47Pa46qUbviaNdZ25XwKTFFR7FX47i8oJT3Ft
-	 PuUbEKPVkGY60ltVboS+5RZRbm37wi5kCzOWW4YIuXw6KBVreEXBbqXCjae58xTKlo
-	 8amUcHKo7J52bXt+n8kA6xz0gJPa2aURHBgaj/fkgdN8ZyK+HntIcxaf8mdeKGq2KS
-	 KRWhhKOJUBbt0JolDfi8EV/Yx7jq7Oieu2fNqylv/oNwbw6IJ6OpwcvXcjyGAeBY8l
-	 QaFXX03ZRHVRg==
-Date: Wed, 16 Dec 2026 20:31:01 +0200
+	b=AmuwGY7noysNfN5uZu+8TLJK+xFOg+S4GLmGSEsMsEEaYExBl9BhGs7iSLQBKj7Yl
+	 sh1MNej/gk/HuXOQHoSauxTcO0y+LLQ2ZljI07bBBrl4cUIWfShxT/lQHww72dsmMF
+	 lsntjtvTptC/vbbU6Y5DQoTjfT+PulnClefQjYQcSowVgBOlVL3UH8ISKvqxSZX19s
+	 nGTVOKIeSkgvj4VJzxSDudnakIUrnFuJ5/5dC0dRMTJiILke85IxBfkchIdFBAeryI
+	 9TzTVMYSiAaEfVHpG/nYHGZSHsq/O0zQ51cWCcu5ws5EUZjHvHCouEbJlrB+GSOvsi
+	 bDXPxl4q2v6Mw==
+Date: Wed, 16 Dec 2026 20:46:36 +0200
 From: Jarkko Sakkinen <jarkko@kernel.org>
-To: keyrings@vger.kernel.org
-Cc: linux-afs@lists.infradead.org, linux-cifs@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-integrity@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-nfs@vger.kernel.org,
-	linux-s390@vger.kernel.org, linux-security-module@vger.kernel.org,
-	netdev@vger.kernel.org, Alexander Gordeev <agordeev@linux.ibm.com>,
-	Anna Schumaker <anna@kernel.org>,
-	Benjamin Coddington <bcodding@hammerspace.com>,
-	Bharath SM <bharathsm@microsoft.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Christoph Hellwig <hch@lst.de>, David Howells <dhowells@redhat.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	James Morris <jmorris@namei.org>, Jens Axboe <axboe@kernel.dk>,
-	Jonathan Corbet <corbet@lwn.net>, Keith Busch <kbusch@kernel.org>,
-	Marc Dionne <marc.dionne@auristor.com>,
-	Marek =?iso-8859-1?Q?Beh=FAn?= <kabel@kernel.org>,
-	Mimi Zohar <zohar@linux.ibm.com>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Paulo Alcantara <pc@manguebit.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
-	Sagi Grimberg <sagi@grimberg.me>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
+To: Hannes Reinecke <hare@kernel.org>
+Cc: Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+	Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
+	Hannes Reinecke <hare@suse.de>, Chaitanya Kulkarni <kch@nvidia.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	Jonathan Corbet <corbet@lwn.net>,
 	Shuah Khan <skhan@linuxfoundation.org>,
-	Shyam Prasad N <sprasad@microsoft.com>,
-	Simon Horman <horms@kernel.org>, Sumit Garg <sumit.garg@kernel.org>,
-	Sven Schnelle <svens@linux.ibm.com>, Tom Talpey <tom@talpey.com>,
-	Trond Myklebust <trondmy@kernel.org>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Willem de Bruijn <willemb@google.com>
-Subject: Re: [PATCH v8 00/14] KEYS: Drop key_type_dead
-Message-ID: <ayLY5T6-leJFjD6x@kernel.org>
-References: <20261212225653.4053928-1-jarkko@kernel.org>
- <ax3ZG8D_fQjmP_ui@kernel.org>
- <ax8M1BdQYIepnxeh@kernel.org>
+	Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
+	linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
+	keyrings@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-hardening@vger.kernel.org,
+	Martin Belanger <martin.nvme.dev@gmail.com>
+Subject: Re: [PATCH v10 00/11] nvme-auth: switch to use the kernel keyring
+Message-ID: <ayLcjNY4B3mUHORX@kernel.org>
+References: <20261216-dhchap-keyring-v4-v10-0-2aa8028e00fa@kernel.org>
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -90,54 +68,26 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <ax8M1BdQYIepnxeh@kernel.org>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261216-dhchap-keyring-v4-v10-0-2aa8028e00fa@kernel.org>
 
-On Sun, Dec 13, 2026 at 11:23:32PM +0200, Jarkko Sakkinen wrote:
-> On Sun, Dec 13, 2026 at 01:30:35AM +0200, Jarkko Sakkinen wrote:
-> > On Sun, Dec 13, 2026 at 12:56:38AM +0200, Jarkko Sakkinen wrote:
-> > > When an LKM unregisters a key type, the garbage collector makes multiple
-> > > passes over the serial tree for collecting live keys of that type, changes
-> > > their type to key_type_dead and destroy the payloads.
-> > > 
-> > > Let  keys and keyring restrictions pin the module that provides their key
-> > > type until the garbage collector releases them. This removes the need for
-> > > key_type_dead and its multi-pass teardown. The user-visible change is that
-> > > rmmod fails while keys or restrictions still pin to the module.
-> > > 
-> > > Subsystems caching their keys need to release them before module unload.
-> > > For keys that can outlive their users, move the key type into a disjoint
-> > > LKM so that the keys do not pin the client module. Reviews of the
-> > > individual subsystem changes would be particularly helpful.
-> > 
-> > I went through Sashiko issues and they are mostly. I'll update this
-> > probably couple of weeks from now.
-> > 
-> > No need for separate review better to fix those issues first. It's
-> > important this is now rebased and they are visible (and totally
-> > fixable).
-> 
-> I got the issues fixed I think. Surpsingly much had happened since last
-> rebase and this caused many mishaps but there were also mistakes of my
-> very own. I think I'll send an update after I have cross-checked the
-> issues one more time.
+On Wed, Dec 16, 2026 at 05:34:55PM +0100, Hannes Reinecke wrote:
+> ...
 
-Please ignore this version. I got all the post-rebase issues covered.
+I think it would make sense to support provisioning a dhchap key from an
+encrypted key backed by a TPM trusted key.
 
-As part of TPMKey policy series I've developed an errata-driven test
-suite for trusted keys. I think I go through this series and cherry-pick
-the most relevant reviewer- and Sashiko-reported issues and use the same
-test suite validate that the issues have been addressed.
+This would bind NVMe-oF authentication credentials to measured boot
+without exposing the plaintext secret to userspace during recovery, in
+the not so distant future. Near enough that I see this as a bottleneck
+in the current arhictecture.
 
-This will greatly reduce the risk of this being an unsafe landing once
-the patches reach the upstream.
+I.e. topology would appear as:
 
-I see this a bit more risky change than assoc_array drop and have been
-thinking how to have some "QA guarantees", and this what I've ended up
-with.
-
-The suite already in the TPMKey series includes also LKM life-cycle
-related tests, which I would add more for this series.
+	trusted key (e.g., PolicyPCR and PolicyAuthorize)
+	  └── encrypted DH-HMAC-CHAP secret
+		└── NVMe authentication
 
 Br, Jarkko
