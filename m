@@ -1,48 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439758;
-	b=J2A9jPXCJuXl1Hx2oNCX252/73gZRVDv1ZTZRcIOGRlJvwkeBOGJxZwm112t8Rpwf1kM
-	 3aiuX/xBAEEJUQUiuWkWIOXMoviTrYTXKQAdzFilINmqAjmGiF+mrR1qAWmKhB5lONOm1
-	 hgtMY8JDuqylk7XCgaaIKFJHTxRfHi6WOu+gZ2zOOSg3kE5GjI338vx8OaclvpLSlyKTz
-	 rZAS3cRBzVOVQvYhOdOpF6OkSoKVEeNtfV1cWcXL0ZylN2z3eH99l71qjxhWkDnEvVEy2
-	 nz2qtDt9qjYQO/uN3KTVv3PaQC4ZI8Qp2VPWOpJlvhhl//15OacasLbsR04WyOnhiRg==
+	t=1797439785;
+	b=v61TZO6W43LjTz/gvdfWlA0+C1mC/GOgBAxp/SdhWE0Zsxxq3nbcquneNFJLP8T6Pz6y
+	 CLkZ4t/8KwvVWPlAwRayZlRb/mABtUs53IxilCIJt1HGlGNZjUEF4X5IqfrjH0+wNxSdR
+	 Rsz8NyDydP/k1uOBRtuppUAcj2xEOF3k7KhHnZABDfEQ6TGp9R16tPtyMzyMJenqzJi35
+	 7LnNAW3dEhDHSVigVrQGGUcqFxVpuOcDtIWy+82AfqKeUImzRO28a/S8lP7VwXOTNi4Ty
+	 cmQBKQnqHEoDLxZM1o126C9QpNbI1ZItg7eHZDOFGpKHgykcK5iQMUpITD7R/rchXwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439758;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439785;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=Q9FGZ6qfoEP8IETowtnPATPQLOnGnxCci7MiIPfSPyI=;
-	b=GJLeKqCOsONqkPrXnDvNfHg3UTf0Oo1TSrue9//DoKrln10O6V4Nk7BGGBPNskd1wjja
-	 M3PPy3Ac5KLTC/J9ZexS7OYClFFH3Ayu2exMDj4Fd92nNzOT2dEcpsejBk2Jd/WdWjBGI
-	 bEDf5A/EjavTIyZd1Yktb7eidB8DOQSJEIwNeXMrkV/rhCl/aQ8biumzLDatVmQCUGuOo
-	 3irNTa1NvYQurg4JvQxlw108I2y/y59Yl90NI3AJxg5deDFR4ArZpKx9gl7QiGFhMcHN1
-	 ifjtlTZGlCPJdo81O3CYqdLJUYF7so65oWWj1/yTGrQHb0dteC0QIU9YufEdUpwBC+A==
+	bh=zOQL8huQ8/qZxyBvUEBtBnLGCVTXKtMFYS6uDVrssus=;
+	b=WgX/3d7Ft4MhKj2ogH4Os265QcQsO6fDq7jmoq1deQ1IItXO5Nhj4Y2+LM/LDApIsybQ
+	 2XeVNmGDAYgJWfc6r6K4rQV8CdLIh862IUEXgM/rqfK0j+7WG1/z+5pncdv1TTssZAMbo
+	 Fox0T3LJHK4GoA7oEHU1hntaA2G6809pXxVM05VV0bziGr/DaX2qfMSAjQlHdvcJoidtQ
+	 PUAclwl8R+POz0puV5/Z3JSgQnyGabCnm+q6pXsiI1EudWt9gVLD2mg65JYUiEv6JG3dH
+	 m032Yl7/Q4hEStKuVE4Iqp0RXtT04xuL8bS8Ch/QhOaQkDQq7dUR6t+5rJa79ABTrDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cIWYUGmT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AYOjV56w;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1966606A31D
-	for <keyrings@vger.kernel.org>; Wed, 16 Dec 2026 16:49:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21AE2606A31D
+	for <keyrings@vger.kernel.org>; Wed, 16 Dec 2026 16:49:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cIWYUGmT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B65321F00936;
-	Wed, 16 Dec 2026 16:49:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AYOjV56w
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D16D1F00936;
+	Wed, 16 Dec 2026 16:49:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797439758;
-	bh=Q9FGZ6qfoEP8IETowtnPATPQLOnGnxCci7MiIPfSPyI=;
+	s=k20260515; t=1797439784;
+	bh=zOQL8huQ8/qZxyBvUEBtBnLGCVTXKtMFYS6uDVrssus=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=cIWYUGmTYLxWazk2RTM3J7njEBVk7zl5Ds0Mfmb51TbECsTDl8K1kNjbz+3MXIkKH
-	 qZJoq62m7BMocJWknkom2mmh4D80/+2J3wNhIV2ENUskbllfGCqYiYZd7v6PutZADp
-	 weClpNpJfvUYNUcFq/e5y9XX8VzwlcqwzSYmkyIcjgwkgrGL0XiYLK3QsM1oBypyeF
-	 Z9tJLBC3sbClHg1z8SBRX1DQp7p/PvckZFcVUNSCf6iYpKE6YCzt2W83mmjfIuI1Ph
-	 mmIghWM2NbRdzjtKwmo7oH6kuI/JJ8hKC2hMHLsBegzArQEvlNyD1n13uZGE49zMRy
-	 nQJbaNvl93eYw==
-Message-ID: <sashiko-outbox-273532@kernel.org>
+	b=AYOjV56w+QgVkKWG7xe4HavLUdBt9BdHKmb0x245zhMvn5G/17ryBN+CX2g1c6iod
+	 lHD/Fbx9rCWeooBwItdsK3Lj6Amgl6a4UOpg3e6IhcOHgxV01+6J6zrnvQOYDkqbnE
+	 4cEy9smD1vv70sF2fIHlUcas7UvJ+RCAbW+vNhz2+xxaG8J4o8sko+f8djA1OmEoc3
+	 WbHA15m5Y485JpGLUhJRtoavC5y1aVPChuI8aD1p57mS/FLM/CIqkwAPOALY18fv6W
+	 28vmfULG+n18wv3zW1A5Si2bVmGK0Tr5NWjAkFEaywRVL969+r54hBwLItf76zxP2v
+	 B/aBs3tTrv3yw==
+Message-ID: <sashiko-outbox-273534@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v10 03/11] nvme-keyring: drop nvme_tls_psk_revoked()
+Subject: Re: [PATCH v10 05/11] nvme-auth: wait for authentication to finish
+ when changing keys
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Hannes Reinecke" <hare@kernel.org>, "Keith Busch" <kbusch@kernel.org>, "Jens
  Axboe" <axboe@kernel.dk>, "Christoph Hellwig" <hch@lst.de>, "Sagi Grimberg" <sagi@grimberg.me>, "Hannes
@@ -52,9 +53,9 @@ To: "Hannes Reinecke" <hare@kernel.org>, "Keith Busch" <kbusch@kernel.org>, "Jen
  Khan" <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Kees
  Cook" <kees@kernel.org>, "Gustavo A. R. Silva" <gustavoars@kernel.org>
 Cc: linux-nvme@lists.infradead.org, keyrings@vger.kernel.org
-In-Reply-To: <20261216-dhchap-keyring-v4-v10-3-2aa8028e00fa@kernel.org>
+In-Reply-To: <20261216-dhchap-keyring-v4-v10-5-2aa8028e00fa@kernel.org>
 References: <20261216-dhchap-keyring-v4-v10-0-2aa8028e00fa@kernel.org>
- <20261216-dhchap-keyring-v4-v10-3-2aa8028e00fa@kernel.org>
+ <20261216-dhchap-keyring-v4-v10-5-2aa8028e00fa@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: keyrings@vger.kernel.org
@@ -66,119 +67,77 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 16:49:17 +0000
+Date: Wed, 16 Dec 2026 16:49:43 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] nvme-keyring: nvme_keyring_validate() omits key_is_positive()
-  check
-- [Medium] nvme-keyring: missing inline on nvme_keyring_validate() stub
-- [Low] nvme-keyring: commit message omits material behavioral changes
-  in diff
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] nvme-auth: unsynchronized key update and flush_work() in
+  sysfs secret stores
 --
 
-commit 856911fac17ae68b9a4aa0ce910efdda771ceaa6
+commit 94a1423f249b596dc83ba53b78d4ac2631b4af67
 Author: Hannes Reinecke <hare@kernel.org>
 
-> nvme-keyring: drop nvme_tls_psk_revoked()
->
-> Replace nvme_tls_psk_revoked() with the built-in function key_validate()
-> and implement nvme_tls_psk_validate_key() to separate lookup from
-> validation of TLS PSK keys. With that the original nvme_tls_key_lookup()
-> function can be dropped, and callers should key_lookup() followed by
-> nvme_tls_psk_validate_key().
-> It changes the return values of ->tls_err to carry the actual error
-> codes from key validation instead of the generic -ENOKEY.
->
-> Signed-off-by: Hannes Reinecke <hare@kernel.org>
+nvme-auth: wait for authentication to finish when changing keys
 
-[Severity: Low]
-Should the commit message mention the other behavioral and API changes
-in this patch?
+This commit adds flush_work(&ctrl->dhchap_auth_work) to
+dhchap_secret_store() and dhchap_ctrl_secret_store() so sysfs key
+updates wait for the queued authentication work to finish.
 
-The diff also enforces key->type =3D=3D &nvme_tls_psk_key_type in
-nvme_tls_psk_validate_key() and remaps -EKEYEXPIRED to -ENOKEY, adds
-nvme_keyring_validate() and nvmf_parse_keyring() to validate
-NVMF_OPT_KEYRING against key_type_keyring, and adds -EKEYREVOKED to
-nvmf_should_reconnect().
-
-> diff --git a/drivers/nvme/common/keyring.c b/drivers/nvme/common/keyring.c
-> index 04dc2f6007f25..cd86cb74d1aad 100644
-> --- a/drivers/nvme/common/keyring.c
-> +++ b/drivers/nvme/common/keyring.c
-
-[ ... ]
-
-> @@ -246,6 +244,21 @@ key_serial_t nvme_tls_psk_default(struct key *keyrin=
-g,
->  }
->  EXPORT_SYMBOL_GPL(nvme_tls_psk_default);
+> diff --git a/drivers/nvme/host/sysfs.c b/drivers/nvme/host/sysfs.c
+> index 35f871e3e0c0a..45aeb858bb23a 100644
+> --- a/drivers/nvme/host/sysfs.c
+> +++ b/drivers/nvme/host/sysfs.c
+> @@ -865,6 +865,7 @@ static ssize_t dhchap_secret_store(struct device *dev,
+>  	/* Start re-authentication */
+>  	dev_info(ctrl->device, "re-authenticating controller\n");
+>  	queue_work(nvme_wq, &ctrl->dhchap_auth_work);
+> +	flush_work(&ctrl->dhchap_auth_work);
 > =20
-> +int nvme_keyring_validate(struct key *keyring)
-> +{
-> +	int ret;
-> +
-> +	if (IS_ERR_OR_NULL(keyring))
-> +		return -ENOKEY;
-> +	down_read(&keyring->sem);
-> +	ret =3D key_validate(keyring);
-> +	if (!ret && keyring->type !=3D &key_type_keyring)
-> +		ret =3D -EKEYREJECTED;
-> +	up_read(&keyring->sem);
-> +	return ret;
-> +}
-> +EXPORT_SYMBOL_GPL(nvme_keyring_validate);
-
-[Severity: Medium]
-Can nvme_keyring_validate() accept an uninstantiated keyring?
-
-nvmf_parse_keyring() looks up the keyring directly via key_lookup(),
-which can return a key in KEY_IS_UNINSTANTIATED state, and
-key_validate() only checks flags and expiry rather than key->state.
-
-Once stored in opts->keyring, nvme_tls_psk_refresh() can insert PSK
-keys into keyring->keys via key_create_or_update().  If instantiation
-fails, key_gc_unused_keys() skips keyring_destroy() on non-positive
-keys and leaks the assoc_array nodes and key references.
-
-Checking key_is_positive(keyring) avoids both this leak and a data race
-if keyring_instantiate() later calls assoc_array_init() without
-keyring->sem.
-
-In this patch, nvme_tls_psk_validate_key() has the same omission,
-though it is fixed later in commit "nvme-common: Separate out keytype
-'psk'".
-
-[ ... ]
-
-> diff --git a/include/linux/nvme-keyring.h b/include/linux/nvme-keyring.h
-> index ab8971afa9734..5db12c4de1b07 100644
-> --- a/include/linux/nvme-keyring.h
-> +++ b/include/linux/nvme-keyring.h
-
-[ ... ]
-
-> @@ -34,9 +35,13 @@ static inline key_serial_t nvme_keyring_id(void)
->  {
->  	return 0;
+>  	return count;
 >  }
-> -static inline struct key *nvme_tls_key_lookup(key_serial_t key_id)
-> +static inline int nvme_tls_psk_validate_key(struct key *key)
->  {
-> -	return ERR_PTR(-ENOTSUPP);
-> +	return -EKEYREJECTED;
-> +}
-> +static int nvme_keyring_validate(struct key *keyring)
-> +{
-> +	return -EKEYREJECTED;
+> @@ -922,6 +923,7 @@ static ssize_t dhchap_ctrl_secret_store(struct device=
+ *dev,
+>  	/* Start re-authentication */
+>  	dev_info(ctrl->device, "re-authenticating controller\n");
+>  	queue_work(nvme_wq, &ctrl->dhchap_auth_work);
+> +	flush_work(&ctrl->dhchap_auth_work);
+> =20
+>  	return count;
 >  }
 
 [Severity: Medium]
-Is inline missing on this stub?  When CONFIG_NVME_KEYRING is disabled,
-translation units that include linux/nvme-keyring.h without calling
-nvme_keyring_validate() (such as drivers/nvme/host/tcp.c) will emit
--Wunused-function warnings and fail to build under CONFIG_WERROR=3Dy.
+Can concurrent writes to dhchap_secret and dhchap_ctrl_secret still
+mutate keys mid-authentication or cause flush_work() to return before
+authentication runs?
+
+kernfs only serializes writes per open file descriptor, and
+ctrl->dhchap_auth_mutex is only held around the key pointer update and
+briefly inside nvme_queue_auth_work().  Nothing serializes the full
+nvme_auth_stop(), key update, queue_work(), and flush_work() sequence:
+
+CPU0                              CPU1
+dhchap_secret_store()
+  update ctrl->host_key
+  queue_work(..., &ctrl->dhchap_auth_work)
+                                  dhchap_ctrl_secret_store()
+                                    nvme_auth_stop(ctrl)
+                                      cancel_work_sync(...)  <-- cancels
+  flush_work(&ctrl->dhchap_auth_work)  <-- returns early
+
+If CPU1 then fails nvme_auth_parse_key(), re-authentication never runs.
+Even if both writers pass nvme_auth_stop() (or __nvme_complete_rq()
+queues ctrl->dhchap_auth_work on NVME_SC_AUTH_REQUIRED), one store can
+swap a key mid-authentication, failing auth and interrupting I/O.
+
+Later commit "nvme: parse dhchap keys during option parsing" drops
+nvme_auth_stop() from both handlers, removing the cancellation race, but
+still allows concurrent key updates during active authentication.
+
+Serializing key replacement, queue_work(), and flush_work() with a
+dedicated mutex (distinct from ctrl->dhchap_auth_mutex to avoid
+deadlocking with nvme_queue_auth_work()) would close this race.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-dhchap-key=
-ring-v4-v10-0-2aa8028e00fa@kernel.org?part=3D3
+ring-v4-v10-0-2aa8028e00fa@kernel.org?part=3D5
