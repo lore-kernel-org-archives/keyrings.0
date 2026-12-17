@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797538914;
-	b=4sW5qTS7WAwtQ6Ps86Fh9eIFd65u/v++hqjSRVKibm6ijAoXB+Af2M6gjXTSkd4B79D5
-	 wTKJStbrWcDE6BINDhaUk3x/rqFZEac43rZrphmKJcGlehoepj/5Xl5yIRXqbfSB2i2Nd
-	 m+keX3ewKmgdB1aTeiVpTI537cR8h2+XQCNf8OaAZylxWW0yhkaVHU/ldJI0ZacOAIFAj
-	 8ycfBF4PzpysuqkJXXBHw5iyBkxkQqRqSReM9VG3Nr16UnCis90uG25pg93Mgpfp0qcpa
-	 UKDdc3gv9QWlTlVbZ/gPEZlEE1QFW0gx+xZyTBfqG7uHnhfzDsMWQmd7jykKvad3j+Q==
+	t=1797538915;
+	b=dQG+Pd2RRyYPg1XxsOThUG3PUPYHHhP3Qk61xx/IryufsfS1FUbkPfmliBAbapjMg7cs
+	 0VZayvqkwOYLeZj6VgaykO7qxB6hWbGBa7u8E1yV1adwemUNECtYXgPNEF+erH7E50H7m
+	 U2OL/WzIET5dBIUKE/U4fCyixdURNdIRPQxekaFftO2YlhLKEcwj6ZvHHENDSafs13lxk
+	 tSqaFBNNEJXPr8P5c1S1J7qnXgdLkzU/xX2y3Cc2OfdDk7xkAY8068uXLFja5ssXA2GIc
+	 f7mLpxL0dv7FMsE43bf72meBpLAi1Y2Bp6W/BjtMBzHaxGAJF80U43IUVp9GC3sqtUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797538914;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797538915;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=HdObcZ7JcBn2kbL6UerGGPwJRXXTfdQj+0/rfHY2hgE=;
-	b=YEudTl8tAK2afuY7oUSmE7lq2vj63zbXuVU4vljd2hvdJCvS1uFPsCPe4klRpinmp3np
-	 VYS/+RiEmB9npvM5+FKPcMiIG0J02BEtgMmgkDOElKkAER4nre3bjHn2Jl3fYMuAJ3id2
-	 Awm1TViPACfCv6lssmANiRnnz3VTv2JCgNIj05pWHZmwBlzBvacyjSzbrGiU1H+qZnF95
-	 SQCiG++BsyjM2bCEHfy/6q9k4dLc+nPSY3d/j64BJ/Jn9ndkElGluqAit3kUqY6O5bOPl
-	 a7qfdnbXpuMqyCkCHe/d3/rACYT6NJfKNq0ok+byW4DrXGJhkfPA4GeBKohv2cyVcTQ==
+	bh=rNYu4lKvMgVXwCTIxQzn9Gdz/yroV3KHaj/svNSsQFI=;
+	b=cxH1yrt2kshW3gYTRW5Tfr4moNZQtWRtrSM6xTaETS6t5JDFeUQctL6elErYSq713wkR
+	 KsH+ZdaGq8qiB9MYOpmgeNpdIK1pL6C+eph+5vkKrLR3WhLSYjGJk9KBSdmE+PT+xhJTc
+	 Ws6qTtS0aZJOf19g6oz2gozZSnY2UFDVD0IUnlhhWwv9POmzn8/hboymwVXjeLk+jsVfM
+	 wmblYXssGCfntFwdVTaFpqJ2QZbHutGG/0rTaHhnPkTqePSbwESUMUPn4ancNusDDFRHT
+	 WvvHudOCWS0ABMZpC/MRB9ZSsKT/V3ufeu67OJH3XY8No1RYc2W9CH2zW9Jjnl3jcfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ocPEpHJx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vxa8VOO0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 017D9606A31D;
-	Thu, 17 Dec 2026 20:21:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE598606A31D;
+	Thu, 17 Dec 2026 20:21:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ocPEpHJx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F55F1F000D9;
-	Thu, 17 Dec 2026 20:21:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vxa8VOO0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 555D11F000DE;
+	Thu, 17 Dec 2026 20:21:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797538913;
-	bh=HdObcZ7JcBn2kbL6UerGGPwJRXXTfdQj+0/rfHY2hgE=;
+	s=k20260515; t=1797538915;
+	bh=rNYu4lKvMgVXwCTIxQzn9Gdz/yroV3KHaj/svNSsQFI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ocPEpHJxxVUHRsm/yDNgsHJW9bpytyrzhRaZNYs8BUeaIKkrXFSa6ljRRh4zABXb7
-	 MOwCFXBSXWZl43xr3P0qCxtNNFkCGdJGKbh0X8pTok2oDu6bZGiKjijBY5lv5Wkhc8
-	 z64WWUAkXjSNEFsD0JRYJ2hHj8sRI+iWivhkAADJxmEn5sGB5uRNclY/HArLrufy7D
-	 rXzThCgR2b8JQ3ELU5bUUv0ixK2kC9ziatjHQkRUDdxKW5M5YyJ1a2kRUQganW0j2Z
-	 XwXkCbtUmTfSQ59YVDR4qNzJw6AT07yC5q5ClfWyRV3EgaQFqmf77r+EldcIOHI+uL
-	 jbVndL3s8OE3g==
-Message-ID: <sashiko-outbox-276165@kernel.org>
+	b=Vxa8VOO0v1jo+dKqBr6Ra2qXqmo8tZVtpbuVBJTHcOpStdic5tswZrP7dQNXdomNn
+	 2kfDO6SvyOAIyB/2dhWJaU37unCpL6Hk3NzlAntP66lX2CiEdfjgqaGA3abdwApBX6
+	 GRPV1S8lVbffo9uffDZOFAFRe6S6yxhgl13Uev0d1cK0S+9S5g6tnKrqNsctkqkbrA
+	 edFXl0x5SlYciV17ah19qR8NF0Q3Rcf2K86/DuFvzsOrdfI1X+VFBRHcAZ+cqjY/VV
+	 cLslkN8m5GmWipAnq8omkJAfrcwdLs79nb5rkiSi2v50SKiz1RRgDa/swl8Obhh+r1
+	 1pOs9byCZDP6g==
+Message-ID: <sashiko-outbox-276166@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC v2 05/15] fs: add F_OFD_SEAL_META
+Subject: Re: [PATCH RFC v2 06/15] fs: add F_OFD_SEAL_IOCTL
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Josef Bacik" <josef@bacik.io>, "Christian Brauner" <brauner@kernel.org>, "Alexander
  Viro" <viro@zeniv.linux.org.uk>
@@ -60,9 +60,9 @@ Cc: "Jan Kara" <jack@suse.cz>, "Jeff Layton" <jlayton@kernel.org>, "Chuck
  de Bruijn" <willemb@google.com>, "David S. Miller" <davem@davemloft.net>, "Jakub
  Kicinski" <kuba@kernel.org>, "Simon Horman" <horms@kernel.org>, "Greg
  Kroah-Hartman" <gregkh@linuxfoundation.org>, "Jiri Slaby" <jirislaby@gmail.com>, linux-security-module@vger.kernel.org, keyrings@vger.kernel.org
-In-Reply-To: <20261216-b4-ofd-seals-v2-5-96cfcda62dbf@bacik.io>
+In-Reply-To: <20261216-b4-ofd-seals-v2-6-96cfcda62dbf@bacik.io>
 References: <20261216-b4-ofd-seals-v2-0-96cfcda62dbf@bacik.io>
- <20261216-b4-ofd-seals-v2-5-96cfcda62dbf@bacik.io>
+ <20261216-b4-ofd-seals-v2-6-96cfcda62dbf@bacik.io>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: keyrings@vger.kernel.org
@@ -74,106 +74,78 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 20:21:52 +0000
+Date: Thu, 17 Dec 2026 20:21:53 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] fs: race and missing barrier between file_add_seals() and
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] fs: race between file_add_seals(), F_OFD_GET_SEALS, and
   file_sealed()
-- [Medium] fs: pipe_ioctl() missing F_OFD_SEAL_META check for
-  watch_queue ioctls
 --
 
-commit 3d1f1448c14bc65d93e4bc6332e4360cf387e79e
+commit b31a36d6694f0b4e4b2169fa557d968a79dbbad1
 Author: Josef Bacik <josef@bacik.io>
 
-fs: add F_OFD_SEAL_META
+fs: add F_OFD_SEAL_IOCTL
 
-This commit adds the F_OFD_SEAL_META open file description seal to prevent
-inode metadata modifications through the sealed file descriptor, including
-chmod, chown, xattrs, timestamps, file attributes, leases, delegations,
-write streams, and pipe sizing.
+This commit adds the F_OFD_SEAL_IOCTL open file description seal to reject
+most ioctl() calls and non-socket IORING_OP_URING_CMD requests with EPERM,
+while still allowing a small set of harmless ioctls.
 
-> diff --git a/fs/fcntl.c b/fs/fcntl.c
-> index 7a693a6e6366f..06daf9dde1ff4 100644
-> --- a/fs/fcntl.c
-> +++ b/fs/fcntl.c
-> @@ -474,15 +474,20 @@ static bool fcntl_sealed(struct file *filp, unsigne=
-d int cmd, unsigned long arg)
+> diff --git a/fs/ioctl.c b/fs/ioctl.c
+> index b3a9eee7f1d73..95b29f8e41a0f 100644
+> --- a/fs/ioctl.c
+> +++ b/fs/ioctl.c
 [ ... ]
->  	case F_NOTIFY:
->  		return (arg & ~DN_MULTISHOT) &&
->  		       file_sealed(filp, F_OFD_SEAL_FLAGS);
-> +	case F_ADD_SEALS:	/* the seals of a memfd are on its inode */
-> +	case F_SETPIPE_SZ:
-> +	case F_SET_RW_HINT:
-> +		return file_sealed(filp, F_OFD_SEAL_META);
->  	default:
->  		return false;
->  	}
-
-[Severity: Medium]
-Should pipe_ioctl() also check file_sealed(filp, F_OFD_SEAL_META) for
-IOC_WATCH_QUEUE_SET_SIZE and IOC_WATCH_QUEUE_SET_FILTER?
-
-Notification pipes created with pipe2(..., O_NOTIFICATION_PIPE) accept
-F_OFD_SEAL_META via OFD_SEALS_FILE, but pipe_set_size() rejects them with
--EBUSY.  Instead, ring sizing and filter updates go through pipe_ioctl()
-into watch_queue_set_size() and watch_queue_set_filter(), neither of which
-checks F_OFD_SEAL_META.
-
-Without a check in pipe_ioctl(), a holder of a notification pipe fd sealed
-with F_OFD_SEAL_META can still resize the shared pipe ring (updating
-pipe->max_usage and pipe->nr_accounted) or overwrite
-pipe->watch_queue->filter via ioctl().
-
-[ ... ]
-
-> diff --git a/fs/ofd_seals.c b/fs/ofd_seals.c
-> index 096ffc1e46a22..275bbe6f3ed73 100644
-> --- a/fs/ofd_seals.c
-> +++ b/fs/ofd_seals.c
-> @@ -17,7 +17,8 @@
->  #include <linux/spinlock.h>
->  #include <linux/user_namespace.h>
+> @@ -590,6 +592,48 @@ static int do_vfs_ioctl(struct file *filp, unsigned =
+int fd,
+>  	return -ENOIOCTLCMD;
+>  }
 > =20
-> -#define OFD_SEALS_FILE		(F_OFD_SEAL_REOPEN | F_OFD_SEAL_FLAGS)
-> +#define OFD_SEALS_FILE		(F_OFD_SEAL_REOPEN | F_OFD_SEAL_FLAGS | \
-> +				 F_OFD_SEAL_META)
+> +/*
+> + * F_OFD_SEAL_IOCTL only allows what is known to be harmless, so that it=
+ also
+> + * covers the commands that somebody adds later.
+> + */
+> +static int ioctl_sealed(const struct file *filp, unsigned int cmd)
+> +{
+> +	const struct inode *inode;
+> +
+> +	if (!file_sealed(filp, F_OFD_SEAL_IOCTL))
+> +		return 0;
 
 [Severity: Medium]
-Can file_add_seals() expose newly added seals to F_OFD_GET_SEALS before
-file_sealed() starts enforcing them?
+Can ioctl_sealed() bypass F_OFD_SEAL_IOCTL even after F_OFD_GET_SEALS
+reports the seal as set?
 
-In fs/ofd_seals.c:file_add_seals(), file->f_seals is updated before
-file_set_sealed() sets FMODE_SEALED in file->f_mode, while
-ofd_seals_fcntl() reads file->f_seals directly without checking
-FMODE_SEALED.  When adding the first seal to an open file (such as
-F_OFD_SEAL_META), another thread can observe the seal as active and still
-succeed with a sealed operation:
+In fs/ofd_seals.c, file_add_seals() writes file->f_seals before calling
+file_set_sealed() to set FMODE_SEALED in file->f_mode.  Because
+ofd_seals_fcntl() handles F_OFD_GET_SEALS with an unlocked READ_ONCE() of
+file->f_seals without checking FMODE_SEALED, a concurrent task sharing the
+open file description can see the seal set while file_sealed() still
+short-circuits to false:
 
-CPU0                           CPU1
+CPU0                              CPU1
 file_add_seals()
-  WRITE_ONCE(file->f_seals,
-             ...)
-                               ofd_seals_fcntl(F_OFD_GET_SEALS)
-                                 READ_ONCE(file->f_seals) -> sees seal
-                               vfs_fchmod()
-                                 file_sealed()
-                                   file->f_mode lacks FMODE_SEALED
-                                   returns false  <-- seal bypassed
+  WRITE_ONCE(file->f_seals, ...)
+                                  ofd_seals_fcntl(F_OFD_GET_SEALS)
+                                    READ_ONCE(file->f_seals) -> sealed
+                                  ioctl() -> ioctl_sealed()
+                                    file_sealed()
+                                      READ_ONCE(file->f_mode) <-- bypass
   file_set_sealed(file)
 
-Separately, include/linux/ofd_seals.h:file_sealed() loads file->f_mode and
-file->f_seals with plain READ_ONCE() calls without a read barrier, so on
-weakly-ordered architectures it can observe FMODE_SEALED set with a stale
-zero file->f_seals.
+The same race applies to the new file_sealed() check in io_uring_cmd().
 
-Gating F_OFD_GET_SEALS on FMODE_SEALED and adding smp_rmb() after
-observing FMODE_SEALED in both file_sealed() and F_OFD_GET_SEALS (or
-setting FMODE_SEALED before publishing file->f_seals with acquire/release
-ordering) would close both windows.
+On weakly-ordered architectures, file_sealed() also loads file->f_mode and
+file->f_seals with plain READ_ONCE() separated only by &&.  Without a read
+or acquire barrier between those loads, the CPU can speculatively load a
+stale zero from file->f_seals before observing FMODE_SEALED, bypassing the
+seal.
+
+Pairing an acquire/read barrier in file_sealed() with the store order in
+file_add_seals(), and having F_OFD_GET_SEALS check FMODE_SEALED (or take
+file->f_lock), would close both windows.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-b4-ofd-sea=
-ls-v2-0-96cfcda62dbf@bacik.io?part=3D5
+ls-v2-0-96cfcda62dbf@bacik.io?part=3D6
