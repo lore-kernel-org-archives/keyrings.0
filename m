@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797538926;
-	b=DPdGyuETeCDpFAHxj0LEfn6KMhXv5zts/5Y1tizJIK6QN9BhxHh/tyaKXFT0/W8mIcsp
-	 w9DZ61Zd2yx6EaDA1+XEBxL2MRE1ln2RUgkwkRupg1+JPKxFF2vW9bBTJLIgoGzScunDf
-	 UJZVGDewguh6ZofQAFr7QI/v4N/g+aI7QszWFxD9sDLboPsWfUIZF7/c6t9DSbPg5UGX8
-	 4kgSnff2KuRGGO5bSOfm7W3ofyoatTFfKQtcEv1MIVpD/bv6Xg3oVwrYYoXw5TdsdxO7w
-	 69sbUWizVWw3LkUG215GNeGknCS7PtP49dM8KSJzf0XBbrB7iCaG6zvouLpa5I8NhpQ==
+	t=1797538928;
+	b=kX9SWIs00sSNbsSrMGEOHHRMYI9o9MW+0ox9A6Xpw2UtrU2Ig/rPOnVC5KPZu7ELQH2d
+	 wivd5GGYInjrRK5K9PG0RZJw9lYxWILeQtlIYmZXpOJH5Y9u2FKSVS0fZ569/PToiFhrY
+	 oZsHtHyRnkqG1RZuJbLXDV/UR9Umin1Yam9yGLq1lsHvZ+9HVvc/ovfmy+Sh44e4f+43W
+	 AWPoPDJdsXcCOG8SyH5M/KD95cRzd5aGYYBtpgmHfc9Gk0xwGH0zj8r9C9HnXqRk+Wv1C
+	 SwLdmwIiEL+XrQxeQDbu9TE6rB49mHmtKGj3WKy+54jghUuxVvHK1hKhWWW/s86Ns+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797538926;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797538928;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=J5ZhBdKofpYMglZtNiaIwgiKvn4BAeoAryebyd0lcbc=;
-	b=nvwMHX3wP8cW0KDujJZobhn4mz5tYACIreVt1YMdBFku0JaTqad+MuGPzxb7/c7ziXhQ
-	 +liKwW7dqmM5vImH8z/haMygpHdCPcnTxhCdbAr/i1wzxFlwqXwOBxG/BDzzn6NT8chGB
-	 +c7AUd8R1ZMYFcQSYIfDn+ToG1GcOsRJL55OKIyHzeuQGj2b6FuGFtQBVVYC+imW4P+Up
-	 Pcen/Vr8cr4WlP5N1IZxaM/kzVwgWyavhpOjUSscZV7/hDyZoH8Vib3NOffYZCiKFqBTV
-	 bo+lsacij2g8r6gxTsTx2qXsC5KUtgOwKzBTfK0fJ/qZSGgvDCvq0CzppNig0fw5VDA==
+	bh=/8euj9tvvDHolBDQOzwC7sFK69A0Ff6K4zePNqW3cXM=;
+	b=I3hJhpdq7oRSRgWsSn3gXOFTyl5Lk5gX57JXglwgiAQfK7HrE7SgHusSgKeYpOIr+hqF
+	 ICAl7aM5py41qUFfi9BcpXWYxcEI5vo8Vxg2aKlHlwdu0iAZL8q5J3LkBg2kDX4MzQwoC
+	 QriEyj+qwmHxF/9q0CGMyXw0KemVInw7HEdgnqIm+zTnpdxZ9ZWKS0MdSdMReWLQNCyZo
+	 5vZ9j7UQWvgQNR2uiuxm2eUbKVITYvPLEbuInsruKCKQ+V/YswrHjKXCcgw3H9F6CEnSs
+	 XIAHPuiAapoHAsOr6E5BWnK8sBAEzLF+XQc/IqTyiQX9XKrovN7FMhOuK2HePEBhJWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ECb1u/rY";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Em+qEjDA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97546606A31D;
-	Thu, 17 Dec 2026 20:22:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50F56606A31D;
+	Thu, 17 Dec 2026 20:22:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ECb1u/rY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BFEB01F000D9;
-	Thu, 17 Dec 2026 20:22:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Em+qEjDA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C15B1F000E7;
+	Thu, 17 Dec 2026 20:22:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797538926;
-	bh=J5ZhBdKofpYMglZtNiaIwgiKvn4BAeoAryebyd0lcbc=;
+	s=k20260515; t=1797538927;
+	bh=/8euj9tvvDHolBDQOzwC7sFK69A0Ff6K4zePNqW3cXM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ECb1u/rYX/uTng45Y9NrJso9QclA3wyZxvfx9nSdng3fRrDjJXv96wRA37Q7LOg7C
-	 mZKOcq4sjE2qA0kL0K+3SY7uNcbdHScezOeRlk6DENUIFSCV7e3qRLBYQIx5dPJsZI
-	 I8YY1Kx5b2KzJwj5Nf+rinT38jKIr7bAVGa18EEaKyVIkMp8uyTe+K2DN/ZRwlP4Or
-	 FDkuaSRn4S6SoRDSrkLUvCcBplfHA1ozie2mOCFt1oPC/qZ6WD17iL+EGDR1n6XtlF
-	 mBCjQz3kQzcEuehgSb4BTe60UmECJfkwP5p5zWFMA92CZOfBCcHQfu8S6QyEj5kZwL
-	 5TaxKHGUfuBfA==
-Message-ID: <sashiko-outbox-276172@kernel.org>
+	b=Em+qEjDAKNH08tiS6/MeVHkdJfY2tvCK+DUQcdeReaKMLTuOLfupS1qDMeVhSyvUC
+	 Lq+lmRApGSG3xbZHNvegjrMCPGaSOFdGC0HLKI9vvY2yoEw5XDfQT8rLnwi/VNUCvx
+	 DCSklHdqJTYUGfnYWdnW3VDe3+RPsc5BWw10ixdnpjGi8hBgPNLzV2MJuoIIjNEL8b
+	 4ypHIzPZi73RXQnSGZvTcIZenVtwhwNLSXoKjh6Dti0qoRZ6jra90xGYvoW7VUhjv5
+	 ZOXIhh1u+BYXCWuqlepG0M/K103DIuJ8eflIDXJUCFQqtOT4sQkKo2iG4waQ260XTa
+	 XMeogbJk5dwhQ==
+Message-ID: <sashiko-outbox-276173@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC v2 12/15] Documentation: describe the seals of open
- files
+Subject: Re: [PATCH RFC v2 13/15] selftests: test the seals of open files
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Josef Bacik" <josef@bacik.io>, "Christian Brauner" <brauner@kernel.org>, "Alexander
  Viro" <viro@zeniv.linux.org.uk>
@@ -61,9 +60,9 @@ Cc: "Jan Kara" <jack@suse.cz>, "Jeff Layton" <jlayton@kernel.org>, "Chuck
  de Bruijn" <willemb@google.com>, "David S. Miller" <davem@davemloft.net>, "Jakub
  Kicinski" <kuba@kernel.org>, "Simon Horman" <horms@kernel.org>, "Greg
  Kroah-Hartman" <gregkh@linuxfoundation.org>, "Jiri Slaby" <jirislaby@gmail.com>, linux-security-module@vger.kernel.org, keyrings@vger.kernel.org
-In-Reply-To: <20261216-b4-ofd-seals-v2-12-96cfcda62dbf@bacik.io>
+In-Reply-To: <20261216-b4-ofd-seals-v2-13-96cfcda62dbf@bacik.io>
 References: <20261216-b4-ofd-seals-v2-0-96cfcda62dbf@bacik.io>
- <20261216-b4-ofd-seals-v2-12-96cfcda62dbf@bacik.io>
+ <20261216-b4-ofd-seals-v2-13-96cfcda62dbf@bacik.io>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: keyrings@vger.kernel.org
@@ -75,118 +74,242 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 20:22:04 +0000
+Date: Thu, 17 Dec 2026 20:22:06 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 7 potential
 issues to consider:
-- [Medium] fs: filename_maybe_null() fast paths bypass F_OFD_SEAL_REOPEN
-- [Medium] net: __sys_shutdown_sock() TCP_LISTEN check misses non-TCP
-  listen states
-- [Medium] fs/autofs: callers discard -EPERM from autofs_check_pipe()
-- [Medium] fs: fspick() omits LOOKUP_UNSEALED on F_OFD_SEAL_BENEATH
-  directories
+- [Low] selftests/ofd_seals: x86_64-only CONFIG_IA32_EMULATION in
+  generic config
+- [Low] selftests/ofd_seals: flags.c skips on any child signal instead
+  of int80_works()
+- [Low] selftests/ofd_seals: undersized struct ifconf passed to
+  SIOCGSTAMP in ioctl.c
+- [Low] selftests/ofd_seals: unchecked ptsname() NULL and errno clobber
+  in ioctl.c
+- [Low] selftests/ofd_seals: wrong Alpha/MIPS fallback syscall numbers
+  in meta.c
+- [Low] selftests/ofd_seals: leaked /tmp files on mid-setup failure in
+  FIXTURE_SETUP
+- [Low] selftests/ofd_seals: ofd_seals_required() breaks CLI and masks
+  setup errors
 --
 
-commit b752e6d1cc6e5b8e401b77c4ad2ee3e9dd0523e2
+commit 42db4e09501c75ef79a6e80b25391d5b4a1881cc
 Author: Josef Bacik <josef@bacik.io>
 
-Documentation: describe the seals of open files
+selftests: test the seals of open files
 
-This commit adds user-space API documentation for open file description
-seals in Documentation/userspace-api/ofd-seals.rst and links it from
-Documentation/userspace-api/index.rst.
+This commit adds a new ofd_seals selftest suite exercising
+F_OFD_ADD_SEALS, F_OFD_GET_SEALS, and the enforcement of
+F_OFD_SEAL_REOPEN, F_OFD_SEAL_FLAGS, F_OFD_SEAL_META, and
+F_OFD_SEAL_IOCTL.
 
-> diff --git a/Documentation/userspace-api/ofd-seals.rst b/Documentation/us=
-erspace-api/ofd-seals.rst
+> diff --git a/tools/testing/selftests/ofd_seals/config b/tools/testing/sel=
+ftests/ofd_seals/config
 > new file mode 100644
-> index 0000000000000..c3204b6d882fa
+> index 0000000000000..b90b022fdf0a5
 > --- /dev/null
-> +++ b/Documentation/userspace-api/ofd-seals.rst
-> @@ -0,0 +1,267 @@
+> +++ b/tools/testing/selftests/ofd_seals/config
+> @@ -0,0 +1,12 @@
+> +CONFIG_DNOTIFY=3Dy
+> +CONFIG_FHANDLE=3Dy
+> +CONFIG_FILE_LOCKING=3Dy
+> +CONFIG_IA32_EMULATION=3Dy
+
+[Severity: Low]
+Should CONFIG_IA32_EMULATION=3Dy be placed in a separate config.x86_64
+fragment instead of the generic config file?
+
+IA32_EMULATION only exists under arch/x86 with depends on X86_64.  Because
+kselftest-merge merges every generic config file on all architectures,
+merge_config.sh warns about a missing symbol on non-x86_64 targets and
+fails in strict mode (-s).  Moving it to config.x86_64 matches how
+kselftest-merge picks up per-architecture fragments via
+config.$(UTS_MACHINE).
 
 [ ... ]
 
-> +- using the descriptor with an empty path, such as for ``openat()`` with
-> +  ``O_EMPTYPATH``, or for ``execveat()`` or ``linkat()`` with ``AT_EMPTY=
-_PATH``
-> +- ``move_mount()`` of the descriptor, which would give the file another =
-name
-> +- ``PR_SET_MM_EXE_FILE``, because ``/proc/pid/exe`` opens the file again
-> +- ``FUSE_DEV_IOC_CLONE`` of the descriptor
+> diff --git a/tools/testing/selftests/ofd_seals/flags.c b/tools/testing/se=
+lftests/ofd_seals/flags.c
+> new file mode 100644
+> index 0000000000000..895c818390473
+> --- /dev/null
+> +++ b/tools/testing/selftests/ofd_seals/flags.c
+
+[ ... ]
+
+> +TEST_F(flags, the_32_bit_entry_points)
+> +{
+> +	int fl =3D fcntl(self->fd, F_GETFL);
+> +	int status;
+> +	pid_t child;
 > +
-> +``stat()``, ``readlink()`` and ``access()`` with ``F_OK`` still work, an=
-d so
-> +does opening the file by its name.
-
-[Severity: Medium]
-Do the empty-path fast paths using filename_maybe_null enforce
-F_OFD_SEAL_REOPEN?
-
-In fs/xattr.c, path_setxattrat() and path_removexattrat() skip
-filename_lookup() on AT_EMPTY_PATH and accept O_PATH descriptors via
-CLASS(fd_raw), checking only F_OFD_SEAL_META.  An O_PATH descriptor
-sealed only with F_OFD_SEAL_REOPEN can still modify xattrs and ACLs.
-
-path_getxattrat() and path_listxattrat() check no seals at all on this
-path.  The same bypass affects file_getattr() and file_setattr() in
-fs/file_attr.c, and move_mount() in fs/namespace.c for to_dfd with
-MOVE_MOUNT_T_EMPTY_PATH.
-
-Either these fast paths should enforce F_OFD_SEAL_REOPEN or the
-exceptions should be documented here.
+> +	ASSERT_EQ(0, seal(self->fd, F_OFD_SEAL_FLAGS));
+> +	child =3D fork();
 
 [ ... ]
 
-> +- giving a pipe to autofs, which turns on ``O_DIRECT``
+> +	ASSERT_EQ(child, waitpid(child, &status, 0));
+> +	if (WIFSIGNALED(status))
+> +		SKIP(return, "no 32-bit system calls here (signal %d)",
+> +		     WTERMSIG(status));
+> +	EXPECT_EQ(0, WEXITSTATUS(status));
+> +}
 
-[Severity: Medium]
-Does giving a sealed pipe to autofs actually return EPERM as documented
-under Seals?
+[Severity: Low]
+Can treating any WIFSIGNALED(status) in the test child as a skip mask
+crashes during the compat checks?
 
-autofs_check_pipe() in fs/autofs/autofs_i.h returns -EPERM, but both
-callers overwrite it: autofs_parse_fd() in fs/autofs/inode.c returns
--EBADF, and autofs_dev_ioctl_setpipefd() in fs/autofs/dev-ioctl.c
-returns -EPIPE.
+If the child dies from an unexpected signal such as SIGSEGV during the
+mmap() or 32-bit syscall sequence, the test reports a skip instead of a
+failure.  Probing with int80_works() from ofd_seals_test.h first, as
+ioctl.c and seals.c do, isolates missing IA32 emulation from test crashes.
 
-Propagating the error from autofs_check_pipe() would match the
-documented UAPI.
-
-[ ... ]
-
-> +- ``shutdown()`` of a listening socket
-
-[Severity: Medium]
-Does F_OFD_SEAL_ADDR prevent shutdown() on listening sockets that do not
-use TCP_LISTEN?
-
-__sys_shutdown_sock() in net/socket.c checks sk_state =3D=3D TCP_LISTEN,
-which misses families with private listening states.  On AF_BLUETOOTH
-(BT_LISTEN) and AF_RXRPC (RXRPC_SERVER_LISTENING), shutdown() bypasses
-the seal and tears down the shared listening socket.
-
-Either the check needs to account for non-TCP listen states or these
-families should be noted as uncovered.
+Also, fl from fcntl(self->fd, F_GETFL) is used in bitwise OR operations
+without first checking ASSERT_LE(0, fl).
 
 [ ... ]
 
-> +It also forbids ``mount_setattr()``, with the directory or with a lookup=
- that
-> +starts there.  So a detached mount that is read-only stays so for whoeve=
-r gets
-> +it.
+> diff --git a/tools/testing/selftests/ofd_seals/ioctl.c b/tools/testing/se=
+lftests/ofd_seals/ioctl.c
+> new file mode 100644
+> index 0000000000000..c807310a3ade0
+> --- /dev/null
+> +++ b/tools/testing/selftests/ofd_seals/ioctl.c
 
-[Severity: Medium]
-Can fspick() still reconfigure a read-only superblock through an
-F_OFD_SEAL_BENEATH directory?
+[ ... ]
 
-Unlike vfs_open_tree(), move_mount(), and mount_setattr(), fspick() in
-fs/fsopen.c calls filename_lookup() without LOOKUP_UNSEALED.  A caller
-with CAP_SYS_ADMIN in sb->s_user_ns can therefore use fspick() and
-fsconfig(FSCONFIG_CMD_RECONFIGURE) to clear SB_RDONLY on a sealed mount.
+> +FIXTURE_SETUP(regular)
+> +{
+> +	strcpy(self->path, "/tmp/ofd_seals_ioctl.XXXXXX");
+> +	self->fd =3D mkstemp(self->path);
+> +	ASSERT_LE(0, self->fd);
+> +	ASSERT_EQ(5, write(self->fd, "hello", 5));
+> +	ASSERT_EQ(0, lseek(self->fd, 0, SEEK_SET));
+> +}
 
-Should fspick() pass LOOKUP_UNSEALED, or should this exception be
-documented here?
+[Severity: Low]
+Does a failure in write() or lseek() here leave the temporary file behind
+in /tmp?
+
+In kselftest_harness.h, FIXTURE_TEARDOWN is skipped whenever an ASSERT_*
+fails inside FIXTURE_SETUP, so self->path is never unlinked if setup fails
+after mkstemp() succeeds (for example on ENOSPC).  FIXTURE_SETUP(meta) in
+meta.c and FIXTURE_SETUP(reopen) in reopen.c have the same issue after
+mkdtemp().
+
+[ ... ]
+
+> +TEST(unix_socket)
+> +{
+> +	struct ifconf ifc =3D { .ifc_len =3D 0 };
+> +	int sv[2], n =3D -1, one =3D 1, zero =3D 0;
+
+[ ... ]
+
+> +	ASSERT_EQ(0, seal_ioctl(sv[0]));
+> +	EXPECT_EQ(0, ioctl(sv[0], FIONREAD, &n));
+> +	EXPECT_EQ(2, n);
+> +	EXPECT_EQ(-1, ioctl(sv[0], SIOCGIFCONF, &ifc));
+> +	EXPECT_EQ(EPERM, errno);
+> +	EXPECT_EQ(-1, ioctl(sv[0], SIOCGSTAMP, &ifc));
+
+[Severity: Low]
+Can passing &ifc to SIOCGSTAMP overflow the stack buffer on 32-bit time64
+targets if the seal check ever fails to reject the ioctl?
+
+struct ifconf is 8 bytes on 32-bit architectures, whereas SIOCGSTAMP
+expands to SIOCGSTAMP_NEW when sizeof(struct timeval) =3D=3D 16 and
+sock_gettstamp() writes 16 bytes via put_timespec64().  Passing a struct
+timeval variable avoids corrupting the stack on a test regression.
+
+[ ... ]
+
+> +	slave =3D open(ptsname(master), O_RDWR | O_NOCTTY);
+> +	if (slave < 0)
+> +		SKIP(return, "cannot open %s: %s", ptsname(master),
+> +		     strerror(errno));
+
+[Severity: Low]
+What happens if ptsname(master) returns NULL here, or if the second call
+to ptsname(master) overwrites errno before strerror(errno) is evaluated?
+
+SKIP() passes its arguments directly to snprintf(), where a NULL %s
+argument is undefined behavior and crashes on C libraries such as musl,
+turning an intended skip into a failure.  Saving the result of
+ptsname(master) once and checking it for NULL before calling open() avoids
+both issues.
+
+[ ... ]
+
+> diff --git a/tools/testing/selftests/ofd_seals/meta.c b/tools/testing/sel=
+ftests/ofd_seals/meta.c
+> new file mode 100644
+> index 0000000000000..c4cb67f9219dc
+> --- /dev/null
+> +++ b/tools/testing/selftests/ofd_seals/meta.c
+
+[ ... ]
+
+> +#ifndef __NR_fchmodat2
+> +#define __NR_fchmodat2		452
+> +#endif
+> +#ifndef __NR_setxattrat
+> +#define __NR_setxattrat		463
+> +#define __NR_removexattrat	466
+> +#endif
+> +#ifndef __NR_file_getattr
+> +#define __NR_file_getattr	468
+> +#define __NR_file_setattr	469
+> +#endif
+
+[Severity: Low]
+Are these fallback syscall numbers valid on Alpha and MIPS when building
+against older headers?
+
+Unlike filesystems/wrappers.h, these fallbacks hardcode the asm-generic
+numbers without __alpha__ or _MIPS_SIM guards.  On Alpha, 452, 463, 466,
+468, and 469 map to unrelated syscalls (mknodat, pselect6,
+set_robust_list, splice, and sync_file_range) while the intended syscalls
+are 562..579; on MIPS, syscall numbers require the __NR_Linux ABI offset.
+
+[ ... ]
+
+> diff --git a/tools/testing/selftests/ofd_seals/ofd_seals_test.h b/tools/t=
+esting/selftests/ofd_seals/ofd_seals_test.h
+> new file mode 100644
+> index 0000000000000..e6d2d6f89ce1e
+> --- /dev/null
+> +++ b/tools/testing/selftests/ofd_seals/ofd_seals_test.h
+
+[ ... ]
+
+> +/* Skip all tests if the kernel does not have the seals. */
+> +static void __attribute__((constructor)) ofd_seals_required(void)
+> +{
+> +	int fd =3D open("/dev/null", O_RDWR | O_CLOEXEC);
+> +	int ret =3D fcntl(fd, F_OFD_GET_SEALS);
+> +
+> +	close(fd);
+> +	if (ret >=3D 0)
+> +		return;
+> +	ksft_print_header();
+> +	ksft_exit_skip("The kernel does not have F_OFD_GET_SEALS\n");
+> +}
+
+[Severity: Low]
+Does calling ksft_exit_skip() from a constructor break kselftest_harness
+command-line options like -l and -h on kernels without F_OFD_GET_SEALS?
+
+Because ofd_seals_required() runs before main(), it exits before
+test_harness_argv_check() can handle -l (list tests) or -h (help).
+
+Also, open("/dev/null", O_RDWR | O_CLOEXEC) is not checked for failure
+before calling fcntl() and close(), and any negative fcntl() return is
+treated as a missing kernel feature rather than checking errno =3D=3D EINVA=
+L,
+which masks environment or LSM errors as a skip.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-b4-ofd-sea=
-ls-v2-0-96cfcda62dbf@bacik.io?part=3D12
+ls-v2-0-96cfcda62dbf@bacik.io?part=3D13
