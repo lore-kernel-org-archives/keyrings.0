@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797538922;
-	b=Vl5fqnf6jVtrOEa1vzkCnRGyK/i0LhLc8GSwReQRAM7BLJLP17u6L8TYPK+7OWn7xrUd
-	 ul9/km3mfIR7EkQ73uPQMV87gnfUkJQylSjlRPSChmWeiChhtxcogV0XP919jZgFwxJgk
-	 vqzyYjzoY/IPF9B/hdVL1KMtESOn0XszUhsY06A9AVxpFrLz0a1GS3FDBWouxfyTNb+FE
-	 9ORVKAYGjGCaBwv5eM58vtaVAZ/Cx8fVjCQGgufcFh6eST17s0OEdUTSr3fUko8PPDqLL
-	 OmcMpUBzk/FamRwGbKvo75ad8cguWRhRJQ1HstumQnNOI6U1z1cpCbqy6ufjfb/x+ig==
+	t=1797538924;
+	b=CkKwubPBR5N4UDh50WiujF+LaLn81zHGy3YlXGXwDrdN6XcfSsQaeOLNn7z2n4b0jEAM
+	 qNb8Tf7Fc/xn+3vEevDo/enGQa8GYLpJG7xz5wvKBk2WMeRIPjCAi1HrjUQk0sq7yvs8R
+	 P6SN9WuJKu6rAW9ahrO3se5DdjrQEwK9ddMaIUeVGDedpBfxKiyqqI3E/3z2Ic0jfl8uX
+	 gJzaBOAeozhZEymjHBQX5Uvt3siII6Rej7VESO4FqyjBkw10F2ROvug8VAO0oiuRpNfJ5
+	 cgom6N5OrX7f3SvzR72WdTcyeP6KXdhZsLTx6OlglPG8X5QNBxhYuJWzlY5CgxlSjJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797538922;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797538924;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=qH+fKMPt0uf3BGURHVX4VqB0vDRdSRFM+qzzDMLZgyg=;
-	b=zlgJwwNjIdsDsUuNH6YSL8W0A1Ot4Gcqbi2jZhZdWPFM59B4u52k5NiTgxCW5AUdrYJv
-	 VFRhTZU9eYbcGBjztSB53vXFMhDbsY8Znw0Z2JGtyQXd6fTMAKTJcWwhx/VOObHebynDw
-	 3IEuy9fOXVbx7dxLQKD4Q5vVBsf0upcMS47RWAMCVlFyYViku/zWQQXl2Gd5usC1m8h/S
-	 rVKfHI1rSby7dnmAX+0ZIHjtf2qp86kZ7t+v/lGkxwMU+EVswo6YlUkD+SWBRd8VMi3gX
-	 o2qDEsuPe5Y37RVV4jrB58OVbPgRNGwYipzvlSkg37yqFJGQTaHhUrg50JxVrWLxnVA==
+	bh=wOBmNAHpY+YIi+AJlIL3V8LHr2eOX0z1WqIUkUgmIsg=;
+	b=uYYZ843kIamVXk6sFhqruEK6jpIMq8CWlRLVV2Jf1SBcRAeQiubay72ZyQbLVcSe7XPY
+	 B+0Xvhgpjyp95+UOPT7qTj0kSPLBzJ3ON1Q2DvNd+PoX/zDpUIpxSO8fIQSD0Qsn9V0L9
+	 732IUzEVv9US8gBV5ZBwm6eHvbNZq1Sr+0itTxeW//RTLtzQ8rtymd3qDpxnLXZ6PF9bK
+	 NXm6C8VldgHwP1Fpz4CfqAEac2zJxDMwaM9nlgOc40Im7fn03L2iQbP2qidAc2ohiCR+x
+	 25weXbEFiei0aB8NwZR9CD+qcSznSMcrbDH997OLebtFbuXFPwZF3f+JGerp1ioak3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dNSfF9EX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="FmZ+Z2Q/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8A71606A31D;
-	Thu, 17 Dec 2026 20:22:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80B15606A31D;
+	Thu, 17 Dec 2026 20:22:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dNSfF9EX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B3C5C1F000DA;
-	Thu, 17 Dec 2026 20:21:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FmZ+Z2Q/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF7FB1F000DC;
+	Thu, 17 Dec 2026 20:22:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797538922;
-	bh=qH+fKMPt0uf3BGURHVX4VqB0vDRdSRFM+qzzDMLZgyg=;
+	s=k20260515; t=1797538924;
+	bh=wOBmNAHpY+YIi+AJlIL3V8LHr2eOX0z1WqIUkUgmIsg=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=dNSfF9EXM1bYUvuucw0XglsN+Dtj7b+NKzW5aMP6Re/+TgEJJjioKLk7/uBKqjFTP
-	 V8gtn6msTOnx+AJRtsL1vNzd4DX24Q6mUdefRT3+mxAIqQ2ErckzYtDaKhZbTlQwhm
-	 1xzmGEhqLYJuKwq3iXyOpF5hx3ENp5ipqRHuVARrhNKZVyXeuBzAHItZWIrxUKe2wU
-	 jrOFqLQu/ag4QFArE19hmGJD68g2Eu8ZG2duA+Lct0eimjHWFwQx4U1mYh7xLYs0Wv
-	 zEomeK3ayCTll6sIpBaGFVyr6h7TgeKei3wipIlU/gG4NFRJ7of2UOvsLJF8fMT2xb
-	 ETPcahqedvANw==
-Message-ID: <sashiko-outbox-276170@kernel.org>
+	b=FmZ+Z2Q/TOp1/XfQfujLPKUGazWt9w7LxxG0PClqFmOzYcc/pPDBSnGcs8x5wev7Z
+	 /oHUxzlkHFvTpQfXQH5UfmT6rL+AA0k6IJfEYOZsrLNfgn4wRFIYssLUPSLX6VNvQN
+	 Nn12s5NiBXNTRYzBpxmdey2p+h2G7FxQNh/Fd6Yi4pU8PYbctGLU3Mp9wpVmBt2g+z
+	 shus+6ArHAKv6/KvPsM8UUNetiBfIPbT48Frf8L8+1YP//eeO4VlzDGfH4jw8+d1C2
+	 jMSl5DCPjrdWLvGsfCg4lcX4O0vlHulUcDwlS8nV8APEk2VNDeXDTaEEplcA7AIgMn
+	 dJ7tCp+qvXN5g==
+Message-ID: <sashiko-outbox-276171@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC v2 10/15] net: add F_OFD_SEAL_SOCKOPT
+Subject: Re: [PATCH RFC v2 11/15] fs: add F_OFD_SEAL_ALL
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Josef Bacik" <josef@bacik.io>, "Christian Brauner" <brauner@kernel.org>, "Alexander
  Viro" <viro@zeniv.linux.org.uk>
@@ -60,9 +60,9 @@ Cc: "Jan Kara" <jack@suse.cz>, "Jeff Layton" <jlayton@kernel.org>, "Chuck
  de Bruijn" <willemb@google.com>, "David S. Miller" <davem@davemloft.net>, "Jakub
  Kicinski" <kuba@kernel.org>, "Simon Horman" <horms@kernel.org>, "Greg
  Kroah-Hartman" <gregkh@linuxfoundation.org>, "Jiri Slaby" <jirislaby@gmail.com>, linux-security-module@vger.kernel.org, keyrings@vger.kernel.org
-In-Reply-To: <20261216-b4-ofd-seals-v2-10-96cfcda62dbf@bacik.io>
+In-Reply-To: <20261216-b4-ofd-seals-v2-11-96cfcda62dbf@bacik.io>
 References: <20261216-b4-ofd-seals-v2-0-96cfcda62dbf@bacik.io>
- <20261216-b4-ofd-seals-v2-10-96cfcda62dbf@bacik.io>
+ <20261216-b4-ofd-seals-v2-11-96cfcda62dbf@bacik.io>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: keyrings@vger.kernel.org
@@ -74,112 +74,67 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 20:21:59 +0000
+Date: Thu, 17 Dec 2026 20:22:02 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] fs: f_seals published before FMODE_SEALED in file_add_seals()
-- [Medium] net: cgroup BPF can bypass F_OFD_SEAL_SOCKOPT via
-  SO_DEVMEM_DONTNEED
-- [Low] net: SIOCGSTAMP ioctls mutate SOCK_TIMESTAMP despite
-  F_OFD_SEAL_SOCKOPT
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] fs: F_OFD_GET_SEALS can observe seals before
+  file_set_sealed() sets FMODE_SEALED
 --
 
-commit ee339bd6ec4e5cd12d904d011f258bd37333217b
+commit 84882841c2ead2b05e5513d91b2ff2e53885d031
 Author: Josef Bacik <josef@bacik.io>
 
-net: add F_OFD_SEAL_SOCKOPT
+fs: add F_OFD_SEAL_ALL
 
-This commit adds the F_OFD_SEAL_SOCKOPT open file seal for sockets, blocking
-setsockopt() (except SO_DEVMEM_DONTNEED), non-peer control messages,
-MSG_DONTROUTE, socket UID changes, and SOL_SCTP getsockopt().
+This commit adds the F_OFD_SEAL_ALL flag so callers can apply all seals
+supported for a given file type via F_OFD_ADD_SEALS.
 
 > diff --git a/fs/ofd_seals.c b/fs/ofd_seals.c
-> index 37e1ae22d6969..0c6a730df6cc5 100644
+> index 0c6a730df6cc5..ec7a189327c98 100644
 > --- a/fs/ofd_seals.c
 > +++ b/fs/ofd_seals.c
-> @@ -26,7 +26,8 @@
->  				 F_OFD_SEAL_IOCTL | F_OFD_SEAL_META)
->  #define OFD_SEALS_DIR		(F_OFD_SEAL_FLAGS | F_OFD_SEAL_IOCTL | \
->  				 F_OFD_SEAL_BENEATH)
-> -#define OFD_SEALS_SOCK		(OFD_SEALS_FILE | F_OFD_SEAL_ADDR)
-> +#define OFD_SEALS_SOCK		(OFD_SEALS_FILE | F_OFD_SEAL_ADDR | \
-> +				 F_OFD_SEAL_SOCKOPT)
+> @@ -60,6 +60,8 @@ int file_add_seals(struct file *file, unsigned int seal=
+s)
+>  {
+>  	unsigned int known =3D ofd_seals_known(file);
+>
+> +	if (seals & F_OFD_SEAL_ALL)
+> +		seals =3D (seals & ~F_OFD_SEAL_ALL) | known;
+>  	if (seals & ~known)
+>  		return -EINVAL;
 
 [Severity: Medium]
-Can file_add_seals() expose F_OFD_SEAL_SOCKOPT to F_OFD_GET_SEALS before
-file_sealed() starts enforcing it?
+Can F_OFD_GET_SEALS report seals as active before file_sealed() enforces
+them?
 
-file_add_seals() writes file->f_seals before calling file_set_sealed() to
-set FMODE_SEALED in file->f_mode.  ofd_seals_fcntl() reads file->f_seals
-directly without checking FMODE_SEALED, while file_sealed() short-circuits
-to false when FMODE_SEALED is clear:
+In file_add_seals(), WRITE_ONCE(file->f_seals, ...) runs before
+file_set_sealed(file) sets FMODE_SEALED.  ofd_seals_fcntl() reads
+file->f_seals locklessly for F_OFD_GET_SEALS, while file_sealed()
+short-circuits to false when FMODE_SEALED is clear:
 
-CPU0                             CPU1
+CPU0                                    CPU1
 file_add_seals()
-  WRITE_ONCE(file->f_seals, ...)
-                                 ofd_seals_fcntl(F_OFD_GET_SEALS)
-                                   READ_ONCE(file->f_seals)
-                                 do_sock_setsockopt()
-                                   file_sealed()
-                                     FMODE_SEALED is 0  <-- seal bypassed
+  guard(spinlock)(&file->f_lock)
+  WRITE_ONCE(file->f_seals, ... | seals)
+                                        ofd_seals_fcntl(F_OFD_GET_SEALS)
+                                          READ_ONCE(file->f_seals)
+                                            -> reports seals active
+                                        <sealed syscall>
+                                          file_sealed()
+                                            READ_ONCE(file->f_mode)
+                                              -> FMODE_SEALED clear
+                                              <-- bypasses seal
   file_set_sealed(file)
 
-A task relying on F_OFD_GET_SEALS to confirm sealing can observe
-F_OFD_SEAL_SOCKOPT while a subsequent setsockopt() still succeeds.
+A task sharing an initially unsealed open file can therefore see the
+new seals from F_OFD_GET_SEALS and still bypass enforcement in a
+subsequent syscall such as fchmod() or ioctl().
 
-Setting FMODE_SEALED before writing file->f_seals, paired with acquire
-ordering or a FMODE_SEALED check in F_OFD_GET_SEALS, would close this
-window.
-
-[ ... ]
-
-> diff --git a/net/socket.c b/net/socket.c
-> index ce15f75497498..0799b50288368 100644
-> --- a/net/socket.c
-> +++ b/net/socket.c
-
-[ ... ]
-
-> @@ -2406,6 +2419,11 @@ int do_sock_setsockopt(struct socket *sock, bool c=
-ompat, int level,
->  	if (optlen < 0)
->  		return -EINVAL;
-> =20
-> +	/* SO_DEVMEM_DONTNEED only returns what a receive took. */
-> +	if (sock_sealed(sock, F_OFD_SEAL_SOCKOPT) &&
-> +	    !(level =3D=3D SOL_SOCKET && optname =3D=3D SO_DEVMEM_DONTNEED))
-> +		return -EPERM;
-> +
->  	err =3D security_socket_setsockopt(sock, level, optname);
->  	if (err)
->  		goto out_put;
-
-[Severity: Medium]
-Can a cgroup BPF setsockopt program bypass F_OFD_SEAL_SOCKOPT through the
-SO_DEVMEM_DONTNEED exemption?
-
-When a non-compat caller invokes setsockopt(SOL_SOCKET, SO_DEVMEM_DONTNEED)
-on a sealed socket, do_sock_setsockopt() proceeds to
-BPF_CGROUP_RUN_PROG_SETSOCKOPT().
-
-A BPF_CGROUP_SETSOCKOPT program can rewrite level and optname (exported
-back by __cgroup_bpf_run_filter_setsockopt()) or call bpf_setsockopt()
-directly, applying arbitrary socket options because do_sock_setsockopt()
-dispatches the rewritten option without re-checking the seal.
-
-Skipping BPF_CGROUP_RUN_PROG_SETSOCKOPT() on sealed sockets would prevent
-this bypass.
-
-[Severity: Low]
-Should sock_ioctl() also check F_OFD_SEAL_SOCKOPT for the SIOCGSTAMP*
-ioctls?
-
-When F_OFD_SEAL_SOCKOPT is set without F_OFD_SEAL_IOCTL, SIOCGSTAMP_OLD
-reaches sock_gettstamp(), which calls sock_enable_timestamp(sk,
-SOCK_TIMESTAMP).  That permanently sets SOCK_TIMESTAMP on sk->sk_flags and
-enables net_enable_timestamp() for all holders of the socket.
+Setting FMODE_SEALED via file_set_sealed(file) before publishing
+file->f_seals (paired with acquire/release ordering in F_OFD_GET_SEALS)
+would close this window.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-b4-ofd-sea=
-ls-v2-0-96cfcda62dbf@bacik.io?part=3D10
+ls-v2-0-96cfcda62dbf@bacik.io?part=3D11
