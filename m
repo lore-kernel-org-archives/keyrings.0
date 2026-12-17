@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797538912;
-	b=W+Kx1GuGke9RwF/wjqspMve7cjLCAHcOhnziLkcOzOKgS87/KYfWpvD7IPb7lFeip8OE
-	 kfcrCIMTQoSgREIsThCB5FaXCaMxAwpajqrBQ0RhUIqz52C8kOoA5qY4RtZuS78Armczz
-	 wV+OYxIkeu5DIAZKOT2RtV/PjDaBMqPfCmw7TEf+OC5aLgdesJ7iiCCiplI/j9n3mM3f8
-	 qCyUMbprsfebU6zkamEt6wVbTox2ZZ7EmDGwigj7lGSPyMPv3mhNiBNfrP566Y0NnHPY6
-	 pKusk9TMlRANmIfOu+mTiYEKQr0tHSJe9bKwK3nyvWb+EkJ17k9F2LL9gNyVMFRE8zQ==
+	t=1797538914;
+	b=4sW5qTS7WAwtQ6Ps86Fh9eIFd65u/v++hqjSRVKibm6ijAoXB+Af2M6gjXTSkd4B79D5
+	 wTKJStbrWcDE6BINDhaUk3x/rqFZEac43rZrphmKJcGlehoepj/5Xl5yIRXqbfSB2i2Nd
+	 m+keX3ewKmgdB1aTeiVpTI537cR8h2+XQCNf8OaAZylxWW0yhkaVHU/ldJI0ZacOAIFAj
+	 8ycfBF4PzpysuqkJXXBHw5iyBkxkQqRqSReM9VG3Nr16UnCis90uG25pg93Mgpfp0qcpa
+	 UKDdc3gv9QWlTlVbZ/gPEZlEE1QFW0gx+xZyTBfqG7uHnhfzDsMWQmd7jykKvad3j+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797538912;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797538914;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=KH2aZGdgU42m5MIADX1BFN3dPfbv4oh+UIXa12EIAwI=;
-	b=SoL05Wk3r7XEZHNdM81h5B4m6szbj3uI2Sn/MwISRetCKIzwPicjjG3C8s21ibfIfWUi
-	 9c16WqKF0GN/75c9V/LcdfJfOTZb+VV5Dd2rcAFVjrhYyGS2isZ1jGk9HlCbINPedJuML
-	 tNVoUSCn6IwHwoBn6mbujtes9UMz+FI2Wcgx67jZAHjXJBz6FTjVcwG6OD21yG2/+I5z1
-	 o65XX32FdLitJ7ny8zbmC4XuK8fAmxcnzVdzv7SKSw5zr8WXxVe/g9s9Lzt3LBYia2jty
-	 c6CiPFH8far9rWoOE1BYpJb69WQPWkVid4oyyEC6ruxuo67bcboQy+BhkDMO4EMfa2Q==
+	bh=HdObcZ7JcBn2kbL6UerGGPwJRXXTfdQj+0/rfHY2hgE=;
+	b=YEudTl8tAK2afuY7oUSmE7lq2vj63zbXuVU4vljd2hvdJCvS1uFPsCPe4klRpinmp3np
+	 VYS/+RiEmB9npvM5+FKPcMiIG0J02BEtgMmgkDOElKkAER4nre3bjHn2Jl3fYMuAJ3id2
+	 Awm1TViPACfCv6lssmANiRnnz3VTv2JCgNIj05pWHZmwBlzBvacyjSzbrGiU1H+qZnF95
+	 SQCiG++BsyjM2bCEHfy/6q9k4dLc+nPSY3d/j64BJ/Jn9ndkElGluqAit3kUqY6O5bOPl
+	 a7qfdnbXpuMqyCkCHe/d3/rACYT6NJfKNq0ok+byW4DrXGJhkfPA4GeBKohv2cyVcTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eflRt3RL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ocPEpHJx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33686606A31D;
-	Thu, 17 Dec 2026 20:21:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 017D9606A31D;
+	Thu, 17 Dec 2026 20:21:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eflRt3RL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 986DD1F000DA;
-	Thu, 17 Dec 2026 20:21:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ocPEpHJx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F55F1F000D9;
+	Thu, 17 Dec 2026 20:21:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797538911;
-	bh=KH2aZGdgU42m5MIADX1BFN3dPfbv4oh+UIXa12EIAwI=;
+	s=k20260515; t=1797538913;
+	bh=HdObcZ7JcBn2kbL6UerGGPwJRXXTfdQj+0/rfHY2hgE=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=eflRt3RLVEwkbzsl6DkZrrXUTuWMwFepDP7+zZLeTK7HmDFAtYA7eH3UCCZweI9+7
-	 OXBL4HLM1h7dO6VVKPEfrP0iRJYKh4fStUJ21CVGK/m6metKoAS2pNrqYFI1JkAK/Y
-	 NKF+unuz36cfuk8rNFqJkn9LrGEn1FEJVAF7CNdz8KJTIhjXrCT69jTmf3GxzXKWzm
-	 lKGwPZpN6EQotpbSn+6zpc1DgAzmiaVxV6ezv0NldCJinbdGQbJwjBtJ1zMQcRk3EY
-	 qlJu15xDSAyQA3vlW2IMYD9uAn+csvvNPIzdtcEvVIo2Oa2SPNS1noxQRLkuioeiw/
-	 yTXnuvyPB+31w==
-Message-ID: <sashiko-outbox-276164@kernel.org>
+	b=ocPEpHJxxVUHRsm/yDNgsHJW9bpytyrzhRaZNYs8BUeaIKkrXFSa6ljRRh4zABXb7
+	 MOwCFXBSXWZl43xr3P0qCxtNNFkCGdJGKbh0X8pTok2oDu6bZGiKjijBY5lv5Wkhc8
+	 z64WWUAkXjSNEFsD0JRYJ2hHj8sRI+iWivhkAADJxmEn5sGB5uRNclY/HArLrufy7D
+	 rXzThCgR2b8JQ3ELU5bUUv0ixK2kC9ziatjHQkRUDdxKW5M5YyJ1a2kRUQganW0j2Z
+	 XwXkCbtUmTfSQ59YVDR4qNzJw6AT07yC5q5ClfWyRV3EgaQFqmf77r+EldcIOHI+uL
+	 jbVndL3s8OE3g==
+Message-ID: <sashiko-outbox-276165@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC v2 04/15] fs: add F_OFD_SEAL_FLAGS
+Subject: Re: [PATCH RFC v2 05/15] fs: add F_OFD_SEAL_META
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Josef Bacik" <josef@bacik.io>, "Christian Brauner" <brauner@kernel.org>, "Alexander
  Viro" <viro@zeniv.linux.org.uk>
@@ -60,9 +60,9 @@ Cc: "Jan Kara" <jack@suse.cz>, "Jeff Layton" <jlayton@kernel.org>, "Chuck
  de Bruijn" <willemb@google.com>, "David S. Miller" <davem@davemloft.net>, "Jakub
  Kicinski" <kuba@kernel.org>, "Simon Horman" <horms@kernel.org>, "Greg
  Kroah-Hartman" <gregkh@linuxfoundation.org>, "Jiri Slaby" <jirislaby@gmail.com>, linux-security-module@vger.kernel.org, keyrings@vger.kernel.org
-In-Reply-To: <20261216-b4-ofd-seals-v2-4-96cfcda62dbf@bacik.io>
+In-Reply-To: <20261216-b4-ofd-seals-v2-5-96cfcda62dbf@bacik.io>
 References: <20261216-b4-ofd-seals-v2-0-96cfcda62dbf@bacik.io>
- <20261216-b4-ofd-seals-v2-4-96cfcda62dbf@bacik.io>
+ <20261216-b4-ofd-seals-v2-5-96cfcda62dbf@bacik.io>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: keyrings@vger.kernel.org
@@ -74,176 +74,106 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 20:21:50 +0000
+Date: Thu, 17 Dec 2026 20:21:52 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] fs/coda: coda_open() ignores F_OFD_SEAL_FLAGS on
-  host_file->f_flags
-- [Medium] fs: visibility inversion and missing read barrier in
+- [Medium] fs: race and missing barrier between file_add_seals() and
   file_sealed()
-- [Medium] fs: RWF_NOAPPEND bypasses F_OFD_SEAL_FLAGS in
-  kiocb_set_rw_flags()
-- [Low] autofs: callers discard -EPERM returned by autofs_check_pipe()
+- [Medium] fs: pipe_ioctl() missing F_OFD_SEAL_META check for
+  watch_queue ioctls
 --
 
-commit a32b6561eccc0be64fc85b24efad2305fe59749b
+commit 3d1f1448c14bc65d93e4bc6332e4360cf387e79e
 Author: Josef Bacik <josef@bacik.io>
 
-fs: add F_OFD_SEAL_FLAGS
+fs: add F_OFD_SEAL_META
 
-This commit adds the F_OFD_SEAL_FLAGS open file description seal to prevent
-changes to file status flags (other than O_NONBLOCK) and file ownership,
-including via F_SETFL, F_SETOWN, F_SETSIG, leases, delegations, dnotify,
-FIOASYNC, socket ioctls, and autofs pipe setup.
-
-> diff --git a/fs/autofs/autofs_i.h b/fs/autofs/autofs_i.h
-> index 7729a876545d3..2c453340db11f 100644
-> --- a/fs/autofs/autofs_i.h
-> +++ b/fs/autofs/autofs_i.h
-
-[ ... ]
-
-> @@ -229,6 +230,9 @@ static inline int autofs_check_pipe(struct file *pipe)
->  		return -EINVAL;
->  	if (!S_ISFIFO(file_inode(pipe)->i_mode))
->  		return -EINVAL;
-> +	/* autofs_set_packet_pipe_flags() turns on O_DIRECT */
-> +	if (file_sealed(pipe, F_OFD_SEAL_FLAGS) && !(pipe->f_flags & O_DIRECT))
-> +		return -EPERM;
->  	return 0;
->  }
-
-[Severity: Low]
-Will userspace ever see -EPERM from autofs_check_pipe()?
-
-Both callers discard the error code returned here: autofs_parse_fd() in
-fs/autofs/inode.c always returns -EBADF when autofs_check_pipe() fails,
-and autofs_dev_ioctl_setpipefd() in fs/autofs/dev-ioctl.c always returns
--EPIPE when autofs_prepare_pipe() fails.  Passing -EPERM through while
-keeping -EBADF / -EPIPE for the other checks would match the seal
-contract.
+This commit adds the F_OFD_SEAL_META open file description seal to prevent
+inode metadata modifications through the sealed file descriptor, including
+chmod, chown, xattrs, timestamps, file attributes, leases, delegations,
+write streams, and pipe sizing.
 
 > diff --git a/fs/fcntl.c b/fs/fcntl.c
-> index 35f4808993cbe..7a693a6e6366f 100644
+> index 7a693a6e6366f..06daf9dde1ff4 100644
 > --- a/fs/fcntl.c
 > +++ b/fs/fcntl.c
-> @@ -455,6 +455,39 @@ static int f_owner_sig(struct file *filp, int signum=
-, bool setsig)
->  	return ret;
->  }
-> =20
-> +/* Does a seal on the open file forbid this command? */
-> +static bool fcntl_sealed(struct file *filp, unsigned int cmd, unsigned l=
-ong arg)
-> +{
-> +	unsigned int flags =3D arg, mask;
-> +
-> +	switch (cmd) {
-> +	case F_SETFL:
-> +		if (!file_sealed(filp, F_OFD_SEAL_FLAGS))
-> +			return false;
-> +		mask =3D SETFL_MASK & ~(O_NONBLOCK | O_NDELAY);
-> +		/* setfl() ignores FASYNC for files without ->fasync */
-> +		if (filp->f_op->fasync)
-> +			mask |=3D FASYNC;
-> +		return (flags ^ READ_ONCE(filp->f_flags)) & mask;
+> @@ -474,15 +474,20 @@ static bool fcntl_sealed(struct file *filp, unsigne=
+d int cmd, unsigned long arg)
+[ ... ]
+>  	case F_NOTIFY:
+>  		return (arg & ~DN_MULTISHOT) &&
+>  		       file_sealed(filp, F_OFD_SEAL_FLAGS);
+> +	case F_ADD_SEALS:	/* the seals of a memfd are on its inode */
+> +	case F_SETPIPE_SZ:
+> +	case F_SET_RW_HINT:
+> +		return file_sealed(filp, F_OFD_SEAL_META);
+>  	default:
+>  		return false;
+>  	}
 
 [Severity: Medium]
-Can a caller bypass O_APPEND on a file sealed with F_OFD_SEAL_FLAGS by
-passing RWF_NOAPPEND to pwritev2()?
+Should pipe_ioctl() also check file_sealed(filp, F_OFD_SEAL_META) for
+IOC_WATCH_QUEUE_SET_SIZE and IOC_WATCH_QUEUE_SET_FILTER?
 
-In include/linux/fs.h, kiocb_set_rw_flags() clears IOCB_APPEND for
-RWF_NOAPPEND after checking only IS_APPEND(file_inode(ki->ki_filp)),
-without checking file_sealed(ki->ki_filp, F_OFD_SEAL_FLAGS):
+Notification pipes created with pipe2(..., O_NOTIFICATION_PIPE) accept
+F_OFD_SEAL_META via OFD_SEALS_FILE, but pipe_set_size() rejects them with
+-EBUSY.  Instead, ring sizing and filter updates go through pipe_ioctl()
+into watch_queue_set_size() and watch_queue_set_filter(), neither of which
+checks F_OFD_SEAL_META.
 
-include/linux/fs.h:kiocb_set_rw_flags() {
-    ...
-	if ((flags & RWF_NOAPPEND) && (ki->ki_flags & IOCB_APPEND)) {
-		if (IS_APPEND(file_inode(ki->ki_filp)))
-			return -EPERM;
-		ki->ki_flags &=3D ~IOCB_APPEND;
-	}
-    ...
-}
-
-An unprivileged holder of an O_APPEND file sealed with F_OFD_SEAL_FLAGS
-can therefore overwrite arbitrary offsets on individual writes via
-pwritev2(), even though clearing O_APPEND via F_SETFL is blocked.
+Without a check in pipe_ioctl(), a holder of a notification pipe fd sealed
+with F_OFD_SEAL_META can still resize the shared pipe ring (updating
+pipe->max_usage and pipe->nr_accounted) or overwrite
+pipe->watch_queue->filter via ioctl().
 
 [ ... ]
 
 > diff --git a/fs/ofd_seals.c b/fs/ofd_seals.c
-> index df20ebc14767c..096ffc1e46a22 100644
+> index 096ffc1e46a22..275bbe6f3ed73 100644
 > --- a/fs/ofd_seals.c
 > +++ b/fs/ofd_seals.c
-> @@ -17,7 +17,7 @@
+> @@ -17,7 +17,8 @@
 >  #include <linux/spinlock.h>
 >  #include <linux/user_namespace.h>
 > =20
-> -#define OFD_SEALS_FILE		F_OFD_SEAL_REOPEN
-> +#define OFD_SEALS_FILE		(F_OFD_SEAL_REOPEN | F_OFD_SEAL_FLAGS)
+> -#define OFD_SEALS_FILE		(F_OFD_SEAL_REOPEN | F_OFD_SEAL_FLAGS)
+> +#define OFD_SEALS_FILE		(F_OFD_SEAL_REOPEN | F_OFD_SEAL_FLAGS | \
+> +				 F_OFD_SEAL_META)
 
 [Severity: Medium]
-Can F_OFD_GET_SEALS report newly added seals before file_sealed() enforces
-them?
+Can file_add_seals() expose newly added seals to F_OFD_GET_SEALS before
+file_sealed() starts enforcing them?
 
-In fs/ofd_seals.c, file_add_seals() updates file->f_seals before setting
-FMODE_SEALED via file_set_sealed(), while F_OFD_GET_SEALS returns
-READ_ONCE(file->f_seals) without checking FMODE_SEALED or taking
-file->f_lock:
+In fs/ofd_seals.c:file_add_seals(), file->f_seals is updated before
+file_set_sealed() sets FMODE_SEALED in file->f_mode, while
+ofd_seals_fcntl() reads file->f_seals directly without checking
+FMODE_SEALED.  When adding the first seal to an open file (such as
+F_OFD_SEAL_META), another thread can observe the seal as active and still
+succeed with a sealed operation:
 
-CPU0                              CPU1
+CPU0                           CPU1
 file_add_seals()
-  WRITE_ONCE(file->f_seals, ...)
-                                  ofd_seals_fcntl(F_OFD_GET_SEALS)
-                                    READ_ONCE(file->f_seals)
-                                    /* sees new seals */
-                                  do_fcntl(F_SETFL)
-                                    file_sealed()
-                                      READ_ONCE(file->f_mode)
-                                      /* FMODE_SEALED still 0 */
-                                      <-- bypasses seal check
+  WRITE_ONCE(file->f_seals,
+             ...)
+                               ofd_seals_fcntl(F_OFD_GET_SEALS)
+                                 READ_ONCE(file->f_seals) -> sees seal
+                               vfs_fchmod()
+                                 file_sealed()
+                                   file->f_mode lacks FMODE_SEALED
+                                   returns false  <-- seal bypassed
   file_set_sealed(file)
 
-Separately, file_sealed() in include/linux/ofd_seals.h has no read barrier
-between loading file->f_mode and loading file->f_seals, so on weakly
-ordered architectures file->f_seals can be loaded before FMODE_SEALED is
-observed and miss the new seals.  Adding smp_rmb() inside the
-FMODE_SEALED branch of file_sealed() and gating F_OFD_GET_SEALS on
-FMODE_SEALED (with the same barrier, or under file->f_lock) would close
-both windows.
+Separately, include/linux/ofd_seals.h:file_sealed() loads file->f_mode and
+file->f_seals with plain READ_ONCE() calls without a read barrier, so on
+weakly-ordered architectures it can observe FMODE_SEALED set with a stale
+zero file->f_seals.
 
-> diff --git a/include/uapi/linux/fcntl.h b/include/uapi/linux/fcntl.h
-> index 76cff3053a164..40efe4c45fe4c 100644
-> --- a/include/uapi/linux/fcntl.h
-> +++ b/include/uapi/linux/fcntl.h
-> @@ -99,6 +99,7 @@ struct delegation {
->  #define F_OFD_GET_SEALS		(F_LINUX_SPECIFIC_BASE + 18)
-> =20
->  #define F_OFD_SEAL_REOPEN	0x0002	/* prevent opening the file again */
-> +#define F_OFD_SEAL_FLAGS	0x0004	/* prevent changes of the file flags */
-
-[Severity: Medium]
-Should coda_open() in fs/coda/file.c also reject a host_file sealed with
-F_OFD_SEAL_FLAGS?
-
-Like autofs_check_pipe(), Coda takes a userspace-supplied file descriptor
-(resolved via fget() in coda_psdev_write() and returned by venus_open())
-and mutates its flags in coda_open():
-
-fs/coda/file.c:coda_open() {
-    ...
-	host_file->f_flags |=3D coda_file->f_flags & (O_APPEND | O_SYNC);
-    ...
-}
-
-When a user opens a Coda file with O_APPEND or O_SYNC, coda_open() turns
-those bits on in host_file->f_flags even if host_file carries
-F_OFD_SEAL_FLAGS.  Rejecting a sealed host_file with -EPERM (after
-fput()) whenever O_APPEND or O_SYNC would be added would keep the seal
-enforced.
+Gating F_OFD_GET_SEALS on FMODE_SEALED and adding smp_rmb() after
+observing FMODE_SEALED in both file_sealed() and F_OFD_GET_SEALS (or
+setting FMODE_SEALED before publishing file->f_seals with acquire/release
+ordering) would close both windows.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-b4-ofd-sea=
-ls-v2-0-96cfcda62dbf@bacik.io?part=3D4
+ls-v2-0-96cfcda62dbf@bacik.io?part=3D5
