@@ -1,68 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.141
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797521400;
-	b=oLAjwhTZM9EXRszWXyEj3XQJnbxQN8c/SxaK3Fdjb3ulnlD3Vvbs5wvYsQgOcclO47o5
-	 DzZ1sc+kbjGjeK2WFUK+COzEY1XEB6BI1rkedn0ELmj+h2h+Aoi0ZIDaKgseUzawVDG3F
-	 Bf/KiLJXkBoWIwbqWJE/lNBLqF2/d6O5bZqqeDLJg1z2SivTWVx+CHok5h+xLhTJeBwxw
-	 OtIwqrytO9p0SVAHd2AR69ufRvJYEUZDKQrdJYd+YdDvsmJTEamAp6rVvbzkcBrVmDOaQ
-	 n8YXzSRj03dS8IYsCpvdxvcstqW+6wQ3aAHapcWuEGTU/4wiGBa5BvC6Cp0v/dMkWNA==
+	t=1797521511;
+	b=lZDLLReEvswIKl77hoZfH0H1HmF8u+d6/t1G79x3TwZF7z52v8U33YT+zOjsH9fcKyLT
+	 qoeDcRundcD+V9DS90CgXbxbEzcym5nZFuBsVwIQu0x0RfhI1UX7JDe2BGkUgXT9ceZfd
+	 XjGLX5MyZTtCmo85FCWSslG+SCnwc1kwzeLNcleAQAdk0JscREoV/cp2fJVNgJLrhybc0
+	 9hPqNv66dCskiZPNOY0EIx0asQuKDszREB92KhwdaxJ8nnxrLDFyU0OJSpsr/4zL3e22c
+	 AH6W5Y801JHLd4J38QmTvpNtRl8LJSTSdeFRZlNXcwnnUMaUP18w90tK2/L3FLSDy4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797521400;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Nwf0HEYp1q2yaOqPkAAzeHgI0qCPJDtI/GDlU8X1w88=;
-	b=RVBmMHT+3ovm+50uBbxDwGV/4VJ3O5VNyFvhHmqFebt2EJQVXPxR+abNEp3mfiHiusII
-	 OYPYWI2FHk1eL7lg5X+Z/ZsDkLhW3588i+hMTGpB/xK9GvwRBf7US/12UvLt7WMM/6P2L
-	 PPPyQSKSoFHUY+dPHfWHDXf/AdrS3+PIjZ7dhOXe+hOGOQJfYURszE7jDC+DYxlVizK7H
-	 Ia+4CrHo5yxjvwb+6YIAQG+iOX80hGluY0Y/HL2/B6TEZVGXgl/ejh3Ot6z4vKaLIlRWH
-	 So2PsUe5sSmr7diFxnY26K/Wq52awlXHo//jyBwWPxmFqrxBPS3ej49rdxqVkfSqOdQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797521511;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=fDKh+N5QGMAHLOrXgfSlrZNhi2DmL0VNqLqO3mlq6v8=;
+	b=XugeJq0agxLpRhm+jSd8VlibzR1/vAaYI4L2Oz4ERxtXTPRL/Wqi8nPDJjQUz8M4cTjf
+	 GnjRRC5GFiyXFCqItLFpPZfgH0HCcZnv5k8tMKph8o/VBziIq+L15l++6bGmEWTA/cW49
+	 ECJPQLehMB1l4SI/FlnKZ3CY/Fl09cy0M95RHTp4MxiOsrdPFB3O5zxd6E8hLCusk/3Wa
+	 LemPid8Z9mdVandS3sF+YmSn+M9WKX4QDrlGZt9Xo4We+Jjsf3osLhM77zjV1og2IGHxQ
+	 7gO1KGjvOocYPjoQUSwBxpuYd1Odx1w0yeuIy7rN//5NHgvTy+jDMRF9zjVQDJduLpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jzFvdBqT;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bacik.io;
+	spf=pass smtp.mailfrom=bacik.io;
+	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=U5gJXQHm;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=rDuGcRTH;
+	arc=none smtp.remote-ip=202.12.124.141
+Received: from flow-b6-smtp.messagingengine.com (flow-b6-smtp.messagingengine.com [202.12.124.141])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id EAD8C606A31D;
-	Thu, 17 Dec 2026 15:29:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98D57606A329
+	for <keyrings@vger.kernel.org>; Thu, 17 Dec 2026 15:31:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98D57606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jzFvdBqT
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 1AF151F000DD;
-	Thu, 17 Dec 2026 15:29:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797521399;
-	bh=Nwf0HEYp1q2yaOqPkAAzeHgI0qCPJDtI/GDlU8X1w88=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=jzFvdBqT7ioZUxeeO4Czi5SMJtHJ8pDpG/HrbKk7IoT+P5KFgnopjFv8VbAbYA9D1
-	 KqeVNjgMG+uzYizrdxbrhIFYLMNrbG+3XlKeshG/fBZCgf/iVsx+iHZP+TsxOPY3Ya
-	 RxG7GNYpkGiZz9Nku0mqdL/ALaF7gUiwkbR87niN1WaqssjyaHAkhTWLZA1XOmAr0y
-	 MaRn1GZXn4qWqOQh4aUDBsnT84I1+BhxOY1KtHKsKuQ+s+2PYFff5GTjNSu2QBnRRu
-	 fFAPGoWKIdAOtDDYUfcEQcf3mhUlr7CsiioLAYz+41q2vB0epZyizuf1FfS6YqNEAR
-	 oeNVEMS7KkaxA==
-Date: Thu, 17 Dec 2026 17:29:55 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: keyrings@vger.kernel.org
-Cc: jarkko.sakkinen@opinsys.fi, linux-crypto@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-hardening@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-security-module@vger.kernel.org, a.fatoum@pengutronix.de,
-	ardb@kernel.org, david@sigma-star.at, dhowells@redhat.com,
-	dmitry.kasatkin@gmail.com, ebiggers@kernel.org,
-	eric.snowberg@oracle.com, gustavoars@kernel.org, hare@kernel.org,
-	James.Bottomley@hansenpartnership.com, jmorris@namei.org,
-	Jason@zx2c4.com, jgg@ziepe.ca, corbet@lwn.net, kees@kernel.org,
-	zohar@linux.ibm.com, paul@paul-moore.com, kernel@pengutronix.de,
-	peterhuewe@gmx.de, rdunlap@infradead.org, roberto.sassu@huawei.com,
-	serge@hallyn.com, skhan@linuxfoundation.org,
-	upstream+dcp@sigma-star.at, sumit.garg@kernel.org
-Subject: Re: [PATCH v5 37/37] selftests: trusted-keys: Exercise TPMKey
- policies and key recovery
-Message-ID: <ayP_88KSPe21y09f@kernel.org>
-References: <20261217000802.3450604-38-jarkko@kernel.org>
- <20261217074342.237968-1-jarkko@kernel.org>
- <ayOS3wBg816YgUDh@kernel.org>
- <ayOh0N0rA4LCcEUx@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=U5gJXQHm;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=rDuGcRTH
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailflow.stl.internal (Postfix) with ESMTP id 090A713000B6
+	for <keyrings@vger.kernel.org>; Thu, 17 Dec 2026 10:31:50 -0500 (EST)
+Received: from phl-imap-04 ([10.202.2.82])
+  by phl-compute-02.internal (MEProxy); Thu, 17 Dec 2026 10:31:50 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1797521505;
+	 x=1797525105; bh=fDKh+N5QGMAHLOrXgfSlrZNhi2DmL0VNqLqO3mlq6v8=; b=
+	U5gJXQHmIbHvhww8vVCaR/358wl6kaYvM29nhGwcVgEUgvXXOUVdgLK+njSNpDnp
+	Rd8Kla71TwJU0RExazT1u5I/V8MYQxWBm9JD6fyo8c3VXMWnizBRTXjJhwDq+0Bz
+	ud8oeWaToMztw2X3zuDbmgCOgM4Nuq51bR5CPl+q7r1GwbaUnQI+PEoAAnE2gxoI
+	ZahFmZkm7qv2MUk2rLjeDG6FA1idMeK00N4wk6dEy+/WQXqxQ57SFj8m84uHsoxd
+	wl6EvaOiuG1xubmGkzKjm1gmCkfUOYwr7ks5Pl9pO3CA0xEjwCQDrfdKVum6Z+FW
+	RO42VFjmiqjKQzdJPMQ41A==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797521505; x=
+	1797525105; bh=fDKh+N5QGMAHLOrXgfSlrZNhi2DmL0VNqLqO3mlq6v8=; b=r
+	DuGcRTHxtcYi00pFj74MExJKox6Q28mntifBp1ihPZpJUtp0rTe3cF0REfSq05Q9
+	ix/MgV/osHaVJDe5/J1N7YSV0Xnme1Vu+SeSTq6NFsQpVrbQbFrvs+7AofV2GKjl
+	4bfgwgyflKVoHA4UHFjRUD5TUqkNOL6rLP6ZvRTS5qgYtYKCzTpvDYe3bqloVvmD
+	awjpY/A8fSGozrTSrpSDAXB5SG67Eo5eSWMUIVw9YZocCzibL0bC0nIDF8vcjuo+
+	VDB88ilHg08faT+NIaBDEwRKOw5DXaPLAwJdB39r+SPrHqPiHIxg7OYhjbYohaXI
+	FMM07jZUs89R4di5tPjcQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=bacik.io a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797521505; d=bacik.io;
+	mf=PGpvc2VmQGJhY2lrLmlvPg==;
+	rt=PGtleXJpbmdzQHZnZXIua2VybmVsLm9yZz4=;
+	s=fm1:rsa-sha256:UkHuh68+6o26aJBLM0MSIYcEzlt8coBFQhXVIvXWJI/YVWI
+	zjmM/J8DGe7K32CuM+IP815GBFbiIdMHe5R74tt/XDOcITWUKrsGbGPJ6XKiyXSi
+	GizfPwgrDmomKgPPIPgnla4RjfpkWdLzuxLOnsk/Fwe7JNSf0DdPJPxGTgNw4mMU
+	afvm9Vj6F6GdIC0O2QMXubjFih5W+R2cMaVtQsi/UDgO1GX1FyDRcn9AtOEyCfeM
+	YO8X4adfuxXIBDg4PQGRZnHeNLcorIR8vVEND7WwoUS/nBWEgrA2jTXuPnDCw110
+	eAgn66zLDU7lzytjq75W1bxyXuBv8r0m+oVtHJA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:58Am6szVW01JxmW1SetFd2WAnujLBpzX3aCbEt2ZXOA=:0zJOsbFDEaS/6ajGmsC0j78Tpl9CzdPEJj92jEmQhmY=;
+X-ME-Sender: <xms:YAAka-agl4GMhM9ENmzJWf_S7xW7vJxCCsD4WU-qPDwhpuYwb-iD3w>
+    <xme:YAAka8P5tAsEgKJw1zmmKDOyRMSddpXYhdjV5sZICRAPtvDHCQivqgJDJJRB--dJE
+    BB7_OuiOuEJQKI88OeuCtss_J48ggB0XxhOEhhroCcohcHNZcysDdvO>
+X-ME-Proxy-Cause: dmFkZTEKE4w8YUzJ6r6QMVakO8zdmlk+0Up2JWXp5wrciaMgxwJ/pQtEOvMn+QM8DerUhR
+    PyLfrLWw1hi6xlhNzUf7lEOiXHeOF/Q0YBj+HNpFT9o3Ebd7soubHpuVp9AfWe1Kukfu4C
+    uiwGDcLii7GnrGPSXaqCRIOMpS5XCtQGBw+B6HALAAmp9wACerhBa3oW3DC3hALeNVu40U
+    +N2GWRfIa+umThCSxFOlluLXHuol5sXkkSShJolNLJF2bS3b0U4sJhxtiZ18aiqqPmDRxq
+    X5uV8N2fPgsQE91deZYZxOXce/vKSJLAxiDw3OBUCrCrRyiwkhD6KnmCSQSkV7gUO6Bmno
+    s2U6HqgBCqdR34HEglwnVRomijRXEjhXks0p6F6zuWdyAyfMxf5Rmor10aa9UoI7BSUmmK
+    hfpuYWBpdKC6e6yZo3/hZUq4dZUNWT235HoVCmDAbrXs4+dEY5bVBmaTh80GP3JcODkM2W
+    uT9w1pO4PrbcOoTvVbmoHwY0QQTOdGtMEPn7GZM4q+JL/0rDMuNfZmuuWcF94RvVsK15Sz
+    SUYOyVFzmInzpjP1S7fV38kqe8iqWexiKOPB+LkOLQcZERTV8AxW/fWRVT6NxsI5CqqRyX
+    /q4PqIrpW52UMjOY4gjVcTTwo0aFwk/igPy89kgKZVTL3ThoaqW9aYfYQocA
+X-ME-Proxy: <xmx:YAAka2m9iGIeCyS5neIM5dFkO0GLgeERuOtzHMhaypYTXPi3zaHGFw>
+    <xmx:YAAka5MacJc-VI0ycUssvZBO_1nMUpOmEFRhZ7bEv3LFpkEBdmwHkw>
+    <xmx:YAAka-Bo0FgrY8djShjPFSdpzX81iEckTbbBrsyWB-iWoFjidZkYag>
+    <xmx:YAAkayUv4XD-DWUAeLW3tZiQPIlxVIYKIH0f__VfdtbAVdYy-kGFMw>
+    <xmx:YQAka6oB2bHQzhR67ZvIe_wYOmb0v34QHbYAuyAl-Hpdr4TI-sM-MEkk>
+Feedback-ID: i236e4a9b:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id A8FC6B6006E; Thu, 17 Dec 2026 10:31:44 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -72,62 +115,74 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayOh0N0rA4LCcEUx@kernel.org>
+X-ThreadId: AaL02cyoLW3g
+Date: Thu, 17 Dec 2026 10:31:24 -0500
+From: "Josef Bacik" <josef@bacik.io>
+To: "Andy Lutomirski" <luto@kernel.org>
+Cc: "Christian Brauner" <brauner@kernel.org>,
+ "Alexander Viro" <viro@zeniv.linux.org.uk>, "Jan Kara" <jack@suse.cz>,
+ "Jeff Layton" <jlayton@kernel.org>, "Chuck Lever" <cel@kernel.org>,
+ "Amir Goldstein" <amir73il@gmail.com>, "Miklos Szeredi" <miklos@szeredi.hu>,
+ "Aleksa Sarai" <aleksa@amutable.com>,
+ "Alexander Mikhalitsyn" <alexander@mihalicyn.com>,
+ "Jann Horn" <jannh@google.com>, "Kees Cook" <kees@kernel.org>,
+ =?UTF-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>,
+ =?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>,
+ "Colin Walters" <walters@verbum.org>, "Paul Moore" <paul@paul-moore.com>,
+ "Serge Hallyn" <sergeh@kernel.org>, "David Howells" <dhowells@redhat.com>,
+ "Jarkko Sakkinen" <jarkko@kernel.org>, "Jens Axboe" <axboe@kernel.dk>,
+ "Eric Dumazet" <eric.dumazet@gmail.com>,
+ "Kuniyuki Iwashima" <kuniyu@google.com>, "Paolo Abeni" <pabeni@redhat.com>,
+ "Willem de Bruijn" <willemb@google.com>,
+ "David S. Miller" <davem@davemloft.net>, "Jakub Kicinski" <kuba@kernel.org>,
+ "Simon Horman" <horms@kernel.org>,
+ "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
+ "Jiri Slaby" <jirislaby@gmail.com>, linux-fsdevel@vger.kernel.org,
+ linux-api@vger.kernel.org, linux-security-module@vger.kernel.org,
+ keyrings@vger.kernel.org, netdev@vger.kernel.org, io-uring@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Message-Id: <1797461358.2684fedb7c28@bacik.io>
+In-Reply-To: 
+ <CALCETrXEJdQLaQyiQR5+OejbfB2StSH9dzFg8ioXfOat2e2NEw@mail.gmail.com>
+References: <20261216-b4-ofd-seals-v2-0-96cfcda62dbf@bacik.io>
+ <20261216-b4-ofd-seals-v2-1-96cfcda62dbf@bacik.io>
+ <CALCETrUXPdxGt4ziCtn5hkWByap58WSxZXuWRgxx-P0uOCjQhA@mail.gmail.com>
+ <1797454996.4f95cbce3746e521@bacik.io>
+ <CALCETrXEJdQLaQyiQR5+OejbfB2StSH9dzFg8ioXfOat2e2NEw@mail.gmail.com>
+Subject: Re: [PATCH RFC v2 01/15] cred: add a cookie for the process
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 17, 2026 at 10:48:20AM +0200, Jarkko Sakkinen wrote:
-> On Thu, Dec 17, 2026 at 09:44:34AM +0200, Jarkko Sakkinen wrote:
-> > On Thu, Dec 17, 2026 at 09:43:42AM +0200, Jarkko Sakkinen wrote:
-> > > From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
-> > > 
-> > > The TPM2 selftests do not exercise TPMKey policies through trusted keys.
-> > > Test hierarchy parents, PolicyAuthValue, PolicyAuthorize and PolicyOR.
-> > > Verify that recovered keys unlock dm-crypt volumes and restore EVM keys.
-> > > 
-> > > Use tpm2sh from Bash to build the policies and load the keys. Skip the
-> > > tests if tpm2sh 1.4.6 or newer is unavailable.
-> > > 
-> > > For modular trusted keys, also test recovery after reloading trusted.ko
-> > > and rebinding the TPM driver. Run these tests before dm-crypt pins
-> > > trusted.ko and look up the default TPM again after a rebind.
-> > > 
-> > > Link: https://lore.kernel.org/r/20261214021420.1799762-1-jarkko@kernel.org/
-> > > Link: https://lore.kernel.org/r/f93c6958f38149d82a46a205e94842cd69209dac.camel@HansenPartnership.com/
-> > > Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
-> > 
-> > This makes so much more sense.
-> 
-> Additional test [1].
-> 
-> serial_lookup()
-> {
->        local key blob result
-> 
->        key=$(add sealed "$seal")
->        blob=$(keyctl pipe "$key")
->        unlink "$key"
->        blob=$(with_policy "$blob" "$policy")
->        key=$(load_policy "serial-$$-$RANDOM" "$blob")
->        ring_contains "$key"
-> 
->        keyctl setperm "$key" 0x0a000000
->        result=$(keyctl pipe "$key")
->        [[ $result == *"$policy"* ]]
->        if result=$(keyctl session - keyctl pipe "$key" 2>&1) ||
->           [[ $result != *'keyctl_read_alloc: Permission denied' ]]; then
->                echo 'Expected the other session to be denied access'
->                return 1
->        fi
->        unlink "$key"
-> }
+On Wed, Dec 16, 2026 at 02:25:38PM -0800, Andy Lutomirski wrote:
+>   setuid(10);  // drop privileges (and check return value!)
+>
+>   // I'm the now-unprivileged parent!
+>   seal;  <-- allowed!
 
-I'll post a new version because supporting signed policies via policy
-subcommand was not a great idea.
+Yup, fixed for v3.
 
-Thus signed_policy() bash function was still a mess, and my first trial
-for tpm2sh signed policies does not work in use.
+> 1. If you want a restricted OFD, use a new syscall/API to create a
+> restricted OFD.  This completely sidesteps all possible issues where
+> we need to understand what happens if you seal an OFD that someone
+> else is using.
 
-I'll upgrade tpm2sh and then the patch set.
+Yes, but there's the socket usecase. I'll add an openat() API for this, but we still have to use the fcntl path.
 
-Br, Jarkko
+> 2. Only allow sealing an OFD if it has no other users.
+
+That fails randomly.  If another thread forks, or somebody looks at
+/proc/<pid>/fd at the wrong time, it has another user.
+
+> But if we allow
+> seal-after-create, then I don't think this actually holds, as the
+> fchmod caller might check the seal, sleep, and then update metadata.
+
+Right, a call that has already started can still succeed, and the documentation
+says so.  You have to seal it before you fork or pass it on, and then nobody
+else can have started one.  With openat2() you don't have to think about it.
+
+You were also right about F_OFD_SEAL_ALL, I'll drop it in v3.
+
+Thanks,
+
+Josef
