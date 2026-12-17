@@ -1,55 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.37.111.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797528560;
-	b=y3MfpS6HwWaYAAPd3N4daxDgOtgDYT0UuFqp/tTsCylf9lRC56JClH9PjbTotthQ90aF
-	 u4k7BQ1CGU37j27Nr40HTTmdFOLptO48zxwDyQ5lPGg7mw1z7LH20Lli+a9FfglgTYR1M
-	 NCF9lva1v4yw1coJsMuWURCyshYs5ikCZlgfDag7yMW6jOEy7fnCnF/owGMd2HGvYti2c
-	 M5H83X4WotTX/5lcREKp74h0aGF7qoAhQBLp24pTv1xQ3+4xgroA/8ZUqQqNMjB4rcZFO
-	 qUP6qv3OkEo/QhQTPCk89HAFmBj3/CmrjGG33ilAxWVsfzHfCho50ndzUi1kz4KdNfQ==
+	t=1797528973;
+	b=wqhtGIorUgrCTaV+79gDzJdERyRl+gYY3cvxWggIv3CEnrhAf7LcHnwYIkGr9t02vP+N
+	 yRH9gRB2pnlRMvteL5RNQtH6MSypfISO7h7ihZVd4wRVts+yXCa6In5BEhUJu6TIETfrX
+	 wGeaK/HiBCe/o9pS8BRuFVh7mUJq0sLDjMywIFawfxxg/JZ+Lumh8Vz0sDdjqoviqJxTB
+	 XpWWfvl9PGhslwxhyR1Ll+/BZlpkH3CXU0IHHcx6dpaa/L3uwnqprJvKQ5I4oO37+TOrX
+	 AmWHQUKMb8hLLbYX4faeEpyEI8GrJljTubi9Y6HpT1+YNbM5v26eQYScRE/kjkpNa5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797528560;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=IiYjRFvFp3shsI1dukcyJ1EDOW+OW3FfD+BsRifxTXo=;
-	b=veAEoNZuNAlpQ/TMyhsNIXpHYf0YIYO44uK3a4bIF015FSFMbhzgJWlK8Yb0u4k4v1hl
-	 kIXhUpG7Y/YD1u4VJErJbnBNfYQdFcU8UZIeGaSjdigsphNRs7CkneiB4myZD8f2V3Uxy
-	 l/cyGaBJwqn+wnRsQFFasZ9WtBygPWPVg3JsO1NwHCsn+KLVW7xmyBOSifxM7cmnxQQ5S
-	 kC2E66ZwyFlUMlD2ZIbxtNeckCTgIeSjCi9VplsnPLvQEKeNtMSGjwy0zkS9gNFqEd/5a
-	 Oz4zc3fvO1A/TUJaCwCBpQ+i71XAoSttxcxQB00u+PgUxz/p+9lysQugYO1i9PjLx8Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797528973;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Autocrypt:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=7xVQ95hlf2NHlPB6eAQw5DD4qjQD6HkHvT1HCpxru5s=;
+	b=Dx73tvXxTSgNG/Ij9qIZh0NBO2gEtaN8cwOAfBf3jCAht8P4kiH9Pxa2zq4wi0qFAFgo
+	 RnAAQfXlGvHP2YUpS3MiskjcPklBjxghK98YGxlOTE+zCVd99sLOGC41jgbG8EPkoW1XW
+	 K/1EBpApYeu7wNs5xhutJCDcS2lXf8C1gwN4IYeoCPBcDGZ0txAV7k8sgL2pqCZsIU8V6
+	 BkwQl0xGKNuWIL//HiaeSnxXMffRo+lehDZOnNkqXtDtzQTGqLCPS4W77c19Zyn5AuO8Y
+	 kKk12wr99X8eUl+TNSK7BXlGBr9b+qOXmKPR9lI+06qcTugFoJqUfn76fhqs1n0yWwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vfya2xk8;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=HansenPartnership.com;
+	spf=pass smtp.mailfrom=HansenPartnership.com;
+	dkim=pass header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=P9Vjq1f6;
+	arc=none smtp.remote-ip=198.37.111.173
+Received: from lamorak.hansenpartnership.com (lamorak.hansenpartnership.com [198.37.111.173])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6861D606A323
-	for <keyrings@vger.kernel.org>; Thu, 17 Dec 2026 17:29:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF609606A331
+	for <keyrings@vger.kernel.org>; Thu, 17 Dec 2026 17:36:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF609606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=HansenPartnership.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=HansenPartnership.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vfya2xk8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D9C0B1F000D9;
-	Thu, 17 Dec 2026 17:29:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797528560;
-	bh=IiYjRFvFp3shsI1dukcyJ1EDOW+OW3FfD+BsRifxTXo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Vfya2xk8uQ+hgv1NH7cM2OJw1KKYIJX4EpoxaWs99QcnJQoftzhyTHNo2ow8ALtq+
-	 1NenJUYCJQiJMD2bzv9jt2404ivvPepVHPjsbjmRylz9kKR+guWgy3rlfzc5PJbbEi
-	 f4fOddQYqmB3UrmT/1ZvAaPdOmDSfV0oJf9+7ePVIn1zS5odXucB81rwuvF9dPSp3j
-	 qnrweLojvLv77XepXj2K9cDv54F7rfi2x5Q4F+1x7PduxXTX5QFMG2G6DpR1JwDqJN
-	 rMS4ROV1HFvJcjKJ18PzFt2qMnvna30afYzz7EkZSOT48jwzIwGsuiOBDMsVygqTJ/
-	 cGEomZ7VNSL0w==
-Message-ID: <sashiko-outbox-275769@kernel.org>
-From: sashiko-bot@kernel.org
+	dkim=pass (1024-bit key) header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=P9Vjq1f6
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	d=hansenpartnership.com; s=20151216; t=1797528972;
+	bh=gkBWrDPBzACFKS1/FlKYeeWMNHeSZPwfkpyCdM/9vYM=;
+	h=Message-ID:Subject:From:To:Date:In-Reply-To:References:From;
+	b=P9Vjq1f69kK4lKf0mnFUa5DAP09o+duoy5JNNHds5q08U0DRSdeO51CvHbPLfnyzL
+	 V1LowUBeFKGFpk4RB/M5pYDxaV1Cqqp5vnH5q5AK9yAZQG8+e89DxwpeQGLVe+sKkt
+	 eG4rGY8lwxdBWKII4eZVE+UNe8WyWjUneZX8pI3Y=
+Received: from lingrow.int.hansenpartnership.com (unknown [IPv6:2601:5c4:4300:8521::8309])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by lamorak.hansenpartnership.com (Postfix) with ESMTPSA id DF5D91C03C8;
+	Thu, 17 Dec 2026 12:36:11 -0500 (EST)
+Message-ID: <5932d49d7bfb99fa6c4f85af6044fd5a3e8a9ed6.camel@HansenPartnership.com>
 Subject: Re: [PATCH] selftests: tpm2: fix wrong output directory
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "James Bottomley" <James.Bottomley@HansenPartnership.com>, keyrings@vger.kernel.org
-Cc: "Jarkko Sakkinen" <jarkko@kernel.org>
-In-Reply-To: <19188b11e2eb233e1c82ffc257677492403c1ff1.camel@HansenPartnership.com>
-References: <19188b11e2eb233e1c82ffc257677492403c1ff1.camel@HansenPartnership.com>
-Content-Type: text/plain; charset=utf-8
+From: James Bottomley <James.Bottomley@HansenPartnership.com>
+To: sashiko-reviews@lists.linux.dev, keyrings@vger.kernel.org
+Cc: Jarkko Sakkinen <jarkko@kernel.org>
+Date: Thu, 17 Dec 2026 12:36:11 -0500
+In-Reply-To: <sashiko-outbox-275769@kernel.org>
+References: 
+	<19188b11e2eb233e1c82ffc257677492403c1ff1.camel@HansenPartnership.com>
+	 <sashiko-outbox-275769@kernel.org>
+Autocrypt: addr=James.Bottomley@HansenPartnership.com;
+ keydata=mQENBE58FlABCADPM714lRLxGmba4JFjkocqpj1/6/Cx+IXezcS22azZetzCXDpm2MfNE
+ lecY3qkFjfnoffQiw5rrOO0/oRSATOh8+2fmJ6el7naRbDuh+i8lVESfdlkoqX57H5R8h/UTIp6gn
+ 1mpNlxjQv6QSZbl551zQ1nmkSVRbA5TbEp4br5GZeJ58esmYDCBwxuFTsSsdzbOBNthLcudWpJZHU
+ RfMc0ew24By1nldL9F37AktNcCipKpC2U0NtGlJjYPNSVXrCd1izxKmO7te7BLP+7B4DNj1VRnaf8
+ X9+VIApCi/l4Kdx+ZR3aLTqSuNsIMmXUJ3T8JRl+ag7kby/KBp+0OpotABEBAAG0N0phbWVzIEJvd
+ HRvbWxleSA8SmFtZXMuQm90dG9tbGV5QEhhbnNlblBhcnRuZXJzaGlwLmNvbT6JAVgEEwEIAEICGw
+ MGCwkIBwMCBhUIAgkKCwQWAgMBAh4BAheAAhkBFiEE1WBuc8i0YnG+rZrfgUrkfCFIVNYFAml2ZBI
+ FCS3GUMIACgkQgUrkfCFIVNZKjQf/deRzlXZClKxTC/Ee2yEPqqS7mm/INUA49KdQQ5oIhSxkUBy0
+ 9J4qjMIo5F8ZFkFTqikBqeL35LKu7O7rn8WETfX8Bxvos3HUsl3jHo34DES4MUFIpoQPgtiLRGwLb
+ K0cVCAArR2u2qj4ABmTRrs1I1kvdjEw6gatOuXtEe/j5O2fvfzTq9GBr0Q3n2IAsFXi4hLlx6VPE8
+ tyWUZ8BWJKtih3JAeUiXFvASL3McV0rV9RnU0VbjEQEhSE7PMYhWpnDC9AyBb0lXJllQRvC3NSkUB
+ 8KVQgNNxRPss0WE/nBoZ4dFA42jTyzTz8lNylxZoAWV7WJb3QxVg4oCodRVrxxrQhSmFtZXMgQm90
+ dG9tbGV5IDxqZWpiQGtlcm5lbC5vcmc+iQFVBBMBCAA/AhsDBgsJCAcDAgYVCAIJCgsEFgIDAQIeA
+ QIXgBYhBNVgbnPItGJxvq2a34FK5HwhSFTWBQJgS5mYBQkbNYS9AAoJEIFK5HwhSFTWBpwIAL5Bk3
+ 5FB34U6iHmDzzgdCbxLTs43T/YQyJpcGIvopBvnI/fDY8oSG6Df64/O6B+1R+A8TDp6ZG5ysUWnCC
+ 6GuIaEHemBYkitMPglR6+sGCMQY7O0mlsPvdssvKK1KI9Bno4VU6ogaF2qVzefSqg1Djmf/DcsxWP
+ rI/jdJ8FB5AYR2rjIdDFc+zRdAJuavo1/anyY2wgpFh/3R8IOYAEfWV9nGgYkf9+tA4EIn1sxE0I3
+ L5oW2N3mbyRrkzuBwO8ztMCwqEPk7moWzhokcZqMXiAIahaZdkashJC+s2X2RZSGCy+g+pvY5NN4B
+ BVG5XwLgVBqbHMTcxE0fbmPqz+q6O0LEphbWVzIEJvdHRvbWxleSA8amVqYkBoYW5zZW5wYXJ0bmV
+ yc2hpcC5jb20+iQFXBBMBCABBFiEE1WBuc8i0YnG+rZrfgUrkfCFIVNYFAmODZ5ACGwMFCRs1hL0F
+ CwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4AACgkQgUrkfCFIVNZu0Af/TzvL2/NdgAcw9uN3x60H8
+ jc4QUq14VpxcFEFEMpcj1morkX/G93V+56HBBaXZj+yK8PhxIA/SIz+sU7C/0YvKuvzakP8ZX/7WJ
+ e32SOUtjfr/VTaqjIBzNj6OxLvZpmNbBw7s6DwhhNpHOWqJ/1ml+PtDRDV71IB58yVqQjp1xlNKVl
+ ZppcJ5908EJzsFnRIVjiQiDSKoppqB2BCibBbrWcln7CiWMyOC/cco6SIn6twH+f7+aivJ3xGcOE2
+ a9gBKF5rNi9TBoX9oyPmshv/TDmnohsVrH7AYXlGYfZTk15SWEiROh1QX8/uD9wl/gcIv5EDUpT/F
+ L2jzOsA5663bw==
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2 
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -59,82 +95,17 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 17:29:19 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] selftests: tpm2: SpaceTest/AsyncTest setUp() fail when OUTPUT
-  unset or empty
-- [Low] selftests: tpm2: Fixes trailer cites wrong commit 721cb3c8bc88
---
+On Thu, 2026-12-17 at 17:29 +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] selftests: tpm2: SpaceTest/AsyncTest setUp() fail when
+> OUTPUT =C2=A0 unset or empty
 
-commit e2139c19bddeac893da3c9c0c8d9fcce0cce6bba
-Author: James Bottomley <James.Bottomley@HansenPartnership.com>
+It can't be unset or empty in kbuild.  I don't think we support running
+selftests tests outside of the kbuild environment without setting the
+necessary environment variables.
 
-> selftests: tpm2: fix wrong output directory
->
-> The current tests don't respect the make O=3D<dir> parameter for their
-> output logs.  This causes a failure if you're trying to run them from a
-> read only source directory with a writeable build directory because the
-> tests fail with a python error trying to open the log file for writing.
-> Fix this by putting the logs in the correct output directory.
->
-> Fixes: 721cb3c8bc88 ("selftests: tpm2: install python files")
-> Signed-off-by: James Bottomley <James.Bottomley@HansenPartnership.com>
+Regards,
 
-[Severity: Low]
-Does the Fixes tag point to the right commit?  721cb3c8bc88 ("selftests:
-tpm2: install python files") only updated Makefile to install the python
-files.  The relative log filenames in SpaceTest.setUp() and
-AsyncTest.setUp() were introduced by:
-
-  Fixes: 6ea3dfe1e073 ("selftests: add TPM 2.0 tests")
-  Fixes: 8f84bddcfac9 ("tpm: selftest: add test covering async mode")
-
-> diff --git a/tools/testing/selftests/tpm2/tpm2_tests.py b/tools/testing/s=
-elftests/tpm2/tpm2_tests.py
-> index 6fe60e00ff065..fd61c10b864ae 100644
-> --- a/tools/testing/selftests/tpm2/tpm2_tests.py
-> +++ b/tools/testing/selftests/tpm2/tpm2_tests.py
-> @@ -238,7 +238,7 @@ class SmokeTest(unittest.TestCase):
-> =20
->  class SpaceTest(unittest.TestCase):
->      def setUp(self):
-> -        logging.basicConfig(filename=3D'SpaceTest.log', level=3Dlogging.=
-DEBUG)
-> +        logging.basicConfig(filename=3Df"{os.environ['OUTPUT']}/SpaceTes=
-t.log", level=3Dlogging.DEBUG)
-> =20
->      def test_make_two_spaces(self):
->          log =3D logging.getLogger(__name__)
-> @@ -306,7 +306,7 @@ class SpaceTest(unittest.TestCase):
-> =20
->  class AsyncTest(unittest.TestCase):
->      def setUp(self):
-> -        logging.basicConfig(filename=3D'AsyncTest.log', level=3Dlogging.=
-DEBUG)
-> +        logging.basicConfig(filename=3Df"{os.environ['OUTPUT']}/AsyncTes=
-t.log", level=3Dlogging.DEBUG)
-> =20
->      def test_async(self):
->          log =3D logging.getLogger(__name__)
-
-[Severity: Medium]
-Can indexing os.environ['OUTPUT'] directly in SpaceTest.setUp() and
-AsyncTest.setUp() raise a KeyError when OUTPUT is unset?
-
-Installed selftests run via run_kselftest.sh do not export OUTPUT into the
-test environment, so both test suites fail immediately before any test
-runs.
-
-If OUTPUT is exported as an empty string, the f-string also resolves to
-/SpaceTest.log and /AsyncTest.log, attempting to write to the root
-directory.
-
-Using os.path.join(os.environ.get('OUTPUT') or '.', 'SpaceTest.log') (and
-the same for AsyncTest.log) would preserve the O=3D<dir> fix while falling
-back to the current directory.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/19188b11e2eb233e1c8=
-2ffc257677492403c1ff1.camel@HansenPartnership.com?part=3D1
+James
