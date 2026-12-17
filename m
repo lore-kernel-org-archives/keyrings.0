@@ -1,69 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.37.111.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797526036;
-	b=YwTIowlhUiYP+trwetDfXZOOmThwsDD+gdvj5bFlhqHYgLwGtFr9mwyVBSVYnMp3WegQ
-	 2l1XQylqXRbZu4C0844BG1konnLdLUsmrtsr59AxAc3VtF/NwYnm7dUjmyEYPewYbCz7D
-	 2cRmfqyPLL3sg0U/rkz7cCj7tS4KhXMr0tt2ShnuA8DFweIaDq6rtDakeelo0PD8SAJ8+
-	 YfibQep+1UWkZdcv7e4F/Jhh6nsCSNwaI7vU6gYWuJhnJbj3RnMkf8dCOSrnNFSVZ2EK9
-	 M1AqKd0tMSeQt9URnWrqYh5b5nBAtNqo4kpQaZJiTkEjs6E2mUjT5zZU3sV4/XB7dAg==
+	t=1797528098;
+	b=Q6OIXeDvqFQpolQJsiUCeHlPZr7wxZSivANFcQmbZlXAGCNZ3Vn8nzj/aStEIz8botgI
+	 oHYOFeMBhp+bRIRHqVyeJMegPVCImZgJpxOh0H8DAX6Lu3NvczOnvlFT4ZzVoWyn2dN3D
+	 Z3mezH27N2hd8tGa5pO7ZzARhvLjDKxJKtWuVkYV0zJOED3bpsY5ABKaBmlc3VloOk9wn
+	 cxrP1ivI3N/LGi0dj8QUlugVbUlVHgaFGXK0Mr3rytLuPqtpAC7AWpjcKHq3bk10Mfcc9
+	 qpsYeC82UsGFQRiyFu0DfO4am2ypW+3HFTWMULGcGLH0KPUteCdaidP8NJTHhzJTbUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797526036;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=h67PGltCOf/FzINVGKaJa1+6YFJdmCjUQkG0CRaupUQ=;
-	b=N7eMVGL82YofDFMPDhRZj71FyY5FWTVcN//MkKCc3VwDjAUJBD5pNNtbZNrnTLm0Dvkc
-	 cVrPfAFaUg/CCRlyySkEvOx6FCxoXvccm+zJkzjOp5dHwI09Tyf2UAoLP4KNaSCZt29QB
-	 w3zQv4lM6EbpdONNnAslpGieWyUmVloNvuiAO/O0W/t/osp/gJR2vc38mdEKc27ijWW+W
-	 Ck8vAwLlKiFwpA99htarqflIlihgnNYFzddMXWXQDtG77rPcfwvrAAz4+pn+IbJ2LLpEX
-	 igQV/V4DYI6r00C/Zfqy5q0xNrdjfZwLzIjm9KhoMSdLJVMUX2xNncZJvqCv4uxGjAw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797528098;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 Date:Autocrypt:Content-Type:Content-Transfer-Encoding:User-Agent:
+	 MIME-Version;
+	bh=RnhsZ7eFdrPg7LI35UlZognLndt+kpwht9p+P2TBHs0=;
+	b=42pjfnd6z1bcFnRMHAVSC5ZW9REntWL9Qjj4xH+g1vEr5qejdoWW1p9u3hASacRIsTPZ
+	 M6ur4ZO/RrlF4WUUtJVue0DWSB8FlDhtV21xlhr2Afih4Kzb6L1Oc8Y6Y0fa0+bQyesoK
+	 HcY95OHq1cdVk7AX9ttYBw153GHCLVpxyhhldzCs4gok0O/2aeckPv6Kb9ZXNsG2F7AaO
+	 FfBWWkSBQuGwJrAR0Th6qZosY2vqa8pzp8PIbFzENj1IqZLmd9QB9YIkN2qHWpr3g7Yv5
+	 pmSGlSq8yy7xv4cUE7ZWStXTjfcT+R12+NkUkX/AXHedznELCOFkz3gzgwU8zEBVGrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b+jQpZUd;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=HansenPartnership.com;
+	spf=pass smtp.mailfrom=HansenPartnership.com;
+	dkim=pass header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=idlXKlV3;
+	arc=none smtp.remote-ip=198.37.111.173
+Received: from lamorak.hansenpartnership.com (lamorak.hansenpartnership.com [198.37.111.173])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id E1706606A31D;
-	Thu, 17 Dec 2026 16:47:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C35BF606A685;
+	Thu, 17 Dec 2026 17:21:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C35BF606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=HansenPartnership.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=HansenPartnership.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b+jQpZUd
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id C05181F000D9;
-	Thu, 17 Dec 2026 16:47:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797526035;
-	bh=h67PGltCOf/FzINVGKaJa1+6YFJdmCjUQkG0CRaupUQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=b+jQpZUddrqn30H1/w9AZSRRW8Upy6/3EFocRTx0RNWyuibCsDumGrHwgKQanptuo
-	 2iMdkXK6fU0ogITGPQKmhucL0gK6ecGPSxTCcGYP7VbGY2LrZuo5lvSdvjA7Hfv+Cu
-	 5SyB66tryTyrQKtk4FRvKDdiB84VrzMUnaJPU7b1CxEK8ZuDL/PSR3oU7bbPR3eBul
-	 NPmcXx/qwdVEBI1j9IK8fpFjAHwUineHQgV23WplB2KTz5pONbKg94CLvY3bAiOP3w
-	 zIgC5+qQCkkpznOLJ1XFHRzsobFy6NnG2O2SHQyE017yesF8qwp1P0/5E//z38kayr
-	 3Jpt7Grn/6++A==
-Date: Thu, 17 Dec 2026 18:47:11 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: keyrings@vger.kernel.org
-Cc: jarkko.sakkinen@opinsys.fi, linux-crypto@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-hardening@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-security-module@vger.kernel.org, a.fatoum@pengutronix.de,
-	ardb@kernel.org, david@sigma-star.at, dhowells@redhat.com,
-	dmitry.kasatkin@gmail.com, ebiggers@kernel.org,
-	eric.snowberg@oracle.com, gustavoars@kernel.org, hare@kernel.org,
-	James.Bottomley@hansenpartnership.com, jmorris@namei.org,
-	Jason@zx2c4.com, jgg@ziepe.ca, corbet@lwn.net, kees@kernel.org,
-	zohar@linux.ibm.com, paul@paul-moore.com, kernel@pengutronix.de,
-	peterhuewe@gmx.de, rdunlap@infradead.org, roberto.sassu@huawei.com,
-	serge@hallyn.com, skhan@linuxfoundation.org,
-	upstream+dcp@sigma-star.at, sumit.garg@kernel.org
-Subject: Re: [PATCH v5 37/37] selftests: trusted-keys: Exercise TPMKey
- policies and key recovery
-Message-ID: <ayQSDzqPPEf38i9Q@kernel.org>
-References: <20261217000802.3450604-38-jarkko@kernel.org>
- <20261217074342.237968-1-jarkko@kernel.org>
- <ayOS3wBg816YgUDh@kernel.org>
- <ayOh0N0rA4LCcEUx@kernel.org>
- <ayP_88KSPe21y09f@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=idlXKlV3
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	d=hansenpartnership.com; s=20151216; t=1797528094;
+	bh=CWE2yg8TmNiWaL1Sarb43LQK35kxhBph2u0uVYruEuQ=;
+	h=Message-ID:Subject:From:To:Date:From;
+	b=idlXKlV3VHScMSUX63BdPMyLgMyODKsy4sXPA0zgmL+Tvl+cr1qTFpGFpOKBO3Thx
+	 6K8x975C8Izu+RmzYGcQgT3xALzsZhV6PRoYJLBwwkW2jWwB0RHa/LABtRWPBAyQLm
+	 1I+fLLdzFnF296vA3ZA8o6WKXdUJFwRq7MgN2mtI=
+Received: from lingrow.int.hansenpartnership.com (unknown [IPv6:2601:5c4:4300:8521::8309])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by lamorak.hansenpartnership.com (Postfix) with ESMTPSA id 72E151C0359;
+	Thu, 17 Dec 2026 12:21:34 -0500 (EST)
+Message-ID: <19188b11e2eb233e1c82ffc257677492403c1ff1.camel@HansenPartnership.com>
+Subject: [PATCH] selftests: tpm2: fix wrong output directory
+From: James Bottomley <James.Bottomley@HansenPartnership.com>
+To: keyrings@vger.kernel.org, linux-integrity@vger.kernel.org
+Cc: Jarkko Sakkinen <jarkko@kernel.org>
+Date: Thu, 17 Dec 2026 12:21:33 -0500
+Autocrypt: addr=James.Bottomley@HansenPartnership.com;
+ keydata=mQENBE58FlABCADPM714lRLxGmba4JFjkocqpj1/6/Cx+IXezcS22azZetzCXDpm2MfNE
+ lecY3qkFjfnoffQiw5rrOO0/oRSATOh8+2fmJ6el7naRbDuh+i8lVESfdlkoqX57H5R8h/UTIp6gn
+ 1mpNlxjQv6QSZbl551zQ1nmkSVRbA5TbEp4br5GZeJ58esmYDCBwxuFTsSsdzbOBNthLcudWpJZHU
+ RfMc0ew24By1nldL9F37AktNcCipKpC2U0NtGlJjYPNSVXrCd1izxKmO7te7BLP+7B4DNj1VRnaf8
+ X9+VIApCi/l4Kdx+ZR3aLTqSuNsIMmXUJ3T8JRl+ag7kby/KBp+0OpotABEBAAG0N0phbWVzIEJvd
+ HRvbWxleSA8SmFtZXMuQm90dG9tbGV5QEhhbnNlblBhcnRuZXJzaGlwLmNvbT6JAVgEEwEIAEICGw
+ MGCwkIBwMCBhUIAgkKCwQWAgMBAh4BAheAAhkBFiEE1WBuc8i0YnG+rZrfgUrkfCFIVNYFAml2ZBI
+ FCS3GUMIACgkQgUrkfCFIVNZKjQf/deRzlXZClKxTC/Ee2yEPqqS7mm/INUA49KdQQ5oIhSxkUBy0
+ 9J4qjMIo5F8ZFkFTqikBqeL35LKu7O7rn8WETfX8Bxvos3HUsl3jHo34DES4MUFIpoQPgtiLRGwLb
+ K0cVCAArR2u2qj4ABmTRrs1I1kvdjEw6gatOuXtEe/j5O2fvfzTq9GBr0Q3n2IAsFXi4hLlx6VPE8
+ tyWUZ8BWJKtih3JAeUiXFvASL3McV0rV9RnU0VbjEQEhSE7PMYhWpnDC9AyBb0lXJllQRvC3NSkUB
+ 8KVQgNNxRPss0WE/nBoZ4dFA42jTyzTz8lNylxZoAWV7WJb3QxVg4oCodRVrxxrQhSmFtZXMgQm90
+ dG9tbGV5IDxqZWpiQGtlcm5lbC5vcmc+iQFVBBMBCAA/AhsDBgsJCAcDAgYVCAIJCgsEFgIDAQIeA
+ QIXgBYhBNVgbnPItGJxvq2a34FK5HwhSFTWBQJgS5mYBQkbNYS9AAoJEIFK5HwhSFTWBpwIAL5Bk3
+ 5FB34U6iHmDzzgdCbxLTs43T/YQyJpcGIvopBvnI/fDY8oSG6Df64/O6B+1R+A8TDp6ZG5ysUWnCC
+ 6GuIaEHemBYkitMPglR6+sGCMQY7O0mlsPvdssvKK1KI9Bno4VU6ogaF2qVzefSqg1Djmf/DcsxWP
+ rI/jdJ8FB5AYR2rjIdDFc+zRdAJuavo1/anyY2wgpFh/3R8IOYAEfWV9nGgYkf9+tA4EIn1sxE0I3
+ L5oW2N3mbyRrkzuBwO8ztMCwqEPk7moWzhokcZqMXiAIahaZdkashJC+s2X2RZSGCy+g+pvY5NN4B
+ BVG5XwLgVBqbHMTcxE0fbmPqz+q6O0LEphbWVzIEJvdHRvbWxleSA8amVqYkBoYW5zZW5wYXJ0bmV
+ yc2hpcC5jb20+iQFXBBMBCABBFiEE1WBuc8i0YnG+rZrfgUrkfCFIVNYFAmODZ5ACGwMFCRs1hL0F
+ CwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4AACgkQgUrkfCFIVNZu0Af/TzvL2/NdgAcw9uN3x60H8
+ jc4QUq14VpxcFEFEMpcj1morkX/G93V+56HBBaXZj+yK8PhxIA/SIz+sU7C/0YvKuvzakP8ZX/7WJ
+ e32SOUtjfr/VTaqjIBzNj6OxLvZpmNbBw7s6DwhhNpHOWqJ/1ml+PtDRDV71IB58yVqQjp1xlNKVl
+ ZppcJ5908EJzsFnRIVjiQiDSKoppqB2BCibBbrWcln7CiWMyOC/cco6SIn6twH+f7+aivJ3xGcOE2
+ a9gBKF5rNi9TBoX9oyPmshv/TDmnohsVrH7AYXlGYfZTk15SWEiROh1QX8/uD9wl/gcIv5EDUpT/F
+ L2jzOsA5663bw==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2 
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -73,71 +91,46 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayP_88KSPe21y09f@kernel.org>
 
-On Thu, Dec 17, 2026 at 05:30:00PM +0200, Jarkko Sakkinen wrote:
-> On Thu, Dec 17, 2026 at 10:48:20AM +0200, Jarkko Sakkinen wrote:
-> > On Thu, Dec 17, 2026 at 09:44:34AM +0200, Jarkko Sakkinen wrote:
-> > > On Thu, Dec 17, 2026 at 09:43:42AM +0200, Jarkko Sakkinen wrote:
-> > > > From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
-> > > > 
-> > > > The TPM2 selftests do not exercise TPMKey policies through trusted keys.
-> > > > Test hierarchy parents, PolicyAuthValue, PolicyAuthorize and PolicyOR.
-> > > > Verify that recovered keys unlock dm-crypt volumes and restore EVM keys.
-> > > > 
-> > > > Use tpm2sh from Bash to build the policies and load the keys. Skip the
-> > > > tests if tpm2sh 1.4.6 or newer is unavailable.
-> > > > 
-> > > > For modular trusted keys, also test recovery after reloading trusted.ko
-> > > > and rebinding the TPM driver. Run these tests before dm-crypt pins
-> > > > trusted.ko and look up the default TPM again after a rebind.
-> > > > 
-> > > > Link: https://lore.kernel.org/r/20261214021420.1799762-1-jarkko@kernel.org/
-> > > > Link: https://lore.kernel.org/r/f93c6958f38149d82a46a205e94842cd69209dac.camel@HansenPartnership.com/
-> > > > Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
-> > > 
-> > > This makes so much more sense.
-> > 
-> > Additional test [1].
-> > 
-> > serial_lookup()
-> > {
-> >        local key blob result
-> > 
-> >        key=$(add sealed "$seal")
-> >        blob=$(keyctl pipe "$key")
-> >        unlink "$key"
-> >        blob=$(with_policy "$blob" "$policy")
-> >        key=$(load_policy "serial-$$-$RANDOM" "$blob")
-> >        ring_contains "$key"
-> > 
-> >        keyctl setperm "$key" 0x0a000000
-> >        result=$(keyctl pipe "$key")
-> >        [[ $result == *"$policy"* ]]
-> >        if result=$(keyctl session - keyctl pipe "$key" 2>&1) ||
-> >           [[ $result != *'keyctl_read_alloc: Permission denied' ]]; then
-> >                echo 'Expected the other session to be denied access'
-> >                return 1
-> >        fi
-> >        unlink "$key"
-> > }
-> 
-> I'll post a new version because supporting signed policies via policy
-> subcommand was not a great idea.
-> 
-> Thus signed_policy() bash function was still a mess, and my first trial
-> for tpm2sh signed policies does not work in use.
-> 
-> I'll upgrade tpm2sh and then the patch set.
+The current tests don't respect the make O=3D<dir> parameter for their
+output logs.  This causes a failure if you're trying to run them from a
+read only source directory with a writeable build directory because the
+tests fail with a python error trying to open the log file for writing.
+Fix this by putting the logs in the correct output directory.
 
-I'll do a new patch set version once I'll release tpm2h v1.5.
+Fixes: 721cb3c8bc88 ("selftests: tpm2: install python files")
+Signed-off-by: James Bottomley <James.Bottomley@HansenPartnership.com>
+---
+ tools/testing/selftests/tpm2/tpm2_tests.py | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-tpm2sh v1.5 has better signed policy definition and also Windows support
-as someone contributed that to the project but it only lacks cli wiring,
-which I'm adding.
+diff --git a/tools/testing/selftests/tpm2/tpm2_tests.py b/tools/testing/sel=
+ftests/tpm2/tpm2_tests.py
+index ffe98b5c8d22..32ba07431074 100644
+--- a/tools/testing/selftests/tpm2/tpm2_tests.py
++++ b/tools/testing/selftests/tpm2/tpm2_tests.py
+@@ -237,7 +237,7 @@ class SmokeTest(unittest.TestCase):
+=20
+ class SpaceTest(unittest.TestCase):
+     def setUp(self):
+-        logging.basicConfig(filename=3D'SpaceTest.log', level=3Dlogging.DE=
+BUG)
++        logging.basicConfig(filename=3Df"{os.environ['OUTPUT']}/SpaceTest.=
+log", level=3Dlogging.DEBUG)
+=20
+     def test_make_two_spaces(self):
+         log =3D logging.getLogger(__name__)
+@@ -305,7 +305,7 @@ class SpaceTest(unittest.TestCase):
+=20
+ class AsyncTest(unittest.TestCase):
+     def setUp(self):
+-        logging.basicConfig(filename=3D'AsyncTest.log', level=3Dlogging.DE=
+BUG)
++        logging.basicConfig(filename=3Df"{os.environ['OUTPUT']}/AsyncTest.=
+log", level=3Dlogging.DEBUG)
+=20
+     def test_async(self):
+         log =3D logging.getLogger(__name__)
+--=20
+2.51.3
 
-Release pages will also contain prebuilt x64/arm64 Win32 executables.
-
-Br, Jarkko
