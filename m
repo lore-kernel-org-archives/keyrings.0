@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797466109;
-	b=dXO0Ms21Bn6bCLAOgr1vSgdyFqjm0zL+OGn/Ye9hfvBl7VHrAuuZFqHN7rUU+5KALCso
-	 okNWwAu7pD9ZsEzF6FUt3vtrpB1PEBfySYJVQBDVyra+QX3LGwEhZMqwEoDBaJaLMbnrQ
-	 FUOcw1PjtfvZXjwjETfslimFtxkkzWHvmtPAJ19T0x4lrBiK/bNLzvDdwirXOMR1Ia6y+
-	 Dvx1ZcRxpAb/dfmNBTUI67psKh6WSHMJAC2pxdoCDw1Z40hHnt4aQXNwYNMw7rjO24cFQ
-	 R+Z1accSMcRzu3Fg2RgADaox3/jjJmoFIan3azTsNtZs4ZEmoaYgN1kTQg5o0Oe+YDg==
+	t=1797466113;
+	b=AhFpG3m+2EE+gN3Tk+FFSYUctrp5clwHJvujKswKqTFvRaaK2sG0oH5sr/67V3VoU2CJ
+	 C28YrsGexJ/L9WO6LBtWwcmwggqeb+TbWwcav8NEIgIqqDmqf2t2mdeA1yk4f/tqp1xC5
+	 xUBW8ogfxPODoVcLsg0Jjuj7J2Abdt9sGy5SZ2AKSRfQu6ZMIc1e0EixZNXCw5/hcExNA
+	 IeaRtCsq9aK4xG2EKj9Bp3ZMXOcKMMsTREpW4WOuA1tnz9IRDBH22quqFSfsbeK15P03N
+	 69sHN9sjkTtciC2hLwC2KTbuzYumLtZIsj4YuqCR3eW0Nm/49kYGQODsyXFT9q+LqHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797466109;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797466113;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=GPqzdQ3yyvieES9Aj+GOzMaYE85W+ZTgtOu8D/Bfn/s=;
-	b=uf4nrPD49zdjWXOuQrePE1za2xiVKPOlcnitkuzisTdgv3Ff9ecMyCPE+RZK5Urc+2La
-	 xLfRMzDoJ/2nKWxrLJhpqqFRy401IB25V1LPBRx0oggdnfBR9sIXE+/faUPHmb1QIwRSm
-	 mPo+61QRBsQ04t5ndq1k1AUdTkYnTfWwHqR5AZOYdA1YtPmvUAik6Dq5WTOp8s+CDfdx5
-	 K5FzFpvSWedGaLT+9Js9PsKiLkf6+9yCdACNs1Y5rRBTu6s6r0atERgTokEEtmIGouSVE
-	 a8Hc7lk4pheCPzG95OLzTN1pws8YfbUw9SWLlCJPKGa0iakbAGKaqIwYy15crH0xRIA==
+	bh=G7ksi6tbxU6Z9aTe0Q1T5/vcoKIQlKaBUx6LLjhsBHU=;
+	b=Oi2Yef5UyeCUsZshZJ4sv0UO4Yn2TYg0ZWbRjNLmz4Vw1WhtDpOTcQpffzBrUrVCgr9u
+	 triBEHNa85aL1w4Y0KALEprGnag0zQYpVvCtcbF84+njA93162a7Ut5uRt+Ux8IayCBrI
+	 nK7jTCq5Dw2ZKLprGu873qPxQYcOpXtLrDcSiftR3Meo7ia78VeFvfyEgRDUD5opjN6VF
+	 Bw3Jpi1d6ODARPmJTtUXU4fysYzeItDiVmUdg1poidAs4/1gAccT3ZpYILR5fbe2In0NA
+	 RoMsMe7YnTUbIlSg9cKulZxBmJ9v2OHl1KhLYWtJ7fTkfdl0t0Jl/L3B432FnmzIkqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PvbYTZz5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HCTNhAAQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id A5C1B606A326;
-	Thu, 17 Dec 2026 00:08:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 6150A606A322;
+	Thu, 17 Dec 2026 00:08:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PvbYTZz5
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 7EA4F1F01568;
-	Thu, 17 Dec 2026 00:08:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HCTNhAAQ
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 4EAEC1F01565;
+	Thu, 17 Dec 2026 00:08:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797466109;
-	bh=GPqzdQ3yyvieES9Aj+GOzMaYE85W+ZTgtOu8D/Bfn/s=;
+	s=k20260515; t=1797466113;
+	bh=G7ksi6tbxU6Z9aTe0Q1T5/vcoKIQlKaBUx6LLjhsBHU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PvbYTZz5GeOF1Frjs7PcD01FQl+17+fkRcsFi0KwutKJq+4XMixzR7BLeNtNzqsaz
-	 y1gJAJ1C6eNEnVl81I69BLwjHsUy8fo5DUmEDV/hq5otBRzRvf1uYhrMxo4aSaQTaZ
-	 a3McUNVe1sEkU2yybQfmoV3e8Pu9ogoQvhV9jMzqQpRKbei8fkp3cNdQ7akEjb1GL1
-	 f3gmvMkLAxfBG2bMIWOoK1+bx1OA9vHv8INruotVs2JDPnNkWi9Gt/tRSti3FojK3U
-	 UnHkySgEIBl2bNQIpDfYSzE8WfU1uZqjjjQMc8mBerhqAx1gLNlN2+jizkbQizzeQg
-	 uktRrd7b/ZKjg==
+	b=HCTNhAAQ3X+yivi0DE5p/JeGwyLqrDIcBQfka9NPtcWxuhvXiMaeOy0auvr8TW0lK
+	 +YNHYFiAiahmWELIMOazvdu/mBzV25ydhMOhX9/AfTvvjdIkffb0oMnQZr1SaDt+u/
+	 0qKvKyyOtEXToXIR28d50QBLVguRLGKIWLLEiP3eAhx0dykhG/uMqnitSc+i1syVkL
+	 D1pMQTxeV5RZQRfUlSs/fA2TO5zcRn690qtbTtDN73Hw89FUPOn3v94AA7+5ClU4c/
+	 OtixG/nU1SWcv9Ar7nL27UrxSRX4CYkB/yVOosx0UZruvJBxTynbd6HfXcjYh+ycx5
+	 6UoMdXfXkS7sg==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: keyrings@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>,
@@ -75,10 +75,10 @@ Cc: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>,
 	Shuah Khan <skhan@linuxfoundation.org>,
 	sigma star Kernel Team <upstream+dcp@sigma-star.at>,
 	Sumit Garg <sumit.garg@kernel.org>,
-	Jonathan McDowell <noodles@meta.com>
-Subject: [PATCH v4 05/37] tpm: Copy only modified data in tpm2_save_space()
-Date: Thu, 17 Dec 2026 02:07:30 +0200
-Message-ID: <20261217000802.3450604-6-jarkko@kernel.org>
+	Jonathan McDowell <noodles@earth.li>
+Subject: [PATCH v4 06/37] KEYS: trusted: Inline tpm2_buf_append_auth()
+Date: Thu, 17 Dec 2026 02:07:31 +0200
+Message-ID: <20261217000802.3450604-7-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261217000802.3450604-1-jarkko@kernel.org>
 References: <20261217000802.3450604-1-jarkko@kernel.org>
@@ -95,141 +95,73 @@ Content-Transfer-Encoding: 8bit
 
 From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 
-tpm2_prepare_space() and tpm2_commit_space() copy both 16 KiB buffers even
-when only a few contexts are in use.
+tpm2_buf_append_auth() has one caller and most arguments are constant.
+Append the authorization fields directly at the call site.
 
-Load contexts directly from the per-file buffers. Once both save loops
-succeed, use the final offsets from tpm2_save_context() to copy back only
-the bytes written to chip->work_space.
-
-Cc: Jason Gunthorpe <jgg@ziepe.ca>
-Cc: Jonathan McDowell <noodles@meta.com>
-Cc: linux-integrity@vger.kernel.org
+Reviewed-by: Jonathan McDowell <noodles@earth.li>
 Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 ---
- drivers/char/tpm/tpm2-space.c | 37 ++++++++++++++++-------------------
- 1 file changed, 17 insertions(+), 20 deletions(-)
+ security/keys/trusted-keys/trusted_tpm2.c | 40 ++++-------------------
+ 1 file changed, 7 insertions(+), 33 deletions(-)
 
-diff --git a/drivers/char/tpm/tpm2-space.c b/drivers/char/tpm/tpm2-space.c
-index 947731e14386..f2454a871917 100644
---- a/drivers/char/tpm/tpm2-space.c
-+++ b/drivers/char/tpm/tpm2-space.c
-@@ -158,7 +158,7 @@ void tpm2_flush_space(struct tpm_chip *chip)
- 	tpm2_flush_sessions(chip, space);
- }
- 
--static int tpm2_load_space(struct tpm_chip *chip)
-+static int tpm2_load_space(struct tpm_chip *chip, const struct tpm_space *src)
- {
- 	struct tpm_space *space = &chip->work_space;
- 	unsigned int offset;
-@@ -175,7 +175,7 @@ static int tpm2_load_space(struct tpm_chip *chip)
- 			return -EFAULT;
- 		}
- 
--		rc = tpm2_load_context(chip, space->context_buf, &offset,
-+		rc = tpm2_load_context(chip, src->context_buf, &offset,
- 				       &space->context_tbl[i]);
- 		if (rc)
- 			return rc;
-@@ -187,8 +187,7 @@ static int tpm2_load_space(struct tpm_chip *chip)
- 		if (!space->session_tbl[i])
- 			continue;
- 
--		rc = tpm2_load_context(chip, space->session_buf,
--				       &offset, &handle);
-+		rc = tpm2_load_context(chip, src->session_buf, &offset, &handle);
- 		if (rc == -ENOENT) {
- 			/* load failed, just forget session */
- 			space->session_tbl[i] = 0;
-@@ -293,12 +292,8 @@ int tpm2_prepare_space(struct tpm_chip *chip, struct tpm_space *space, u8 *cmd,
- 	       sizeof(space->context_tbl));
- 	memcpy(&chip->work_space.session_tbl, &space->session_tbl,
- 	       sizeof(space->session_tbl));
--	memcpy(chip->work_space.context_buf, space->context_buf,
--	       space->buf_size);
--	memcpy(chip->work_space.session_buf, space->session_buf,
--	       space->buf_size);
- 
--	rc = tpm2_load_space(chip);
-+	rc = tpm2_load_space(chip, space);
- 	if (rc) {
- 		tpm2_flush_space(chip);
- 		return rc;
-@@ -459,20 +454,21 @@ static int tpm2_map_response_body(struct tpm_chip *chip, u8 *rsp, size_t len)
+diff --git a/security/keys/trusted-keys/trusted_tpm2.c b/security/keys/trusted-keys/trusted_tpm2.c
+index df56901cb13d..32d90a1f8357 100644
+--- a/security/keys/trusted-keys/trusted_tpm2.c
++++ b/security/keys/trusted-keys/trusted_tpm2.c
+@@ -197,36 +197,6 @@ int tpm2_key_priv(void *context, size_t hdrlen,
  	return 0;
  }
  
--static int tpm2_save_space(struct tpm_chip *chip)
-+static int tpm2_save_space(struct tpm_chip *chip, struct tpm_space *dst)
- {
- 	struct tpm_space *space = &chip->work_space;
--	unsigned int offset;
-+	unsigned int context_size = 0;
-+	unsigned int session_size = 0;
- 	int i;
- 	int rc;
- 
--	for (i = 0, offset = 0; i < ARRAY_SIZE(space->context_tbl); i++) {
-+	for (i = 0; i < ARRAY_SIZE(space->context_tbl); i++) {
- 		if (!(space->context_tbl[i] && ~space->context_tbl[i]))
- 			continue;
- 
- 		rc = tpm2_save_context(chip, space->context_tbl[i],
- 				       space->context_buf, space->buf_size,
--				       &offset);
-+				       &context_size);
- 		if (rc == -ENOENT) {
- 			space->context_tbl[i] = 0;
- 			continue;
-@@ -483,13 +479,13 @@ static int tpm2_save_space(struct tpm_chip *chip)
- 		space->context_tbl[i] = ~0;
- 	}
- 
--	for (i = 0, offset = 0; i < ARRAY_SIZE(space->session_tbl); i++) {
-+	for (i = 0; i < ARRAY_SIZE(space->session_tbl); i++) {
- 		if (!space->session_tbl[i])
- 			continue;
- 
- 		rc = tpm2_save_context(chip, space->session_tbl[i],
- 				       space->session_buf, space->buf_size,
--				       &offset);
-+				       &session_size);
- 		if (rc == -ENOENT) {
- 			/* handle error saving session, just forget it */
- 			space->session_tbl[i] = 0;
-@@ -499,6 +495,11 @@ static int tpm2_save_space(struct tpm_chip *chip)
- 		}
- 	}
- 
-+	if (context_size)
-+		memcpy(dst->context_buf, space->context_buf, context_size);
-+	if (session_size)
-+		memcpy(dst->session_buf, space->session_buf, session_size);
+-/**
+- * tpm2_buf_append_auth() - append TPMS_AUTH_COMMAND to the buffer.
+- *
+- * @buf: an allocated tpm_buf instance
+- * @session_handle: session handle
+- * @nonce: the session nonce, may be NULL if not used
+- * @nonce_len: the session nonce length, may be 0 if not used
+- * @attributes: the session attributes
+- * @hmac: the session HMAC or password, may be NULL if not used
+- * @hmac_len: the session HMAC or password length, maybe 0 if not used
+- */
+-static void tpm2_buf_append_auth(struct tpm_buf *buf, u32 session_handle,
+-				 const u8 *nonce, u16 nonce_len,
+-				 u8 attributes,
+-				 const u8 *hmac, u16 hmac_len)
+-{
+-	tpm_buf_append_u32(buf, 9 + nonce_len + hmac_len);
+-	tpm_buf_append_u32(buf, session_handle);
+-	tpm_buf_append_u16(buf, nonce_len);
+-
+-	if (nonce && nonce_len)
+-		tpm_buf_append(buf, nonce, nonce_len);
+-
+-	tpm_buf_append_u8(buf, attributes);
+-	tpm_buf_append_u16(buf, hmac_len);
+-
+-	if (hmac && hmac_len)
+-		tpm_buf_append(buf, hmac, hmac_len);
+-}
+-
+ /**
+  * tpm2_seal_trusted() - seal the payload of a trusted key
+  *
+@@ -538,9 +508,13 @@ static int tpm2_unseal_cmd(struct tpm_chip *chip,
+ 		 * could repeat our actions with the exfiltrated
+ 		 * password.
+ 		 */
+-		tpm2_buf_append_auth(buf, private->policyhandle,
+-				     NULL /* nonce */, 0, 0,
+-				     private->blobauth, private->blobauth_len);
++		tpm_buf_append_u32(buf, 9 + private->blobauth_len);
++		tpm_buf_append_u32(buf, private->policyhandle);
++		tpm_buf_append_u16(buf, 0);
++		tpm_buf_append_u8(buf, 0);
++		tpm_buf_append_u16(buf, private->blobauth_len);
++		tpm_buf_append(buf, private->blobauth, private->blobauth_len);
 +
- 	return 0;
- }
- 
-@@ -523,7 +524,7 @@ int tpm2_commit_space(struct tpm_chip *chip, struct tpm_space *space,
- 		goto out;
- 	}
- 
--	rc = tpm2_save_space(chip);
-+	rc = tpm2_save_space(chip, space);
- 	if (rc) {
- 		tpm2_flush_space(chip);
- 		goto out;
-@@ -535,10 +536,6 @@ int tpm2_commit_space(struct tpm_chip *chip, struct tpm_space *space,
- 	       sizeof(space->context_tbl));
- 	memcpy(&space->session_tbl, &chip->work_space.session_tbl,
- 	       sizeof(space->session_tbl));
--	memcpy(space->context_buf, chip->work_space.context_buf,
--	       space->buf_size);
--	memcpy(space->session_buf, chip->work_space.session_buf,
--	       space->buf_size);
- 
- 	return 0;
- out:
+ 		if (tpm2_chip_auth(chip))
+ 			tpm_buf_append_hmac_session(chip, buf, TPM2_SA_ENCRYPT,
+ 						    NULL, 0);
 -- 
 2.47.3
 
