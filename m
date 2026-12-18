@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797594367;
-	b=P4KI4V+Wb/uTP6U8v4keC6g4VtAfZ0neqOaXlsumM8PRdbu1Lyfp0XVRoBFB5DMr+0g4
-	 VITml3UMYPbAm4WdVAkbVbx7AzIgx3Vn9/Qut2pRKY+rHkMivibFOm9fhKykpT/B9e8pA
-	 o/8h1zM5gV1pkg7pCbLGiwltOlzi4vDRI2wif9yImGwAlb6QZaPHyoAuPg5o+uqoTKpqU
-	 UjAe5PFbE5Y+UldayUu7lok+Vx3KqGHLrowHCIQruuip4vXHLcQZEdik6p2mQo6ovueqA
-	 sVzLfpUe4CWZpXClmOcoEf2GNjnPi1m9g1gQLvbqKdR7F2G7PZlALZ57R8MsS5kMElg==
+	t=1797594396;
+	b=cNdCBqd12m5eaLOhdOtsWQmAYrw2XMJgoflr81o+I5pJtkcIkr6VWS87eAmoXAUjkBKr
+	 Hgow79hrusKUGlocawkl2Kb5XxI6c+9fwSI6pQvVHm/Swo3o6Ldm/c+QJkCbxozmYibM9
+	 5VJE0PutFRLgKUgRJNsiwPdBkEDNXtxVB9Q6VNYO8DFEP4UQ3xvvwNII570lOkL5aRTaE
+	 26ds4CZ3DOPc6Am7KXeb1C154BHpYVZvyXCEtQtKQDbKQxRTLgLjBeKGBxb+JXv8Nozw3
+	 kxAWtXMM7koJswYhtnVcpDr+K7fIfyJZkqrSmSHlGXbiqwLT2nGoSfixIXuC97KC8pQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797594367;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797594396;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
 	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=j1028Db5tMzaQ5Jlx/hQ0Z2o15u3+53GaNhxqgRqLRY=;
-	b=afo9yPavzbQoUjyLoKqjWhKnk4lBzuz00hbcoqYF04pfy7Xlxs0q6LoWwH6EZviwt7sl
-	 SgF3Xve1unmduSNspFl6LY4Yom7t33WMnbvIb5vet56JGtD35F8Gmes6GVEIOcgJbsoF0
-	 k9pGYWG0tvIrbaTJf7/31UYp0hXABQ/wOKnEGx/R0dyBTAWfhi0lBDx2+y0uuozXDLW2V
-	 7ApBgGeCEBxEluTvCg8z+esne+BBEuebvTaBx/2lhr+p/IGq+k66CAIsZkfQaBpfkXEUQ
-	 9mTObl62e7PADkEvkBryzeuTmrljhBZGIs+zayo+wABiQq91BvkBR6Wvg4c7vpsdXRw==
+	bh=rGEUSfD+2srUIpMCrL2lKhd+370hHRVNBvE51ZQeozo=;
+	b=4QJTBzAy994zDoa6Na9QrTsBb9e7tBCcrqtbf8fjt8gvUUV9CaRB5DLbcuVx8DhHixWv
+	 +IWM0qfuT0vwlIKSVwHvK+yKFOxMe4F2QfnJ59GIzQ3hRWDm2VxnVnYrhxoIiRQKUsXUX
+	 JM0o/tqFYiOUvCQn6rLu2OR3hZ8jDwAuIsVdILYFq+C8e3sqc3YdZ2XYuhC7cJkIKzoiA
+	 VHMbFQztmsa3rca7PcIbTWong+vfziLBi6rYb/Cc9ezeIVvb/+w7brXmrlmh5Wr2QPUdu
+	 HdFAQwbYoHwP6PyRFo+v9s4sruvNmrYE/9Xx7QBm38HAej/Vjwf3J9hYgxUWO93bXvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fsPS6DYZ;
-	arc=none smtp.remote-ip=74.125.224.137
-Received: from mail-yx2-f9.google.com (mail-yx2-f9.google.com [74.125.224.137])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Sjwe8X2r;
+	arc=none smtp.remote-ip=74.125.224.130
+Received: from mail-yx2-f2.google.com (mail-yx2-f2.google.com [74.125.224.130])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE7A0606A32F
-	for <keyrings@vger.kernel.org>; Fri, 18 Dec 2026 11:46:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE7A0606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48283606A32F
+	for <keyrings@vger.kernel.org>; Fri, 18 Dec 2026 11:46:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48283606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fsPS6DYZ
-Received: by mail-yx2-f9.google.com with SMTP id 00721157ae682-8b507dc8215so2314967b3.1
-        for <keyrings@vger.kernel.org>; Fri, 18 Dec 2026 03:46:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Sjwe8X2r
+Received: by mail-yx2-f2.google.com with SMTP id 00721157ae682-8b72a042330so5303887b3.1
+        for <keyrings@vger.kernel.org>; Fri, 18 Dec 2026 03:46:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797594365; x=1798199165; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797594394; x=1798199194; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=j1028Db5tMzaQ5Jlx/hQ0Z2o15u3+53GaNhxqgRqLRY=;
-        b=fsPS6DYZSi8mQWnx5FHv+bDT7UYyktZKOQWHwSpFlz4i72hmW/kVI6Cx3kFj4GTbR/
-         ZefxEi46SdGtCb+2Am1zGFAx+Ji2Ac6i/lKzAduQl+YuCKjp+TvvM4uvgVaqCROsYkSQ
-         GfVsfzj8C+TpmZYGvjzC/U3uLeuQT9fyahkdghHh/KXi0y2kjEGPizzLMgrgt+3ZUfVu
-         yiGRSia6hcww4qh0qtehgddWFfdF/CXxhlve21QsxcoMwJ6RtFr1ewM/Z31zAGnukf/F
-         wVJqnVGp8oU0odxT9ci7W496Ec7bDGFnrze4318BeK+mACkDzK2kKipwmcGg0n93LBH2
-         wudg==
+        bh=rGEUSfD+2srUIpMCrL2lKhd+370hHRVNBvE51ZQeozo=;
+        b=Sjwe8X2r/ARQEV6aCE9I92BW3xFInjEic3uE60PD17nPOTHpdzEY/Lk2PKTuYCUlyy
+         rup19yweMhhhoen89TpRk7s4SBlE0Al59NFyAfNekIDGA9LNNsYIR553fJADnkg7IRe0
+         +o5E/oBjNDbpS4UKwFBRO8Vh54LRD3OoYg0yb+rij17Ty5bjQG8X6miz0eSs1lN0VFEJ
+         axGulsz0/l78jDiyDVHvsbfImCKN8mwFBHXoqLfFts4BcWIF6H7vzsvVEQa22ydwUsxS
+         2cvdFErH7J2kz4t3PVvKA1AOvxCXXpIq3pyFjZUQ3I/H08GNCbdi7XDM758FAWOJNIiy
+         ddbA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797594365; x=1798199165;
+        d=1e100.net; s=20260707; t=1797594394; x=1798199194;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=j1028Db5tMzaQ5Jlx/hQ0Z2o15u3+53GaNhxqgRqLRY=;
-        b=QxuOUYC3X5AsCBiXzR3cdMrrizM00jI/jWMAH6xgR3FApiTniXC+2ErnqeaAPGw93l
-         ReJDPUNoTP3kbOIglLKGti+tNsZQPrtvKuoHxGczs1Gg+RG7DiYto5Wi3H1XhjW4cNBE
-         zXho5ODJgtMeBdVRLgjBmPXmzryoQYmKIfwK8JlbTuNeHhKCoIkBewYewawnvs2tPpm+
-         8K6UdZa1cveZVEncRCCv4v+NEyHR7uHq9CSQsxuoQg6VDdwuc7bIvjA5dNgM4JScAUyG
-         6CgjB2B6clC0TRUVoDwVWPSGMP6NgPGbLtkVSm+EaXoNu6CehrL3WvibptSodnlX2kSd
-         Mxyg==
-X-Forwarded-Encrypted: i=1; AL+hErHpbzdccAJzoNnNDIupf+Wh1+l1yBiNL3LEmpkjTDv6x97qDPiUphOwDLjbis8TCYiZMe8htMHgkA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEnL3O+Sf+R02HpBQX5vCUOVvOFjXQgkq0feZTonWH6BBEQ4a0k
-	SwHbgBdaCJRdSFfogdLBfLJv6F4aDPGr11b2v4HTVKdAiD/kNLPVG8/T
-X-Gm-Gg: AZFdTZdELcL2cM62zK0DrH+LBuKYhkk+XRlAYnnw8z1TSlEUdUEnalfY5wKt50Nz9I2
-	61xcv10hQa7AT8A7iZb/iH08nRx4zvtiuej7kZJAPrQuEo2t2NELFkF5pgUKcAqJgPZdb0HKKyy
-	u0WXHe4WfZ3Clnot1VKTnEk618k5YlxRCs1s9uTIYexR6BzHZpULRTqhwMPuLgu0cGlc7tb0Dro
-	9aGFIWOVvK3tL+jj9iTvOWBzFFwQg2J0kooziQozQaE8KF2dFegpgMep9mx6K6XmNV1x7G7XXBC
-	OuHXz7mJmOLhqtiRdmuLfac6M2lvIR8Q6rZgucq0Z0uucCGd9OOXQa0FudEYFudK0Lwob7uTNrw
-	yktER8s2fsU+hDuom65MT1CbdjCiy5UzOa0OqNjSVsmkJrmTXeguGtyKFunHFl6F3/6EzTLuV6A
-	oGhPCMNEJBO8G2e1/Pe+aUYHH47SLdMSm316+0pInBrlT0RokzUPH3s2IU4UHZ7El+eFb8oHOjS
-	WmDpKPSxAGotWgFcR361dEEa+KpOsNmufSMPG+3B2QJaacqXsPO1+MW9M2P/E35X3KIxKCXWTa+
-	AlN9FR/8mTZCGf2E9wx3U+WCn693SsQwc5M1YzCIY8zy4VXiDLnSGwf4zw==
-X-Received: by 2002:a05:690c:78e:b0:8b0:f116:122c with SMTP id 00721157ae682-8b7f3ae89d4mr7454157b3.8.1797594364928;
-        Fri, 18 Dec 2026 03:46:04 -0800 (PST)
+        bh=rGEUSfD+2srUIpMCrL2lKhd+370hHRVNBvE51ZQeozo=;
+        b=ikvf+2OPDPLpQYveo1lskxZ3qY9sbbzT1/KV1AojQiSMdxov1pEyv3agOfFdt9LSMq
+         1NrNhclBEWPg9SFpVv7SRvXITSAYH/c7OHjIroMmVbalW6KTsK2NR2F6D6667gRF/KPG
+         QahvB5LtBVabMisBCC3Ce11CrkX6DEipPVEDzNwktJcFr9qnfl2sXr7dQaxbAFK1I4/D
+         OISp3b2I+P+JxPyvQhyQiLI82B2tOFvmuvk2WR95AulKRwcPujwQZWyienAQcdqZ8Fk7
+         yZRu5N3zou2dRn9jkRO0KVf1FDCGtvEeS2wXUzucq95BVlLh6oHDMxkA/DH/FKJXZT2Q
+         xwSw==
+X-Forwarded-Encrypted: i=1; AL+hErG6+nwcMxf9XMUT6j8PYGHpPsc71KFNtJOYj2cTC5wUr3+M2E0ghkDF+jBNk+F735WWz8LcZfMbeQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFlNOwSVjULP2StCdwKrjsbZepGK8r7WcGm9nBBvPW0bNYk5+M0
+	hTlqtZpQUnWlN9jydUsoca9yD06AbKgDz/ab9tjXj4aNN4F5RZl0elkN
+X-Gm-Gg: AZFdTZcwIB7edXReOVzcrK1yE4yczgdSIVIpAyQrg6HgZ40i81Np/IWLcnBBPv1iNlC
+	InJ+2a+aS6/38Bgr9BTVozbDtQbPN7rkpAj1MhMuvYlRRdjd164nImN/QVZVrmT5/TIgoJoTqUp
+	2MD3sSuJeuA9a5dkHihp/ONuvp+6acWlcZM5zrKsNk/9LaJjxQMR4lByPVwq4H9ZKEBaLf3QOzD
+	Cvcrqy7w/ltjtSYNq0RTm2CJkYhczeZiYR949W5DvXbuOaWpco71ArwVcAsQQEKpH3EljuQLGnE
+	bO++lEJLFvLR4WFRDOYTzE7lstTYxd6VLzhjMmsQK7X8sdhudYEHflzqkE4yVgVwurUFK+oIbE7
+	e5r8kcI6GlVXuKo0idb1JBibWyXg0LBmFgypt+/CKibZDk5+Vhz53v0uGH1NsAgRdgMzd8/jYPl
+	yOZ7u6/OZkhTskYeZmF1+Po+1EuiOSErVG/QI95ec0iXzoT6lvjAKPbYMOTEx0rnHjKN7ogFQaL
+	q5ktPz6JGGDgf2P+cg1RDtKQ4a6PNN1z47elbNbabL+OCbb6f59g3Q28l0XUAAW9tl6t4XDxrCs
+	V5uckeis8pgYp+3nlNkxiW4wo4GULoJa3TGM+biKnK4bo8zIjB1+bW7m
+X-Received: by 2002:a05:690c:6893:b0:8b7:cc38:d3c9 with SMTP id 00721157ae682-8b7d8a3e031mr21053677b3.66.1797594394305;
+        Fri, 18 Dec 2026 03:46:34 -0800 (PST)
 Received: from [10.0.0.48] ([71.69.222.122])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7d04d8515sm27465667b3.4.2026.12.18.03.46.03
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7a8462cf4sm53180827b3.26.2026.12.18.03.46.33
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 03:46:04 -0800 (PST)
-Message-ID: <b6678338-15b7-4eef-9b7a-f3a8d5f52bf7@gmail.com>
-Date: Fri, 18 Dec 2026 06:46:03 -0500
+        Fri, 18 Dec 2026 03:46:33 -0800 (PST)
+Message-ID: <e3a7e0f0-f5b6-4783-b055-5be4a05d37bb@gmail.com>
+Date: Fri, 18 Dec 2026 06:46:32 -0500
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -93,7 +93,8 @@ List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v10 02/11] nvme-keyring: use user_describe()
+Subject: Re: [PATCH v10 05/11] nvme-auth: wait for authentication to finish
+ when changing keys
 To: Hannes Reinecke <hare@kernel.org>, Keith Busch <kbusch@kernel.org>,
  Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>,
  Sagi Grimberg <sagi@grimberg.me>, Hannes Reinecke <hare@suse.de>,
@@ -106,60 +107,96 @@ Cc: linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
  keyrings@vger.kernel.org, linux-doc@vger.kernel.org,
  linux-hardening@vger.kernel.org
 References: <20261218-dhchap-keyring-v4-v10-0-12bb3090bc9a@kernel.org>
- <20261218-dhchap-keyring-v4-v10-2-12bb3090bc9a@kernel.org>
+ <20261218-dhchap-keyring-v4-v10-5-12bb3090bc9a@kernel.org>
 Content-Language: en-US
 From: Martin Belanger <martin.nvme.dev@gmail.com>
-In-Reply-To: <20261218-dhchap-keyring-v4-v10-2-12bb3090bc9a@kernel.org>
+In-Reply-To: <20261218-dhchap-keyring-v4-v10-5-12bb3090bc9a@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 
 
 On 12/18/26 04:30, Hannes Reinecke wrote:
-> The .describe callbacks are indentical to user_describe(), so use
-> the generic function.
+> When changing DH-HMAC-CHAP keys in sysfs we need to wait for authentication
+> to complete on all queues. Otherwise the user might change the keys while
+> authentication is in progress, causing the authentication to fail and
+> I/O to be interrupted.
 > 
+> Fixes: f50fff73d620 ("nvme: implement In-Band authentication")
+> Reviewed-by: Sagi Grimberg <sagi@grimberg.me>
 > Signed-off-by: Hannes Reinecke <hare@kernel.org>
 
-Reviewed-by: Martin Belanger <martin.belanger@dell.com>
+Tested-by: Martin Belanger <martin.belanger@dell.com>
 
 > ---
->  drivers/nvme/common/keyring.c | 9 +--------
->  1 file changed, 1 insertion(+), 8 deletions(-)
+>  drivers/nvme/host/sysfs.c | 14 ++++++++++----
+>  1 file changed, 10 insertions(+), 4 deletions(-)
 > 
-> diff --git a/drivers/nvme/common/keyring.c b/drivers/nvme/common/keyring.c
-> index 87cb51e1f5a7f330af4705f4058f661d15f5984a..04dc2f6007f2576519d6c7eec112fc37137cbbd0 100644
-> --- a/drivers/nvme/common/keyring.c
-> +++ b/drivers/nvme/common/keyring.c
-> @@ -4,7 +4,6 @@
->   */
+> diff --git a/drivers/nvme/host/sysfs.c b/drivers/nvme/host/sysfs.c
+> index 35f871e3e0c0ae49b390f0fb64c538796207a98f..13f3229b36a5319f5cd66cbe662a3234df06f9a4 100644
+> --- a/drivers/nvme/host/sysfs.c
+> +++ b/drivers/nvme/host/sysfs.c
+> @@ -843,7 +843,6 @@ static ssize_t dhchap_secret_store(struct device *dev,
+>  	if (!dhchap_secret)
+>  		return -ENOMEM;
+>  	memcpy(dhchap_secret, buf, count);
+> -	nvme_auth_stop(ctrl);
+>  	if (strcmp(dhchap_secret, opts->dhchap_secret)) {
+>  		struct nvme_dhchap_key *key, *host_key;
+>  		int ret;
+> @@ -854,17 +853,21 @@ static ssize_t dhchap_secret_store(struct device *dev,
+>  			return ret;
+>  		}
+>  		kfree_sensitive(opts->dhchap_secret);
+> +		nvme_auth_stop(ctrl);
+>  		opts->dhchap_secret = dhchap_secret;
+>  		host_key = ctrl->host_key;
+>  		mutex_lock(&ctrl->dhchap_auth_mutex);
+>  		ctrl->host_key = key;
+>  		mutex_unlock(&ctrl->dhchap_auth_mutex);
+>  		nvme_auth_free_key(host_key);
+> -	} else
+> +	} else {
+>  		kfree_sensitive(dhchap_secret);
+> +		nvme_auth_stop(ctrl);
+> +	}
+>  	/* Start re-authentication */
+>  	dev_info(ctrl->device, "re-authenticating controller\n");
+>  	queue_work(nvme_wq, &ctrl->dhchap_auth_work);
+> +	flush_work(&ctrl->dhchap_auth_work);
 >  
->  #include <linux/module.h>
-> -#include <linux/seq_file.h>
->  #include <linux/key-type.h>
->  #include <keys/user-type.h>
->  #include <linux/nvme.h>
-> @@ -42,12 +41,6 @@ struct key *nvme_tls_key_lookup(key_serial_t key_id)
+>  	return count;
 >  }
->  EXPORT_SYMBOL_GPL(nvme_tls_key_lookup);
+> @@ -900,7 +903,6 @@ static ssize_t dhchap_ctrl_secret_store(struct device *dev,
+>  	if (!dhchap_secret)
+>  		return -ENOMEM;
+>  	memcpy(dhchap_secret, buf, count);
+> -	nvme_auth_stop(ctrl);
+>  	if (strcmp(dhchap_secret, opts->dhchap_ctrl_secret)) {
+>  		struct nvme_dhchap_key *key, *ctrl_key;
+>  		int ret;
+> @@ -911,17 +913,21 @@ static ssize_t dhchap_ctrl_secret_store(struct device *dev,
+>  			return ret;
+>  		}
+>  		kfree_sensitive(opts->dhchap_ctrl_secret);
+> +		nvme_auth_stop(ctrl);
+>  		opts->dhchap_ctrl_secret = dhchap_secret;
+>  		ctrl_key = ctrl->ctrl_key;
+>  		mutex_lock(&ctrl->dhchap_auth_mutex);
+>  		ctrl->ctrl_key = key;
+>  		mutex_unlock(&ctrl->dhchap_auth_mutex);
+>  		nvme_auth_free_key(ctrl_key);
+> -	} else
+> +	} else {
+>  		kfree_sensitive(dhchap_secret);
+> +		nvme_auth_stop(ctrl);
+> +	}
+>  	/* Start re-authentication */
+>  	dev_info(ctrl->device, "re-authenticating controller\n");
+>  	queue_work(nvme_wq, &ctrl->dhchap_auth_work);
+> +	flush_work(&ctrl->dhchap_auth_work);
 >  
-> -static void nvme_tls_psk_describe(const struct key *key, struct seq_file *m)
-> -{
-> -	seq_puts(m, key->description);
-> -	seq_printf(m, ": %u", key->datalen);
-> -}
-> -
->  static bool nvme_tls_psk_match(const struct key *key,
->  			       const struct key_match_data *match_data)
->  {
-> @@ -85,7 +78,7 @@ static struct key_type nvme_tls_psk_key_type = {
->  	.instantiate    = generic_key_instantiate,
->  	.revoke         = user_revoke,
->  	.destroy        = user_destroy,
-> -	.describe       = nvme_tls_psk_describe,
-> +	.describe       = user_describe,
->  	.read           = user_read,
->  };
->  
+>  	return count;
+>  }
 > 
 
