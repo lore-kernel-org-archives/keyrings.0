@@ -1,104 +1,102 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797603993;
-	b=SK3qIZAOr6acPGrthBpXBIptwDLGh8L9caKyvKBWPX6yfGkbJFIVyh2Pz5UGnjhNPX/9
-	 HL9b5329kOuhoK2siqvWatSwFZaJYcdtX9tN326waqKxg8V18JHj9z3Fisn6oeQQcNkEP
-	 kz4sO3hUtI9ALXEHrORha3264DJO+Ox8MdmS+UMjrhVMdlRwDKKyjlwxRHn1aHjbmwJjP
-	 rlQr7asHTrGO7zgA30hpeg1Rl6TBkYVqv3kvxx6s7tNcT7XPzc/7IWVxiD0DABEIf/XTd
-	 n38aWZ4QddyxjsucXSpqvCC8wwOam+i9eK3gugFfEvBH2N387GUnM0mZXlW8EqqM3cg==
+	t=1797604240;
+	b=lYyJtI2xzJQuo0WWsg90FHpJaOTtb+7Oe4EgpKJC7O2JlX4IyFtMxSxYVbzJhWZ/SK84
+	 3ZMjy+8NaZigN7adhjVMsoUDfHRwJbJbcJx/V/kuqWe0G6ksaXleWhQOgepQM4QjDRLvk
+	 Qy9BWCYy6oYcmbgOI4t+MEzm1fmwTu7XMtwumnzqmk5/QLoP2HE8PIwElXY4LtRKHkRDU
+	 5jf20DQHE3gYMtv0F437QU8HDjW5ne84WikdfaDGa91QpBXB4oPGrquUFk45WLg+KbZwY
+	 EfSNW1R6vugBkS0mgDRFyEFLR+UTOu6v+Uyj2xTZ355bx3SbcRgHoIz3LWJ+pesW80A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797603993;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797604240;
 	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
 	 DKIM-Signature:Received:Received:Message-ID:Date:MIME-Version:
 	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Rspamd-Queue-Id:
-	 X-Rspamd-Action:X-Spam-Flag:X-Rspamd-Server:X-Spamd-Result:
-	 X-Spam-Level:X-Spam-Score;
-	bh=4YXxms/VBd4qeMfCMQEtPT8Sfw6rP9RQlrofmdnGqfk=;
-	b=thCKiy/ZwpMKfHNiJ5i6Q6nFYI0HT5rjbyPbDoi0pncdl326N5PoZq9WEF9VCJEjmcbT
-	 UB6009U3qlcmOdIvJEFqo2AJ20B9P+ipwA5jmqw7sNdE+M+i9gQf/UAvZW8c0wpTdFT6C
-	 gZ9xGh4LquNpf+W7t4lUwxhWgQ6Iu0c2RIZP9aLw1yugfKdQP+DywRi34HTzsOu5HMAEU
-	 DVW+1hJg4zhAZWMrjNUzCTUtETaV6oE1QIKQRthiantWwAJcGl3bd5CuWVeAwa/J/a7sV
-	 2qmeRHNhwT0Ul1HzIFnPbkCSiwx7M67m1BO2l/ObksFtcBYPLjaCIgFn4K3lEjhL+ng==
+	 Content-Type:Content-Transfer-Encoding:X-Spam-Flag:X-Spam-Score:
+	 X-Spamd-Result:X-Spam-Level;
+	bh=WdnN8qrq9mak9C2juj7UsjwwBU/TvUya2tndX1lvEPw=;
+	b=0RMr3a33Qk0xHbw46SXIoEWGIBerlOB/xl3ZOMtPW8SIZE0oC+5jkXdM986XKmA9gWd/
+	 E2njNTc9w0myTQxEclq/UNA8+AkHSdxIWR/icLVpzEZjwX3ff5okhovdvW9UDM1vtbJlw
+	 f6VIk2ZuStiuY9hMmTTOaITgGWT+oryAamzjJCE/p9LDyj8/7YbJXZ6mkFpd01yjX3P++
+	 N4qRRfAcaIwjyc1CkpjM2qMQXhK+i55pXT1g6I2R76R+sEqtGD3i2Cq2Cix4JJYSuJKA8
+	 XbaQkG0LaP0a8sz4VD2kFpJOsOtcn1WUhYpolbIWKzJp2OcQSIOnHyBcHkRBsaeRIHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=suse.de;
 	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=zlHDcJpJ;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=fhuaXbqJ;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=zlHDcJpJ;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=fhuaXbqJ;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=j+dOukwi;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=xZlMebOk;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=j+dOukwi;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=xZlMebOk;
 	arc=none smtp.remote-ip=195.135.223.130
 Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20280606A32E
-	for <keyrings@vger.kernel.org>; Fri, 18 Dec 2026 14:26:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20280606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6586606A33A
+	for <keyrings@vger.kernel.org>; Fri, 18 Dec 2026 14:30:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6586606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=zlHDcJpJ;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=fhuaXbqJ;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=zlHDcJpJ;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=fhuaXbqJ
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=j+dOukwi;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=xZlMebOk;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=j+dOukwi;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=xZlMebOk
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 7CDDD2236E;
-	Fri, 18 Dec 2026 14:26:28 +0000 (UTC)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 99E4121DA9;
+	Fri, 18 Dec 2026 14:30:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797603988; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	t=1797604237; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=4YXxms/VBd4qeMfCMQEtPT8Sfw6rP9RQlrofmdnGqfk=;
-	b=zlHDcJpJQGS/fp8CDJYKmC+Ged9/QHKPDGOvYg6E4jJYVcG9H2iK4oQDQKFcYOeQeid3ud
-	tU8zZPVXefcFWnV82E3Ns95i21flgaPbXnGFyIBbVX31AKkY36Syi3ITWhl19D0SR2kIAd
-	duE8dpMdpO0OxkaNSWpLdiFKPwjFNgk=
+	bh=WdnN8qrq9mak9C2juj7UsjwwBU/TvUya2tndX1lvEPw=;
+	b=j+dOukwiW83rA/JLUM7TEgd8CW1NMjdhUbjnjM+s3nfFxb04u5/iAct/qW6aT6YlYSalHS
+	UkMNxWlCBvf9WyJ+Lxk7qqvgA3Y2WTk0B9kqk30gFg7fRB3I2ainL2s9abqTXk9jHYif9X
+	1f06cxL6cUaWwOv7K4zX/qcGlxBcX7Q=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797603988;
+	s=susede2_ed25519; t=1797604237;
 	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=4YXxms/VBd4qeMfCMQEtPT8Sfw6rP9RQlrofmdnGqfk=;
-	b=fhuaXbqJXs3Q21YtjAmkCeOs00inKfCkrwnMWFM1LxRlv29oxvJntxyWht1t2nrHNmVpMn
-	OCY+2u+isGbI2hBQ==
+	bh=WdnN8qrq9mak9C2juj7UsjwwBU/TvUya2tndX1lvEPw=;
+	b=xZlMebOkbvGw3wFLdtyKCM4Th4qlHRgiVV0KdbplUVjQHZM322m+Lt4vTKUhHnSe32cxoV
+	mNG/Rjzl5r5NR2CQ==
 Authentication-Results: smtp-out1.suse.de;
-	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=zlHDcJpJ;
-	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=fhuaXbqJ
+	none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797603988; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	t=1797604237; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=4YXxms/VBd4qeMfCMQEtPT8Sfw6rP9RQlrofmdnGqfk=;
-	b=zlHDcJpJQGS/fp8CDJYKmC+Ged9/QHKPDGOvYg6E4jJYVcG9H2iK4oQDQKFcYOeQeid3ud
-	tU8zZPVXefcFWnV82E3Ns95i21flgaPbXnGFyIBbVX31AKkY36Syi3ITWhl19D0SR2kIAd
-	duE8dpMdpO0OxkaNSWpLdiFKPwjFNgk=
+	bh=WdnN8qrq9mak9C2juj7UsjwwBU/TvUya2tndX1lvEPw=;
+	b=j+dOukwiW83rA/JLUM7TEgd8CW1NMjdhUbjnjM+s3nfFxb04u5/iAct/qW6aT6YlYSalHS
+	UkMNxWlCBvf9WyJ+Lxk7qqvgA3Y2WTk0B9kqk30gFg7fRB3I2ainL2s9abqTXk9jHYif9X
+	1f06cxL6cUaWwOv7K4zX/qcGlxBcX7Q=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797603988;
+	s=susede2_ed25519; t=1797604237;
 	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=4YXxms/VBd4qeMfCMQEtPT8Sfw6rP9RQlrofmdnGqfk=;
-	b=fhuaXbqJXs3Q21YtjAmkCeOs00inKfCkrwnMWFM1LxRlv29oxvJntxyWht1t2nrHNmVpMn
-	OCY+2u+isGbI2hBQ==
+	bh=WdnN8qrq9mak9C2juj7UsjwwBU/TvUya2tndX1lvEPw=;
+	b=xZlMebOkbvGw3wFLdtyKCM4Th4qlHRgiVV0KdbplUVjQHZM322m+Lt4vTKUhHnSe32cxoV
+	mNG/Rjzl5r5NR2CQ==
 Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 9FCE9134F4;
-	Fri, 18 Dec 2026 14:26:25 +0000 (UTC)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 204CC134F4;
+	Fri, 18 Dec 2026 14:30:37 +0000 (UTC)
 Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
 	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id uTgKJJFCJWt9eAAAD6G6ig
-	(envelope-from <hare@suse.de>); Fri, 18 Dec 2026 14:26:25 +0000
-Message-ID: <42788c19-cf95-4c43-949c-be46753a80d9@suse.de>
-Date: Fri, 18 Dec 2026 15:26:25 +0100
+	id 0NBRBI1DJWvEfAAAD6G6ig
+	(envelope-from <hare@suse.de>); Fri, 18 Dec 2026 14:30:37 +0000
+Message-ID: <227b9786-8034-4360-8711-1fac40df31a3@suse.de>
+Date: Fri, 18 Dec 2026 15:30:36 +0100
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -109,7 +107,7 @@ List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v11 07/11] nvme-keyring: add 'dhchap' key type
+Subject: Re: [PATCH v11 09/11] nvme: parse dhchap keys during option parsing
 To: sashiko-reviews@lists.linux.dev, Hannes Reinecke <hare@kernel.org>,
  Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
  Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
@@ -121,125 +119,149 @@ To: sashiko-reviews@lists.linux.dev, Hannes Reinecke <hare@kernel.org>,
 Cc: linux-nvme@lists.infradead.org, keyrings@vger.kernel.org,
  Martin Belanger <martin.belanger@dell.com>
 References: <20261218-dhchap-keyring-v4-v11-0-4f55c49de35a@kernel.org>
- <20261218-dhchap-keyring-v4-v11-7-4f55c49de35a@kernel.org>
- <sashiko-outbox-277770@kernel.org>
+ <20261218-dhchap-keyring-v4-v11-9-4f55c49de35a@kernel.org>
+ <sashiko-outbox-277809@kernel.org>
 Content-Language: en-US
 From: Hannes Reinecke <hare@suse.de>
-In-Reply-To: <sashiko-outbox-277770@kernel.org>
+In-Reply-To: <sashiko-outbox-277809@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 7CDDD2236E
-X-Rspamd-Action: no action
 X-Spam-Flag: NO
-X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
-X-Spamd-Result: default: False [-13.50 / 50.00];
+X-Spam-Score: -13.29
+X-Spamd-Result: default: False [-13.29 / 50.00];
 	SUSE_INTERNAL_BYPASS(-9.00)[];
 	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	NEURAL_HAM_LONG(-1.00)[-0.999];
 	NEURAL_HAM_SHORT(-0.20)[-1.000];
 	MIME_GOOD(-0.10)[text/plain];
 	XM_UA_NO_VERSION(0.01)[];
-	MX_GOOD(-0.01)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	RCPT_COUNT_TWELVE(0.00)[18];
-	DWL_DNSWL_BLOCKED(0.00)[suse.de:dkim];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	MID_RHS_MATCH_FROM(0.00)[];
-	RCVD_TLS_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	FROM_EQ_ENVFROM(0.00)[];
 	FROM_HAS_DN(0.00)[];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	ARC_NA(0.00)[];
+	RCPT_COUNT_TWELVE(0.00)[18];
+	MIME_TRACE(0.00)[0:+];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	RCVD_TLS_ALL(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
 	TO_DN_SOME(0.00)[];
 	RCVD_COUNT_TWO(0.00)[2];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.de:email,suse.de:dkim,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns];
-	DNSWL_BLOCKED(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	DKIM_TRACE(0.00)[suse.de:+]
+	MID_RHS_MATCH_FROM(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.de:email]
 X-Spam-Level: 
-X-Spam-Score: -13.50
 
-On 12/18/26 2:25 PM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Low] nvme-keyring: wrong NVMe spec cited in nvme_dhchap_psk_read()
->    doc comment
-> - [Low] nvme-keyring: nvme_dhchap_psk_preparse() truncates keys at
->    embedded NUL
+On 12/18/26 2:42 PM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] nvme: kxchap sysfs serial format diverges from sibling attrs and
+>    ABI doc
 > --
 > 
-> commit 764a1946ec757c552053a6977d3e442d6772b834
+> commit e523b27feb5cb7841b9c3bbf8f9c6181c25cac4f
 > Author: Hannes Reinecke <hare@kernel.org>
 > 
-> nvme-keyring: add 'dhchap' key type
+> nvme: parse dhchap keys during option parsing
 > 
-> This commit adds a 'dhchap' key type in a separate module to store
-> DH-HMAC-CHAP secret keys using a user-type compatible payload, with a
-> read callback that formats the key in base64-encoded form.
+> This commit moves DH-HMAC-CHAP secret parsing into fabrics option parsing by
+> creating a dhchap key stored in struct nvmf_ctrl_options, and adds
+> kxchap_host_key and kxchap_ctrl_key sysfs attributes to expose the key
+> serials.
 > 
->> diff --git a/drivers/nvme/common/keytype-dhchap.c b/drivers/nvme/common/keytype-dhchap.c
->> new file mode 100644
->> index 0000000000000..92a988e483c39
->> --- /dev/null
->> +++ b/drivers/nvme/common/keytype-dhchap.c
->> @@ -0,0 +1,236 @@
+>> diff --git a/Documentation/ABI/stable/sysfs-nvme b/Documentation/ABI/stable/sysfs-nvme
+>> index 1826df9161d24..eb1cf2acf72f9 100644
+>> --- a/Documentation/ABI/stable/sysfs-nvme
+>> +++ b/Documentation/ABI/stable/sysfs-nvme
+>> @@ -183,6 +184,25 @@ Description:
+>>   		Only available when CONFIG_NVME_HOST_AUTH is enabled and
+>>   		for fabrics controllers.
+>>   
+>> +What:		/sys/class/nvme/nvmeX/kxchap_host_key
+>> +What:		/sys/class/nvme/nvmeX/kxchap_ctrl_key
+>> +Date:		December 2026
+>> +KernelVersion:	7.4
+>> +Contact:	Hannes Reinecke <hare@suse.de>
+>> +Description:
+>> +		kxchap_host_key: Shows the key serial (in hexadecimal format)
+>> +		of the key containing the DH-HMAC-CHAP secret for this controller.
+>> +		Reading returns an empty string if not set or an error code
+>> +		if the key is invalid.
+>> +
+>> +		kxchap_ctrl_key: Shows the key serial (in hexadecimal format)
+>> +		of the key containing
+>> +		the DH-HMAC-CHAP controller secret for bidirectional authentication.
+>> +		Same format as dhchap_key.
 > 
 > [ ... ]
 > 
->> +static int nvme_dhchap_psk_preparse(struct key_preparsed_payload *prep)
+>> diff --git a/drivers/nvme/host/sysfs.c b/drivers/nvme/host/sysfs.c
+>> index 3239d402a443f..313ddce553154 100644
+>> --- a/drivers/nvme/host/sysfs.c
+>> +++ b/drivers/nvme/host/sysfs.c
+> 
+> [ ... ]
+> 
+>> +static ssize_t kxchap_host_key_show(struct device *dev,
+>> +		struct device_attribute *attr, char *buf)
 >> +{
-> 
-> [ ... ]
-> 
->> +	datalen = prep->datalen - offset;
->> +	p = memchr(data + offset, ':', datalen);
->> +	if (p) {
->> +		*p = '\0';
->> +		datalen = strlen(data);
->> +		datalen -= offset;
+>> +	struct nvme_ctrl *ctrl = dev_get_drvdata(dev);
+>> +	struct key *key;
+>> +	ssize_t count = 0, ret;
+>> +
+>> +	mutex_lock(&ctrl->dhchap_auth_mutex);
+>> +	key = ctrl->host_key;
+>> +	if (!key) {
+>> +		mutex_unlock(&ctrl->dhchap_auth_mutex);
+>> +		return 0;
 >> +	}
+>> +	down_read(&key->sem);
+>> +	ret = nvme_dhchap_validate_key(key);
+>> +	if (!ret)
+>> +		count = sysfs_emit(buf, "0x%08x\n",
+>> +				   key_serial(key));
+>> +	up_read(&key->sem);
+>> +	mutex_unlock(&ctrl->dhchap_auth_mutex);
+>> +	return ret < 0 ? ret : count;
+>> +}
+>> +static DEVICE_ATTR_ADMIN_RO(kxchap_host_key);
+>> +
+>> +static ssize_t kxchap_ctrl_key_show(struct device *dev,
+>> +		struct device_attribute *attr, char *buf)
+>> +{
+>> +	struct nvme_ctrl *ctrl = dev_get_drvdata(dev);
+>> +	struct key *key;
+>> +	ssize_t count = 0, ret;
+>> +
+>> +	mutex_lock(&ctrl->dhchap_auth_mutex);
+>> +	key = ctrl->ctrl_key;
+>> +	if (!key) {
+>> +		mutex_unlock(&ctrl->dhchap_auth_mutex);
+>> +		return 0;
+>> +	}
+>> +	down_read(&key->sem);
+>> +	ret = nvme_dhchap_validate_key(key);
+>> +	if (!ret)
+>> +		count = sysfs_emit(buf, "0x%08x\n",
+>> +				   key_serial(key));
+>> +	up_read(&key->sem);
+>> +	mutex_unlock(&ctrl->dhchap_auth_mutex);
+>> +	return ret < 0 ? ret : count;
+>> +}
 > 
 > [Severity: Low]
-> Can nvme_dhchap_psk_preparse() accept malformed keys containing an embedded
-> NUL byte before a colon?
+> Should kxchap_host_key and kxchap_ctrl_key match the format of tls_key and
+> tls_configured_key, or document the 0x prefix explicitly?
 > 
-> memchr() scans past NUL bytes in the binary payload, while strlen(data)
-> stops at the first embedded NUL.  A payload such as
-> "DHHC-1:01:<valid-base64>\0garbage:" is truncated before the NUL, so
-> base64_decode() never sees and rejects the 0x00 byte.
+> Both kxchap_host_key_show() and kxchap_ctrl_key_show() emit "0x%08x\n",
+> while sibling tls_key_show() and tls_configured_key_show() emit bare
+> "%08x\n" matching /proc/keys.  Documentation/ABI/stable/sysfs-nvme does not
+> mention the 0x prefix and refers to a non-existent dhchap_key attribute.
 > 
-That is fine; strings without a trailing ':' should be accepted, too,
-as long a base64 decodes them and the CRC check is valid.
-
-> Trailing bytes after the closing colon are also silently ignored rather
-> than rejected.  Computing datalen as p - (data + offset) and checking that
-> no unexpected bytes follow the colon would catch both.
+> Later commit "nvme-auth: distinguish between generated and pre-provisioned
+> keys" fixes the dhchap_key reference and adds store handlers using
+> kstrtos32(buf, 0, &key_id), which relies on the 0x prefix under base 0, so
+> documenting the 0x prefix in sysfs-nvme would avoid stable ABI ambiguity.
 > 
 Fixed with the next version.
-
-> [ ... ]
-> 
->> +/**
->> + * nvme_dhchap_psk_read - read callback for dhchap key types
->> + * @key: key to read from
->> + * @buffer: buffer for the key contents
->> + * @buflen: length of @buffer
->> + *
->> + * Formats the DH-HMAC-CHAP key in base64-encoded form as
->> + * defined in the NVM Express TCP Transport Specification Rev 1.1,
->> + * Section 3.6.1.5 'PSK Interchange Format'. The payload of @key
-> 
-> [Severity: Low]
-> Does this kernel-doc comment cite the wrong NVMe specification?
-> 
-> Section 3.6.1.5 'PSK Interchange Format' of the NVMe-TCP Transport
-> Specification defines the TLS PSK format (NVMeTLSkey-1:...), whereas
-> nvme_dhchap_psk_read() outputs the DHHC-1: DH-HMAC-CHAP Secret
-> Representation defined in the NVM Express Base Specification.
-> 
-Ah, Right. Fixed with the next version.
 
 Cheers,
 
