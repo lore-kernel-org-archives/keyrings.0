@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.129
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797594471;
-	b=kArMPSABZ8egHAN+Fh2rG7FnZyxJT0/FrQoVz+YwKbXWWMH/FeXH08FHOOeynS93V6sX
-	 mvzF7vERN9+FXrX3cuPs2ofvObUN9uXli4Bt0GZ2nHYrJ7TolxsobeNDd+uw3JH+9aBmR
-	 HzWiCR2hHStpgAL2kBGuVYfoen4l1O2RtW4zUBnU/PpRicAT9b/v/uaRFbQzmkac8eIVx
-	 JSfzKvTywPwQz5h4NS6eB1e0RwwvEsP++kQrHhsV5Sw/Nz0pDNZ3A9KMVciNQkRnwIr03
-	 7knrtC4OBi1QlkzDojqf8kg/I90fP55GYYkjk4UXZ8hkRZn7BDE6yo6JL+bwrBDnuFg==
+	t=1797594498;
+	b=aJtNTuuz/o9LkH0PDxNQ+nQow3+r8x70MtRcPckiE5bfic+wobdnNagwJSS0tvkxUVwg
+	 0m7wE9PMA7SBhHcidGvKRwpqTrzKSL2EJ6QIulaZLzjj1z7vj4Mx7gCT6NM8mCgt0Ci0A
+	 Q61F/RnPostg29zNFGurSzvkEAJOUebVql05j9zPSi92iymil3fuATvdq20h/6WiXgy5f
+	 5GGZp/mycJTWXQRFl5gXfWeJU5n3O4Lx4LqoeGpcGc4T2mglBX5itmR2E1li6Z6Z1dUUG
+	 xO5aFnO/enyuQYc/hDiTk24KB5+Dvi5X/rpdmuJMmfJDwd0cQSP8HXCQXGHMAGb89gQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797594471;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797594498;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
 	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=/xjCSnRHdaLhjkC0PFJnH7f6x0CQ5VDcIoQkoYoZC5s=;
-	b=Vy4DkUI9ZYk0aKrzPgobFe5BYK2fQqmIRNeadcnOqNND2QODLDkxurDUe2Ty9kRNkLCA
-	 NrgyQs1nd6NEreLqpOYFwAkW9RgWvmxN/hwQklkiGzqD3h5+ObqYog4dkOtS6slDe05jm
-	 jWuuig7rxuJ5bf8JQxvjGjni9q5RYJlmgssKEdChUt51koTtsJzDuOvyX/vtni6WSb3Rt
-	 KddQmewX1XJi0wCPCl/W3wOeWf+68Bx1M/3nOghmQrIrlkCIZO5GmamhEnA547wbs9uNB
-	 U/cZbYbln/4VMDygvTBVPiJwUdqsL9Ve7/i7kEMPciyB0dL0UvUO7vCGpS0NKlRK1PA==
+	bh=m35tfc9J7fgOvwqUh9uSiCL1Y+/4KsrBJ/29Ik0Bqp8=;
+	b=2u2o0RJiD4O3i1donet7dYS1xaWUXfaIkVvM0Hl/4+b6i58QRyGGZfHN4KsWaQvC8TJ4
+	 QDqy1vduqrkmGJQSIjqNkwVTFXNR4Q5UnquxpHX7d3uQVNB1YlRGS7l/Uhd+dbQANzpNg
+	 y9cYzn6ldhOSBuE1ljBpOIy7wXO4W4bhmRhd5YhFVkM+/fYUoPUWO/aKkM0Oo70KCun1f
+	 ui45jZyi284+133vNSxDFLhu+lbmx/itjOHjI2iBEkWB322NkMske2+b8+j8mrVIw8nRj
+	 Ex1OPAqvGldKE28CGb7EgNic+IuMp3FL3ud+Ap/v5DPaevWXaDXYw4rXPSjF+EHITPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ru12IzqU;
-	arc=none smtp.remote-ip=74.125.224.131
-Received: from mail-yx2-f3.google.com (mail-yx2-f3.google.com [74.125.224.131])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UkrBoRjL;
+	arc=none smtp.remote-ip=74.125.224.129
+Received: from mail-yx2-f1.google.com (mail-yx2-f1.google.com [74.125.224.129])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56363606A32E
-	for <keyrings@vger.kernel.org>; Fri, 18 Dec 2026 11:47:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56363606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8E28606A333
+	for <keyrings@vger.kernel.org>; Fri, 18 Dec 2026 11:48:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8E28606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ru12IzqU
-Received: by mail-yx2-f3.google.com with SMTP id 00721157ae682-8b35e6f613dso3633627b3.1
-        for <keyrings@vger.kernel.org>; Fri, 18 Dec 2026 03:47:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UkrBoRjL
+Received: by mail-yx2-f1.google.com with SMTP id 956f58d0204a3-6800aa7dbd4so525308d50.0
+        for <keyrings@vger.kernel.org>; Fri, 18 Dec 2026 03:48:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797594469; x=1798199269; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797594497; x=1798199297; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=/xjCSnRHdaLhjkC0PFJnH7f6x0CQ5VDcIoQkoYoZC5s=;
-        b=ru12IzqUGLZL6JGSTIOxanjRcaKMdzfbBIo7hGBKL7XO9QNgmkXuMnOANsRyE6cT5c
-         NoxMfKfbDSUvJA/hcI0H48ben1edzAI3+LTrpnKkhrG7lCX8hL6Vp68ymaQ8P2WUKyZE
-         1hUVfgUjzzyGiAmHiGyxMXXmHk8Mh6SJE3j32clkS6FflFvaR+VIWgl3PYbWpyWmny1f
-         OdfRNIO/cge4UjEed4GIe4Dcj1L7IMeNgBevHwmV6mmWD/HnM9vt4m4bm2jEx2b6Vkhh
-         MOIvCsJ81SSJ5QHT8VHsGrpwVnLYlxKHnMXV36r5ST7bx6e/OjQfmmAtfdgg8rPIpLVf
-         dowQ==
+        bh=m35tfc9J7fgOvwqUh9uSiCL1Y+/4KsrBJ/29Ik0Bqp8=;
+        b=UkrBoRjLCVFlJkHpqZTnsg1mxRyCvpK7hcGqhFhtnVhPU3nWkWTSbxilrl16oYJ5HF
+         6dONcy7v4pOLYbsfFo9sSlu7teIp3cPrvKJb1QYE6dJrOHwZLr1W6zXdJ9aUX8Hh55ZY
+         IQs8gkDbH/grgc3ZchvqLlMfHVtLA7HPtGYYT9LWgVQON/Kv2muR5UqEB0v4xWe8z+R5
+         8y01xqoy+5ibL3Fkw8uUv45xomafM3e1oAMrHBcfmWqol0NIDkkRbb4eVrQsXS4a1gTM
+         5rBHvDJtDnwGhSn3EHXMWELdPm2ypyDOYOVwIz87cNs7xQjzsZ9fzsF3djp4Iev4GJXZ
+         9E6Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797594469; x=1798199269;
+        d=1e100.net; s=20260707; t=1797594497; x=1798199297;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=/xjCSnRHdaLhjkC0PFJnH7f6x0CQ5VDcIoQkoYoZC5s=;
-        b=y0/+sOKkfJfuagm7scIz5uPNvQm1nKrWNJl/SuN1u4cpCxT5XljhnMlGwTFFyvNAIT
-         +8lSwG54E6laSDpPUT/NcgC8PvMYYZf3ch84yLPEeDqHPxTfhnxIhJ48lIu/GdwcmdSI
-         Y/0UCInxKmCPeHVzUYkKw31aCj0QA9++/IQcPKLvhihQ4fGoCeF76nXlt8jidbRNZIsC
-         GNeXU8NvB5dRVLrbGiIy3osmefGF3YtK2ejuXHnpwpeXLNZKkdW6q6Xhsh8d4rOX6gbr
-         bkLnL95Jmt1xk9oD0PgQhQc1bPaSomzpKFwGBnsP0v9zPQfN2EB5H+bAMIMn5PZ7vnaH
-         Syvg==
-X-Forwarded-Encrypted: i=1; AL+hErH6LnGAX4RPCqm/wTg3PhF4wWZXtzzY29rmjmxLVfHeXGOiuiwv0PZbKlZecmtxzj1cYlH7nJmkgA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGQVI8d4LYXDtl1opef2rh1x1k6bZ9NP7qhIYuejQ3P/hc98LDP
-	uttShG/7HWPpLa1w7I+CwxC7fOA8NWDQ971V4bej50+uopNAYQ39fUNf
-X-Gm-Gg: AZFdTZd5EDGcjZaMeqXusP3/cYZ0O983KOZusca/kJMFE6c5wZBOGtckV3Ne/1VAQc5
-	R/sAx57OksziFTOAkALW1O3K39FioKy0pibG9yCI4cOFs2UbKMQV3b1NcjmS0RN33Wp7Fed1ud4
-	QxshQcnR6mni9fUwy26xay+c9emyvWgfIdLKeMhZ3HVqjxnlVvKovTQWPzMaDDBZ3Si1n5PB6vI
-	zsmrCFz1sULdA2Rvjb1eHWWR12hPXisBlok+QmlCcMQM/TylvD0/dXyLWlv/lOYtl0AQmBZFRkZ
-	bcT7qjRNTZFTFHuVLP7Q6LeKFH2T/bXkC/N42hOik0TIOPQRpei8Xyi9X30IdPBXNVZWLTpUGab
-	gRePDsanQEh99LOmRAjX8iQfIGV9cuEI8fAiWi7RJXKqkAO2WIagsozKSrbNwEeHHhGCEt8AywN
-	UCfU98T0ewgwJXR+jAw0yMGt3h4sSULh7QvKUAji/HJME6SAa90Tr/A7F0XCiQ7lVjhmQiT3l7g
-	bSR9srWbhQpQaVGg8pvsr237NYLZd4GUckHyhxiJDOg8Vdc0+UbFJvQXTdrkUfIV/5FibDbd5nl
-	gVASTNsHkDIX+vf7RDc0eNb2bqwgqdNPfFeHeUUbhIiTbLwB5LsVXHlhqCCMRvkE2u88KTjbI+X
-	UJw==
-X-Received: by 2002:a05:690c:f8c:b0:8b7:f43a:ccbf with SMTP id 00721157ae682-8b7f43ad0b8mr7637097b3.33.1797594469026;
-        Fri, 18 Dec 2026 03:47:49 -0800 (PST)
+        bh=m35tfc9J7fgOvwqUh9uSiCL1Y+/4KsrBJ/29Ik0Bqp8=;
+        b=mAgEu3IUW4SJcTlTA+3erWbTTt3FRemQsVe8M/3lMFRh2YsTGf/O81tbvcKLe8DhAw
+         4vMBDkjgAitzC/KVW42gZYQInHQG5VCKlTO5EeBaWau9JEYmUXy2/yWi+jGS2XHhvz9H
+         DCqSvLAulvp4i7mSftEjBjrK5unUqHCQ2zeICucJutjnLDjkJOPM2ZXiGcWjF4s4PyWM
+         uBtp2hI/a7B1Blz364BGI5pcdWJWmtKBwMzODYHLUL8tzxl0fauBYIQron7nOmBCwptc
+         owTdZ3UR8JTWLbM7nd8Ee8nMXh0G7bvbzs1H9LjZl12MHIZI+GKCgulfboDHEXPqGB/Z
+         cknA==
+X-Forwarded-Encrypted: i=1; AL+hErE28kCZ2XP5D0M1xbtjky2Aqc5Sn+BMzuZ3FsakX9mSnbQvYVOH96uK5QwM/BgW6lrj/sbCTZDoSw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFA7UA0wF4bH75QTmKxCk6NcA8MXEB9pof1MGCEZ4XnghxW7T3N
+	o5y+7Aya8qpjxQyd+bzBCUxLp/1MQYu0QLZsYbTu+GhAcP9pAhIzueS/
+X-Gm-Gg: AZFdTZd2ktZvjxMJZ6spugqSu9y3Xjh6yiCWJh6cK9kehERqI03MCPLLYZSialgz8A+
+	lzKS03vHtDYhQp7VumVFNke8jiRhnK6vVqZyByAhg0NTAwhr2CAcaLgOjSr7x+8WSk5AMDkDBcq
+	PItoYwzcxoSdvq0MX0RRSWNRlwE+6SgKh4hmR9kur+OnJzQEX9xznsH9YdzlJhTjP2esFblpTdU
+	19XIlVR92Ik1rAYMxEq2vO4Fs9DoiED/fsBmB6HQ56/4QXjQD/8QsMn/moWak/HE7G7mMGJuqrL
+	EgYcn7Pg4RiAyHE/n1DcGpSMZkOQfIZUVVh4j+sRgw2SXSP3i4UonUKDf8AybLKlKqQj8+cRjN6
+	EsJBvItWIkLyai27z+rW8Bppuz1cFa05QflS5bTrcZehe4wcmAbTmvPenD9Wdt8/U3WSDVeAgeN
+	2MtL7Bbs35sGyym/JnXfufjcdXdxhnqyuxOVlitSHIirNXM4wKQ48ihwV9EdIelEwypSlnqH6B8
+	K2bG/iXV9NpBrhAZnaPx06URQOljdrVixU1FWBx0lZ/Sleq3aPVeEPWOP/DRuLCZwovUP2BEscf
+	aDeIhEfa4Ku6ANc5q5ZJGQ6Y3Rqul6QBFUnmad9RyqpcrkBKN8BpvI4IFWBaXmNIT9uBpmz1IbS
+	BLa4=
+X-Received: by 2002:a05:690e:4842:b0:67d:b898:4b38 with SMTP id 956f58d0204a3-680bd39a6a7mr1566470d50.9.1797594496650;
+        Fri, 18 Dec 2026 03:48:16 -0800 (PST)
 Received: from [10.0.0.48] ([71.69.222.122])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7a8430cb7sm53153297b3.10.2026.12.18.03.47.47
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-68095361c8bsm4415414d50.5.2026.12.18.03.48.15
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 03:47:48 -0800 (PST)
-Message-ID: <b39c6379-9ff0-447e-9b16-1ffdd394b8ea@gmail.com>
-Date: Fri, 18 Dec 2026 06:47:47 -0500
+        Fri, 18 Dec 2026 03:48:15 -0800 (PST)
+Message-ID: <ede7cd8d-ab9f-480b-9917-fb08615547bd@gmail.com>
+Date: Fri, 18 Dec 2026 06:48:14 -0500
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -94,7 +94,7 @@ List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v10 08/11] nvme-auth: switch to use 'struct key'
+Subject: Re: [PATCH v10 09/11] nvme: parse dhchap keys during option parsing
 To: Hannes Reinecke <hare@kernel.org>, Keith Busch <kbusch@kernel.org>,
  Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>,
  Sagi Grimberg <sagi@grimberg.me>, Hannes Reinecke <hare@suse.de>,
@@ -107,25 +107,26 @@ Cc: linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
  keyrings@vger.kernel.org, linux-doc@vger.kernel.org,
  linux-hardening@vger.kernel.org
 References: <20261218-dhchap-keyring-v4-v10-0-12bb3090bc9a@kernel.org>
- <20261218-dhchap-keyring-v4-v10-8-12bb3090bc9a@kernel.org>
+ <20261218-dhchap-keyring-v4-v10-9-12bb3090bc9a@kernel.org>
 Content-Language: en-US
 From: Martin Belanger <martin.nvme.dev@gmail.com>
-In-Reply-To: <20261218-dhchap-keyring-v4-v10-8-12bb3090bc9a@kernel.org>
+In-Reply-To: <20261218-dhchap-keyring-v4-v10-9-12bb3090bc9a@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 
 
 On 12/18/26 04:30, Hannes Reinecke wrote:
-> The current implementation of using internal 'struct nvme_dhchap_key'
-> definitions is quite awkward as we have to specify the encoded key on
-> the commandline or writing the key into the sysfs attributes.
-> To support pre-populated keys it is easier if we can reference keys
-> from the keystore, as then keys can have a lifetime independent from
-> nvme connections.
-> This patch converts the code to use the new key type 'dhchap', and
-> use 'struct key' when initiating the authentication.
-> With that we can drop the now unused 'struct nvme_dhchap_key'.
+> We really should parse the dhchap keys during option parsing to avoid
+> having to pass around the plain dhchap secret. During options parsing
+> we will create a 'dhchap' key with a random UUID as description, and
+> store a reference to the key in the 'opts' structure.
+> This simplifies key handling as we don't need to pass around the
+> secret itself, but rather validate the key before accessing the
+> key data.
+> This patch also creates two new sysfs attributes 'kxchap_host_key' and
+> 'kxchap_ctrl_key' (to reflect the name change with NVMe Base spec 2.4),
+> which will display the key serial of the respective keys.
 > 
 > Signed-off-by: Hannes Reinecke <hare@kernel.org>
 
@@ -133,848 +134,691 @@ Reviewed-by: Martin Belanger <martin.belanger@dell.com>
 Tested-by: Martin Belanger <martin.belanger@dell.com>
 
 > ---
->  drivers/nvme/common/Kconfig          |   1 +
->  drivers/nvme/common/auth.c           | 197 ++++++++++++++---------------------
->  drivers/nvme/common/keytype-dhchap.c | 103 ++++++++++++++++--
->  drivers/nvme/host/Kconfig            |   1 -
->  drivers/nvme/host/auth.c             |  52 ++++++---
->  drivers/nvme/host/nvme.h             |   4 +-
->  drivers/nvme/host/sysfs.c            |  32 +++---
->  drivers/nvme/target/auth.c           |  67 +++++++-----
->  drivers/nvme/target/configfs.c       |   4 +-
->  drivers/nvme/target/nvmet.h          |   8 +-
->  include/linux/nvme-auth.h            |  16 +--
->  include/linux/nvme-keyring.h         |  20 ++++
->  12 files changed, 299 insertions(+), 206 deletions(-)
+>  Documentation/ABI/stable/sysfs-nvme |  22 +++-
+>  drivers/nvme/host/auth.c            | 116 +++++++++++--------
+>  drivers/nvme/host/fabrics.c         |  75 ++++++++-----
+>  drivers/nvme/host/fabrics.h         |   8 +-
+>  drivers/nvme/host/sysfs.c           | 214 +++++++++++++++++++++++++-----------
+>  5 files changed, 293 insertions(+), 142 deletions(-)
 > 
-> diff --git a/drivers/nvme/common/Kconfig b/drivers/nvme/common/Kconfig
-> index 8317e7185b9ee4305c984acfe9c9bac13b192191..b19090218066484afada4c177d36f9727028959e 100644
-> --- a/drivers/nvme/common/Kconfig
-> +++ b/drivers/nvme/common/Kconfig
-> @@ -22,6 +22,7 @@ config NVME_AUTH
->  	select CRYPTO_DH_RFC7919_GROUPS
->  	select CRYPTO_LIB_SHA256
->  	select CRYPTO_LIB_SHA512
-> +	select NVME_KEYTYPE_DHCHAP
+> diff --git a/Documentation/ABI/stable/sysfs-nvme b/Documentation/ABI/stable/sysfs-nvme
+> index 1826df9161d24db41287811df30c65ee6ed550ce..eb1cf2acf72f92ec65ada40ecea0fad0bc8b76a5 100644
+> --- a/Documentation/ABI/stable/sysfs-nvme
+> +++ b/Documentation/ABI/stable/sysfs-nvme
+> @@ -172,7 +172,8 @@ KernelVersion:	6.0
+>  Contact:	Hannes Reinecke <hare@suse.de>
+>  Description:
+>  		dhchap_secret: Shows or sets the host DH-HMAC-CHAP secret
+> -		for this controller. Reading returns "none" if not set.
+> +		for this controller. Reading returns "none" if not set
+> +		or an error if the key holding the secret is invalid.
+>  		Writing must use the "DHHC-1:" key format and triggers
+>  		re-authentication.
 >  
->  config NVME_AUTH_KUNIT_TEST
->  	tristate "KUnit tests for NVMe authentication" if !KUNIT_ALL_TESTS
-> diff --git a/drivers/nvme/common/auth.c b/drivers/nvme/common/auth.c
-> index 02ce7b577ef6442bfe2babcf4a5b4de2d8bc9a1e..5e2bed728d848dd2a81eebd00cee13a505b98ba1 100644
-> --- a/drivers/nvme/common/auth.c
-> +++ b/drivers/nvme/common/auth.c
-> @@ -13,6 +13,8 @@
->  #include <crypto/sha2.h>
->  #include <linux/nvme.h>
->  #include <linux/nvme-auth.h>
-> +#include <linux/nvme-keyring.h>
-> +#include <keys/user-type.h>
+> @@ -183,6 +184,25 @@ Description:
+>  		Only available when CONFIG_NVME_HOST_AUTH is enabled and
+>  		for fabrics controllers.
 >  
->  static u32 nvme_dhchap_seqnum;
->  static DEFINE_MUTEX(nvme_dhchap_mutex);
-> @@ -138,89 +140,29 @@ size_t nvme_auth_hmac_hash_len(u8 hmac_id)
->  }
->  EXPORT_SYMBOL_GPL(nvme_auth_hmac_hash_len);
->  
-> -u32 nvme_auth_key_struct_size(u32 key_len)
-> -{
-> -	struct nvme_dhchap_key key;
-> -
-> -	return struct_size(&key, key, key_len);
-> -}
-> -EXPORT_SYMBOL_GPL(nvme_auth_key_struct_size);
-> -
-> -struct nvme_dhchap_key *nvme_auth_extract_key(const char *secret, u8 key_hash)
-> +/**
-> + * nvme_auth_extract_key - extract the DH-HMAC-CHAP key
-> + *
-> + * @secret: key data
-> + * @secret_len: length of @secret
-> + *
-> + * Extracts a dhchap key from @secret.
-> + *
-> + * Returns the dhchap key or an error pointer on failure.
-> + */
-> +struct key *nvme_auth_extract_key(const char *secret, size_t secret_len)
->  {
-> -	struct nvme_dhchap_key *key;
-> -	const char *p;
-> -	u32 crc;
-> -	int ret, key_len;
-> -	size_t allocated_len = strlen(secret);
-> -
-> -	/* Secret might be affixed with a ':' */
-> -	p = strrchr(secret, ':');
-> -	if (p)
-> -		allocated_len = p - secret;
-> -	key = nvme_auth_alloc_key(allocated_len, 0);
-> -	if (!key)
-> -		return ERR_PTR(-ENOMEM);
-> -
-> -	key_len = base64_decode(secret, allocated_len, key->key, true, BASE64_STD);
-> -	if (key_len < 0) {
-> -		pr_debug("base64 key decoding error %d\n",
-> -			 key_len);
-> -		ret = key_len;
-> -		goto out_free_key;
-> -	}
-> -
-> -	if (key_len != 36 && key_len != 52 &&
-> -	    key_len != 68) {
-> -		pr_err("Invalid key len %d\n", key_len);
-> -		ret = -EINVAL;
-> -		goto out_free_key;
-> -	}
-> -
-> -	/* The last four bytes is the CRC in little-endian format */
-> -	key_len -= 4;
-> -	/*
-> -	 * The linux implementation doesn't do pre- and post-increments,
-> -	 * so we have to do it manually.
-> -	 */
-> -	crc = ~crc32(~0, key->key, key_len);
-> +	struct key *key;
->  
-> -	if (get_unaligned_le32(key->key + key_len) != crc) {
-> -		pr_err("key crc mismatch (key %08x, crc %08x)\n",
-> -		       get_unaligned_le32(key->key + key_len), crc);
-> -		ret = -EKEYREJECTED;
-> -		goto out_free_key;
-> +	key = nvme_dhchap_psk_create(secret, secret_len);
-> +	if (!IS_ERR(key)) {
-> +		pr_debug("generated dhchap key %s\n",
-> +			 key->description);
->  	}
-> -	key->len = key_len;
-> -	key->hash = key_hash;
->  	return key;
-> -out_free_key:
-> -	nvme_auth_free_key(key);
-> -	return ERR_PTR(ret);
->  }
->  EXPORT_SYMBOL_GPL(nvme_auth_extract_key);
->  
-> -struct nvme_dhchap_key *nvme_auth_alloc_key(u32 len, u8 hash)
-> -{
-> -	u32 num_bytes = nvme_auth_key_struct_size(len);
-> -	struct nvme_dhchap_key *key = kzalloc(num_bytes, GFP_KERNEL);
-> -
-> -	if (key) {
-> -		key->len = len;
-> -		key->hash = hash;
-> -	}
-> -	return key;
-> -}
-> -EXPORT_SYMBOL_GPL(nvme_auth_alloc_key);
-> -
-> -void nvme_auth_free_key(struct nvme_dhchap_key *key)
-> -{
-> -	if (!key)
-> -		return;
-> -	kfree_sensitive(key);
-> -}
-> -EXPORT_SYMBOL_GPL(nvme_auth_free_key);
-> -
->  /*
->   * Start computing an HMAC value, given the algorithm ID and raw key.
->   *
-> @@ -340,11 +282,13 @@ static int nvme_auth_hash(u8 hmac_id, const u8 *data, size_t data_len, u8 *out)
->   * Returns: length of @transformed_secret on success, a negative error code
->   * otherwise.
->   */
-> -int nvme_auth_transform_key(const struct nvme_dhchap_key *key, const char *nqn,
-> +int nvme_auth_transform_key(struct key *key, const char *nqn,
->  			    u8 **transformed_secret)
->  {
->  	struct nvme_auth_hmac_ctx hmac;
-> -	u8 *key_data;
-> +	long key_len = 0;
-> +	u8 *transformed_data;
-> +	u8 *key_data, key_hash;
->  	size_t transformed_len;
->  	int ret;
->  
-> @@ -352,28 +296,66 @@ int nvme_auth_transform_key(const struct nvme_dhchap_key *key, const char *nqn,
->  		pr_warn("No key specified\n");
->  		return -ENOKEY;
->  	}
-> -	if (key->hash == 0) {
-> -		key_data = kzalloc(key->len, GFP_KERNEL);
-> -		if (!key_data)
-> -			return -ENOMEM;
-> -		memcpy(key_data, key->key, key->len);
-> -		*transformed_secret = key_data;
-> -		return key->len;
-> -	}
-> -	ret = nvme_auth_hmac_init(&hmac, key->hash, key->key, key->len);
-> -	if (ret)
-> +	down_read(&key->sem);
-> +	ret = nvme_dhchap_validate_key(key);
-> +	if (ret < 0) {
-> +		pr_warn("%s: key %08x invalid, error %d\n",
-> +			__func__, key_serial(key), ret);
-> +		up_read(&key->sem);
->  		return ret;
-> -	transformed_len = nvme_auth_hmac_hash_len(key->hash);
-> -	key_data = kzalloc(transformed_len, GFP_KERNEL);
-> +	}
-> +	key_len = user_read(key, NULL, 0);
-> +	if (key_len <= 0) {
-> +		pr_warn("failed to get length from key %08x: error %ld\n",
-> +			key_serial(key), key_len);
-> +		up_read(&key->sem);
-> +		return key_len < 0 ? key_len : -ENOKEY;
-> +	}
+> +What:		/sys/class/nvme/nvmeX/kxchap_host_key
+> +What:		/sys/class/nvme/nvmeX/kxchap_ctrl_key
+> +Date:		December 2026
+> +KernelVersion:	7.4
+> +Contact:	Hannes Reinecke <hare@suse.de>
+> +Description:
+> +		kxchap_host_key: Shows the key serial (in hexadecimal format)
+> +		of the key containing the DH-HMAC-CHAP secret for this controller.
+> +		Reading returns an empty string if not set or an error code
+> +		if the key is invalid.
 > +
-> +	key_data = kzalloc(key_len, GFP_KERNEL);
->  	if (!key_data) {
-> -		memzero_explicit(&hmac, sizeof(hmac));
-> +		up_read(&key->sem);
->  		return -ENOMEM;
->  	}
-> +	ret = user_read(key, (char *)key_data, key_len);
-> +	key_hash = nvme_dhchap_psk_hash(key);
-> +	up_read(&key->sem);
-> +	if (ret != key_len) {
-> +		if (ret < 0) {
-> +			pr_warn("failed to read from key %08x: error %d\n",
-> +				key_serial(key), ret);
-> +		} else {
-> +			pr_warn("only read %d of %ld bytes from key %08x\n",
-> +				ret, key_len, key_serial(key));
-> +			ret = -ENOKEY;
-> +		}
-> +		goto out_free_data;
-> +	}
-> +	if (key_hash == 0) {
-> +		*transformed_secret = key_data;
-> +		return key_len;
-> +	}
+> +		kxchap_ctrl_key: Shows the key serial (in hexadecimal format)
+> +		of the key containing
+> +		the DH-HMAC-CHAP controller secret for bidirectional authentication.
+> +		Same format as dhchap_key.
 > +
-> +	transformed_len = nvme_auth_hmac_hash_len(key_hash);
-> +	transformed_data = kzalloc(transformed_len, GFP_KERNEL);
-> +	if (!transformed_data) {
-> +		ret = -ENOMEM;
-> +		goto out_free_data;
-> +	}
+> +		Only available when CONFIG_NVME_HOST_AUTH is enabled and
+> +		for fabrics controllers.
 > +
-> +	ret = nvme_auth_hmac_init(&hmac, key_hash, key_data, key_len);
-> +	if (ret) {
-> +		kfree_sensitive(transformed_data);
-> +		goto out_free_data;
-> +	}
->  	nvme_auth_hmac_update(&hmac, nqn, strlen(nqn));
->  	nvme_auth_hmac_update(&hmac, "NVMe-over-Fabrics", 17);
-> -	nvme_auth_hmac_final(&hmac, key_data);
-> -	*transformed_secret = key_data;
-> -	return transformed_len;
-> +	nvme_auth_hmac_final(&hmac, transformed_data);
-> +	*transformed_secret = transformed_data;
-> +	ret = transformed_len;
-> +out_free_data:
-> +	kfree_sensitive(key_data);
-> +	return ret;
->  }
->  EXPORT_SYMBOL_GPL(nvme_auth_transform_key);
->  
-> @@ -511,33 +493,6 @@ int nvme_auth_gen_session_key(struct crypto_kpp *dh_tfm,
->  }
->  EXPORT_SYMBOL_GPL(nvme_auth_gen_session_key);
->  
-> -int nvme_auth_parse_key(const char *secret, struct nvme_dhchap_key **ret_key)
-> -{
-> -	struct nvme_dhchap_key *key;
-> -	u8 key_hash;
-> -	int offset = 0;
-> -
-> -	if (!secret) {
-> -		*ret_key = NULL;
-> -		return 0;
-> -	}
-> -
-> -	if (sscanf(secret, "DHHC-1:%hhd:%n", &key_hash, &offset) != 1 ||
-> -	    !offset)
-> -		return -EINVAL;
-> -
-> -	/* Pass in the secret without the 'DHHC-1:XX:' prefix */
-> -	key = nvme_auth_extract_key(secret + offset, key_hash);
-> -	if (IS_ERR(key)) {
-> -		*ret_key = NULL;
-> -		return PTR_ERR(key);
-> -	}
-> -
-> -	*ret_key = key;
-> -	return 0;
-> -}
-> -EXPORT_SYMBOL_GPL(nvme_auth_parse_key);
-> -
->  /**
->   * nvme_auth_generate_psk - Generate a PSK for TLS
->   * @hmac_id: Hash function identifier
-> diff --git a/drivers/nvme/common/keytype-dhchap.c b/drivers/nvme/common/keytype-dhchap.c
-> index d282d327091a93f8acfefc091d850563b47668c5..04162c913d34119764e9d8baa7b84e6272b02de5 100644
-> --- a/drivers/nvme/common/keytype-dhchap.c
-> +++ b/drivers/nvme/common/keytype-dhchap.c
-> @@ -207,14 +207,6 @@ static long nvme_dhchap_psk_read(const struct key *key,
->  	return ret;
->  }
->  
-> -static void nvme_dhchap_psk_free_payload_rcu(struct rcu_head *head)
-> -{
-> -	struct user_key_payload *payload;
-> -
-> -	payload = container_of(head, struct user_key_payload, rcu);
-> -	kfree_sensitive(payload);
-> -}
-> -
->  static struct key_type nvme_dhchap_psk_key_type = {
->  	.name           = "dhchap",
->  	.preparse       = nvme_dhchap_psk_preparse,
-> @@ -227,6 +219,101 @@ static struct key_type nvme_dhchap_psk_key_type = {
->  	.read           = nvme_dhchap_psk_read,
->  };
->  
-> +/**
-> + * nvme_dhchap_validate_key - validate a DH-HMAC-CHAP key
-> + * @key: key to validate
-> + *
-> + * Checks if @key is safe to use and a valid DH-HMAC-CHAP key.
-> + * @key must be locked when calling this function.
-> + *
-> + * Returns: 0 if @key is valid or an error code otherwise.
-> + */
-> +int nvme_dhchap_validate_key(struct key *key)
-> +{
-> +	int ret = -ENOKEY;
-> +
-> +	if (!key)
-> +		return -ENOKEY;
-> +	if (key_is_positive(key))
-> +		ret = key_validate(key);
-> +	if (!ret && key->type != &nvme_dhchap_psk_key_type)
-> +		ret = -EKEYREJECTED;
-> +	return ret;
-> +}
-> +EXPORT_SYMBOL_GPL(nvme_dhchap_validate_key);
-> +
-> +/**
-> + * nvme_dhchap_psk_create - Create DH-HMAC-CHAP key
-> + * @data: Key data
-> + * @data_len: Length of @data
-> + *
-> + * Creates a new DH-HMAC-CHAP key with a random UUID as the key identity.
-> + * Returns the new key or an error pointer on failure.
-> + */
-> +struct key *nvme_dhchap_psk_create(const char *data, size_t data_len)
-> +{
-> +	struct key *key = ERR_PTR(-ENOKEY);
-> +	const struct cred *cred = current_cred();
-> +	char *description;
-> +	key_ref_t keyref;
-> +	uuid_t key_uuid;
-> +	int ret;
-> +
-> +	if (data == NULL || !data_len)
-> +		return ERR_PTR(-EINVAL);
-> +
-> +	generate_random_uuid(key_uuid.b);
-> +	description = kasprintf(GFP_KERNEL, "%pU", &key_uuid);
-> +	if (!description)
-> +		return ERR_PTR(-ENOMEM);
-> +
-> +	key = key_alloc(&nvme_dhchap_psk_key_type, description,
-> +			GLOBAL_ROOT_UID, GLOBAL_ROOT_GID, cred, 0,
-> +			KEY_ALLOC_NOT_IN_QUOTA, NULL);
-> +	if (IS_ERR(key)) {
-> +		pr_warn("failed to create dhchap psk '%s', error %ld\n",
-> +			description, PTR_ERR(keyref));
-> +		goto out_free;
-> +	}
-> +
-> +	/* instantiate it and link it into the target keyring */
-> +	ret = key_instantiate_and_link(key, data, data_len, NULL, NULL);
-> +	if (ret < 0) {
-> +		pr_warn("instantiate dhchap psk '%s' failed, error %ld\n",
-> +			description, PTR_ERR(keyref));
-> +		key_put(key);
-> +		key = ERR_PTR(ret);
-> +	} else {
-> +		pr_debug("generated dhchap psk %08x\n", key_serial(key));
-> +	}
-> +out_free:
-> +	kfree(description);
-> +
-> +	return key;
-> +}
-> +EXPORT_SYMBOL_GPL(nvme_dhchap_psk_create);
-> +
-> +/**
-> + * nvme_dhchap_psk_hash - return the hmac number
-> + * @key: key to use
-> + *
-> + * Returns the encoded HMAC value from @key.
-> + * @key must be validated and locked when calling
-> + * this function.
-> + */
-> +u8 nvme_dhchap_psk_hash(struct key *key)
-> +{
-> +	const struct user_key_payload *upayload;
-> +	u8 hmac;
-> +
-> +	if (!key)
-> +		return 0;
-> +	upayload = user_key_payload_locked(key);
-> +	hmac = upayload->data[upayload->datalen + 5];
-> +	return hmac;
-> +}
-> +EXPORT_SYMBOL_GPL(nvme_dhchap_psk_hash);
-> +
->  static int __init nvme_keytype_dhchap_init(void)
->  {
->  	return register_key_type(&nvme_dhchap_psk_key_type);
-> diff --git a/drivers/nvme/host/Kconfig b/drivers/nvme/host/Kconfig
-> index 31974c7dd20c9174961eac91e3823e939d325daa..6d350ef617bfb47770ebce48c3abb25a4b6a4c8c 100644
-> --- a/drivers/nvme/host/Kconfig
-> +++ b/drivers/nvme/host/Kconfig
-> @@ -115,7 +115,6 @@ config NVME_HOST_AUTH
->  	bool "NVMe over Fabrics In-Band Authentication in host side"
->  	depends on NVME_CORE
->  	select NVME_AUTH
-> -	select NVME_KEYRING
->  	help
->  	  This provides support for NVMe over Fabrics In-Band Authentication in
->  	  host side.
+>  What:		/sys/class/nvme/nvmeX/tls_key
+>  Date:		August 2023
+>  KernelVersion:	6.7
 > diff --git a/drivers/nvme/host/auth.c b/drivers/nvme/host/auth.c
-> index 295e0a9533c8995c32781324650d73b6bfedbf13..bec593cba7cd70c1abd775eea30f1c3fbddf1362 100644
+> index bec593cba7cd70c1abd775eea30f1c3fbddf1362..ba1408d951a13a38d5262009de7864c2d36c426e 100644
 > --- a/drivers/nvme/host/auth.c
 > +++ b/drivers/nvme/host/auth.c
-> @@ -1032,22 +1032,34 @@ static void nvme_ctrl_auth_work(struct work_struct *work)
+> @@ -940,11 +940,6 @@ int nvme_auth_negotiate(struct nvme_ctrl *ctrl, int qid)
+>  		return -ENOKEY;
+>  	}
+>  
+> -	if (ctrl->opts->dhchap_ctrl_secret && !ctrl->ctrl_key) {
+> -		dev_warn(ctrl->device, "qid %d: invalid ctrl key\n", qid);
+> -		return -ENOKEY;
+> -	}
+> -
+>  	chap = &ctrl->dhchap_ctxs[qid];
+>  	cancel_work_sync(&chap->auth_work);
+>  	queue_work(nvme_auth_wq, &chap->auth_work);
+> @@ -1029,42 +1024,88 @@ static void nvme_ctrl_auth_work(struct work_struct *work)
+>  	}
+>  }
+>  
+> +static void nvme_auth_clear_key(struct nvme_ctrl *ctrl, bool is_ctrl)
+> +{
+> +	struct key *key;
+> +
+> +	if (is_ctrl) {
+> +		key = ctrl->ctrl_key;
+> +		ctrl->ctrl_key = NULL;
+> +	} else {
+> +		key = ctrl->host_key;
+> +		ctrl->host_key = NULL;
+> +	}
+> +	if (key) {
+> +		dev_dbg(ctrl->device, "%s: drop dhchap%s key %08x\n",
+> +			__func__, is_ctrl ? " ctrl" : " host",
+> +			key_serial(key));
+> +		key_put(key);
+> +	}
+> +}
+> +
+> +#define nvme_auth_clear_host_key(c) nvme_auth_clear_key(c, false)
+> +#define nvme_auth_clear_ctrl_key(c) nvme_auth_clear_key(c, true)
+> +
 >  int nvme_auth_init_ctrl(struct nvme_ctrl *ctrl)
 >  {
 >  	struct nvme_dhchap_queue_context *chap;
-> +	const char *secret;
-> +	size_t secret_len;
+> -	const char *secret;
+> -	size_t secret_len;
+> +	struct key *host_key, *ctrl_key = NULL;
 >  	int i, ret;
 >  
 >  	mutex_init(&ctrl->dhchap_auth_mutex);
 >  	INIT_WORK(&ctrl->dhchap_auth_work, nvme_ctrl_auth_work);
 >  	if (!ctrl->opts)
 >  		return 0;
-> -	ret = nvme_auth_parse_key(ctrl->opts->dhchap_secret, &ctrl->host_key);
-> -	if (ret)
-> -		return ret;
-> -	ret = nvme_auth_parse_key(ctrl->opts->dhchap_ctrl_secret,
-> -				  &ctrl->ctrl_key);
-> -	if (ret)
-> -		goto err_free_dhchap_secret;
-> -
-> -	if (!ctrl->opts->dhchap_secret && !ctrl->opts->dhchap_ctrl_secret)
-> -		return 0;
-> +	secret = ctrl->opts->dhchap_secret;
-> +	secret_len = secret ? strlen(secret) : 0;
-> +	if (secret_len) {
-> +		ctrl->host_key = nvme_auth_extract_key(secret, secret_len);
-> +		if (IS_ERR(ctrl->host_key)) {
-> +			ret = PTR_ERR(ctrl->host_key);
-> +			ctrl->host_key = NULL;
-> +			return ret;
-> +		}
+> -	secret = ctrl->opts->dhchap_secret;
+> -	secret_len = secret ? strlen(secret) : 0;
+> -	if (secret_len) {
+> -		ctrl->host_key = nvme_auth_extract_key(secret, secret_len);
+> -		if (IS_ERR(ctrl->host_key)) {
+> -			ret = PTR_ERR(ctrl->host_key);
+> -			ctrl->host_key = NULL;
+> +	if (!ctrl->opts->dhchap_key) {
+> +		nvme_auth_clear_host_key(ctrl);
+> +		nvme_auth_clear_ctrl_key(ctrl);
+> +		return 0;
 > +	}
-> +	secret = ctrl->opts->dhchap_ctrl_secret;
-> +	secret_len = secret ? strlen(secret) : 0;
-> +	if (ctrl->host_key && secret_len) {
-> +		ctrl->ctrl_key = nvme_auth_extract_key(secret, secret_len);
-> +		if (IS_ERR(ctrl->ctrl_key)) {
-> +			ret = PTR_ERR(ctrl->ctrl_key);
-> +			ctrl->ctrl_key = NULL;
-> +			goto err_free_dhchap_secret;
-> +		}
+> +
+> +	host_key = key_get(ctrl->opts->dhchap_key);
+> +	down_read(&host_key->sem);
+> +	ret = nvme_dhchap_validate_key(host_key);
+> +	up_read(&host_key->sem);
+> +	if (ret) {
+> +		key_put(host_key);
+> +		pr_warn("dhchap host key %08x invalid\n",
+> +			key_serial(ctrl->opts->dhchap_key));
+> +		return ret;
 > +	}
+> +
+> +	if (ctrl->opts->dhchap_ctrl_key) {
+> +		ctrl_key = key_get(ctrl->opts->dhchap_ctrl_key);
+> +		down_read(&ctrl_key->sem);
+> +		ret = nvme_dhchap_validate_key(ctrl_key);
+> +		up_read(&ctrl_key->sem);
+> +		if (ret) {
+> +			key_put(ctrl_key);
+> +			key_put(host_key);
+> +			pr_warn("dhchap ctrl key %08x invalid\n",
+> +				key_serial(ctrl->opts->dhchap_ctrl_key));
+>  			return ret;
+>  		}
+>  	}
+> -	secret = ctrl->opts->dhchap_ctrl_secret;
+> -	secret_len = secret ? strlen(secret) : 0;
+> -	if (ctrl->host_key && secret_len) {
+> -		ctrl->ctrl_key = nvme_auth_extract_key(secret, secret_len);
+> -		if (IS_ERR(ctrl->ctrl_key)) {
+> -			ret = PTR_ERR(ctrl->ctrl_key);
+> -			ctrl->ctrl_key = NULL;
+> -			goto err_free_dhchap_secret;
+> -		}
+> +
+> +	pr_debug("%s: using dhchap host key %08x\n",
+> +	       __func__, key_serial(host_key));
+> +	if (ctrl->host_key)
+> +		nvme_auth_clear_host_key(ctrl);
+> +	ctrl->host_key = host_key;
+> +
+> +	if (ctrl->ctrl_key)
+> +		nvme_auth_clear_ctrl_key(ctrl);
+> +	if (ctrl_key) {
+> +		pr_debug("%s: using dhchap ctrl key %08x\n",
+> +			 __func__, key_serial(ctrl_key));
+> +		ctrl->ctrl_key = ctrl_key;
+>  	}
 >  
 >  	ctrl->dhchap_ctxs = kvzalloc_objs(*chap, ctrl_max_dhchaps(ctrl));
 >  	if (!ctrl->dhchap_ctxs) {
-> @@ -1065,11 +1077,17 @@ int nvme_auth_init_ctrl(struct nvme_ctrl *ctrl)
+> -		ret = -ENOMEM;
+> -		goto err_free_dhchap_ctrl_secret;
+> +		nvme_auth_clear_ctrl_key(ctrl);
+> +		nvme_auth_clear_host_key(ctrl);
+> +		return -ENOMEM;
+>  	}
+>  
+>  	for (i = 0; i < ctrl_max_dhchaps(ctrl); i++) {
+> @@ -1076,19 +1117,6 @@ int nvme_auth_init_ctrl(struct nvme_ctrl *ctrl)
+>  	}
 >  
 >  	return 0;
->  err_free_dhchap_ctrl_secret:
-> -	nvme_auth_free_key(ctrl->ctrl_key);
-> -	ctrl->ctrl_key = NULL;
-> +	if (ctrl->ctrl_key) {
-> +		key_invalidate(ctrl->ctrl_key);
-> +		key_put(ctrl->ctrl_key);
-> +		ctrl->ctrl_key = NULL;
-> +	}
->  err_free_dhchap_secret:
-> -	nvme_auth_free_key(ctrl->host_key);
-> -	ctrl->host_key = NULL;
-> +	if (ctrl->host_key) {
-> +		key_invalidate(ctrl->host_key);
-> +		key_put(ctrl->host_key);
-> +		ctrl->host_key = NULL;
-> +	}
->  	return ret;
+> -err_free_dhchap_ctrl_secret:
+> -	if (ctrl->ctrl_key) {
+> -		key_invalidate(ctrl->ctrl_key);
+> -		key_put(ctrl->ctrl_key);
+> -		ctrl->ctrl_key = NULL;
+> -	}
+> -err_free_dhchap_secret:
+> -	if (ctrl->host_key) {
+> -		key_invalidate(ctrl->host_key);
+> -		key_put(ctrl->host_key);
+> -		ctrl->host_key = NULL;
+> -	}
+> -	return ret;
 >  }
 >  EXPORT_SYMBOL_GPL(nvme_auth_init_ctrl);
-> @@ -1090,11 +1108,13 @@ void nvme_auth_free(struct nvme_ctrl *ctrl)
+>  
+> @@ -1107,16 +1135,8 @@ void nvme_auth_free(struct nvme_ctrl *ctrl)
+>  			nvme_auth_free_dhchap(&ctrl->dhchap_ctxs[i]);
 >  		kvfree(ctrl->dhchap_ctxs);
 >  	}
->  	if (ctrl->host_key) {
-> -		nvme_auth_free_key(ctrl->host_key);
-> +		key_invalidate(ctrl->host_key);
-> +		key_put(ctrl->host_key);
->  		ctrl->host_key = NULL;
->  	}
->  	if (ctrl->ctrl_key) {
-> -		nvme_auth_free_key(ctrl->ctrl_key);
-> +		key_invalidate(ctrl->ctrl_key);
-> +		key_put(ctrl->ctrl_key);
->  		ctrl->ctrl_key = NULL;
->  	}
+> -	if (ctrl->host_key) {
+> -		key_invalidate(ctrl->host_key);
+> -		key_put(ctrl->host_key);
+> -		ctrl->host_key = NULL;
+> -	}
+> -	if (ctrl->ctrl_key) {
+> -		key_invalidate(ctrl->ctrl_key);
+> -		key_put(ctrl->ctrl_key);
+> -		ctrl->ctrl_key = NULL;
+> -	}
+> +	nvme_auth_clear_host_key(ctrl);
+> +	nvme_auth_clear_ctrl_key(ctrl);
 >  }
-> diff --git a/drivers/nvme/host/nvme.h b/drivers/nvme/host/nvme.h
-> index 2543e52d6358a635623fab925167bea7ac4a24a2..434e3612c996a969075aa5844c51906c605e6f56 100644
-> --- a/drivers/nvme/host/nvme.h
-> +++ b/drivers/nvme/host/nvme.h
-> @@ -461,8 +461,8 @@ struct nvme_ctrl {
->  	struct work_struct dhchap_auth_work;
->  	struct mutex dhchap_auth_mutex;
->  	struct nvme_dhchap_queue_context *dhchap_ctxs;
-> -	struct nvme_dhchap_key *host_key;
-> -	struct nvme_dhchap_key *ctrl_key;
-> +	struct key *host_key;
-> +	struct key *ctrl_key;
->  	u16 transaction;
->  #endif
->  	key_serial_t tls_pskid;
+>  EXPORT_SYMBOL_GPL(nvme_auth_free);
+>  
+> diff --git a/drivers/nvme/host/fabrics.c b/drivers/nvme/host/fabrics.c
+> index 54c52043663d346e112c582f329dd7d221f86fe2..e14c6b828fac316dc7342a3738a961ae3aa1b725 100644
+> --- a/drivers/nvme/host/fabrics.c
+> +++ b/drivers/nvme/host/fabrics.c
+> @@ -12,7 +12,9 @@
+>  #include <linux/seq_file.h>
+>  #include "nvme.h"
+>  #include "fabrics.h"
+> +#include <linux/nvme-auth.h>
+>  #include <linux/nvme-keyring.h>
+> +#include <linux/key-type.h>
+>  
+>  static DECLARE_RWSEM(nvmf_transports_rwsem);
+>  static LIST_HEAD_GUARDED(nvmf_transports, nvmf_transports_rwsem);
+> @@ -752,6 +754,7 @@ static int nvmf_parse_options(struct nvmf_ctrl_options *opts,
+>  {
+>  	substring_t args[MAX_OPT_ARGS];
+>  	char *options, *o, *p;
+> +	char *host_secret = NULL, *ctrl_secret = NULL;
+>  	int token, ret = 0;
+>  	size_t nqnlen  = 0;
+>  	int ctrl_loss_tmo = NVMF_DEF_CTRL_LOSS_TMO, key_id;
+> @@ -773,6 +776,8 @@ static int nvmf_parse_options(struct nvmf_ctrl_options *opts,
+>  	opts->tls_key = NULL;
+>  	opts->keyring = NULL;
+>  	opts->concat = false;
+> +	opts->dhchap_key = NULL;
+> +	opts->dhchap_ctrl_key = NULL;
+>  
+>  	options = o = kstrdup(buf, GFP_KERNEL);
+>  	if (!options)
+> @@ -1055,14 +1060,8 @@ static int nvmf_parse_options(struct nvmf_ctrl_options *opts,
+>  				ret = -ENOMEM;
+>  				goto out;
+>  			}
+> -			if (strlen(p) < 11 || strncmp(p, "DHHC-1:", 7)) {
+> -				pr_err("Invalid DH-CHAP secret %s\n", p);
+> -				kfree_sensitive(p);
+> -				ret = -EINVAL;
+> -				goto out;
+> -			}
+> -			kfree_sensitive(opts->dhchap_secret);
+> -			opts->dhchap_secret = p;
+> +			kfree_sensitive(host_secret);
+> +			host_secret = p;
+>  			break;
+>  		case NVMF_OPT_DHCHAP_CTRL_SECRET:
+>  			p = match_strdup(args);
+> @@ -1070,14 +1069,8 @@ static int nvmf_parse_options(struct nvmf_ctrl_options *opts,
+>  				ret = -ENOMEM;
+>  				goto out;
+>  			}
+> -			if (strlen(p) < 11 || strncmp(p, "DHHC-1:", 7)) {
+> -				pr_err("Invalid DH-CHAP secret %s\n", p);
+> -				kfree_sensitive(p);
+> -				ret = -EINVAL;
+> -				goto out;
+> -			}
+> -			kfree_sensitive(opts->dhchap_ctrl_secret);
+> -			opts->dhchap_ctrl_secret = p;
+> +			kfree_sensitive(ctrl_secret);
+> +			ctrl_secret = p;
+>  			break;
+>  		case NVMF_OPT_TLS:
+>  			if (!IS_ENABLED(CONFIG_NVME_TCP_TLS)) {
+> @@ -1121,6 +1114,41 @@ static int nvmf_parse_options(struct nvmf_ctrl_options *opts,
+>  			pr_warn("failfast tmo (%d) larger than controller loss tmo (%d)\n",
+>  				opts->fast_io_fail_tmo, ctrl_loss_tmo);
+>  	}
+> +
+> +	opts->host = nvmf_host_add(hostnqn, &hostid);
+> +	if (IS_ERR(opts->host)) {
+> +		ret = PTR_ERR(opts->host);
+> +		opts->host = NULL;
+> +		goto out;
+> +	}
+> +
+> +	if (host_secret) {
+> +#ifdef CONFIG_NVME_HOST_AUTH
+> +		key = nvme_dhchap_psk_create(host_secret, strlen(host_secret));
+> +		if (IS_ERR(key)) {
+> +			ret = PTR_ERR(key);
+> +			goto out;
+> +		}
+> +		pr_debug("using dhchap host key %08x\n", key_serial(key));
+> +		opts->dhchap_key = key;
+> +#endif
+> +	}
+> +	if (ctrl_secret) {
+> +#ifdef CONFIG_NVME_HOST_AUTH
+> +		if (!opts->dhchap_key) {
+> +			ret = -EINVAL;
+> +			goto out;
+> +		}
+> +		key = nvme_dhchap_psk_create(ctrl_secret, strlen(ctrl_secret));
+> +		if (IS_ERR(key)) {
+> +			ret = PTR_ERR(key);
+> +			goto out;
+> +		}
+> +		pr_debug("using dhchap ctrl key %08x\n", key_serial(key));
+> +		opts->dhchap_ctrl_key = key;
+> +#endif
+> +	}
+> +
+>  	if (opts->concat) {
+>  		if (opts->tls) {
+>  			pr_err("Secure concatenation over TLS is not supported\n");
+> @@ -1132,21 +1160,16 @@ static int nvmf_parse_options(struct nvmf_ctrl_options *opts,
+>  			ret = -EINVAL;
+>  			goto out;
+>  		}
+> -		if (!opts->dhchap_secret) {
+> +		if (!opts->dhchap_key) {
+>  			pr_err("Need to enable DH-CHAP for secure concatenation\n");
+>  			ret = -EINVAL;
+>  			goto out;
+>  		}
+>  	}
+>  
+> -	opts->host = nvmf_host_add(hostnqn, &hostid);
+> -	if (IS_ERR(opts->host)) {
+> -		ret = PTR_ERR(opts->host);
+> -		opts->host = NULL;
+> -		goto out;
+> -	}
+> -
+>  out:
+> +	kfree_sensitive(ctrl_secret);
+> +	kfree_sensitive(host_secret);
+>  	kfree(options);
+>  	return ret;
+>  }
+> @@ -1331,6 +1354,8 @@ static int nvmf_check_allowed_opts(struct nvmf_ctrl_options *opts,
+>  void nvmf_free_options(struct nvmf_ctrl_options *opts)
+>  {
+>  	nvmf_host_put(opts->host);
+> +	key_put(opts->dhchap_key);
+> +	key_put(opts->dhchap_ctrl_key);
+>  	key_put(opts->keyring);
+>  	key_put(opts->tls_key);
+>  	kfree(opts->transport);
+> @@ -1339,8 +1364,6 @@ void nvmf_free_options(struct nvmf_ctrl_options *opts)
+>  	kfree(opts->subsysnqn);
+>  	kfree(opts->host_traddr);
+>  	kfree(opts->host_iface);
+> -	kfree_sensitive(opts->dhchap_secret);
+> -	kfree_sensitive(opts->dhchap_ctrl_secret);
+>  	kfree(opts);
+>  }
+>  EXPORT_SYMBOL_GPL(nvmf_free_options);
+> diff --git a/drivers/nvme/host/fabrics.h b/drivers/nvme/host/fabrics.h
+> index caf5503d0833296aa03c028c0199cf92cc409edc..786f1b4819f076ac1f133070523be1780ec4d8b7 100644
+> --- a/drivers/nvme/host/fabrics.h
+> +++ b/drivers/nvme/host/fabrics.h
+> @@ -96,8 +96,8 @@ enum {
+>   * @discovery_nqn: indicates if the subsysnqn is the well-known discovery NQN.
+>   * @kato:	Keep-alive timeout.
+>   * @host:	Virtual NVMe host, contains the NQN and Host ID.
+> - * @dhchap_secret: DH-HMAC-CHAP secret
+> - * @dhchap_ctrl_secret: DH-HMAC-CHAP controller secret for bi-directional
+> + * @dhchap_key: DH-HMAC-CHAP pre-shared key
+> + * @dhchap_ctrl_key: DH-HMAC-CHAP controller pre-shared key for bi-directional
+>   *              authentication
+>   * @keyring:    Keyring to use for key lookups
+>   * @tls_key:    TLS key for encrypted connections (TCP)
+> @@ -127,8 +127,8 @@ struct nvmf_ctrl_options {
+>  	bool			duplicate_connect;
+>  	unsigned int		kato;
+>  	struct nvmf_host	*host;
+> -	char			*dhchap_secret;
+> -	char			*dhchap_ctrl_secret;
+> +	struct key		*dhchap_key;
+> +	struct key		*dhchap_ctrl_key;
+>  	struct key		*keyring;
+>  	struct key		*tls_key;
+>  	bool			tls;
 > diff --git a/drivers/nvme/host/sysfs.c b/drivers/nvme/host/sysfs.c
-> index 13f3229b36a5319f5cd66cbe662a3234df06f9a4..76692a000023b1484e13858f0de3a0f39f7beb86 100644
+> index 76692a000023b1484e13858f0de3a0f39f7beb86..dcc7b657af4e6efda917b18d9eccd0149860da69 100644
 > --- a/drivers/nvme/host/sysfs.c
 > +++ b/drivers/nvme/host/sysfs.c
-> @@ -830,27 +830,25 @@ static ssize_t dhchap_secret_store(struct device *dev,
+> @@ -6,6 +6,8 @@
+>   */
+>  
+>  #include <linux/nvme-auth.h>
+> +#include <linux/nvme-keyring.h>
+> +#include <linux/key-type.h>
+>  #include <linux/blkdev.h>
+>  
+>  #include "nvme.h"
+> @@ -818,57 +820,75 @@ static ssize_t dhchap_secret_show(struct device *dev,
+>  		struct device_attribute *attr, char *buf)
 >  {
 >  	struct nvme_ctrl *ctrl = dev_get_drvdata(dev);
->  	struct nvmf_ctrl_options *opts = ctrl->opts;
-> +	struct key *host_key = NULL;
+> -	struct nvmf_ctrl_options *opts = ctrl->opts;
+> +	struct key *key;
+> +	ssize_t count, ret;
+>  
+> -	if (!opts->dhchap_secret)
+> +	mutex_lock(&ctrl->dhchap_auth_mutex);
+> +	key = ctrl->host_key;
+> +	if (!key) {
+> +		mutex_unlock(&ctrl->dhchap_auth_mutex);
+>  		return sysfs_emit(buf, "none\n");
+> -	return sysfs_emit(buf, "%s\n", opts->dhchap_secret);
+> +	}
+> +
+> +	down_read(&key->sem);
+> +	ret = nvme_dhchap_validate_key(key);
+> +	if (!ret) {
+> +		count = key->type->read(key, buf, PAGE_SIZE);
+> +		if (count > 0) {
+> +			buf[count] = '\n';
+> +			count++;
+> +		}
+> +	}
+> +	up_read(&key->sem);
+> +	mutex_unlock(&ctrl->dhchap_auth_mutex);
+> +	return ret < 0 ? ret : count;
+>  }
+>  
+>  static ssize_t dhchap_secret_store(struct device *dev,
+>  		struct device_attribute *attr, const char *buf, size_t count)
+>  {
+>  	struct nvme_ctrl *ctrl = dev_get_drvdata(dev);
+> -	struct nvmf_ctrl_options *opts = ctrl->opts;
+> -	struct key *host_key = NULL;
+> +	struct key *key, *old_key;
 >  	char *dhchap_secret;
+> +	bool do_invalidate = false;
+> +	size_t len;
 >  
->  	if (!ctrl->opts->dhchap_secret)
->  		return -EINVAL;
->  	if (count < 7)
->  		return -EINVAL;
-> -	if (memcmp(buf, "DHHC-1:", 7))
+> -	if (!ctrl->opts->dhchap_secret)
 > -		return -EINVAL;
+> -	if (count < 7)
+> +	if (!ctrl->opts->dhchap_key || !count)
+>  		return -EINVAL;
 >  
->  	dhchap_secret = kzalloc(count + 1, GFP_KERNEL);
+> -	dhchap_secret = kzalloc(count + 1, GFP_KERNEL);
+> +	len = strcspn(buf, "\n");
+> +	dhchap_secret = kzalloc(len + 1, GFP_KERNEL);
 >  	if (!dhchap_secret)
 >  		return -ENOMEM;
->  	memcpy(dhchap_secret, buf, count);
->  	if (strcmp(dhchap_secret, opts->dhchap_secret)) {
-> -		struct nvme_dhchap_key *key, *host_key;
-> -		int ret;
-> +		struct key *key;
->  
-> -		ret = nvme_auth_parse_key(dhchap_secret, &key);
-> -		if (ret) {
-> +		key = nvme_auth_extract_key(dhchap_secret, count);
-> +		if (IS_ERR(key)) {
->  			kfree_sensitive(dhchap_secret);
-> -			return ret;
-> +			return PTR_ERR(key);
->  		}
->  		kfree_sensitive(opts->dhchap_secret);
->  		nvme_auth_stop(ctrl);
-> @@ -859,7 +857,6 @@ static ssize_t dhchap_secret_store(struct device *dev,
->  		mutex_lock(&ctrl->dhchap_auth_mutex);
->  		ctrl->host_key = key;
->  		mutex_unlock(&ctrl->dhchap_auth_mutex);
-> -		nvme_auth_free_key(host_key);
->  	} else {
+> -	memcpy(dhchap_secret, buf, count);
+> -	if (strcmp(dhchap_secret, opts->dhchap_secret)) {
+> -		struct key *key;
+> -
+> -		key = nvme_auth_extract_key(dhchap_secret, count);
+> -		if (IS_ERR(key)) {
+> -			kfree_sensitive(dhchap_secret);
+> -			return PTR_ERR(key);
+> -		}
+> -		kfree_sensitive(opts->dhchap_secret);
+> -		nvme_auth_stop(ctrl);
+> -		opts->dhchap_secret = dhchap_secret;
+> -		host_key = ctrl->host_key;
+> -		mutex_lock(&ctrl->dhchap_auth_mutex);
+> -		ctrl->host_key = key;
+> -		mutex_unlock(&ctrl->dhchap_auth_mutex);
+> -	} else {
+> +	memcpy(dhchap_secret, buf, len);
+> +	key = nvme_dhchap_psk_create(dhchap_secret, len);
+> +	if (IS_ERR(key)) {
 >  		kfree_sensitive(dhchap_secret);
->  		nvme_auth_stop(ctrl);
-> @@ -869,6 +866,10 @@ static ssize_t dhchap_secret_store(struct device *dev,
+> -		nvme_auth_stop(ctrl);
+> +		return PTR_ERR(key);
+>  	}
+> +	nvme_auth_stop(ctrl);
+> +	mutex_lock(&ctrl->dhchap_auth_mutex);
+> +	old_key = ctrl->host_key;
+> +	if (old_key) {
+> +		/* invalidate old per-controller key */
+> +		if (key_serial(old_key) != key_serial(ctrl->opts->dhchap_key)) {
+> +			dev_dbg(ctrl->device, "invalidate host key %08x\n",
+> +				key_serial(old_key));
+> +			do_invalidate = true;
+> +		}
+> +	}
+> +	ctrl->host_key = key;
+> +	mutex_unlock(&ctrl->dhchap_auth_mutex);
+> +	kfree_sensitive(dhchap_secret);
+>  	/* Start re-authentication */
+>  	dev_info(ctrl->device, "re-authenticating controller\n");
 >  	queue_work(nvme_wq, &ctrl->dhchap_auth_work);
 >  	flush_work(&ctrl->dhchap_auth_work);
 >  
-> +	if (host_key) {
-> +		key_invalidate(host_key);
-> +		key_put(host_key);
-> +	}
+> -	if (host_key) {
+> -		key_invalidate(host_key);
+> -		key_put(host_key);
+> +	if (old_key) {
+> +		if (do_invalidate)
+> +			key_invalidate(old_key);
+> +		key_put(old_key);
+>  	}
 >  	return count;
 >  }
->  
-> @@ -890,6 +891,7 @@ static ssize_t dhchap_ctrl_secret_store(struct device *dev,
+> @@ -879,64 +899,126 @@ static ssize_t dhchap_ctrl_secret_show(struct device *dev,
+>  		struct device_attribute *attr, char *buf)
 >  {
 >  	struct nvme_ctrl *ctrl = dev_get_drvdata(dev);
->  	struct nvmf_ctrl_options *opts = ctrl->opts;
-> +	struct key *ctrl_key = NULL;
+> -	struct nvmf_ctrl_options *opts = ctrl->opts;
+> +	struct key *key;
+> +	ssize_t count, ret;
+>  
+> -	if (!opts->dhchap_ctrl_secret)
+> +	mutex_lock(&ctrl->dhchap_auth_mutex);
+> +	key = ctrl->ctrl_key;
+> +	if (!key) {
+> +		mutex_unlock(&ctrl->dhchap_auth_mutex);
+>  		return sysfs_emit(buf, "none\n");
+> -	return sysfs_emit(buf, "%s\n", opts->dhchap_ctrl_secret);
+> +	}
+> +	down_read(&key->sem);
+> +	ret = nvme_dhchap_validate_key(key);
+> +	if (!ret) {
+> +		count = key->type->read(key, buf, PAGE_SIZE);
+> +		if (count > 0) {
+> +			buf[count] = '\n';
+> +			count++;
+> +		}
+> +	}
+> +	up_read(&key->sem);
+> +	mutex_unlock(&ctrl->dhchap_auth_mutex);
+> +	return ret < 0 ? ret : count;
+>  }
+>  
+>  static ssize_t dhchap_ctrl_secret_store(struct device *dev,
+>  		struct device_attribute *attr, const char *buf, size_t count)
+>  {
+>  	struct nvme_ctrl *ctrl = dev_get_drvdata(dev);
+> -	struct nvmf_ctrl_options *opts = ctrl->opts;
+> -	struct key *ctrl_key = NULL;
+> +	struct key *key, *old_key;
 >  	char *dhchap_secret;
+> +	bool do_invalidate = false;
+> +	size_t len;
 >  
->  	if (!ctrl->opts->dhchap_ctrl_secret)
-> @@ -904,13 +906,12 @@ static ssize_t dhchap_ctrl_secret_store(struct device *dev,
+> -	if (!ctrl->opts->dhchap_ctrl_secret)
+> -		return -EINVAL;
+> -	if (count < 7)
+> -		return -EINVAL;
+> -	if (memcmp(buf, "DHHC-1:", 7))
+> +	if (!ctrl->opts->dhchap_ctrl_key || !count)
+>  		return -EINVAL;
+>  
+> -	dhchap_secret = kzalloc(count + 1, GFP_KERNEL);
+> +	len = strcspn(buf, "\n");
+> +	dhchap_secret = kzalloc(len + 1, GFP_KERNEL);
+>  	if (!dhchap_secret)
 >  		return -ENOMEM;
->  	memcpy(dhchap_secret, buf, count);
->  	if (strcmp(dhchap_secret, opts->dhchap_ctrl_secret)) {
-> -		struct nvme_dhchap_key *key, *ctrl_key;
-> -		int ret;
-> +		struct key *key;
->  
-> -		ret = nvme_auth_parse_key(dhchap_secret, &key);
-> -		if (ret) {
-> +		key = nvme_auth_extract_key(dhchap_secret, count);
-> +		if (IS_ERR(key)) {
->  			kfree_sensitive(dhchap_secret);
-> -			return ret;
-> +			return PTR_ERR(key);
->  		}
->  		kfree_sensitive(opts->dhchap_ctrl_secret);
->  		nvme_auth_stop(ctrl);
-> @@ -919,7 +920,6 @@ static ssize_t dhchap_ctrl_secret_store(struct device *dev,
->  		mutex_lock(&ctrl->dhchap_auth_mutex);
->  		ctrl->ctrl_key = key;
->  		mutex_unlock(&ctrl->dhchap_auth_mutex);
-> -		nvme_auth_free_key(ctrl_key);
->  	} else {
+> -	memcpy(dhchap_secret, buf, count);
+> -	if (strcmp(dhchap_secret, opts->dhchap_ctrl_secret)) {
+> -		struct key *key;
+> -
+> -		key = nvme_auth_extract_key(dhchap_secret, count);
+> -		if (IS_ERR(key)) {
+> -			kfree_sensitive(dhchap_secret);
+> -			return PTR_ERR(key);
+> -		}
+> -		kfree_sensitive(opts->dhchap_ctrl_secret);
+> -		nvme_auth_stop(ctrl);
+> -		opts->dhchap_ctrl_secret = dhchap_secret;
+> -		ctrl_key = ctrl->ctrl_key;
+> -		mutex_lock(&ctrl->dhchap_auth_mutex);
+> -		ctrl->ctrl_key = key;
+> -		mutex_unlock(&ctrl->dhchap_auth_mutex);
+> -	} else {
+> +	memcpy(dhchap_secret, buf, len);
+> +	key = nvme_dhchap_psk_create(dhchap_secret, len);
+> +	if (IS_ERR(key)) {
 >  		kfree_sensitive(dhchap_secret);
->  		nvme_auth_stop(ctrl);
-> @@ -929,6 +929,10 @@ static ssize_t dhchap_ctrl_secret_store(struct device *dev,
+> -		nvme_auth_stop(ctrl);
+> +		return PTR_ERR(key);
+> +	}
+> +	nvme_auth_stop(ctrl);
+> +	mutex_lock(&ctrl->dhchap_auth_mutex);
+> +	old_key = ctrl->ctrl_key;
+> +	if (old_key) {
+> +		/* invalidate old per-controller key */
+> +		if (key_serial(old_key) != key_serial(ctrl->opts->dhchap_ctrl_key)) {
+> +			dev_dbg(ctrl->device, "invalidate ctrl key %08x\n",
+> +				key_serial(old_key));
+> +			do_invalidate = true;
+> +		}
+>  	}
+> +	ctrl->ctrl_key = key;
+> +	mutex_unlock(&ctrl->dhchap_auth_mutex);
+> +	kfree_sensitive(dhchap_secret);
+>  	/* Start re-authentication */
+>  	dev_info(ctrl->device, "re-authenticating controller\n");
 >  	queue_work(nvme_wq, &ctrl->dhchap_auth_work);
 >  	flush_work(&ctrl->dhchap_auth_work);
 >  
-> +	if (ctrl_key) {
-> +		key_invalidate(ctrl_key);
-> +		key_put(ctrl_key);
-> +	}
+> -	if (ctrl_key) {
+> -		key_invalidate(ctrl_key);
+> -		key_put(ctrl_key);
+> +	if (old_key) {
+> +		if (do_invalidate)
+> +			key_invalidate(old_key);
+> +		key_put(old_key);
+>  	}
 >  	return count;
 >  }
->  
-> diff --git a/drivers/nvme/target/auth.c b/drivers/nvme/target/auth.c
-> index 150818d7009d8c2fca96e12fd54fdc1cb6b68882..6457ad2adfa0f8fa7f018bc02520747475f15b38 100644
-> --- a/drivers/nvme/target/auth.c
-> +++ b/drivers/nvme/target/auth.c
-> @@ -150,7 +150,10 @@ u8 nvmet_setup_auth(struct nvmet_ctrl *ctrl, struct nvmet_sq *sq, bool reset)
->  	int ret = 0;
->  	struct nvmet_host_link *p;
->  	struct nvmet_host *host = NULL;
-> -	struct nvme_dhchap_key *host_key, *ctrl_key = NULL;
-> +	struct key *host_key, *ctrl_key = NULL;
-> +#ifdef CONFIG_NVME_TARGET_AUTH_DEBUG
-> +	u8 host_hash, ctrl_hash;
-> +#endif
->  
->  	down_read(&nvmet_config_sem);
->  	if (nvmet_is_disc_subsys(ctrl->subsys))
-> @@ -188,42 +191,54 @@ u8 nvmet_setup_auth(struct nvmet_ctrl *ctrl, struct nvmet_sq *sq, bool reset)
->  		goto out_unlock;
->  	}
->  
-> -	/*
-> -	 * Skip the 'DHHC-1:XX:' prefix. Keep the old keys until the new ones
-> -	 * are there: a controller without a host key needs no authentication.
-> -	 */
-> -	host_key = nvme_auth_extract_key(host->dhchap_secret +
-> -					 host->dhchap_key_offset,
-> -					 host->dhchap_key_hash);
-> +	host_key = nvme_auth_extract_key(host->dhchap_secret,
-> +					 strlen(host->dhchap_secret));
->  	if (IS_ERR(host_key)) {
->  		ret = NVME_AUTH_DHCHAP_FAILURE_NOT_USABLE;
->  		goto out_unlock;
->  	}
->  	if (host->dhchap_ctrl_secret) {
-> -		ctrl_key = nvme_auth_extract_key(host->dhchap_ctrl_secret +
-> -						 host->dhchap_ctrl_key_offset,
-> -						 host->dhchap_ctrl_key_hash);
-> +		ctrl_key = nvme_auth_extract_key(host->dhchap_ctrl_secret,
-> +						 strlen(host->dhchap_ctrl_secret));
->  		if (IS_ERR(ctrl_key)) {
-> -			nvme_auth_free_key(host_key);
-> +			if (host_key) {
-> +				key_invalidate(host_key);
-> +				key_put(host_key);
-> +			}
->  			ret = NVME_AUTH_DHCHAP_FAILURE_NOT_USABLE;
->  			goto out_unlock;
->  		}
->  	}
-> -	nvme_auth_free_key(ctrl->host_key);
-> +	if (ctrl->host_key) {
-> +		key_invalidate(ctrl->host_key);
-> +		key_put(ctrl->host_key);
-> +	}
->  	ctrl->host_key = host_key;
-> -	nvme_auth_free_key(ctrl->ctrl_key);
-> +	if (ctrl->ctrl_key) {
-> +		key_invalidate(ctrl->ctrl_key);
-> +		key_put(ctrl->ctrl_key);
-> +	}
->  	ctrl->ctrl_key = ctrl_key;
->  	ctrl->shash_id = host->dhchap_hash_id;
->  #ifdef CONFIG_NVME_TARGET_AUTH_DEBUG
-> -	pr_debug("%s: using hash %s key %*ph\n", __func__,
-> -		 ctrl->host_key->hash > 0 ?
-> -		 nvme_auth_hmac_name(ctrl->host_key->hash) : "none",
-> -		 (int)ctrl->host_key->len, ctrl->host_key->key);
-> -	if (ctrl->ctrl_key)
-> -		pr_debug("%s: using ctrl hash %s key %*ph\n", __func__,
-> -			 ctrl->ctrl_key->hash > 0 ?
-> -			 nvme_auth_hmac_name(ctrl->ctrl_key->hash) : "none",
-> -			 (int)ctrl->ctrl_key->len, ctrl->ctrl_key->key);
-> +	if (ctrl->host_key) {
-> +		down_read(&ctrl->host_key->sem);
-> +		host_hash = nvme_dhchap_psk_hash(ctrl->host_key);
-> +		pr_debug("%s: using hash %s key %u\n", __func__,
-> +			 host_hash > 0 ?
-> +			 nvme_auth_hmac_name(host_hash) : "none",
-> +			 key_serial(ctrl->host_key));
-> +		up_read(&ctrl->host_key->sem);
-> +	}
-> +	if (ctrl->ctrl_key) {
-> +		down_read(&ctrl->ctrl_key->sem);
-> +		ctrl_hash = nvme_dhchap_psk_hash(ctrl->ctrl_key);
-> +		pr_debug("%s: using ctrl hash %s key %u\n", __func__,
-> +			 ctrl_hash > 0 ?
-> +			 nvme_auth_hmac_name(ctrl_hash) : "none",
-> +			 key_serial(ctrl->ctrl_key));
-> +		up_read(&ctrl->ctrl_key->sem);
-> +	}
->  #endif
->  out_unlock:
->  	up_read(&nvmet_config_sem);
-> @@ -263,11 +278,13 @@ void nvmet_destroy_auth(struct nvmet_ctrl *ctrl)
->  	ctrl->dh_key = NULL;
->  
->  	if (ctrl->host_key) {
-> -		nvme_auth_free_key(ctrl->host_key);
-> +		key_invalidate(ctrl->host_key);
-> +		key_put(ctrl->host_key);
->  		ctrl->host_key = NULL;
->  	}
->  	if (ctrl->ctrl_key) {
-> -		nvme_auth_free_key(ctrl->ctrl_key);
-> +		key_invalidate(ctrl->ctrl_key);
-> +		key_put(ctrl->ctrl_key);
->  		ctrl->ctrl_key = NULL;
->  	}
->  #ifdef CONFIG_NVME_TARGET_TCP_TLS
-> diff --git a/drivers/nvme/target/configfs.c b/drivers/nvme/target/configfs.c
-> index 27c50fa533e70e443a2eb3fed5e31e730fb0ce3c..ff3a8d74de59966952a3991542077feebae10770 100644
-> --- a/drivers/nvme/target/configfs.c
-> +++ b/drivers/nvme/target/configfs.c
-> @@ -2234,7 +2234,7 @@ static struct config_group nvmet_ports_group;
->  static ssize_t nvmet_host_dhchap_key_show(struct config_item *item,
->  		char *page)
->  {
-> -	u8 *dhchap_secret;
-> +	char *dhchap_secret;
->  	ssize_t ret;
->  
->  	down_read(&nvmet_config_sem);
-> @@ -2267,7 +2267,7 @@ CONFIGFS_ATTR(nvmet_host_, dhchap_key);
->  static ssize_t nvmet_host_dhchap_ctrl_key_show(struct config_item *item,
->  		char *page)
->  {
-> -	u8 *dhchap_secret = to_host(item)->dhchap_ctrl_secret;
-> +	char *dhchap_secret = to_host(item)->dhchap_ctrl_secret;
->  	ssize_t ret;
->  
->  	down_read(&nvmet_config_sem);
-> diff --git a/drivers/nvme/target/nvmet.h b/drivers/nvme/target/nvmet.h
-> index e33884a81efc9f96cdc5d0120e0701f06ce7d873..1dfdac159dab044566aac47862665784feddec0a 100644
-> --- a/drivers/nvme/target/nvmet.h
-> +++ b/drivers/nvme/target/nvmet.h
-> @@ -309,8 +309,8 @@ struct nvmet_ctrl {
->  	bool			pi_support;
->  	bool			concat;
->  #ifdef CONFIG_NVME_TARGET_AUTH
-> -	struct nvme_dhchap_key	*host_key;
-> -	struct nvme_dhchap_key	*ctrl_key;
-> +	struct key		*host_key;
-> +	struct key		*ctrl_key;
->  	u8			shash_id;
->  	struct crypto_kpp	*dh_tfm;
->  	u8			dh_gid;
-> @@ -399,8 +399,8 @@ static inline struct nvmet_subsys *namespaces_to_subsys(
->  
->  struct nvmet_host {
->  	struct config_group	group;
-> -	u8			*dhchap_secret;
-> -	u8			*dhchap_ctrl_secret;
-> +	char			*dhchap_secret;
-> +	char			*dhchap_ctrl_secret;
->  	int			dhchap_key_offset;
->  	int			dhchap_ctrl_key_offset;
->  	u8			dhchap_key_hash;
-> diff --git a/include/linux/nvme-auth.h b/include/linux/nvme-auth.h
-> index 1c5ce635b169dd0747c1344e9adcc14839776cd1..ac618b82585ec8d81f1aa92823821488eba32a32 100644
-> --- a/include/linux/nvme-auth.h
-> +++ b/include/linux/nvme-auth.h
-> @@ -9,12 +9,6 @@
->  #include <crypto/kpp.h>
->  #include <crypto/sha2.h>
->  
-> -struct nvme_dhchap_key {
-> -	size_t len;
-> -	u8 hash;
-> -	u8 key[] __counted_by(len);
-> -};
 > -
->  u32 nvme_auth_get_seqnum(void);
->  const char *nvme_auth_dhgroup_name(u8 dhgroup_id);
->  const char *nvme_auth_dhgroup_kpp(u8 dhgroup_id);
-> @@ -37,13 +31,9 @@ void nvme_auth_hmac_update(struct nvme_auth_hmac_ctx *hmac, const u8 *data,
->  			   size_t data_len);
->  void nvme_auth_hmac_final(struct nvme_auth_hmac_ctx *hmac, u8 *out);
->  
-> -u32 nvme_auth_key_struct_size(u32 key_len);
-> -struct nvme_dhchap_key *nvme_auth_extract_key(const char *secret, u8 key_hash);
-> -void nvme_auth_free_key(struct nvme_dhchap_key *key);
-> -struct nvme_dhchap_key *nvme_auth_alloc_key(u32 len, u8 hash);
-> -int nvme_auth_transform_key(const struct nvme_dhchap_key *key,
-> -			    const char *nqn, u8 **transformed_secret);
-> -int nvme_auth_parse_key(const char *secret, struct nvme_dhchap_key **ret_key);
-> +struct key *nvme_auth_extract_key(const char *secret, size_t secret_len);
-> +int nvme_auth_transform_key(struct key *key, const char *nqn,
-> +			    u8 **transformed_secret);
->  int nvme_auth_augmented_challenge(u8 hmac_id, const u8 *skey, size_t skey_len,
->  				  const u8 *challenge, u8 *aug, size_t hlen);
->  int nvme_auth_gen_privkey(struct crypto_kpp *dh_tfm, u8 dh_gid);
-> diff --git a/include/linux/nvme-keyring.h b/include/linux/nvme-keyring.h
-> index 335526b4b53f88225f93b668a6a65fb3264f720f..3f6a89cf56ea14f1f281694de4888f3009ebd980 100644
-> --- a/include/linux/nvme-keyring.h
-> +++ b/include/linux/nvme-keyring.h
-> @@ -25,6 +25,25 @@ static inline int nvme_tls_psk_validate_key(struct key *key)
->  	return -EKEYREJECTED;
->  }
->  #endif
-> +#if IS_ENABLED(CONFIG_NVME_KEYTYPE_DHCHAP)
-> +u8 nvme_dhchap_psk_hash(struct key *key);
-> +int nvme_dhchap_validate_key(struct key *key);
-> +struct key *nvme_dhchap_psk_create(const char *data, size_t data_len);
-> +#else
-> +static inline u8 nvme_dhchap_psk_hash(struct key *key)
-> +{
-> +	return 0;
-> +}
-> +static inline int nvme_dhchap_validate_key(struct key *key)
-> +{
-> +	return -EKEYREJECTED;
-> +}
-> +static inline struct key *nvme_dhchap_psk_create(const char *data,
-> +		size_t data_len)
-> +{
-> +	return ERR_PTR(-EOPNOTSUPP);
-> +}
-> +#endif
->  #if IS_ENABLED(CONFIG_NVME_KEYRING)
->  
->  struct key *nvme_tls_psk_refresh(struct key *keyring,
-> @@ -35,6 +54,7 @@ key_serial_t nvme_tls_psk_default(struct key *keyring,
->  
->  key_serial_t nvme_keyring_id(void);
->  int nvme_keyring_validate(struct key *keyring);
+>  static DEVICE_ATTR_ADMIN_RW(dhchap_ctrl_secret);
 > +
->  #else
->  static inline struct key *nvme_tls_psk_refresh(struct key *keyring,
->  		const char *hostnqn, char *subnqn, u8 hmac_id,
+> +static ssize_t kxchap_host_key_show(struct device *dev,
+> +		struct device_attribute *attr, char *buf)
+> +{
+> +	struct nvme_ctrl *ctrl = dev_get_drvdata(dev);
+> +	struct key *key;
+> +	ssize_t count = 0, ret;
+> +
+> +	mutex_lock(&ctrl->dhchap_auth_mutex);
+> +	key = ctrl->host_key;
+> +	if (!key) {
+> +		mutex_unlock(&ctrl->dhchap_auth_mutex);
+> +		return 0;
+> +	}
+> +	down_read(&key->sem);
+> +	ret = nvme_dhchap_validate_key(key);
+> +	if (!ret)
+> +		count = sysfs_emit(buf, "0x%08x\n",
+> +				   key_serial(key));
+> +	up_read(&key->sem);
+> +	mutex_unlock(&ctrl->dhchap_auth_mutex);
+> +	return ret < 0 ? ret : count;
+> +}
+> +static DEVICE_ATTR_ADMIN_RO(kxchap_host_key);
+> +
+> +static ssize_t kxchap_ctrl_key_show(struct device *dev,
+> +		struct device_attribute *attr, char *buf)
+> +{
+> +	struct nvme_ctrl *ctrl = dev_get_drvdata(dev);
+> +	struct key *key;
+> +	ssize_t count = 0, ret;
+> +
+> +	mutex_lock(&ctrl->dhchap_auth_mutex);
+> +	key = ctrl->ctrl_key;
+> +	if (!key) {
+> +		mutex_unlock(&ctrl->dhchap_auth_mutex);
+> +		return 0;
+> +	}
+> +	down_read(&key->sem);
+> +	ret = nvme_dhchap_validate_key(key);
+> +	if (!ret)
+> +		count = sysfs_emit(buf, "0x%08x\n",
+> +				   key_serial(key));
+> +	up_read(&key->sem);
+> +	mutex_unlock(&ctrl->dhchap_auth_mutex);
+> +	return ret < 0 ? ret : count;
+> +}
+> +static DEVICE_ATTR_ADMIN_RO(kxchap_ctrl_key);
+>  #endif
+>  
+>  static struct attribute *nvme_dev_attrs[] = {
+> @@ -968,6 +1050,8 @@ static struct attribute *nvme_dev_attrs[] = {
+>  #ifdef CONFIG_NVME_HOST_AUTH
+>  	&dev_attr_dhchap_secret.attr,
+>  	&dev_attr_dhchap_ctrl_secret.attr,
+> +	&dev_attr_kxchap_host_key.attr,
+> +	&dev_attr_kxchap_ctrl_key.attr,
+>  #endif
+>  	&dev_attr_adm_passthru_err_log_enabled.attr,
+>  	NULL
+> @@ -998,6 +1082,10 @@ static umode_t nvme_dev_attrs_are_visible(struct kobject *kobj,
+>  		return 0;
+>  	if (a == &dev_attr_dhchap_ctrl_secret.attr && !ctrl->opts)
+>  		return 0;
+> +	if (a == &dev_attr_kxchap_host_key.attr && !ctrl->opts)
+> +		return 0;
+> +	if (a == &dev_attr_kxchap_ctrl_key.attr && !ctrl->opts)
+> +		return 0;
+>  #endif
+>  
+>  	return a->mode;
 > 
 
