@@ -1,80 +1,77 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797620333;
-	b=zGPndJgiU1gIpgPpRTHOWVH6XLie+oa0iojFPcb2t5b2GoXkWKM/iSeI48z25Ai+PM5f
-	 YW/RvnmqVHVq6Nag0H5IRJvTxVovrEXGW4rTEpy3wZpLJK0WiVgWKu+GkDef/C7mc7BG+
-	 GB+CDVD1UQ4uDnM1mMZPKNOpdUKK1xFCrWyFz72pOMpFSC94t5VNzKPJ1PAIyTRPBzIuT
-	 OIXwo3aapcYJtEGcRQ4vg6uQgPEZug8sWIsdU/mBwVVD4rdEBpaMpTpBm4+5wsl8hOKyy
-	 AvRX8oreh8fI1E+sJC3bARCBz++pzKiQZ8TZ3xzyViFP1ZGgrEwwQ1Xi1j5q0FJ0VMw==
+	t=1797622573;
+	b=pE88QSdE3xh30dMgBxwUU5ehMwXJC10KRzgbhHOibjGSaN46X836d7QHD3wX/lwM1RT1
+	 hHRSeu6i6qQjerkSyZILDhmFsJCHieKcSGaUlUod/3GVkD8G0Rj+Dl0GgK9Bg21cvLSQH
+	 ug5r+HF+Ak4okwdPr6C+r43v5tEGS74vWpFgxgZeLIzkctalsJJULOwxSfBcnvwCtocsp
+	 edTDclrnz3I0l70V1X5/Va4qiIgF+oHtMfZpY/e1S2WUKqE9WtEN6XnDu86tWvD1iyGOM
+	 Q4hqiaIF3PB//bAZRZxCpGqdpmOjRF16hlOxIbWck7Hh1/yiOQomMCEYqJTgoNkKcMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797620333;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797622573;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Al7jsef2XL+qCyd6ojpj9mBPOijHG5S80InYOQCoap0=;
-	b=AFuY5Qhz44JW0tbugxPYzNlBbExcrJHWCZ5t6ystbhSpfQzZv0PU0IFiODno3aLfP5Ej
-	 Puz6gQh6Yh8WjruzdjA2d743GStyJwvBYgkI00dfEr/YGi/CmwxDxSosOq0F92bb2hyg1
-	 wb+WHcYis1qlpNt4bFqc/71YNu7bd8xox1O7PpoanZW+JsIqylTPlqjT4rQ33rinKu0x+
-	 /GahbSa8LE2YFBB1vCjJaf2Uiw3KG9Ur3nlYXy1YTeYSSMyf2d4ccFnBmR7Nm6bTEf9BD
-	 0/vqWLnMLhgNXdU7NrZG74yGeqPQ1SclXoHIP2A3EQ62VAgHU+j3qkTPN8HIT2v1sJA==
+	bh=4PNQecBvhj3R212Z0aNi/xNktaiW4dZm5Zmia1P0uMA=;
+	b=ktR8/CdE4SxaDt4xAYSm8FciK7t0RZrXECPwsxN20RguByDpu2CvaSDsUlcWYNvB9Gpp
+	 fsYbpJfY7PO4aZS7240L3KBHtzVQuqx/dhGLnTYLZ4T/LZTjFTFB79ewEUNL9mxJPJVcG
+	 mmtmm513UyPmhJgmzx2SsGh+2aj0rIoVijktqrT11g2+k6C3jxjzJTsSoerTuyrr1ipUC
+	 ugnIdiWul7hn5Vc9zcMAk79IfGpWqysbf2Pa4Mxd8k8qpPC8IszUhr5SArzdY7+RGkVrB
+	 5EVNh+rvH7rFZEOVCLxuJMIftmdp4fJnC+am3DS0HGBnjZ7SBfBj9/htNhgzyG4epWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z+ZzazD2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YxtjbJrQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 831F2606A32D;
-	Fri, 18 Dec 2026 18:58:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id A7B66606A32D;
+	Fri, 18 Dec 2026 19:36:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z+ZzazD2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1AE901F000D9;
-	Fri, 18 Dec 2026 18:58:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YxtjbJrQ
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id B2B611F000D9;
+	Fri, 18 Dec 2026 19:36:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797620333;
-	bh=Al7jsef2XL+qCyd6ojpj9mBPOijHG5S80InYOQCoap0=;
+	s=k20260515; t=1797622573;
+	bh=4PNQecBvhj3R212Z0aNi/xNktaiW4dZm5Zmia1P0uMA=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Z+ZzazD2IkK0b5cinmoQXN9rjAwyuGdxaBVMB09fNpcA3w5k8LBH8uFUq9XiF3sxr
-	 Tuz+nlmMuMZjB0jmWSWSAgJTq4jD9LQ/VoinDgCoJbgVo5GCuuec+JOIjU8kPDzqsK
-	 wLtLzHGdeDJWHlsm3TonQOHAwpVKdbFXjvLIX1bGPlJyryMfi4PGF9aeHB2Z5cTAzd
-	 P60No5CIogs3o63DwTcdIzYhvTsKuLu9eD8yQ1dgri3TUXq+xykrnOU65AcCzHL7bw
-	 gMeIMyQfMBQbxTz954TALtm0lAKmg7Iv7pwaWkGqMOhb8n0R3DAv+aTPJEEXxy+282
-	 eszfECYvRG0ag==
-Date: Fri, 18 Dec 2026 10:58:52 -0800
-From: Kees Cook <kees@kernel.org>
-To: Andy Lutomirski <luto@amacapital.net>
-Cc: Christian Brauner <brauner@kernel.org>,
-	Andy Lutomirski <luto@kernel.org>, selinux@vger.kernel.org,
-	apparmor@lists.ubuntu.com,
-	"Hallgrimur H. Gunnarsson" <halg@google.com>,
-	Serge Hallyn <sergeh@kernel.org>, Paul Moore <paul@paul-moore.com>,
-	James Morris <jmorris@namei.org>,
+	b=YxtjbJrQPvZnyhOpatqF/rQztLHdJn5nPhwUWwCEaSem1YfcFiYNvO1EC2u/roDrC
+	 JTJRxMY52sbW0Y4/vYV6FdIwSXJW2BKun7jZc9thlWaWcK6zpZ9aK+Shd4euE7E2ur
+	 6gVPhb5rLVSA1TX4K6Zc2qboHwXeSH8YpJBFPKgc+TdOYgBvoarsjPLrtUuYvUgU0L
+	 NipHsQkncXQpQkTI4QbEDWLDfJroGEQY7w5T7xgbhKNhl8hr5TFhxG6mgzo9f7t//C
+	 vFUISBASc9TXCHrZZfTPyzoBtq+ysG6ApyiLBB1XNbJyWpm7YGyK73Pgaj0AJhF4nD
+	 JTHw25dv+/eqQ==
+Date: Fri, 18 Dec 2026 21:36:09 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: keyrings@vger.kernel.org
+Cc: linux-crypto@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-hardening@vger.kernel.org, linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	Ahmad Fatoum <a.fatoum@pengutronix.de>,
+	Ard Biesheuvel <ardb@kernel.org>, David Gstir <david@sigma-star.at>,
 	David Howells <dhowells@redhat.com>,
-	Jarkko Sakkinen <jarkko@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
+	Hannes Reinecke <hare@kernel.org>,
+	James Bottomley <James.Bottomley@hansenpartnership.com>,
+	James Morris <jmorris@namei.org>,
+	"Jason A. Donenfeld" <Jason@zx2c4.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>,
+	Kees Cook <kees@kernel.org>, Matthew Garrett <matthewg@nvidia.com>,
+	Mimi Zohar <zohar@linux.ibm.com>, Paul Moore <paul@paul-moore.com>,
+	Peter Huewe <peterhuewe@gmx.de>,
 	Randy Dunlap <rdunlap@infradead.org>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Jonathan Calmels <jcalmels@3xx0.net>, Jann Horn <jannh@google.com>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Singh KP <kpsingh@kernel.org>,
-	Casey Schaufler <casey@schaufler-ca.com>,
-	Linux FS Devel <linux-fsdevel@vger.kernel.org>,
-	LSM List <linux-security-module@vger.kernel.org>,
-	Linux API <linux-api@vger.kernel.org>, containers@lists.linux.dev,
-	keyrings@vger.kernel.org,
-	"open list:DOCUMENTATION" <linux-doc@vger.kernel.org>,
-	linux-kselftest@vger.kernel.org,
-	LKML <linux-kernel@vger.kernel.org>
-Subject: Re: CLONE_CLEAR_NNP (Re: [PATCH v2 1/4] userns: introduce capability
- bounding set for user namespaces)
-Message-ID: <1797617882.e1a12170592c97ac@kernel.org>
-References: <20261210-winkt-yuppie-angezapft-4e63c719dbba@brauner>
- <8FC90E7A-1B1E-41AA-BE43-F4FCA330A65C@amacapital.net>
- <20261218-kernig-ringt-alzheimer-d481a59dfc60@brauner>
- <D9B2E81F-03FD-4661-88B0-DBDF7971C52D@kernel.org>
- <CALCETrVfvf6-jBAvGT=you0ccD+0kbpdWS1N4XT+Nm5tneinfw@mail.gmail.com>
- <1797613639.94342a57146408d7@kernel.org>
- <CALCETrUbmDupjCDdCOAXYoOShnkygZu0zpWM0zfQa5+F8OVi9g@mail.gmail.com>
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Sumit Garg <sumit.garg@kernel.org>,
+	Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
+Subject: Re: [PATCH v5 35/38] docs: trusted-encrypted: Correct the TPMKey
+ field descriptions
+Message-ID: <ayWLKe5uagme5XP6@kernel.org>
+References: <20261217235106.2732079-1-jarkko@kernel.org>
+ <20261217235106.2732079-36-jarkko@kernel.org>
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -86,56 +83,23 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <CALCETrUbmDupjCDdCOAXYoOShnkygZu0zpWM0zfQa5+F8OVi9g@mail.gmail.com>
+In-Reply-To: <20261217235106.2732079-36-jarkko@kernel.org>
 
-On Fri, Dec 18, 2026 at 10:10:51AM -0800, Andy Lutomirski wrote:
-> But giving Docker and Kubernetes an escape hatch where the whole host
-> *except the container manager* has NNP set seems even worse than my
-> patches...
+On Fri, Dec 18, 2026 at 01:51:03AM +0200, Jarkko Sakkinen wrote:
+> From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
+> 
+> The TPMKey field descriptions swap the public and private areas and omit
+> their size fields. Describe the complete TPM2B values, the plaintext limits
+> for new and loaded keys and how emptyAuth and blobauth= work.
+> 
+> Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 
-They run as root with all capabilities on the host, though. NNP wouldn't
-take anything away from them, so I don't think we lose anything by
-leaving them out.
+I've rewrote most of this and other documentation patches to be more
+trimmed and consistent (not yet pushed).
 
-> Would it really kill Docker and Kubernetes to get with the program and
-> start using userns?
+One infrastructural change is renaming tpm2-sessions.c into
+tpm2-integrity.c because it has turned into central of software crypto
+associated with TPM2.
 
-Indeed. :) Do they have any roadmap for that?
+Br, Jarkko
 
-> I think it's entirely reasonable for a container
-> manager to delegate the uid mapping to a service.  I think it's not
-> especially reasonable to delegate the actual creation of the container
-> to a service.
-
-Okay, fair. Rootless Docker starts its containers from a service already,
-but for Podman, that'd be a big change.
-
-> 1. Have nnp-light, which is like nnp except with an escape hatch like
-> in my patches.  (And maybe this doesn't even need LSM hooks.)
-
-This seems better to me, yeah. NNP stays what it is for everybody who
-relies on it, and whoever wants to cover an entire host can ask for the
-light one.
-
-It also works in a quick PoC, on v7.4-rc7: a second flag that exec
-treats just like NNP, and that CLONE_NEWUSER clears in clone(),
-unshare(), and setns(). That's about 15 lines, without any LSM hook.
-
-I think you're right about the hooks. NNP needs them because an LSM policy
-may rely on it, but nobody can rely on a new flag that's documented to
-go away with the next user namespace.
-
-I'd want two things from it:
-
-- A name and a prctl() of its own, so that nobody takes it for NNP by
-  mistake. PR_GET_NO_NEW_PRIVS and "NoNewPrivs:" in /proc/$pid/status
-  would keep reporting only NNP.
-- It doesn't count where we ask for NNP today, as in seccomp, Landlock,
-  and io_uring.
-
-With that, I don't think we'd need 2 or 3?
-
--Kees
-
--- 
-Kees Cook
