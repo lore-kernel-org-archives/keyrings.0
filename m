@@ -1,64 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797587651;
-	b=TEbArC0iu/SleSE0zzo16KfhT+NJBnZRL/CcczmjMh6N1kbLXlfYP9YWVua8uRoNDQZq
-	 JYP+fpUS8Q8ORpGbC0TygYpW17hvzLxFs+ZEhEMeJk424SsY4ouwAAJqmPatXnDIDc/DH
-	 +5Ea3MrqTWLuo5xHJZa8PjEAkYtJ/8BftUGejCqd3i5Q82e+gzuZrjdGUeln/t4D8rq7h
-	 OYQTnpvDX93X1XfMqOxh0nZWLSXQosEHEckfPy/MTKuy4IjSb7d2jKOL+mUGa2+arvhAS
-	 UysfKqJK2RsvOpOsx10lliyBunQ3io0SAhKUoSnhOqpGUT8yRQFY9lytf85eQsafZ2A==
+	t=1797589393;
+	b=yR8/dPi3WoiC9fNtCnfpQq70fr4p2mdac8MtSqK5L9YLbMdLy2M8IW1tFo3sZjjR/CPm
+	 N6xizbzweJJIo1phY1vyD96GuB6TWjzXhGbWpmvDt78z81NGZUEsgq+1JKCCKr+ob4Osg
+	 HI2jftdbD7yzoj2wp2Xl5HtxIqClYQ8Z6mlfL0HtzRuGDFudMOrUfLPya2ltPaN3zCcIk
+	 UM4A8x6dSdFuo0mgfvnn/Rf9EVWkvei6dxfVE+EzqetSQTgHn8hK6HZRSDJ9S8yS1JAsx
+	 S/yvBRR86YfGAhgnrJlF6bCEaUhm+tVTdzBPhUjizV9kHcnN+tGm5d8E0X9sayfyLnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797587651;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=RZoPd+EUdHCw13WpTcxgrTUs3cEfe3FsqpqJyF1hUlY=;
-	b=bQ4BK8NndvWEpIP0/Xs2K/ug7VGaaL0pbLUXxoJwoaiKzz80EY4GuFxJkgIRiMApdJnK
-	 qCe+PopvTDupgzYYRZfl70TgwvV5mHgSHXZLb1F7hx7FFI26ZWNIz0QJM7F8KSN5uvMqp
-	 +yHGLyB2zsp+s8XoeZA1mIa780q9owwb9KzoTDmR+7XjCgZYzlefAklSzDNve3U5dudQF
-	 Jhl9Ay7FN+Mu/7cCevBOgY9odV+A0ktvRxLdJFZy60oDjXubXCvjiCQuF+DfQYXrx3Xs2
-	 bCn1Lz0hByZAjySOauLgDx33F1/ERxe1N2FHsEj0fUo2BHP/JsMHABj97WlFjI9LsqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797589393;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=cq/IbKRJFKVRYQAwkKeA5LKyGyjN7KIirsDZyIsYoPg=;
+	b=2C9fWjOGsXxOcc9Nb9wvvOTawoKBBVA5RRW5yZ6uQQmWwSRYIsAAj2Y5Ne/zs6/EFO50
+	 Om14tm+5+Hl8094Z+MxO30UhV2VHhzmL3mtTP3TiwTJoHWkQrtcBb/X+jw4BTQpFnJhGS
+	 Klk9BGod9r0rKwHZpO1euutU8P8Jej25spjzcdoyW1rPFgNMj0Rn6qIqUllNPtIjJTbpL
+	 9FYSVQgWg4vPU8fn6X3J1CfHOf3gTXwqECfdOlx4OtTPtlgd/SpFpgDTaGsMucbfufImP
+	 kQJkI/d6QoLN1I7VKLSpHeckcnfiF34uZ96FemxUXMzEgSzWpmWcwvRsN6KJKf7bOlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hul2Mzk+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GDQdcUjN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D214606A331
-	for <keyrings@vger.kernel.org>; Fri, 18 Dec 2026 09:54:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86E1F606A6B0;
+	Fri, 18 Dec 2026 10:23:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hul2Mzk+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FC531F000D9;
-	Fri, 18 Dec 2026 09:54:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GDQdcUjN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF87A1F008B4;
+	Fri, 18 Dec 2026 10:23:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797587651;
-	bh=RZoPd+EUdHCw13WpTcxgrTUs3cEfe3FsqpqJyF1hUlY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hul2Mzk+UbQUK8Pip4oxv6GHSMAp90BDERXi5BvriKFNQoprWdg4qwNszvdAs2wBJ
-	 PzTg43pGMr+TSsx+7ZFCSQ3g9rIGShYGNU4a9pu9xAm/l0RVogmgbI4yuFRrNVCxwa
-	 v/8gKlui0b4UrFfBhuONFzxEH5ody/Wr4D1IWJEMJ/hoHdM6/ruzSqA1UwVIRI0poH
-	 I4c0xpvxhXLJax6HE/7BiyJ/ldkiSfuOnc/1Ba8ClbQQ2qFaPb31boYSwNLFyefLKE
-	 XaIZggGvgzdZdZlw3+mEn9+UN6mS1I5PdOtMuoLtV6BWWeVSS8iHY8xzviYOnygcxG
-	 96IqoK0yiV7cA==
-Message-ID: <sashiko-outbox-277244@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v10 11/11] nvme-auth: distinguish between generated and
- pre-provisioned keys
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Hannes Reinecke" <hare@kernel.org>, "Keith Busch" <kbusch@kernel.org>, "Jens
- Axboe" <axboe@kernel.dk>, "Christoph Hellwig" <hch@lst.de>, "Sagi Grimberg" <sagi@grimberg.me>, "Hannes
- Reinecke" <hare@suse.de>, "Chaitanya Kulkarni" <kch@nvidia.com>, "Eric
- Biggers" <ebiggers@kernel.org>, "David Howells" <dhowells@redhat.com>, "Jarkko
- Sakkinen" <jarkko@kernel.org>, "Jonathan Corbet" <corbet@lwn.net>, "Shuah
- Khan" <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Kees
- Cook" <kees@kernel.org>, "Gustavo A. R. Silva" <gustavoars@kernel.org>
-Cc: linux-nvme@lists.infradead.org, keyrings@vger.kernel.org, "Martin
- Belanger" <martin.nvme.dev@gmail.com>
-In-Reply-To: <20261218-dhchap-keyring-v4-v10-11-12bb3090bc9a@kernel.org>
-References: <20261218-dhchap-keyring-v4-v10-0-12bb3090bc9a@kernel.org>
- <20261218-dhchap-keyring-v4-v10-11-12bb3090bc9a@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797589393;
+	bh=cq/IbKRJFKVRYQAwkKeA5LKyGyjN7KIirsDZyIsYoPg=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=GDQdcUjNRH0umRztM9I7c1PByQkq8lsiMQxa1QIKTo/SxOx7SNuiF5cSDRIj/HOVN
+	 s0tswUj/3FTiCJhSfzjEXPpoIIvFdlQGv5ChqVcmJfRCtGEz++OE+hqq+bzdaxTFY/
+	 Pg/tTDeaPtZXj6Nlu3wHzYXAv3jItq1T+7vp+o3G/B6spXs+UgyLxeKTeZj48KF2hS
+	 qBr3k7ldLCMMoaA0XohPQLTIAxbokeK5uARqrVV7XYdYwTS+Bg99PYvzY0jw6+JY/a
+	 LsJE8AKZhlPKUv0YsWapDIP6Yw/1Qv8iYQ8N2UIN+1KME00vROxu6UCGs/ve6cG5n5
+	 XMe67FOCDZ9xw==
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -68,221 +49,503 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 09:54:10 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v4 31/37] KEYS: trusted: Size payloads for larger
+ TPMKey policies
+From: Sumit Garg <sumit.garg@kernel.org>
+To: Jarkko Sakkinen <jarkko@kernel.org>
+Cc: keyrings@vger.kernel.org, Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>, 
+ linux-crypto@vger.kernel.org, linux-doc@vger.kernel.org, 
+ linux-hardening@vger.kernel.org, linux-integrity@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+ linux-security-module@vger.kernel.org, 
+ Ahmad Fatoum <a.fatoum@pengutronix.de>, Ard Biesheuvel <ardb@kernel.org>, 
+ David Gstir <david@sigma-star.at>, David Howells <dhowells@redhat.com>, 
+ Dmitry Kasatkin <dmitry.kasatkin@gmail.com>, 
+ Eric Biggers <ebiggers@kernel.org>, 
+ Eric Snowberg <eric.snowberg@oracle.com>, 
+ "Gustavo A. R. Silva" <gustavoars@kernel.org>, 
+ Hannes Reinecke <hare@kernel.org>, 
+ James Bottomley <James.Bottomley@HansenPartnership.com>, 
+ James Morris <jmorris@namei.org>, "Jason A. Donenfeld" <Jason@zx2c4.com>, 
+ Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>, 
+ Kees Cook <kees@kernel.org>, Mimi Zohar <zohar@linux.ibm.com>, 
+ Paul Moore <paul@paul-moore.com>, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>, 
+ Peter Huewe <peterhuewe@gmx.de>, Randy Dunlap <rdunlap@infradead.org>, 
+ Roberto Sassu <roberto.sassu@huawei.com>, 
+ "Serge E. Hallyn" <serge@hallyn.com>, 
+ Shuah Khan <skhan@linuxfoundation.org>, 
+ sigma star Kernel Team <upstream+dcp@sigma-star.at>, 
+ Sumit Garg <sumit.garg@kernel.org>
+In-Reply-To: <20261217000802.3450604-32-jarkko@kernel.org>
+References: <20261217000802.3450604-1-jarkko@kernel.org>
+ <20261217000802.3450604-32-jarkko@kernel.org>
+Date: Fri, 18 Dec 2026 15:52:57 +0530
+Message-Id: <179758937711.13118.545400411522972391.b4-review@b4>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=14807;
+ i=sumit.garg@kernel.org; h=from:subject:message-id;
+ bh=HdQxSy+4CDbC7mvy6ofcxnlT+chFljtoBMJcuKXN6+g=;
+ b=owGbwMvMwCV2RWpxpe9rmzmMp9WSGLJVOdvKsz8/3rvPh/P3iTdCVpozH4TxN8Wn3tc5KOmQu
+ NhLocqgo5SFQYyLQVZMkSX167dp24T+1YZaneCBmcPKBDKEgYtTACaiUMHI8PvLTZcy+f4pUheN
+ 5iluXLbm0vcHE/3P6012u/crOPZmwUFGhr3rNupYffb7ZPPlYXtks9mraPP6i83bvUy+zfznmhr
+ ymR0A
+X-Developer-Key: i=sumit.garg@kernel.org; a=openpgp;
+ fpr=65F5F696B612FE7D553AC80CD41AA3794DEB3C9C
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [High] nvmet-auth: unsynchronized ctrl key release in
-  nvmet_setup_auth() causes UAF
-- [Medium] nvme-keyring: uninitialized keyref logged in
-  nvme_dhchap_psk_create()
-- [Medium] nvmet-auth: key_invalidate() in nvmet_auth_update_key()
-  breaks active auth
-- [Low] nvme-auth: target configfs key serial ABI undocumented and
-  format inconsistent
-- [Low] nvmet-auth: nvmet_setup_auth() returns 0 after clearing keys on
-  re-auth
---
-
-commit 0a81bcf41d967d2d98da20d184f9d26816697ff8
-Author: Hannes Reinecke <hare@kernel.org>
-
-nvme-auth: distinguish between generated and pre-provisioned keys
-
-This commit adds tracking to distinguish auto-generated DH-HMAC-CHAP keys
-from pre-provisioned keyring keys on both the NVMe host and target,
-preventing pre-provisioned keys from being invalidated and adding sysfs and
-fabrics options to manage them.
-
-[ ... ]
-
-> diff --git a/drivers/nvme/common/keytype-dhchap.c b/drivers/nvme/common/k=
-eytype-dhchap.c
-> index 04162c913d341..1df9bc5d07376 100644
-> --- a/drivers/nvme/common/keytype-dhchap.c
-> +++ b/drivers/nvme/common/keytype-dhchap.c
-> @@ -293,6 +293,39 @@ struct key *nvme_dhchap_psk_create(const char *data,=
- size_t data_len)
->  }
->  EXPORT_SYMBOL_GPL(nvme_dhchap_psk_create);
-
-[Severity: Medium]
-Does nvme_dhchap_psk_create() (added earlier in this series in commit
-"nvme-keyring: add 'dhchap' key type") log an uninitialized stack variable
-keyref on both error paths?
-
-drivers/nvme/common/keytype-dhchap.c:nvme_dhchap_psk_create() {
-	...
-	key_ref_t keyref;
-	...
-	if (IS_ERR(key)) {
-		pr_warn("failed to create dhchap psk '%s', error %ld\n",
-			description, PTR_ERR(keyref));
-		goto out_free;
-	}
-	ret =3D key_instantiate_and_link(key, data, data_len, NULL, NULL);
-	if (ret < 0) {
-		pr_warn("instantiate dhchap psk '%s' failed, error %ld\n",
-			description, PTR_ERR(keyref));
-	...
-}
-
-keyref is never assigned, so any malformed DHHC-1 secret passed through
-nvmf_parse_options() or nvmet_auth_set_key() logs garbage from the kernel
-stack instead of PTR_ERR(key) or ret, and can break builds with
-CONFIG_WERROR=3Dy.
-
-[ ... ]
-
-> diff --git a/drivers/nvme/target/auth.c b/drivers/nvme/target/auth.c
-> index 6339ac3731ced..64f65b951cc18 100644
-> --- a/drivers/nvme/target/auth.c
-> +++ b/drivers/nvme/target/auth.c
-> @@ -20,59 +20,82 @@
->  #include "nvmet.h"
-> =20
->  static void nvmet_auth_update_key(struct nvmet_host *host, bool set_ctrl,
-> -				 struct key *new_key)
-> +				  struct key *new_key, bool new_generated)
+> Eight SHA-512 PCR branches and a PolicyOR list of eight sized digests
+> exceed the current limits. Allow 24 commands and TPM blobs up to 2048
+> bytes. Allocate policy state only on the first command.
+> 
+> Size the payload and quota charge to the loaded blob, retaining
+> MAX_BLOB_SIZE as the minimum capacity and the limit for other backends.
+> Share payload setup and cleanup between creation and update. Reuse the
+> original capacity and quota on update.
+> 
+> Size the TPMKey encoding buffer to the payload instead of a page and check
+> the ASN.1 encoder results rather than estimating header sizes.
+> 
+> Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
+>
+> diff --git a/include/keys/trusted-type.h b/include/keys/trusted-type.h
+> index 13519b2967af..594d3ff7c377 100644
+> --- a/include/keys/trusted-type.h
+> +++ b/include/keys/trusted-type.h
+> @@ -31,11 +31,12 @@ struct trusted_key_payload {
+>  	struct rcu_head rcu;
+>  	unsigned int key_len;
+>  	unsigned int blob_len;
+> +	unsigned int blob_size;
+>  	unsigned char migratable;
+>  	unsigned char old_format;
+> -	unsigned char key[MAX_KEY_SIZE + 1];
+> -	unsigned char blob[MAX_BLOB_SIZE];
+>  	bool has_policy;
+> +	unsigned char key[MAX_KEY_SIZE + 1];
+> +	unsigned char blob[] __counted_by(blob_size);
+>  };
+>  
+>  struct trusted_key_options {
+> @@ -50,6 +51,9 @@ struct trusted_key_ops {
+>  	 */
+>  	unsigned char migratable;
+>  
+> +	/* Optional: Maximum size of a loaded blob, MAX_BLOB_SIZE if zero. */
+> +	unsigned int max_blob_size;
+> +
+>  	/* Initialize key interface. */
+>  	int (*init)(void);
+>  
+> diff --git a/include/keys/trusted_tpm.h b/include/keys/trusted_tpm.h
+> index e099cec33afb..1ceb7c454197 100644
+> --- a/include/keys/trusted_tpm.h
+> +++ b/include/keys/trusted_tpm.h
+> @@ -5,6 +5,9 @@
+>  
+>  #include <keys/trusted-type.h>
+>  
+> +/* Allow for eight SHA-512 PolicyOR branches and their digest list. */
+> +#define TPM_MAX_BLOB_SIZE	2048
+> +
+>  extern struct trusted_key_ops trusted_key_tpm_ops;
+>  
+>  struct trusted_key_tpm {
+> diff --git a/security/keys/trusted-keys/trusted_caam.c b/security/keys/trusted-keys/trusted_caam.c
+> index 33000d7bb1cc..071feb200822 100644
+> --- a/security/keys/trusted-keys/trusted_caam.c
+> +++ b/security/keys/trusted-keys/trusted_caam.c
+> @@ -97,7 +97,7 @@ static int trusted_caam_seal(struct trusted_key_payload *p, char *datablob)
+>  	int ret;
+>  	struct caam_blob_info info = {
+>  		.input  = p->key,  .input_len   = p->key_len,
+> -		.output = p->blob, .output_len  = MAX_BLOB_SIZE,
+> +		.output = p->blob, .output_len  = p->blob_size,
+>  		.key_mod = KEYMOD, .key_mod_len = sizeof(KEYMOD) - 1,
+>  	};
+>  
+> diff --git a/security/keys/trusted-keys/trusted_core.c b/security/keys/trusted-keys/trusted_core.c
+> index 5603718526db..fe5af1e414d2 100644
+> --- a/security/keys/trusted-keys/trusted_core.c
+> +++ b/security/keys/trusted-keys/trusted_core.c
+> @@ -2,6 +2,7 @@
+>  /*
+>   * Copyright (C) 2010 IBM Corporation
+>   * Copyright (c) 2019-2021, Linaro Limited
+> + * Copyright (C) 2026 Opinsys Oy
+>   *
+>   * See Documentation/security/keys/trusted-encrypted.rst
+>   */
+> @@ -66,31 +67,36 @@ DEFINE_STATIC_CALL_NULL(trusted_key_get_random,
+>  			*trusted_key_sources[0].ops->get_random);
+>  static void (*trusted_key_exit)(void);
+>  static unsigned char migratable __ro_after_init;
+> +static unsigned int max_blob_size __ro_after_init;
+>  
+>  enum {
+> -	Opt_err,
+> -	Opt_new, Opt_load, Opt_update,
+> +	OPT_ERR,
+> +	OPT_NEW,
+> +	OPT_LOAD,
+> +	OPT_UPDATE,
+>  };
+>  
+>  static const match_table_t key_tokens = {
+> -	{Opt_new, "new"},
+> -	{Opt_load, "load"},
+> -	{Opt_update, "update"},
+> -	{Opt_err, NULL}
+> +	{ OPT_NEW, "new" },
+> +	{ OPT_LOAD, "load" },
+> +	{ OPT_UPDATE, "update" },
+> +	{ OPT_ERR, NULL },
+>  };
+>  
+>  /*
+> - * datablob_parse - parse the keyctl data and fill in the
+> - *                  payload structure
+> + * datablob_parse - parse the keyctl data and allocate the payload
+>   *
+> - * On success returns 0, otherwise -EINVAL.
+> + * Size the payload for a loaded blob. Return the command on success,
+> + * otherwise a negative errno.
+>   */
+> -static int datablob_parse(char **datablob, struct trusted_key_payload *p)
+> +static int datablob_parse(char **datablob, struct key *key,
+> +			  const struct trusted_key_payload *old,
+> +			  struct trusted_key_payload **payload)
 >  {
->  	struct key *old_key =3D NULL;
-> +	bool old_generated =3D false;
-
-[ ... ]
-
->  	if (old_key) {
-> -		pr_debug("%s: invalidated %s key %08x\n", __func__,
-> -			 set_ctrl ? "ctrl" : "host", key_serial(old_key));
-> -		key_invalidate(old_key);
-> +		/*
-> +		 * Generated keys are private to this host and can be
-> +		 * invalidated; pre-provisioned keys must not be modified,
-> +		 * we just drop our reference.
-> +		 */
-> +		if (old_generated) {
-> +			pr_debug("%s: invalidate %s key %08x\n", __func__,
-> +				 set_ctrl ? "ctrl" : "host",
-> +				 key_serial(old_key));
-> +			key_invalidate(old_key);
-> +		}
->  		key_put(old_key);
+>  	substring_t args[MAX_OPT_ARGS];
+> -	long keylen;
+> -	int ret = -EINVAL;
+> -	int key_cmd;
+> +	unsigned int key_len = 0, blob_len = 0;
+> +	unsigned int blob_size;
+> +	int key_cmd, ret;
+>  	char *c;
+>  
+>  	/* main command */
+> @@ -98,133 +104,109 @@ static int datablob_parse(char **datablob, struct trusted_key_payload *p)
+>  	if (!c)
+>  		return -EINVAL;
+>  	key_cmd = match_token(c, key_tokens, args);
+> +	if (old && key_cmd != OPT_UPDATE)
+> +		return -EINVAL;
+> +
+>  	switch (key_cmd) {
+> -	case Opt_new:
+> +	case OPT_NEW:
+>  		/* first argument is key size */
+>  		c = strsep(datablob, " \t");
+> -		if (!c)
+> -			return -EINVAL;
+> -		ret = kstrtol(c, 10, &keylen);
+> -		if (ret < 0 || keylen < MIN_KEY_SIZE || keylen > MAX_KEY_SIZE)
+> +		if (!c || kstrtouint(c, 10, &key_len) ||
+> +		    key_len < MIN_KEY_SIZE || key_len > MAX_KEY_SIZE)
+>  			return -EINVAL;
+> -		p->key_len = keylen;
+> -		ret = Opt_new;
+>  		break;
+> -	case Opt_load:
+> +	case OPT_LOAD:
+>  		/* first argument is sealed blob */
+>  		c = strsep(datablob, " \t");
+>  		if (!c)
+>  			return -EINVAL;
+> -		p->blob_len = strlen(c) / 2;
+> -		if (p->blob_len > MAX_BLOB_SIZE)
+> +		blob_len = strlen(c) / 2;
+> +		if (blob_len > max_blob_size)
+>  			return -EINVAL;
+> -		ret = hex2bin(p->blob, c, p->blob_len);
+> -		if (ret < 0)
+> -			return -EINVAL;
+> -		ret = Opt_load;
+>  		break;
+> -	case Opt_update:
+> -		ret = Opt_update;
+> +	case OPT_UPDATE:
+> +		if (!old)
+> +			return -EINVAL;
+>  		break;
+> -	case Opt_err:
+> +	default:
+>  		return -EINVAL;
 >  	}
+> -	return ret;
+> -}
+>  
+> -static struct trusted_key_payload *trusted_payload_alloc(struct key *key)
+> -{
+> -	struct trusted_key_payload *p = NULL;
+> -	int ret;
+> -
+> -	ret = key_payload_reserve(key, sizeof(*p));
+> -	if (ret < 0)
+> -		goto err;
+> -	p = kzalloc_obj(*p);
+> +	blob_size = old ? old->blob_size : max(blob_len, MAX_BLOB_SIZE);
+> +	if (!old) {
+> +		ret = key_payload_reserve(key, struct_size_t(struct trusted_key_payload,
+> +							     blob, blob_size));
+> +		if (ret)
+> +			return ret;
+> +	}
+> +	struct trusted_key_payload *p __free(kfree_sensitive) =
+> +		kzalloc_flex(*p, blob, blob_size);
+>  	if (!p)
+> -		goto err;
+> +		return -ENOMEM;
+>  
+> -	p->migratable = migratable;
+> -err:
+> -	return p;
+> +	p->blob_size = blob_size;
+> +	p->migratable = old ? old->migratable : migratable;
+> +	p->key_len = old ? old->key_len : key_len;
+> +	p->blob_len = blob_len;
+> +	if (old)
+> +		memcpy(p->key, old->key, old->key_len);
+> +	else if (key_cmd == OPT_LOAD && hex2bin(p->blob, c, blob_len))
+> +		return -EINVAL;
+> +
+> +	*payload = no_free_ptr(p);
+> +	return key_cmd;
 >  }
-
-[Severity: Medium]
-Does calling key_invalidate(old_key) here abort in-progress and I/O queue
-authentications on connected controllers, contradicting the commit message?
-
-nvmet_setup_auth() pins host->dhchap_key and host->dhchap_ctrl_key into
-ctrl->host_key and ctrl->ctrl_key, so connected controllers share the same
-struct key.  When configfs updates or clears a generated key,
-key_invalidate(old_key) sets KEY_FLAG_INVALIDATED immediately, causing
-key_validate() in nvme_auth_transform_key() to return -ENOKEY for any
-in-progress REPLY/SUCCESS1 handshake or subsequent I/O queue authentication
-(since nvmet_execute_auth_send() only refreshes ctrl keys on qid 0).
-
-Because generated keys have permission 0 and are not linked into any
-keyring, dropping the reference with key_put(old_key) alone lets active
-authentications finish and frees the key once the last controller drops it.
-
-[ ... ]
-
-> @@ -194,6 +217,10 @@ u8 nvmet_setup_auth(struct nvmet_ctrl *ctrl, struct =
-nvmet_sq *sq, bool reset)
-> =20
->  	if (!host->dhchap_key) {
->  		pr_debug("No authentication provided\n");
-> +		key_put(ctrl->host_key);
-> +		ctrl->host_key =3D NULL;
-> +		key_put(ctrl->ctrl_key);
-> +		ctrl->ctrl_key =3D NULL;
->  		goto out_unlock;
+>  
+> -/*
+> - * trusted_instantiate - create a new trusted key
+> - *
+> - * Unseal an existing trusted blob or, for a new key, get a
+> - * random key, then seal and create a trusted key-type key,
+> - * adding it to the specified keyring.
+> - *
+> - * On success, return 0. Otherwise return errno.
+> - */
+> -static int trusted_instantiate(struct key *key,
+> -			       struct key_preparsed_payload *prep)
+> +static int trusted_set_payload(struct key *key, struct key_preparsed_payload *prep,
+> +			       const struct trusted_key_payload *old)
+>  {
+> -	struct trusted_key_payload *payload = NULL;
+> +	struct trusted_key_payload *payload __free(kfree_sensitive) = NULL;
+>  	size_t datalen = prep->datalen;
+> -	char *datablob, *orig_datablob;
+> -	int ret = 0;
+> -	int key_cmd;
+> -	size_t key_len;
+> +	int key_cmd, ret;
+>  
+>  	if (datalen == 0 || datalen > 32767 || !prep->data)
+>  		return -EINVAL;
+>  
+> -	orig_datablob = datablob = kmalloc(datalen + 1, GFP_KERNEL);
+> -	if (!datablob)
+> +	char *data __free(kfree_sensitive) = kmemdup_nul(prep->data, datalen, GFP_KERNEL);
+> +	char *datablob = data;
+> +
+> +	if (!data)
+>  		return -ENOMEM;
+> -	memcpy(datablob, prep->data, datalen);
+> -	datablob[datalen] = '\0';
+> +	key_cmd = datablob_parse(&datablob, key, old, &payload);
+> +	if (key_cmd < 0)
+> +		return key_cmd;
+>  
+> -	payload = trusted_payload_alloc(key);
+> -	if (!payload) {
+> -		ret = -ENOMEM;
+> -		goto out;
+> -	}
+> +	dump_payload(payload);
+>  
+> -	key_cmd = datablob_parse(&datablob, payload);
+> -	if (key_cmd < 0) {
+> -		ret = key_cmd;
+> -		goto out;
+> +	if (key_cmd == OPT_NEW) {
+> +		ret = static_call(trusted_key_get_random)(payload->key, payload->key_len);
+> +		if (ret < 0)
+> +			return ret;
+> +		if (ret != payload->key_len) {
+> +			pr_info("key_create failed (%d)\n", ret);
+> +			return -EIO;
+> +		}
 >  	}
-
-[Severity: High]
-Can releasing ctrl->host_key and ctrl->ctrl_key here cause a use-after-free
-with concurrent I/O queue authentication?
-
-nvmet_execute_auth_send() calls nvmet_setup_auth() on qid 0 holding only
-sq0->auth_lock and shared nvmet_config_sem, while I/O queues (qid >=3D 1) r=
-un
-nvmet_auth_host_hash() and nvmet_auth_ctrl_hash() under their own
-sqN->auth_lock and pass bare ctrl->host_key or ctrl->ctrl_key to sleeping
-nvme_auth_transform_key() without taking key_get().
-
-CPU0 (qid 0 AUTH_SEND NEGOTIATE)    CPU1 (qid >=3D 1 AUTH_SEND REPLY)
-nvmet_execute_auth_send()           nvmet_execute_auth_send()
-  mutex_lock(&sq0->auth_lock)         mutex_lock(&sqN->auth_lock)
-  nvmet_setup_auth(ctrl, sq0, true)   nvmet_auth_reply()
-    down_read(&nvmet_config_sem)        nvmet_auth_host_hash()
-                                          nvme_auth_transform_key(
-                                            ctrl->host_key, ...)
-    key_put(ctrl->host_key)
-    ctrl->host_key =3D NULL
-    /* key_gc frees struct key */
-                                            down_read(&key->sem)
-                                              <-- use-after-free
-
-Once configfs drops host->dhchap_key (or rotates it), ctrl->host_key holds
-the last reference, so a remote peer sending concurrent auth commands on
-qid 0 and an I/O queue can trigger a use-after-free on key->sem in both
-this clearing path and the key replacement path later in nvmet_setup_auth().
-Protecting ctrl->host_key and ctrl->ctrl_key updates and taking a key
-reference under a controller-wide lock would prevent this.
-
-[Severity: Low]
-Should this branch return a DH-HMAC-CHAP failure status instead of 0 when
-reset is true?
-
-When host->dhchap_key has been cleared in configfs and the host triggers
-re-authentication on qid 0, nvmet_setup_auth() clears ctrl->host_key and
-returns 0.  nvmet_execute_auth_send() then skips the FAILURE1 error path
-and proceeds through CHALLENGE only to fail unconditionally in
-nvmet_auth_reply() with NVME_AUTH_DHCHAP_FAILURE_FAILED.
-
-[ ... ]
-
-> diff --git a/drivers/nvme/target/configfs.c b/drivers/nvme/target/configf=
-s.c
-> index dc99478f8c0d1..3137d701420ea 100644
-> --- a/drivers/nvme/target/configfs.c
-> +++ b/drivers/nvme/target/configfs.c
-> @@ -2248,11 +2248,15 @@ static ssize_t nvmet_host_dhchap_key_show(struct =
-config_item *item,
->  	down_read(&key->sem);
->  	ret =3D nvme_dhchap_validate_key(key);
->  	if (!ret) {
-> -		ret =3D key->type->read(key, page, PAGE_SIZE);
-> -		if (ret > 0) {
-> -			page[ret] =3D '\n';
-> -			ret++;
+>  
+> -	dump_payload(payload);
+> -
+> -	switch (key_cmd) {
+> -	case Opt_load:
+> +	if (key_cmd == OPT_LOAD) {
+>  		ret = static_call(trusted_key_unseal)(payload, datablob);
+>  		dump_payload(payload);
+>  		if (ret < 0)
+>  			pr_info("key_unseal failed (%d)\n", ret);
+> -		break;
+> -	case Opt_new:
+> -		key_len = payload->key_len;
+> -		ret = static_call(trusted_key_get_random)(payload->key,
+> -							  key_len);
+> -		if (ret < 0)
+> -			goto out;
+> -
+> -		if (ret != key_len) {
+> -			pr_info("key_create failed (%d)\n", ret);
+> -			ret = -EIO;
+> -			goto out;
 > -		}
-> +		if (host->dhchap_key_generated) {
-> +			ret =3D key->type->read(key, page, PAGE_SIZE);
-> +			if (ret > 0) {
-> +				page[ret] =3D '\n';
-> +				ret++;
-> +			}
-> +		} else
-> +			ret =3D scnprintf(page, PAGE_SIZE,
-> +					"%d\n", key_serial(key));
+> -
+> +	} else {
+>  		ret = static_call(trusted_key_seal)(payload, datablob);
+>  		if (ret < 0)
+>  			pr_info("key_seal failed (%d)\n", ret);
+> -		break;
+> -	default:
+> -		ret = -EINVAL;
 >  	}
->  	up_read(&key->sem);
->  	key_put(key);
+> -out:
+> -	kfree_sensitive(orig_datablob);
+> -	if (!ret)
+> -		rcu_assign_keypointer(key, payload);
+> -	else
+> -		kfree_sensitive(payload);
+> -	return ret;
+> +	if (ret)
+> +		return ret;
+> +	rcu_assign_keypointer(key, no_free_ptr(payload));
+> +	return 0;
+> +}
+> +
+> +static int trusted_instantiate(struct key *key, struct key_preparsed_payload *prep)
+> +{
+> +	return trusted_set_payload(key, prep, NULL);
+>  }
+>  
+>  static void trusted_rcu_free(struct rcu_head *rcu)
+> @@ -241,10 +223,7 @@ static void trusted_rcu_free(struct rcu_head *rcu)
+>  static int trusted_update(struct key *key, struct key_preparsed_payload *prep)
+>  {
+>  	struct trusted_key_payload *p;
+> -	struct trusted_key_payload *new_p;
+> -	size_t datalen = prep->datalen;
+> -	char *datablob, *orig_datablob;
+> -	int ret = 0;
+> +	int ret;
+>  
+>  	if (key_is_negative(key))
+>  		return -ENOKEY;
+> @@ -253,46 +232,11 @@ static int trusted_update(struct key *key, struct key_preparsed_payload *prep)
+>  		return -EOPNOTSUPP;
+>  	if (!p->migratable)
+>  		return -EPERM;
+> -	if (datalen == 0 || datalen > 32767 || !prep->data)
+> -		return -EINVAL;
+> -
+> -	orig_datablob = datablob = kmalloc(datalen + 1, GFP_KERNEL);
+> -	if (!datablob)
+> -		return -ENOMEM;
+> -
+> -	new_p = trusted_payload_alloc(key);
+> -	if (!new_p) {
+> -		ret = -ENOMEM;
+> -		goto out;
+> -	}
+> -
+> -	memcpy(datablob, prep->data, datalen);
+> -	datablob[datalen] = '\0';
+> -	ret = datablob_parse(&datablob, new_p);
+> -	if (ret != Opt_update) {
+> -		ret = -EINVAL;
+> -		kfree_sensitive(new_p);
+> -		goto out;
+> -	}
+>  
+> -	/* copy old key values, and reseal with new pcrs */
+> -	new_p->migratable = p->migratable;
+> -	new_p->key_len = p->key_len;
+> -	memcpy(new_p->key, p->key, p->key_len);
+>  	dump_payload(p);
+> -	dump_payload(new_p);
+> -
+> -	ret = static_call(trusted_key_seal)(new_p, datablob);
+> -	if (ret < 0) {
+> -		pr_info("key_seal failed (%d)\n", ret);
+> -		kfree_sensitive(new_p);
+> -		goto out;
+> -	}
+> -
+> -	rcu_assign_keypointer(key, new_p);
+> -	call_rcu(&p->rcu, trusted_rcu_free);
+> -out:
+> -	kfree_sensitive(orig_datablob);
+> +	ret = trusted_set_payload(key, prep, p);
+> +	if (!ret)
+> +		call_rcu(&p->rcu, trusted_rcu_free);
+>  	return ret;
+>  }
+>  
+> @@ -379,6 +323,8 @@ static int __init init_trusted(void)
+>  		static_call_update(trusted_key_unseal, trusted_key_sources[i].ops->unseal);
+>  		static_call_update(trusted_key_get_random, get_random);
+>  		migratable = trusted_key_sources[i].ops->migratable;
+> +		max_blob_size = trusted_key_sources[i].ops->max_blob_size ?:
+> +				MAX_BLOB_SIZE;
+>  
+>  		ret = trusted_key_sources[i].ops->init();
+>  		if (!ret) {
+> diff --git a/security/keys/trusted-keys/trusted_dcp.c b/security/keys/trusted-keys/trusted_dcp.c
+> index c078adebe190..d4747330fb65 100644
+> --- a/security/keys/trusted-keys/trusted_dcp.c
+> +++ b/security/keys/trusted-keys/trusted_dcp.c
+> @@ -205,7 +205,7 @@ static int trusted_dcp_seal(struct trusted_key_payload *p, char *datablob)
+>  	u8 *plain_blob_key;
+>  
+>  	blen = calc_blob_len(p->key_len);
+> -	if (blen > MAX_BLOB_SIZE)
+> +	if (blen > p->blob_size)
+>  		return -E2BIG;
+>  
+>  	plain_blob_key = kmalloc(AES_KEYSIZE_128, GFP_KERNEL);
+> diff --git a/security/keys/trusted-keys/trusted_tee.c b/security/keys/trusted-keys/trusted_tee.c
+> index 87ea549f7f0b..b669adab9f5c 100644
+> --- a/security/keys/trusted-keys/trusted_tee.c
+> +++ b/security/keys/trusted-keys/trusted_tee.c
+> @@ -79,8 +79,7 @@ static int trusted_tee_seal(struct trusted_key_payload *p, char *datablob)
+>  	memset(&inv_arg, 0, sizeof(inv_arg));
+>  	memset(&param, 0, sizeof(param));
+>  
+> -	reg_shm = tee_shm_register_kernel_buf(pvt_data.ctx, p->key,
+> -					      sizeof(p->key) + sizeof(p->blob));
+> +	reg_shm = tee_shm_register_kernel_buf(pvt_data.ctx, p->key, sizeof(p->key) + p->blob_size);
+>  	if (IS_ERR(reg_shm)) {
+>  		dev_err(pvt_data.dev, "shm register failed\n");
+>  		ret = PTR_ERR(reg_shm);
+> @@ -97,7 +96,7 @@ static int trusted_tee_seal(struct trusted_key_payload *p, char *datablob)
+>  	param[0].u.memref.shm_offs = 0;
+>  	param[1].attr = TEE_IOCTL_PARAM_ATTR_TYPE_MEMREF_OUTPUT;
+>  	param[1].u.memref.shm = reg_shm;
+> -	param[1].u.memref.size = sizeof(p->blob);
+> +	param[1].u.memref.size = p->blob_size;
+>  	param[1].u.memref.shm_offs = sizeof(p->key);
+>  
+>  	ret = tee_client_invoke_func(pvt_data.ctx, &inv_arg, param);
+> @@ -134,8 +133,7 @@ static int trusted_tee_unseal(struct trusted_key_payload *p, char *datablob)
+>  	memset(&inv_arg, 0, sizeof(inv_arg));
+>  	memset(&param, 0, sizeof(param));
+>  
+> -	reg_shm = tee_shm_register_kernel_buf(pvt_data.ctx, p->key,
+> -					      sizeof(p->key) + sizeof(p->blob));
+> +	reg_shm = tee_shm_register_kernel_buf(pvt_data.ctx, p->key, sizeof(p->key) + p->blob_size);
 
-[Severity: Low]
-Should nvmet_host_dhchap_key_show() and nvmet_host_dhchap_ctrl_key_show()
-format pre-provisioned key serials as "0x%08x\n" to match host sysfs
-(dhchap_secret, dhchap_ctrl_secret, kxchap_host_key, kxchap_ctrl_key)
-rather than decimal "%d\n"?
+FWIW, for the TEE bits:
 
-Also, Documentation/ABI/stable/configfs-nvmet still documents
-/config/nvmet/hosts/HOSTNQN/dhchap_key and dhchap_ctrl_key as only
-accepting "DHHC-1:" strings and does not cover the new numeric key serial
-input or read-back behavior.  The commit message also omits the new
-kxchap_host_key=3D and kxchap_ctrl_key=3D fabrics connect options, the host
-sysfs hex serial read-back, and the target configfs key serial ABI changes.
+Acked-by: Sumit Garg <sumit.garg@oss.qualcomm.com> # For TEE bits
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-dhchap-key=
-ring-v4-v10-0-12bb3090bc9a@kernel.org?part=3D11
+-Sumit
+
+-- 
+Sumit Garg <sumit.garg@kernel.org>
