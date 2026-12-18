@@ -1,75 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797610633;
-	b=ade4vj8yoh9+tSb8BGAJlH/ioN51d3W2qYiFIg9Qm8X0NizZPWvUQgrB3vsItZsdcqtt
-	 OFnekTl64VZQ4JQlU/kDjucnm0xNpgF2PJ7GLiU325hta0MiG7eSznHMxdxWtIG4KLXNq
-	 zRn2ACwpVsDpFTVM1+wWXyVR5maPHZJfpvNVLSSaNVx02isBeJtsbseFDOJ+6s5WCAe0/
-	 3MeHN1JzO4gymbEnQPIrQVUS4P9cvOulViHOGKOEmhkPDFb3otMl12YhZB8u+RJJ/AjJW
-	 TYRoMJdGFVb+ccU4WjJxuu8qH0J8P9OLqe5M2ZjHKpV3WdcvqKQFswDlIjmfzY3esIA==
+	t=1797610923;
+	b=hALcmQbdKaDg6YDM2DRZqq2cdc3AO5ynZBkXJ6LvO3I2GJM0trYeh8y7S2E1qLXKrl9q
+	 TsGHcKmfGgvuK7XU2z58Gqh7fOqCOlBvhoakY0fQNtc7qZpNXnZYYICDwt86HfHfAkR63
+	 YmIzL43QbHAOQneCSWIK7EJwAQ/r+EEsnWnnD39m9SIgIIQn3CgQRbx7etrornpaB+pTt
+	 xHVOyLYt9PSvTGqKEFSFYqKXwTQ4by+I+J1EpqFzB265pq9bK6C02MfxADVSivh5njUMD
+	 yoOyQjTfaaf547sZKexl4VnD5bUwhPzOUiFZXwcCflmfnjEmY4LGydWjvvy8xzMy7Cg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797610633;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Wjn/6p8JCoMrmgNmg1XScTclFLxy9usOjyZPpHQrcdY=;
-	b=x2QzzidqOmiHnoKAVUXcsQxJyThxUZJZT9rW5rNuCXFFqK6SyFtBRDtiDozR+y9iynEY
-	 D3F300UlJiwxyUGw7b7Cqx7guTRPg/VKPWC+MrVGl5OjXGINIgCpknrHmIYRuOOJ+aFJV
-	 2IX2emfw8rUaCCgVwUitHIOq06IkrIbU4mARO/AXiNegbqY4YU+EGIP1F8gLFLiirsO/9
-	 ikagKxEECx5Twd1n4BHFFNxG8UWELwDDi3NJznhgjNMLDtz4aDG9RgqQ3gGHK8gyEfOkM
-	 TAAjEDny5f6NGCCBV7hr+SGbo454fYmNNhD1FvOFhI2eZGXCBDC31o6D6+99/r7SxiQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797610923;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=e+8KDKvkVxw6SHn27S9wTvopgfaoUQcP/Ui43nTKnOs=;
+	b=QMUSAQ4ByVxzEivT6NPYkdBv00RaWRqBWfijTjo9K1RYPjZYMN+k1ufXoU3+09Q9/cwO
+	 odFe5IHxVL0Mtkfz0ylgAHZA9vT4xOv14Ss34k2kyfotwc0Rmvp+A85QrUjtvW9CAyX+W
+	 WyN2aFhBx1BbK7P/qIyPjTSvfPv37ja9hurL+zJaIz4HLpkIs/sC/+Kr1jDBKIURx351o
+	 FpuJD2aeL6vo7aX/BLlKNxbSz8OQx7/awBff74VkCwKywdaL4WCI1y3HiHy1O9xtfwaJm
+	 Gx2b9hBQSGQih+zbJmar5VCAfGHubqiVaBBGa/3BVLon8Z/ijGQ39Zc5en6BdpzH4rw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uqfwc9nz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="bJ/q3Wbv";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 882F3606A33C;
-	Fri, 18 Dec 2026 16:17:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 462FF606A682
+	for <keyrings@vger.kernel.org>; Fri, 18 Dec 2026 16:22:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uqfwc9nz
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 9BCDF1F000DE;
-	Fri, 18 Dec 2026 16:17:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bJ/q3Wbv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 164B51F000DD;
+	Fri, 18 Dec 2026 16:22:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797610633;
-	bh=Wjn/6p8JCoMrmgNmg1XScTclFLxy9usOjyZPpHQrcdY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Uqfwc9nz2EQWXiAMMt/s4g/H/paTmjPbvtR922HBGzaC1Ytl9PUWiqpeMRNbM+5df
-	 JnXfU/Zpk53nYrRCpMCqfCs7OCkUmOWcFedO08wpZuTJp50Nq2PK2K9yg+OtAFz8Tu
-	 K7IjEdFFNy2R6o1Ov+CJxGlXRgD+fCm3dBLlyPBxxUDuHX7S6Q85rz48Y5WUro4a6N
-	 K8LtKH1BbvxFlJoa+ZQheaDCdd6JRxGUcU00l0PGBBx0Ax67FzOM/Gn1qMEEb6aNvC
-	 8G8dzdjLz2hINZlnJPXjXEQPCDT4wcDY9Hazy0p8UFskIdN/c4DUWptadAk0VA7NlD
-	 2n/l5VLLbxt8A==
-Date: Fri, 18 Dec 2026 18:17:09 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Josef Bacik <josef@bacik.io>
-Cc: Christian Brauner <brauner@kernel.org>,
-	Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>,
-	Jeff Layton <jlayton@kernel.org>, Chuck Lever <cel@kernel.org>,
-	Amir Goldstein <amir73il@gmail.com>,
-	Miklos Szeredi <miklos@szeredi.hu>,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
-	Jann Horn <jannh@google.com>, Kees Cook <kees@kernel.org>,
-	Andy Lutomirski <luto@kernel.org>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Colin Walters <walters@verbum.org>,
-	Paul Moore <paul@paul-moore.com>, Serge Hallyn <sergeh@kernel.org>,
-	David Howells <dhowells@redhat.com>, Jens Axboe <axboe@kernel.dk>,
-	Eric Dumazet <eric.dumazet@gmail.com>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>, Simon Horman <horms@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-fsdevel@vger.kernel.org, linux-api@vger.kernel.org,
-	linux-security-module@vger.kernel.org, keyrings@vger.kernel.org,
-	netdev@vger.kernel.org, io-uring@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Jiri Slaby <jirislaby@kernel.org>
-Subject: Re: [PATCH RFC v3 00/15] fs: add seals to open files
-Message-ID: <ayVcharBrDg9I2RI@kernel.org>
-References: <20261218-b4-ofd-seals-v3-0-93593b025d9b@bacik.io>
+	s=k20260515; t=1797610922;
+	bh=e+8KDKvkVxw6SHn27S9wTvopgfaoUQcP/Ui43nTKnOs=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=bJ/q3WbvuEGGf77NzjK9dhf1HjFN41DUQcN7NrSPfGAhEyXciMU/7Ivcai2ARB10c
+	 ATLpGds81k/AKHeJ+GMTk2UVzLmcNbXILgH4geRSFKSNPK29+eCq8S/7sQ3uMf/RmD
+	 T3jlC5tqMghAwYkijz5YgTbnjvqqdCJih/bWf71mgmyrznjizhg1QUV11IVjp7SI6f
+	 txcvLMZuuqi10carLygR69zHNRyO50WJMVEYug7+iEKqrZYqAY5dyhh6RKq7ryY5Ie
+	 /W2YDw3nlsL7LTi4GHbjRsloNhHW+wR5R89OYfohPdROoqWG3q4RsJxdVNNk6P7Ck1
+	 Y+swgRXS8hBZQ==
+Message-ID: <sashiko-outbox-278168@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v12 09/11] nvme: parse dhchap keys during option parsing
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Hannes Reinecke" <hare@kernel.org>, "Keith Busch" <kbusch@kernel.org>, "Jens
+ Axboe" <axboe@kernel.dk>, "Christoph Hellwig" <hch@lst.de>, "Sagi Grimberg" <sagi@grimberg.me>, "Hannes
+ Reinecke" <hare@suse.de>, "Chaitanya Kulkarni" <kch@nvidia.com>, "Eric
+ Biggers" <ebiggers@kernel.org>, "David Howells" <dhowells@redhat.com>, "Jarkko
+ Sakkinen" <jarkko@kernel.org>, "Jonathan Corbet" <corbet@lwn.net>, "Shuah
+ Khan" <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Kees
+ Cook" <kees@kernel.org>, "Gustavo A. R. Silva" <gustavoars@kernel.org>
+Cc: linux-nvme@lists.infradead.org, keyrings@vger.kernel.org, "Martin
+ Belanger" <martin.belanger@dell.com>
+In-Reply-To: <20261218-dhchap-keyring-v4-v12-9-e6c531595986@kernel.org>
+References: <20261218-dhchap-keyring-v4-v12-0-e6c531595986@kernel.org>
+ <20261218-dhchap-keyring-v4-v12-9-e6c531595986@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -79,56 +67,130 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261218-b4-ofd-seals-v3-0-93593b025d9b@bacik.io>
+Date: Fri, 18 Dec 2026 16:22:01 +0000
 
-On Fri, Dec 18, 2026 at 03:09:36PM +0000, Josef Bacik wrote:
-> Hello,
-> 
-> If you pass an fd to another task, it can do a lot more with it than you
-> might want.  It can open the file again through /proc/self/fd with a
-> different mode, do any ioctl, fchmod() it, connect a socket to something
-> else, or leave a directory with "..".  There's no way to tell it "this is a
-> handle, use it, but don't change what it is".
-> 
-> I want this for cells [1], which get their files from whoever creates them,
-> but I think it's useful for everybody who passes fds to something that they
-> don't trust.  So this adds seals to struct file, a bit like those of a
-> memfd.  Each of them takes something away from everybody who has the file,
-> and nobody can remove it:
-> 
->     F_OFD_SEAL_REOPEN    opening it again through /proc or an empty path
->     F_OFD_SEAL_FLAGS     changing its flags, except for O_NONBLOCK
->     F_OFD_SEAL_META      changing its mode, owner, xattrs and so on
->     F_OFD_SEAL_IOCTL     all ioctls, except for a few that don't hurt
->     F_OFD_SEAL_BENEATH   leaving the directory
->     F_OFD_SEAL_ADDR      binding or connecting the socket
->     F_OFD_SEAL_SOCKOPT   changing the options of the socket
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] nvme: kxchap sysfs serial format diverges from sibling attrs and
+  ABI doc
+--
 
-I'll try this under a feature flag in my Landstrip sandbox project.
-Generally, I like the idea.
+commit b9ed543b131d00f7e505db68a24cd57f711de8d8
+Author: Hannes Reinecke <hare@kernel.org>
 
-One thing I noticed, which has turned handy with larger patch sets: in
-order to quickly stablize them is to make most out of Sashiko issues,
-and maintain "an errata test" throughout the process.
+nvme: parse dhchap keys during option parsing
 
-It does not have to be anything too complicate, see validate.sh:
+This commit parses DH-HMAC-CHAP secrets into kernel keys during fabrics
+option parsing and stores key references in nvmf_ctrl_options instead of
+raw secret strings.  It also adds kxchap_host_key and kxchap_ctrl_key
+sysfs attributes to expose the key serials.
 
-	https://lore.kernel.org/keyrings/20261217235106.2732079-39-jarkko@kernel.org
+> diff --git a/Documentation/ABI/stable/sysfs-nvme b/Documentation/ABI/stab=
+le/sysfs-nvme
+> index 1826df9161d24..eb1cf2acf72f9 100644
+> --- a/Documentation/ABI/stable/sysfs-nvme
+> +++ b/Documentation/ABI/stable/sysfs-nvme
 
-It would be also nice, especially if doable with bash, to check up
-things from it in the future versions, and it would be easier to 
-notify if a review comment is unaddressed.
+[ ... ]
 
-Just an opinion/idea but something like this might make sense both with
-this and also Cells.
+> @@ -183,6 +184,25 @@ Description:
+>  		Only available when CONFIG_NVME_HOST_AUTH is enabled and
+>  		for fabrics controllers.
+> =20
+> +What:		/sys/class/nvme/nvmeX/kxchap_host_key
+> +What:		/sys/class/nvme/nvmeX/kxchap_ctrl_key
+> +Date:		December 2026
+> +KernelVersion:	7.4
+> +Contact:	Hannes Reinecke <hare@suse.de>
+> +Description:
+> +		kxchap_host_key: Shows the key serial (in hexadecimal format)
+> +		of the key containing the DH-HMAC-CHAP secret for this controller.
+> +		Reading returns an empty string if not set or an error code
+> +		if the key is invalid.
+> +
+> +		kxchap_ctrl_key: Shows the key serial (in hexadecimal format)
+> +		of the key containing
+> +		the DH-HMAC-CHAP controller secret for bidirectional authentication.
+> +		Same format as dhchap_key.
+> +
+> +		Only available when CONFIG_NVME_HOST_AUTH is enabled and
+> +		for fabrics controllers.
+> +
 
-Landstrip has a concept of shields:
+[ ... ]
 
-	https://github.com/landstrip/landstrip/README.md
+> diff --git a/drivers/nvme/host/sysfs.c b/drivers/nvme/host/sysfs.c
+> index 3239d402a443f..313ddce553154 100644
+> --- a/drivers/nvme/host/sysfs.c
+> +++ b/drivers/nvme/host/sysfs.c
 
-What I'll do is to add an experimental "cells" shield for Linux, and
-see how all this behaves.
+[ ... ]
 
-Br, Jarkko
+> +static ssize_t kxchap_host_key_show(struct device *dev,
+> +		struct device_attribute *attr, char *buf)
+> +{
+> +	struct nvme_ctrl *ctrl =3D dev_get_drvdata(dev);
+> +	struct key *key;
+> +	ssize_t count =3D 0, ret;
+> +
+> +	mutex_lock(&ctrl->dhchap_auth_mutex);
+> +	key =3D ctrl->host_key;
+> +	if (!key) {
+> +		mutex_unlock(&ctrl->dhchap_auth_mutex);
+> +		return 0;
+> +	}
+> +	down_read(&key->sem);
+> +	ret =3D nvme_dhchap_validate_key(key);
+> +	if (!ret)
+> +		count =3D sysfs_emit(buf, "0x%08x\n",
+> +				   key_serial(key));
+> +	up_read(&key->sem);
+> +	mutex_unlock(&ctrl->dhchap_auth_mutex);
+> +	return ret < 0 ? ret : count;
+> +}
+> +static DEVICE_ATTR_ADMIN_RO(kxchap_host_key);
+> +
+> +static ssize_t kxchap_ctrl_key_show(struct device *dev,
+> +		struct device_attribute *attr, char *buf)
+> +{
+> +	struct nvme_ctrl *ctrl =3D dev_get_drvdata(dev);
+> +	struct key *key;
+> +	ssize_t count =3D 0, ret;
+> +
+> +	mutex_lock(&ctrl->dhchap_auth_mutex);
+> +	key =3D ctrl->ctrl_key;
+> +	if (!key) {
+> +		mutex_unlock(&ctrl->dhchap_auth_mutex);
+> +		return 0;
+> +	}
+> +	down_read(&key->sem);
+> +	ret =3D nvme_dhchap_validate_key(key);
+> +	if (!ret)
+> +		count =3D sysfs_emit(buf, "0x%08x\n",
+> +				   key_serial(key));
+> +	up_read(&key->sem);
+> +	mutex_unlock(&ctrl->dhchap_auth_mutex);
+> +	return ret < 0 ? ret : count;
+> +}
+> +static DEVICE_ATTR_ADMIN_RO(kxchap_ctrl_key);
+
+[Severity: Low]
+Should kxchap_host_key_show() and kxchap_ctrl_key_show() emit a leading
+0x prefix when sibling key-serial attributes in the same directory do
+not?
+
+tls_key_show() and tls_configured_key_show() in drivers/nvme/host/sysfs.c
+both emit bare %08x without a 0x prefix, and the new ABI documentation
+describes kxchap_host_key and kxchap_ctrl_key only as hexadecimal without
+mentioning the 0x prefix.
+
+Userspace parsers expecting the tls_key format will diverge unless the
+format is aligned or the 0x prefix is documented.
+
+The kxchap_ctrl_key description also references dhchap_key instead of
+kxchap_host_key, though commit "nvme-auth: distinguish between generated
+and pre-provisioned keys" later in this series fixes that name.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-dhchap-key=
+ring-v4-v12-0-e6c531595986@kernel.org?part=3D9
