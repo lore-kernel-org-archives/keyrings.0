@@ -1,78 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797599913;
-	b=yVv5Z4/ZRPwvScPSkLQFY0xLbJqrFno7gxw59voz4oeAE6S60cDMuTS6wPTxbShq/ibj
-	 hxKXAD0b4d9xeN/EIoVKjiSie67Pd3ybOASMh9PkPLA1NaL+uWchZxbqTBy55IHXYWoK3
-	 Yg6HEBjjeewqrW3RvsAsf9BYS2nNCWqZlPW7yju2B2onaLtPx2kccnZNXcJhQD2Ptqq5N
-	 B/C02Uq4Y6P0U5V8kxbJnyECxJRRKvnL0ybpShOf+bylr3Zd7aFdEEVcftRkXFu+Nc3tx
-	 QPJAPgltWDcDlXmkwNgLMUpfgzspwywFf5fE8+MXXTcAg6meTxr8NJp7Pil72tzVTMA==
+	t=1797600107;
+	b=yihJLNPJOXAmlH91Wj/I4PtsCZ/Pz0yTLDH/WIbT5SugV1gD5CgxZG0WWhxhfNwS4pwI
+	 5Bbo1+BY6bdQi9oh3uGJOsD3NjSEEguCZxf4IFY99VPufzZtGmIWmmLOBueLTGq/RUr4y
+	 jI+utJF/tJfmV+7/9W0Wu0YXzuDapzuqctmganeu2uGx81g0ahFK2Rv5uLmQziyvZzhEY
+	 Lx5TjaUZAo0quwv1SEHio8tWm8ebb3uRnKWY7Ude//J8m8uixn2nOWYPSPlDY2OaBNu8B
+	 l1ku0twJKL52HTDX/f4F1lsXoIdIb3ypvQkqizh+ZLSK6tHOpnlk4gjhQ/CWc2q9gTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797599913;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797600107;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=XqpH9mFi/cLA8jP/VK05knx7YS89XY/xEkXNQa2JKhc=;
-	b=KJeuGYARYLwHllS5g0DPmIiTFe9yI4EaH0PFIvReuYBzO9HgfRNRpH2nMp3ghgRXZ3Bc
-	 kWMjhRI1IwHd1gpcjWiS7tuao+BCBjUUR9hkPC4YDIGoJP+EiWjXnTjNnjhYpJyfc/ccJ
-	 Pwkg87icAW/fnMBQlEfVABjIqBizeONsrtIq8tQG5DuaRr4kPbMcfQAqKwFzUxTqnzavQ
-	 TxtWWmZtm6nh5Mnp/nHEgGKb0bDy7RgkZb+T1Uj1jDsiVXrXS2UH5uD3xa65ofj1ZGPJW
-	 irhIxboCJcjCPZCa41HBiqLqgHxTr4pzKPRUd3vzzIbSwViGXqYc3OdYmupM1RYZZOA==
+	bh=VL2EH9U0L6eZ7Um4hyzAb9pdLUjee3lOtyicEYtdgJw=;
+	b=RTSHvSg5CRYPoKYnR7L5zIiooFa/k3KzxP3ROq9f/6igvzIfRfPwqZ4myE6ZvbT2peHI
+	 lvtg7oU/neoS6MbWzLwzjKO4yd4ODtvForD1uENPpMaN0bAEewyxWQ1w+nNScRQlBlCAn
+	 U+yp+woWFphUDNK/tSPohgpaLuXV00q6nnHYRoOmiEEivMZ+rFrj9GD2kkAgAHo4O6V2F
+	 pqTZ0gFLfeUxU8ys02eU4zD/IqR5hwlQyPgICoQ9R0G4uzV/HEDHlmV7clMO4caiYaSFP
+	 NsHfwb6OcLkrjTV/PLdyq8CBTqkUg0Uuvk9SZgIe29H/v3sfvZCpUCvMxFx4c4X9fOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LgeLtTWx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Adb3PpLs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id B2ED5606A32E;
-	Fri, 18 Dec 2026 13:18:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 0E238606A333;
+	Fri, 18 Dec 2026 13:21:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LgeLtTWx
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 973931F000DD;
-	Fri, 18 Dec 2026 13:18:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Adb3PpLs
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 1CD041F008B5;
+	Fri, 18 Dec 2026 13:21:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797599913;
-	bh=XqpH9mFi/cLA8jP/VK05knx7YS89XY/xEkXNQa2JKhc=;
+	s=k20260515; t=1797600106;
+	bh=VL2EH9U0L6eZ7Um4hyzAb9pdLUjee3lOtyicEYtdgJw=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=LgeLtTWx4DUd7fSHDysNdbVT9dMQwdnWCfiJzBI0voViR1dMxPAMQViUV35a7d7j+
-	 3Xz3pBQwnU2dv+K70Ko96GcbeNY9ddh/7ZIyo7Rc+Hb1fFSMMDScXEs+Gf+xY+MYv0
-	 5vySCgXU/JGXq27pyPM/1Ctx1ey4ONA+J9N7Y/bXznytAWinEienCTFA4Mfv9DNFJW
-	 LvlXMQbhDxMSlkJHupthRpydfOlLHtyfepfri4o+l6s0ygRj7JsZsAAvvnRnKkd1SB
-	 hF5rd+Y2LuZFXfPyH+yIOjT7+K2rG45jVveBBgfUbtjBft11YZWjBuTUNKoKTzMMKD
-	 R2Fn6UqkUAgaA==
-Date: Fri, 18 Dec 2026 15:18:29 +0200
+	b=Adb3PpLstR4yCMu1qQfVnWFhU3JlCD+JIwXyPMWiSOVOpnA05h51Dh8BSwxBQOZ8W
+	 csRT7yPynmVMGj06+//mplSVQfAeYJH8Y3qmul0ExfyNmDpGx4uAfDgNe1dknUjTca
+	 +FLhGs0QPaxyhl9Ik/aDdI6QNk90RPFZdUJW8U7T7qumtHBnRK3Nsc8yLFTfaPixCy
+	 dL5b0nXLMNEuyJGSGgScvoWsb0XwVmKY4IsFo6WAtLk7xA33c9dsNnCWhfa4cXQqKb
+	 T0rD6OXQS0ZEaOLNyUbat2ItZwVQvXhDocby5t9/nfiprsjdKsWKUeuG1TF2kA8UjT
+	 KFwCCEgvUg8eA==
+Date: Fri, 18 Dec 2026 15:21:43 +0200
 From: Jarkko Sakkinen <jarkko@kernel.org>
-To: keyrings@vger.kernel.org
-Cc: linux-crypto@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-hardening@vger.kernel.org, linux-integrity@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	Ahmad Fatoum <a.fatoum@pengutronix.de>,
-	Ard Biesheuvel <ardb@kernel.org>, David Gstir <david@sigma-star.at>,
-	David Howells <dhowells@redhat.com>,
-	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+To: Hannes Reinecke <hare@kernel.org>
+Cc: Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+	Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
+	Hannes Reinecke <hare@suse.de>, Chaitanya Kulkarni <kch@nvidia.com>,
 	Eric Biggers <ebiggers@kernel.org>,
-	Eric Snowberg <eric.snowberg@oracle.com>,
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
-	Hannes Reinecke <hare@kernel.org>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	James Morris <jmorris@namei.org>,
-	"Jason A. Donenfeld" <Jason@zx2c4.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>,
-	Kees Cook <kees@kernel.org>, Matthew Garrett <matthewg@nvidia.com>,
-	Mimi Zohar <zohar@linux.ibm.com>, Paul Moore <paul@paul-moore.com>,
-	Peter Huewe <peterhuewe@gmx.de>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Roberto Sassu <roberto.sassu@huawei.com>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
+	David Howells <dhowells@redhat.com>,
+	Jonathan Corbet <corbet@lwn.net>,
 	Shuah Khan <skhan@linuxfoundation.org>,
-	Sumit Garg <sumit.garg@kernel.org>,
-	Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>,
-	Chris Fenner <cfenn@google.com>
-Subject: Re: [PATCH v5 26/38] tpm2-sessions: Select the bus protection
- hierarchy and hash at boot
-Message-ID: <ayUypXtKmjeZ1C4k@kernel.org>
-References: <20261217235106.2732079-1-jarkko@kernel.org>
- <20261217235106.2732079-27-jarkko@kernel.org>
+	Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
+	linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
+	keyrings@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-hardening@vger.kernel.org, Ben Boeckel <mathstuf@gmail.com>,
+	Martin Belanger <martin.belanger@dell.com>
+Subject: Re: [PATCH v11 04/11] Documentation/security/keys: fixup function
+ name
+Message-ID: <ayUzZ5f6s4ATa1jG@kernel.org>
+References: <20261218-dhchap-keyring-v4-v11-0-4f55c49de35a@kernel.org>
+ <20261218-dhchap-keyring-v4-v11-4-4f55c49de35a@kernel.org>
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -84,32 +71,36 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261217235106.2732079-27-jarkko@kernel.org>
+In-Reply-To: <20261218-dhchap-keyring-v4-v11-4-4f55c49de35a@kernel.org>
 
-On Fri, Dec 18, 2026 at 01:50:54AM +0200, Jarkko Sakkinen wrote:
-> From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
+On Fri, Dec 18, 2026 at 01:58:33PM +0100, Hannes Reinecke wrote:
+> The function is called 'key_validate()', not 'validate_key()'.
 > 
-> Bus protection always uses a SHA-256 primary in the NULL hierarchy.
-> Make it opt-in and select the salting primary and HMAC hash at boot:
+> Reviewed-by: Ben Boeckel <mathstuf@gmail.com>
+> Reviewed-by: Martin Belanger <martin.belanger@dell.com>
+> Signed-off-by: Hannes Reinecke <hare@kernel.org>
+> ---
+>  Documentation/security/keys/core.rst | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
 > 
->   tpm.integrity_hierarchy=owner tpm.integrity_hash=sha384
+> diff --git a/Documentation/security/keys/core.rst b/Documentation/security/keys/core.rst
+> index 37ed42382f1672a5c822e7a042b077ffb84c7abd..c0f69e93e0c5f0efe0ae2e7a45a3a40391346423 100644
+> --- a/Documentation/security/keys/core.rst
+> +++ b/Documentation/security/keys/core.rst
+> @@ -1306,7 +1306,7 @@ payload contents" for more information.
+>  
+>   *  To check the validity of a key, this function can be called::
+>  
+> -	int validate_key(struct key *key);
+> +	int key_validate(struct key *key);
+>  
+>      This checks that the key in question hasn't expired or and hasn't been
+>      revoked. Should the key be invalid, error EKEYEXPIRED or EKEYREVOKED will
 > 
-> Default to off and SHA-256. Check the returned public area against the
-> requested template and require the same Name on recovery. Export the
-> Name as integrity_name and retain null_name for the NULL hierarchy.
-> Keep H-2 storage parents independent of these settings.
+> -- 
+> 2.51.0
 > 
-> Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 
-This aligns pretty well I claimed that I'd do with this (only now
-checked back) feature [1]. Any possible functional user space for fixing
-up the integrity part was just somewhat lacking so it took time...
-
-Note that the low amount of total complexity increase (800-900 lines
-on top of mainline) was non-destructive and corrective approach i.e.,
-also all the work done then was also or the benefit of this feature
-overall.
-
-[1 https://lore.kernel.org/linux-integrity/aJ8iNLwlf4PAC0h1@kernel.org/
+Reviewed-by: Jarkko Sakkinen <jarkko@kernel.org>
 
 Br, Jarkko
