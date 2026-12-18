@@ -1,48 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797587164;
-	b=uqKcuLQtr1p6Re9nMplO5a/6jSQ/rzufRG3utu87xsu6DpqB815dWesAU8/1urL5MPfB
-	 713d5byX7sqf41OAMFMPZ0lu/cNEIR8yFo7fIpsayMIIdaURowIAk9rO+1HSPMKNLUUoI
-	 h6nNBTy2BKzAXQJp5gFwZFtOsbYj68l5z7iU7V80WLE18eVp8fvo2MudqG2hD32zD+klF
-	 pI1u+F6BggQIhGquJuR9Z7gzN5HGVeJep2a60OeWQsNsXLXDBlPcWTC1gfTEr/rJHjXF3
-	 HeAASKhCOxqz+xjEhrHjWwG6+sjWS2ScolDXIZy4evYEFSHmh0vTVvgE9JXVVDN1Yrg==
+	t=1797587535;
+	b=35giu7cb/xr0mNvgaSanMWaFIS2IuTL0DcHY5hb6MvDtENTGM73Cm+tVXIy1b7p18mSX
+	 OUCD5InMKLg4jExWI/7UUS17ZvYgf6+S7HUjKhorjPto68vC4120HgXcAK5KdHbkIA8lF
+	 TdiVVVAdLGHIwOucu3nlzp65TINXoWL6YoKjhfESUV6MAn+FBFHVZXCsyE0bQZyPxi7XR
+	 AL9Z47VCGaPo9oDfyaOa9JaBSqaVhTvkLpSyxSnJwPvJMZHFLhSKK24Ero7A56r5D1HQc
+	 CMnOyOVe6q+5vDQnyD9Yau4jXRc1tz5e/NdvOrCbAxPkAwen5YsP0nEsh7U64TRZN7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797587164;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797587535;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=n1qzPC1wKaJus66AiQPT7q03D3Lh4hCuiTfxTum1qOE=;
-	b=Y3Jh4oPW6MQ1KJwyaHtmk2BuqbwC0MRmdDVikuvWCsqB7gFMFCB5ITCKGB2iNsbEQgRK
-	 ugqBaoJPFT+DEOt6iOp8ks3WhqkaLwud2nIU4OG3t1a79NLzO293NMwZmuRn3wCHU0H4L
-	 bWdIHz7LhITMJ9KJf46mxxFT28GSllV+upfw+E8VZBmIobcJahy8qBfkI1f3ifpEix49j
-	 F5uzOiNzr+Fn2PMixCVkJhgO+j23CeD7STgobkNLNmgV38gfckVyj750ovHccb22a1eHo
-	 Trb69BVF1ONcrTnBxvKMlFjF1g2+QHGwW3QbecQKv4xKik/N7vgovnmWEZSWEVUjuUw==
+	bh=b+Fv7dGCymYGoyLmTrckVUTtuQGf/ooOUlHd2EQAh4c=;
+	b=OOeCFbTC/KfxzJDH2fc98DUFb07W8qQnb/dT0haEzB2cK1pbbvo9YjbiNRZTrgtdr7UY
+	 JVcOSFfMw28uSKbyk6+XoZcGO6bkkveh3s+nCRiNvm7Uwr7hVYMhG7nr3hwgaZKkeIDQY
+	 7uXsR6IPtfyHWmbC6OzNKVKDQEkTSxbSiedLcLiXA6D9qP1SjKBR+gD0KK6JDasflmZRg
+	 6Erqzs4mzeqoOKudQOMIjtAlnQWvghj/F812fCC+AT9CgWrEGgyjl1Kx76cBS/Mjo8ll/
+	 0EnNvvAg7wT0E+DNS+o51GVx38n38Lh6gFTSLBa6ELg3JrWLBe9FcvrD0zRrZBglhaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="gF6EJ/6I";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MnOE770r;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66BB7606A32D
-	for <keyrings@vger.kernel.org>; Fri, 18 Dec 2026 09:46:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BC88606A32D
+	for <keyrings@vger.kernel.org>; Fri, 18 Dec 2026 09:52:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gF6EJ/6I
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88B931F000D9;
-	Fri, 18 Dec 2026 09:46:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MnOE770r
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 251611F000D9;
+	Fri, 18 Dec 2026 09:52:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797587164;
-	bh=n1qzPC1wKaJus66AiQPT7q03D3Lh4hCuiTfxTum1qOE=;
+	s=k20260515; t=1797587534;
+	bh=b+Fv7dGCymYGoyLmTrckVUTtuQGf/ooOUlHd2EQAh4c=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=gF6EJ/6I/OLPhndTkEoxJOJSR6AFV48I2Csijy88KHEdeeYiuhcR6DfM2Bz6MRgVY
-	 9I57Mj0s5pv/l59w4M8Ndqg7AcwTlYf1Cp63G1fmVbozxUrs9zj5UJwSWVtGpKdgKe
-	 Um0DDntMsYvmpHiazFZaKDV9ZOwU0Xieh4JwUH2zwoBQqG/BfqwThYw+IkF1ilaIqz
-	 wA7XNsp66qao8jEEA/y8RK4zaaZtPUr2oE9FaYUgffPD5D2WuDFQRrzVrRo5RCPmyA
-	 NWUk7Er9jJ+P3U9PoVIhQgy29EB4S6+002OpwJm+FXpGFLsaXR6ymBpW5UWQCXZA/o
-	 eUHRAE3gK39tQ==
-Message-ID: <sashiko-outbox-277226@kernel.org>
+	b=MnOE770rlxwsUXZLiMD8Og/QjyXI9ROKTnr6WZz/ixeQn5oqkltkHn8sBaNYl4Xxu
+	 UdRki6KAtn969Nx9642LEVwMf/QGHdDDfgwhUMM6v+lacgHRuleeVCh1V4D3hTMQMc
+	 NmABVXd2w6vDE9ul+RmqpNUQXZXe8S2Zjbp+og+C0S5KlIB2kYWy8FM3IRspE1nW8R
+	 +gZYoY38mRf71stN+LF9h+EXWIu4vw+SIx+TYreL+pJ2Btf/1nk51uvxIas8hiasds
+	 4ulRq1JqNvliVAVzWWEzvks/3NKoT1Vy+ZfWAD2nbiah5Z2g7Q3YJ6ZVdXuTn0t0n0
+	 8l3+mhMbu5qxQ==
+Message-ID: <sashiko-outbox-277236@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v10 07/11] nvme-keyring: add 'dhchap' key type
+Subject: Re: [PATCH v10 10/11] nvmet-auth: parse dhchap key from configfs
+ attribute
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Hannes Reinecke" <hare@kernel.org>, "Keith Busch" <kbusch@kernel.org>, "Jens
  Axboe" <axboe@kernel.dk>, "Christoph Hellwig" <hch@lst.de>, "Sagi Grimberg" <sagi@grimberg.me>, "Hannes
@@ -52,9 +53,9 @@ To: "Hannes Reinecke" <hare@kernel.org>, "Keith Busch" <kbusch@kernel.org>, "Jen
  Khan" <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Kees
  Cook" <kees@kernel.org>, "Gustavo A. R. Silva" <gustavoars@kernel.org>
 Cc: linux-nvme@lists.infradead.org, keyrings@vger.kernel.org
-In-Reply-To: <20261218-dhchap-keyring-v4-v10-7-12bb3090bc9a@kernel.org>
+In-Reply-To: <20261218-dhchap-keyring-v4-v10-10-12bb3090bc9a@kernel.org>
 References: <20261218-dhchap-keyring-v4-v10-0-12bb3090bc9a@kernel.org>
- <20261218-dhchap-keyring-v4-v10-7-12bb3090bc9a@kernel.org>
+ <20261218-dhchap-keyring-v4-v10-10-12bb3090bc9a@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: keyrings@vger.kernel.org
@@ -66,89 +67,113 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 09:46:03 +0000
+Date: Fri, 18 Dec 2026 09:52:13 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Low] nvme-keyring: unnecessary rcu_barrier() in
-  nvme_keytype_dhchap_exit()
-- [Low] nvme-keyring: memchr() and strlen() truncate dhchap keys at
-  embedded NUL
+- [Medium] nvmet-auth: key_invalidate() in nvmet_auth_update_key()
+  breaks active ctrls
+- [Medium] nvme-keyring: nvme_dhchap_psk_create() logs uninitialized
+  keyref on error
 --
 
-commit f7cb7d630fee974c97497d88a8877ee69b79914c
+commit 07e572ee0405125c0972ee395c9a4be217c57e44
 Author: Hannes Reinecke <hare@kernel.org>
 
-nvme-keyring: add 'dhchap' key type
+nvmet-auth: parse dhchap key from configfs attribute
 
-This commit adds the 'dhchap' key type in a separate nvme-keytype-dhchap
-module to store DH-HMAC-CHAP secret keys using a user-type compatible
-payload, with a read callback returning the base64-encoded format.
+This commit parses DH-HMAC-CHAP keys into struct key objects when written
+to configfs, holds shared references on controllers instead of re-parsing
+raw secrets, and removes the now unused nvme_auth_extract_key() helper.
 
-> diff --git a/drivers/nvme/common/keytype-dhchap.c b/drivers/nvme/common/k=
-eytype-dhchap.c
-> new file mode 100644
-> index 0000000000000..d282d327091a9
-> --- /dev/null
-> +++ b/drivers/nvme/common/keytype-dhchap.c
-> @@ -0,0 +1,245 @@
-
-[ ... ]
-
-> +	datalen =3D prep->datalen - offset;
-> +	p =3D memchr(data + offset, ':', datalen);
-> +	if (p) {
-> +		*p =3D '\0';
-> +		datalen =3D strlen(data);
-> +		datalen -=3D offset;
+> diff --git a/drivers/nvme/target/auth.c b/drivers/nvme/target/auth.c
+> index 6457ad2adfa0f..6339ac3731ced 100644
+> --- a/drivers/nvme/target/auth.c
+> +++ b/drivers/nvme/target/auth.c
+> @@ -19,53 +19,62 @@
+> =20
+>  #include "nvmet.h"
+> =20
+> +static void nvmet_auth_update_key(struct nvmet_host *host, bool set_ctrl,
+> +				 struct key *new_key)
+> +{
+> +	struct key *old_key =3D NULL;
+> +
+> +	if (set_ctrl) {
+> +		if (host->dhchap_ctrl_key) {
+> +			old_key =3D host->dhchap_ctrl_key;
+> +			if (key_serial(old_key) =3D=3D key_serial(new_key))
+> +				return;
+> +		}
+> +		host->dhchap_ctrl_key =3D key_get(new_key);
+> +	} else {
+> +		if (host->dhchap_key) {
+> +			old_key =3D host->dhchap_key;
+> +			if (key_serial(old_key) =3D=3D key_serial(new_key))
+> +				return;
+> +		}
+> +		host->dhchap_key =3D key_get(new_key);
 > +	}
+> +	if (old_key) {
+> +		pr_debug("%s: invalidated %s key %08x\n", __func__,
+> +			 set_ctrl ? "ctrl" : "host", key_serial(old_key));
+> +		key_invalidate(old_key);
+> +		key_put(old_key);
+> +	}
+> +}
 
-[Severity: Low]
-Can mixing memchr() and strlen() here silently accept malformed keys with
-embedded NUL bytes?
+[Severity: Medium]
+Does calling key_invalidate(old_key) here break active controllers that
+still share a reference to old_key?
 
-memchr() scans past embedded NULs to find ':', while strlen(data) stops at
-the first NUL.  For a payload like "DHHC-1:01:<valid-base64>\0garbage:",
-datalen is truncated at the NUL before base64_decode(), which would
-otherwise reject 0x00 bytes and return -EINVAL.
+nvmet_setup_auth() now shares host->dhchap_key and host->dhchap_ctrl_key
+with ctrl->host_key and ctrl->ctrl_key via key_get().  Once
+key_invalidate() sets KEY_FLAG_INVALIDATED during a configfs key rotation,
+any in-flight handshake or I/O queue authentication (where
+nvmet_execute_auth_send() does not refresh controller keys on qid > 0) hits
+nvme_auth_transform_key() -> nvme_dhchap_validate_key() -> key_validate(),
+which fails with -ENOKEY and triggers nvmet_ctrl_fatal_error().
 
-Arbitrary trailing bytes after the ':' are also silently ignored.
-Computing datalen as p - (data + offset) and rejecting trailing data
-after the delimiter avoids both.
+This breaks the soft-state re-authentication behavior documented in
+nvmet_host_dhchap_key_store().  Since nvme_dhchap_psk_create() creates
+unlinked keys, key_put() already schedules garbage collection once the last
+reference is dropped, so dropping key_invalidate() here should suffice.
 
 [ ... ]
 
-> +static struct key_type nvme_dhchap_psk_key_type =3D {
-> +	.name           =3D "dhchap",
-> +	.preparse       =3D nvme_dhchap_psk_preparse,
-> +	.free_preparse  =3D user_free_preparse,
-> +	.instantiate    =3D generic_key_instantiate,
-> +	.update         =3D user_update,
-> +	.revoke         =3D user_revoke,
-> +	.destroy        =3D user_destroy,
-> +	.describe       =3D user_describe,
-> +	.read           =3D nvme_dhchap_psk_read,
-> +};
-> +
-> +static int __init nvme_keytype_dhchap_init(void)
-> +{
-> +	return register_key_type(&nvme_dhchap_psk_key_type);
-> +}
-> +
-> +static void __exit nvme_keytype_dhchap_exit(void)
-> +{
-> +	unregister_key_type(&nvme_dhchap_psk_key_type);
-> +	rcu_barrier();
-> +}
+> +	len =3D strcspn(secret, "\n");
+> +	key =3D nvme_dhchap_psk_create(secret, len);
+> +	if (IS_ERR(key)) {
+> +		pr_debug("%s: invalid key specification\n", __func__);
+> +		return PTR_ERR(key);
+>  	}
 
-[Severity: Low]
-Is rcu_barrier() needed in nvme_keytype_dhchap_exit()?
+[Severity: Medium]
+Can nvme_dhchap_psk_create() read an uninitialized stack variable when a
+malformed key is written to configfs?
 
-nvme_dhchap_psk_key_type uses the built-in user_defined.c callbacks and
-this module never schedules any module-local RCU callbacks.  Calling
-rcu_barrier() unnecessarily stalls module unload waiting for unrelated
-RCU callbacks across all CPUs; sibling nvme_keytype_psk_exit() omits it.
+In commit "nvme-keyring: add 'dhchap' key type", nvme_dhchap_psk_create()
+declares keyref without initializing it and passes PTR_ERR(keyref) to
+pr_warn() on both error paths:
+
+drivers/nvme/common/keytype-dhchap.c:nvme_dhchap_psk_create() {
+	key_ref_t keyref;
+	...
+	if (IS_ERR(key)) {
+		pr_warn("failed to create dhchap psk '%s', error %ld\n",
+			description, PTR_ERR(keyref));
+	...
+	ret =3D key_instantiate_and_link(key, data, data_len, NULL, NULL);
+	if (ret < 0) {
+		pr_warn("instantiate dhchap psk '%s' failed, error %ld\n",
+			description, PTR_ERR(keyref));
+}
+
+Writing an invalid key string to dhchap_key or dhchap_ctrl_key hits the
+key_instantiate_and_link() failure path, logging a bogus error number and
+leaking an uninitialized stack word to dmesg instead of logging
+PTR_ERR(key) and ret.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-dhchap-key=
-ring-v4-v10-0-12bb3090bc9a@kernel.org?part=3D7
+ring-v4-v10-0-12bb3090bc9a@kernel.org?part=3D10
