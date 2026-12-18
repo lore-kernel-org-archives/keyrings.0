@@ -1,55 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797609765;
-	b=sm7aRS4AzP/+tjxviaoTlKzFM/F401OCAkvz22UxHGlRywSdPXSp+sCOcQ1Zwz93SFH+
-	 Iup6ObJZqWIGtAll6ILHFsECiLI2pHacge4KIqTxEGWtOb015Et5RcUaqvhJCtVOQu9WX
-	 25kT71i+XWRp1lkS69/YozEvE2htYGDPnFwFH8G/3JSiuT7I5/iRvBmPQSkrdAlEvrNrX
-	 SYmyrdvO1Ih0Xnf0rqxt/JK2ZEVjfwi68VS+8fM4YVRW5+jGX8bpOtUAX3t1xLJY7j4rN
-	 FVaKo1eJdfuVrYxPNJdTyv7FtRP0s5p9dfXMOhbiW1BYBZNKVOo3IaBK+M89h88Kacw==
+	t=1797610168;
+	b=qJakYQ0WRmXEKdg2eBwZY8o6clrXhhLxl2835RpzOmEFAMTbaw9KqTis5esXNIEZyLFq
+	 PW6Z+Y9G+C6k6oleBbnZwFkfVorGwr/9kgkPqMpPyxAjGDt/bYcPKBM3egPg2Z2lGC1xr
+	 8A8JJfQfZCQ/rlY58HQxdfnpxr3PLcK3cm8naRNzyc5WjDoxEzCSSI18J82MUznziDX5A
+	 myBEvfshSQA0gMauELr3DdxQOc2dqQRXaFMlLdTGbSm4VwgncDVqxjAAfx/1up86xVMkA
+	 t/AA9UeW5XOTvPQZMy+/b9DW/48SncojMUfZeYz8LBQeX9kbSSI6ANy5Csrp6Au+6QA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797609765;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=TcfwScESjT+frH6edyx6dfDF5qdVnjaM5UXItpVlaVY=;
-	b=dQNxX2pSyRI03L4wAPjCMBfly/Vfh7G79bzgpCyPEOubKHgqbcNo4IpUM7gxmOSWD/9H
-	 BIzuS26YHdSfiQS1gjlX9UN4rDsGeYnpth7RaqjxaOsVDYcZJxgPn4hELYsiDgmlByDUD
-	 rPd25HvK4pVTdvtZNWrLpvExgemeCR4QdBM0b4//MlCK6fP3b10s+GdgfTMnlO/jeSgHV
-	 6uR1j49FWmg2Eb6BAQw+zV1i+b2pO/M/WOLuUrDc31YzqxQEKMywLfmFImW40qdHH17XY
-	 w1i8VQPZAQq6OG9gtb4rj6Mi869LWtNPwMLlThdG06GulAgctht6NwLJXPNyC5l5e7g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797610168;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=HKZm3tjxjtfMNDeq18o3O/eQDiqTtN9UCR+cpIAfvKs=;
+	b=4x8R2EZBdK2BhZxPY+4W1SIvB1SwAxH1gbzLf2c+SOaxHGSECpsk4Z1mpFZHnghgkSpk
+	 6cgIdK0BcWzQWqxtzvUCtcNNEaOQrgfSTbe7dZkbwyjH6SW/rSVWupeqFW63vrhTralSw
+	 VOonUWrYLkiwHTj0zwDDO613cQMFlN05yQsVyUfra450ZsktDvnftKsdYcpH3EHfDkbOv
+	 h+ohYLu8Vb4KVtFN4NCjMFs1subB+Xl9r8ExVjQceYZd7n3D66xu8E/BRAzzUIxBxaHfO
+	 jivQXkm3iJqPcjy9PhWmFBV0YOS5xiVAPLhsYbFhJaqcySlrCblJ0y5BTktd02PAtnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BYiqEhuj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TQFHnbt3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD056606A686
-	for <keyrings@vger.kernel.org>; Fri, 18 Dec 2026 16:02:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A917606A32D
+	for <keyrings@vger.kernel.org>; Fri, 18 Dec 2026 16:09:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BYiqEhuj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 93B0E1F008B5
-	for <keyrings@vger.kernel.org>; Fri, 18 Dec 2026 16:02:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TQFHnbt3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4DD3D1F000DB;
+	Fri, 18 Dec 2026 16:09:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797609765;
-	bh=TcfwScESjT+frH6edyx6dfDF5qdVnjaM5UXItpVlaVY=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=BYiqEhujqBiKPKCe3Y8nuLPMcoE+sAbxx2nTZcgNWx5VotB7+9Gw0KGvZV11aYRaD
-	 x7uK8lAJUynyNSBRgubpwUmkYePaniAnPdOhnHCzin4Jzca8hURUBbcYcyeq99/A+V
-	 DNyHy6bLPiGGQpsaw+BtStCP/FR1M4JcsLQMkQGCfXsgUbwKyakVajIvSVpfWgQvhN
-	 VC6qx63JBlr6DxHR4LpepiGisBBOxhleFuHBjhtEUZajh0lcTEhg+hZLI9BQge6n40
-	 9QXHX76z7ey3OkyT0JsKz7qmfwSTWl5SsMXp1m9fG+iSFK+96aWdHlwkmsE0bPn4c2
-	 V7WsFTm+3yfDg==
-Received: by mail-lf1-f53.google.com with SMTP id 2adb3069b0e04-5c39d5028deso1469011e87.1
-        for <keyrings@vger.kernel.org>; Fri, 18 Dec 2026 08:02:45 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFkAhxV12vzlL0BqRBXY/cxT1tm4jqYAlzvKyioWBf75vJFRY/FPTS/z5VMPdKQtN8mpaLhNgln2Q==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHssw5FeSoDA5eDMWUtdw56aOoYnN08eL69qBJBsVHGihqCps6m
-	PfbElynbWSN+yu5KcAydMUAAle2I6laNuu8hbvsgXSAEXWUvj3oumRTQHLC9gFPR4lH33bSQTje
-	IZWxUFKwn+RZsWI+aP5ttR5OCOWDMmBvQ7cGCumVu
-X-Received: by 2002:a05:6512:a8e:b0:5c5:6811:a1f6 with SMTP id
- 2adb3069b0e04-5c56811a6b6mr1008015e87.65.1797609763804; Fri, 18 Dec 2026
- 08:02:43 -0800 (PST)
+	s=k20260515; t=1797610168;
+	bh=HKZm3tjxjtfMNDeq18o3O/eQDiqTtN9UCR+cpIAfvKs=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=TQFHnbt3gD9lYbjDp9q13gmv4SpvMf5lUoR44KI2RGVal7n4lSFNWIXdXJqRIFPCc
+	 ClJa965VWTJWrkeb1oBOC3A5d/167wU2mcCWy5KghzvR0L5Z7Tw1TEepppd4xr5/dA
+	 p6Vsgd9gRmTM6qaIiD3bJNKsM9SpapDwrcGrhqAJ/4xfrBu8Jyb3vdKfq0AjYRiMvM
+	 BC2s4uydxU3IuifgC6lKq+DThsuX9EL20K6vRphwn6vHum7TTxVrKcdiK/T/MG7fOI
+	 ZcaJfx6VsLSaINvKjKCrdZzG9yl9BKjtLNuZ9K0AMmwJA5pGBe8G+V3ys+ukyrKLe9
+	 xGNh5u+UUIHrg==
+Message-ID: <sashiko-outbox-278144@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v12 05/11] nvme-auth: wait for authentication to finish
+ when changing keys
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Hannes Reinecke" <hare@kernel.org>, "Keith Busch" <kbusch@kernel.org>, "Jens
+ Axboe" <axboe@kernel.dk>, "Christoph Hellwig" <hch@lst.de>, "Sagi Grimberg" <sagi@grimberg.me>, "Hannes
+ Reinecke" <hare@suse.de>, "Chaitanya Kulkarni" <kch@nvidia.com>, "Eric
+ Biggers" <ebiggers@kernel.org>, "David Howells" <dhowells@redhat.com>, "Jarkko
+ Sakkinen" <jarkko@kernel.org>, "Jonathan Corbet" <corbet@lwn.net>, "Shuah
+ Khan" <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Kees
+ Cook" <kees@kernel.org>, "Gustavo A. R. Silva" <gustavoars@kernel.org>
+Cc: linux-nvme@lists.infradead.org, keyrings@vger.kernel.org, "Martin
+ Belanger" <martin.belanger@dell.com>
+In-Reply-To: <20261218-dhchap-keyring-v4-v12-5-e6c531595986@kernel.org>
+References: <20261218-dhchap-keyring-v4-v12-0-e6c531595986@kernel.org>
+ <20261218-dhchap-keyring-v4-v12-5-e6c531595986@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -59,97 +68,73 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261218-b4-ofd-seals-v3-0-93593b025d9b@bacik.io> <20261218-b4-ofd-seals-v3-2-93593b025d9b@bacik.io>
-In-Reply-To: <20261218-b4-ofd-seals-v3-2-93593b025d9b@bacik.io>
-From: Andy Lutomirski <luto@kernel.org>
-Date: Fri, 18 Dec 2026 08:02:31 -0800
-X-Gmail-Original-Message-ID: <CALCETrWv6Pt4EODJnO8PRSwidDxEMKshE03svYTd0J-_CftRrA@mail.gmail.com>
-X-Gm-Features: Aa3M54rW2m-GM60baJ9ZjOCP6U_UbPelvRgKeDzdq1zcK1RnGaJ7DuEECk-WvU4
-Message-ID: <CALCETrWv6Pt4EODJnO8PRSwidDxEMKshE03svYTd0J-_CftRrA@mail.gmail.com>
-Subject: Re: [PATCH RFC v3 02/15] fs: add F_OFD_ADD_SEALS and F_OFD_GET_SEALS
-To: Josef Bacik <josef@bacik.io>
-Cc: Christian Brauner <brauner@kernel.org>, Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
-	Jeff Layton <jlayton@kernel.org>, Chuck Lever <cel@kernel.org>, Amir Goldstein <amir73il@gmail.com>, 
-	Miklos Szeredi <miklos@szeredi.hu>, Aleksa Sarai <aleksa@amutable.com>, 
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>, Jann Horn <jannh@google.com>, Kees Cook <kees@kernel.org>, 
-	Andy Lutomirski <luto@kernel.org>, =?UTF-8?B?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, 
-	=?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
-	Colin Walters <walters@verbum.org>, Paul Moore <paul@paul-moore.com>, 
-	Serge Hallyn <sergeh@kernel.org>, David Howells <dhowells@redhat.com>, 
-	Jarkko Sakkinen <jarkko@kernel.org>, Jens Axboe <axboe@kernel.dk>, 
-	Eric Dumazet <eric.dumazet@gmail.com>, Kuniyuki Iwashima <kuniyu@google.com>, 
-	Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, 
-	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Simon Horman <horms@kernel.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, linux-fsdevel@vger.kernel.org, 
-	linux-api@vger.kernel.org, linux-security-module@vger.kernel.org, 
-	keyrings@vger.kernel.org, netdev@vger.kernel.org, io-uring@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Date: Fri, 18 Dec 2026 16:09:26 +0000
 
-On Fri, Dec 18, 2026 at 7:13=E2=80=AFAM Josef Bacik <josef@bacik.io> wrote:
->
-> A task that passes a file to another one can't say what it's for.  The
-> other task can open the file again with a different mode, change its
-> flags, do any ioctl, change the inode or connect a socket to something
-> else.
->
-> Add seals for this.  They're in struct file, so they apply to everybody
-> who has the file, and nothing removes them.  fcntl(fd, F_OFD_ADD_SEALS,
-> seals) adds seals to an open file, and F_OFD_GET_SEALS returns them.
->
-> The next patch lets openat2() open a file that has its seals from the
-> start.  That's the better way, because nobody else can be using the file
-> yet.  But some files have to be set up before you can seal them.  You hav=
-e
-> to bind a listening socket, and do TUNSETIFF on /dev/net/tun, and the
-> seals forbid both.  After that it's too late for openat2(), because you
-> can't open a socket again, and if you open /dev/net/tun again you get a
-> different one.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] nvme-auth: UAF and double-free of dhchap secret across
+  nvme_auth_stop()
+--
 
-I like this a lot better.
+commit aca69ea9d978674b7e7a26b6818431a1d51217e2
+Author: Hannes Reinecke <hare@kernel.org>
 
->
-> So fcntl() is only for those: sockets, character devices, and anonymous
-> files like an eventfd, which you can't open at all.  For all others it
-> fails with EOPNOTSUPP.
+nvme-auth: wait for authentication to finish when changing keys
 
-Why are chardevs on this list?
+This commit moves nvme_auth_stop() in dhchap_secret_store() and
+dhchap_ctrl_secret_store() after parsing the new key, and adds flush_work()
+to wait for re-authentication to complete.
 
->
-> Only the program that opened the file can add seals, or somebody who has
-> CAP_SYS_ADMIN in the user namespace that it was opened in.  Otherwise a
-> task could use them against the one that it got the file from.  And once
-> the program has dropped privileges it can't anymore, because a child that
-> still has them could be using the same file.  That's if it has another
-> euid or egid, or fewer capabilities than when it opened the file, much
-> like commit_creds() decides if a process stays dumpable.
+> diff --git a/drivers/nvme/host/sysfs.c b/drivers/nvme/host/sysfs.c
+> index 35f871e3e0c0a..13f3229b36a53 100644
+> --- a/drivers/nvme/host/sysfs.c
+> +++ b/drivers/nvme/host/sysfs.c
+> @@ -843,7 +843,6 @@ static ssize_t dhchap_secret_store(struct device *dev,
+>  	if (!dhchap_secret)
+>  		return -ENOMEM;
+>  	memcpy(dhchap_secret, buf, count);
+> -	nvme_auth_stop(ctrl);
+>  	if (strcmp(dhchap_secret, opts->dhchap_secret)) {
+>  		struct nvme_dhchap_key *key, *host_key;
+>  		int ret;
+> @@ -854,17 +853,21 @@ static ssize_t dhchap_secret_store(struct device *d=
+ev,
+>  			return ret;
+>  		}
+>  		kfree_sensitive(opts->dhchap_secret);
+> +		nvme_auth_stop(ctrl);
+>  		opts->dhchap_secret =3D dhchap_secret;
 
-I still find this to be rather strange set of rules.
+[Severity: High]
+Can calling nvme_auth_stop() between kfree_sensitive(opts->dhchap_secret)
+and reassigning opts->dhchap_secret cause a use-after-free or double free?
 
-How close to something fully workable can we achieve by instead
-requiring FILE_REF_ONEREF?  That excludes io_uring using the file, and
-it excludes a task that does not share the file table using the file,
-but it does not exclude:
+CPU0                              CPU1
+dhchap_secret_store()
+  kfree_sensitive(opts->dhchap_secret)
+  nvme_auth_stop(ctrl)
+    cancel_work_sync(...)
+    [sleeps on active auth]
+                                  dhchap_secret_show()
+                                    sysfs_emit(..., opts->dhchap_secret)
+                                      <-- use-after-free
+  opts->dhchap_secret =3D dhchap_secret
 
-- another task sharing the file table getting file after we check
-- another task using pidfd_getfd
+nvme_auth_stop() sleeps in cancel_work_sync() while authentication finishes,
+leaving opts->dhchap_secret pointing to freed memory with no lock protecting
+sysfs readers or writers.  A concurrent dhchap_secret_store() also reads the
+freed pointer in strcmp() and frees it again, causing a double free.
 
-But maybe those two don't matter -- conceptually, they approximately
-either observe the file seals before the operation or after, and in
-the latter case they could just as easily have observed an entirely
-new OFD.
+dhchap_ctrl_secret_store() has the same regression for
+opts->dhchap_ctrl_secret.  Calling nvme_auth_stop(ctrl) before
+kfree_sensitive() and synchronizing updates to the secret pointer avoids
+exposing the freed buffer across cancel_work_sync().
 
-So I propose one of these three alternatives:
+Later commits "nvme-auth: switch to use 'struct key'" and "nvme: parse
+dhchap keys during option parsing" remove these string fields, but this
+regression still affects bisection and standalone stable backports via the
+Fixes tag.
 
-1. Instead of the capability / cred check, require that there be only
-one reference to the file.
-
-2. Instead of sealing in place, remove the file from the file table,
-then confirm that there is only one reference, then seal it, then add
-it back (and return the new fd, since it might change).
-
-3. Reword the file ref mechanism to allow genuinely acquiring
-exclusive access.  Probably not worth the complication.
-
---Andy
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-dhchap-key=
+ring-v4-v12-0-e6c531595986@kernel.org?part=3D5
