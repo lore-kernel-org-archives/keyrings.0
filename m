@@ -1,64 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797611357;
-	b=wUXhCbffW7XmmSSO6w7y0WNhCZ4vHvdCMWwbOM2nDd04Upr7PboLMYf0/BRTWO0Cozxx
-	 s0wHLa0I6oApvVMGF0HbKaOUbU6ux7pBmIpueU7dCNl4hB5MXuKZY9ODQl4F5Dzvv7uhP
-	 1dxFucqD3j4C3Ko45Q0iqX3MAX3dWHzaH1r2HjZkSEdo/60PZICOMSBF8Xc9AqihUwsyN
-	 53Z7I3OMuchPIklj4whLOqOmRQLdWsFJzeS4ON8k0C4lqGRSMFHsCPLDgrgJeTIw8cHRT
-	 OQtA767KkkhmQISFg0SBK4TCAD7JPCMt9rhgHzRWb+jNY6PI2c7NB/Jd3qJxMt/8uGw==
+	t=1797612027;
+	b=vp3w4zAkV0efPJZkx6QRWioFdZcR8I7KhVg3ybaUsFufhnwjWUYz9E0fC7hyGlpwvlJE
+	 4A028hn8fsShjYzKX/rVFoFg/QE24JNsmntldEZmbbFYe5vg6j5QD8Rrh14M9LcHwvD3Y
+	 suWBseNs4dJ5q+eFTqTs34UshPP7cMZTrMmmr55WTKwR1PKanKUrFkDHTBPSk0PYqXFNn
+	 E1DW9BoagI2UYjhE4p8CfvfSNUWWvrVanrakl47H4KcRCFTMGdut+n/35Ta9bHVDKBOvX
+	 QGWCxf7Ik05j2pVH8mz1S/K83Lo0uXf50k5IUHaXYfQlu9otD6tNFzVFzvka5LmfWgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797611357;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=/pU1ACRiFx5V4m0iFi9Jyl0OPUyChPesOj2g3aX/1Fk=;
-	b=JsoxRxerEDPSsvxS3b3f6ncEf4XAgxlYqU6wtHqDF0V5HfW2LG1oPjEAGn0Df/SU8sSa
-	 i/v6k2beg14blfabpGot+iSg3n1IdSaC5MU+aOG1Nb8igBV6ym8ksNTNz6muQy1COfaKa
-	 9qRe71SY7WQOiEKUKln8RUVOPzmz3Za5bew55IQvtKoq0fdgX0HzA9UHSxbHk91CZEy4K
-	 dxsOc7UlCNF4IgIaHroBJt6mhu1D1s9LElMVzsXb40kmOIkOrtWVs/Qi21vVQSN8z1AEk
-	 fhOIgn0wWPQJGPd0z3wSvCGmsRLkBFbk9IRHwuatzLG1yYck7oRFaCqpYjzf49xYnbA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797612027;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Subject:From:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
+	 MIME-Version:User-Agent:X-TM-AS-GCONF:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=khYokMiuvfHGtYqrMNQy+nMUFKZ8kJs37E+/rfXpfao=;
+	b=p2TxXwGdYqhJKd/2Pleqi+U76KvH6Vif9RFWdvIQ+RPLrDrc3fNgibab3feszX/BGl4z
+	 ApRJ/BZID1WY3ieBVmZqwB1rQ5TQ0xz24HnciZTeXi40q9+/iP7VZFPZ6Oz7hiGeMOBFC
+	 kfF12tlsF66GIlKHysMn7OJZUpQawnO/jAjHLcfSL3Rk4iu3ze9J4qvQeoyGJMhCHqShJ
+	 IXI/jdBsuFB+NpcLu4j4MTDtiFaBHzEWSQ9H5q6IJku5ZAMT3QnyErXC3grmwjoPKvaF2
+	 d8+NYevt68PwaeqK8F8Z8EN+cTn85s+h35LY+SnGghFtcCgjxUwc4XxzLa7aOfXjFIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ViZ31jwJ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=mAm4F+Iy;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A29E4606A32D
-	for <keyrings@vger.kernel.org>; Fri, 18 Dec 2026 16:29:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34ABA606A332;
+	Fri, 18 Dec 2026 16:40:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34ABA606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ViZ31jwJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8549F1F000DB;
-	Fri, 18 Dec 2026 16:29:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797611357;
-	bh=/pU1ACRiFx5V4m0iFi9Jyl0OPUyChPesOj2g3aX/1Fk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ViZ31jwJOdZ0IXcxj12b/Of3VreKiqTSlg4Z2p+3dmJjd0f/oD9QYNhZJ6RohRKuO
-	 OIw31ZoaGE5Eszw7SUmcYJWFk4LPv+tEImkk+QRnWL+cm/0nowpw1mAuit8cAHnRtd
-	 ZYB5I6bIOGOz2ZVuq7HUfMay4lORZOE5ThXCdhUpCQvdgkQ9Lp7YZBdHWqJwhftCWN
-	 jqrAYAGWFNXshvBhEsOH5rcQGmD5OO6ub6SWDlmY+AHe8GoYyoffyd2H/RTdGwamgh
-	 b3mjqoTeLzguPmWYEQslRU92MVPTMDIZ73RziweAZx5A6eVwN5kPisYLaHVsOhOkJ6
-	 Bo1EcOpRQ/Y3Q==
-Message-ID: <sashiko-outbox-278174@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v12 11/11] nvme-auth: distinguish between generated and
- pre-provisioned keys
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Hannes Reinecke" <hare@kernel.org>, "Keith Busch" <kbusch@kernel.org>, "Jens
- Axboe" <axboe@kernel.dk>, "Christoph Hellwig" <hch@lst.de>, "Sagi Grimberg" <sagi@grimberg.me>, "Hannes
- Reinecke" <hare@suse.de>, "Chaitanya Kulkarni" <kch@nvidia.com>, "Eric
- Biggers" <ebiggers@kernel.org>, "David Howells" <dhowells@redhat.com>, "Jarkko
- Sakkinen" <jarkko@kernel.org>, "Jonathan Corbet" <corbet@lwn.net>, "Shuah
- Khan" <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Kees
- Cook" <kees@kernel.org>, "Gustavo A. R. Silva" <gustavoars@kernel.org>
-Cc: linux-nvme@lists.infradead.org, keyrings@vger.kernel.org, "Martin
- Belanger" <martin.nvme.dev@gmail.com>, "Martin Belanger" <martin.belanger@dell.com>
-In-Reply-To: <20261218-dhchap-keyring-v4-v12-11-e6c531595986@kernel.org>
-References: <20261218-dhchap-keyring-v4-v12-0-e6c531595986@kernel.org>
- <20261218-dhchap-keyring-v4-v12-11-e6c531595986@kernel.org>
-Content-Type: text/plain; charset=utf-8
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=mAm4F+Iy
+Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIG0Nal1871030;
+	Fri, 18 Dec 2026 16:39:58 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=khYokM
+	iuvfHGtYqrMNQy+nMUFKZ8kJs37E+/rfXpfao=; b=mAm4F+IyBvAY0FxTXkAM8O
+	L9U87g36TWq3uNmAsbnSR/J+MHlx839hhh8TPWmHxgn1ePUocPtMC/0IBQRbWP9s
+	9jEZU3y9enL7gM2VspPvdQqfdqANCKjdLsl0BIOfClsntUWiFg9Pkx3esQ9lrLpV
+	ja3sHu5zJN+M7r30vLVW17nQszXk3woyuqJqA432AnSHwcf1BvxaKYPJ0xpTa7lX
+	yD+BIlCzbRvKx5BPA0T1jx51dJKPjPp18FD4nXOfYHzxJjJGQcsl6Btz7muKsBxP
+	hpJBH8N9AtIG6dRziact4Pm5PQYGtCXYbb2gTtU78BufyrO0uIM7Uq3iLbmyexAw
+	==
+Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jmy6uaapy-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 18 Dec 2026 16:39:57 +0000 (GMT)
+Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIG4K2W3163874;
+	Fri, 18 Dec 2026 16:39:56 GMT
+Received: from smtprelay05.dal12v.mail.ibm.com ([172.16.1.7])
+	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jmdxqwqhn-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Fri, 18 Dec 2026 16:39:56 +0000 (GMT)
+Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com [10.241.53.100])
+	by smtprelay05.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BIGduqe32244066
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Fri, 18 Dec 2026 16:39:56 GMT
+Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 7DA5D58057;
+	Fri, 18 Dec 2026 16:39:56 +0000 (GMT)
+Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 9D7A358061;
+	Fri, 18 Dec 2026 16:39:55 +0000 (GMT)
+Received: from li-43857255-d5e6-4659-90f1-fc5cee4750ad.ibm.com (unknown [9.61.21.75])
+	by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Fri, 18 Dec 2026 16:39:55 +0000 (GMT)
+Message-ID: <e352df6abfc0ef76efbde483ce9812e24ee45884.camel@linux.ibm.com>
+Subject: Re: [PATCH v2] KEYS: encrypted: Don't fail module init if cbc(aes)
+ is unavailable
+From: Mimi Zohar <zohar@linux.ibm.com>
+To: Volker Diels-Grabsch <v@njh.eu>, David Howells <dhowells@redhat.com>,
+        Jarkko Sakkinen <jarkko@kernel.org>
+Cc: Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
+        "Serge E. Hallyn"	 <serge@hallyn.com>,
+        Eric Biggers <ebiggers@kernel.org>, Dan Williams	 <djbw@kernel.org>,
+        keyrings@vger.kernel.org, linux-integrity@vger.kernel.org,
+        linux-security-module@vger.kernel.org, linux-crypto@vger.kernel.org,
+        nvdimm@lists.linux.dev, linux-kernel@vger.kernel.org
+In-Reply-To: <ayGX-DLLSRHTFDHe@6153f789-1cf1-4ca3-8cea-6fa7ae195a8b.njh.eu>
+References: <ayGX-DLLSRHTFDHe@6153f789-1cf1-4ca3-8cea-6fa7ae195a8b.njh.eu>
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
+Date: Fri, 18 Dec 2026 11:39:55 -0500
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -68,183 +100,78 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 16:29:16 +0000
+User-Agent: Evolution 3.62.2 (3.62.2-1.fc45) 
+X-TM-AS-GCONF: 00
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA2NSBTYWx0ZWRfX6WJ3bZ8hk1r8
+ 9yYCLOgqurn07QlQJRFOrhcMJeIgO54y1gB94VxOnEq6fEpDwd48nxibfyVjeENcg3+skIfocxg
+ hiz7YCDvgm8paPpCYp1MJX/szHvuoqjfNzhGrCyzzAeWCMgf/TnKOrXy6hAeI2ulWF72sSGFOds
+ m/nIFKvF+G4S+nQky/eveD62st4F1PdA2w5jAFbuu2t1NVd9Mg2Sy1toqdx6Nbf0LyGiw1PKTyj
+ 4ugfnUjqqS3WKuk+187WHkzgaRykDpowappPX7TOEjmaaudwqIb3phFWOb9+LJtw62xUPkGB4s6
+ oTSd41Zo/bSVxaGnxjaIempB3Yevf7sj/6BglYDRU3y58vwY4mzSeX5f+7y3sEJS3CNtuROCWdC
+ 9GMKlCvIxeB57J5TsVLSVm1t+SpcCDg+DbkvuIJgAKn/n/wGpVJERyXJS4+oGoP9pJSAFyixd8e
+ gEA+4SysFDCxS1+Ml1w==
+X-Proofpoint-ORIG-GUID: XMwBg-IOj8JZaAaccIxQxsD1sd2DRNiS
+X-Authority-Analysis: v=2.4 cv=WsG+otfv c=1 sm=1 tr=0 ts=6b2561dd cx=c_pps
+ a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=1HLmHlC_-Ogz-hKzbSAA:9
+ a=QEXdDO2ut3YA:10
+X-Proofpoint-GUID: XMwBg-IOj8JZaAaccIxQxsD1sd2DRNiS
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA2NSBTYWx0ZWRfXxUmQYv3foZC7
+ c8hJ0omBjzs+UgjyGDMYFevQXObeQTV3Q6zRCep+SAc8u83GwEqGHp0iIzeF16pebc9eUjBNP21
+ jabCnES0mSkz71VV2XwrhUuQFPmrQ88=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-18_04,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 adultscore=0 spamscore=0 priorityscore=1501 suspectscore=0
+ bulkscore=0 impostorscore=0 clxscore=1015 lowpriorityscore=0 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180065
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] nvmet-auth: unsynchronized ctrl key release in
-  nvmet_setup_auth() causes UAF
-- [Medium] nvme-auth: generated keys never invalidated and host opts
-  pins old key
-- [Low] nvme-auth: undocumented target configfs key serial ABI and
-  format mismatch
-- [Low] nvmet-auth: nvmet_setup_auth() returns 0 after clearing keys on
-  re-auth
---
-
-commit 843aa95f2a16a831665ad1ebe5842809bb7dec74
-Author: Hannes Reinecke <hare@kernel.org>
-
-nvme-auth: distinguish between generated and pre-provisioned keys
-
-This commit adds tracking for whether DH-HMAC-CHAP host and controller keys
-were auto-generated or pre-provisioned, adds fabrics connect options and
-sysfs/configfs support for pre-provisioned key serials, and restricts
-re-authentication updates to the corresponding attribute on the host side.
-
+On Tue, 2026-12-15 at 20:41 +0100, Volker Diels-Grabsch wrote:
 [ ... ]
 
-> diff --git a/drivers/nvme/host/auth.c b/drivers/nvme/host/auth.c
-> index ba1408d951a13..643fa0a778bad 100644
-> --- a/drivers/nvme/host/auth.c
-> +++ b/drivers/nvme/host/auth.c
-> @@ -1028,12 +1028,16 @@ static void nvme_auth_clear_key(struct nvme_ctrl =
-*ctrl, bool is_ctrl)
->  {
->  	struct key *key;
+> @@ -80,22 +82,6 @@ module_param(user_decrypted_data, bool, 0);
+>  MODULE_PARM_DESC(user_decrypted_data,
+>  =09"Allow instantiation of encrypted keys using provided decrypted data"=
+);
 > =20
-> +	if (!ctrl->opts)
-> +		return;
->  	if (is_ctrl) {
->  		key =3D ctrl->ctrl_key;
->  		ctrl->ctrl_key =3D NULL;
-> +		ctrl->ctrl_key_generated =3D false;
->  	} else {
->  		key =3D ctrl->host_key;
->  		ctrl->host_key =3D NULL;
-> +		ctrl->host_key_generated =3D false;
->  	}
->  	if (key) {
->  		dev_dbg(ctrl->device, "%s: drop dhchap%s key %08x\n",
+> -static int aes_get_sizes(void)
+> -{
+> -=09struct crypto_skcipher *tfm;
+> -
+> -=09tfm =3D crypto_alloc_skcipher(blkcipher_alg, 0, CRYPTO_ALG_ASYNC);
+> -=09if (IS_ERR(tfm)) {
+> -=09=09pr_err("encrypted_key: failed to alloc_cipher (%ld)\n",
+> -=09=09       PTR_ERR(tfm));
+> -=09=09return PTR_ERR(tfm);
+> -=09}
+> -=09ivsize =3D crypto_skcipher_ivsize(tfm);
+> -=09blksize =3D crypto_skcipher_blocksize(tfm);
+> -=09crypto_free_skcipher(tfm);
+> -=09return 0;
+> -}
 
-[Severity: Medium]
-Should generated keys actually be invalidated when dropped, and should
-rotation release the old key from ctrl->opts?
+Based on the discussion with Eric, although breakage is unlikely, we can ge=
+t the
+same result by setting ivsize and blksize on failure without breaking exist=
+ing
+systems that rely on loading the module early. Going forward, we can switch=
+ to
+the AES-CBC library once it's ready.
 
-The commit message says the generated flag marks keys to be invalidated
-after use and when replaced on the target, but key_invalidate() is never
-called in drivers/nvme/.  nvme_auth_clear_key() and
-nvmet_auth_update_key() only drop old keys with key_put().
+Something like (untested):
+        tfm =3D crypto_alloc_skcipher(blkcipher_alg, 0, CRYPTO_ALG_ASYNC);
+        if (IS_ERR(tfm)) {
+-               pr_err("encrypted_key: failed to alloc_cipher (%ld)\n",
+-                      PTR_ERR(tfm));
+-               return PTR_ERR(tfm);
++               ivsize =3D AES_BLOCK_SIZE;
++               blksize =3D AES_BLOCK_SIZE;
++               return 0;
+        }
 
-On the host side, dhchap_secret_store() and dhchap_ctrl_secret_store()
-replace ctrl->host_key or ctrl->ctrl_key without updating
-ctrl->opts->dhchap_key or ctrl->opts->dhchap_ctrl_key, so the superseded
-initial generated key stays pinned in memory until nvmf_free_options().
+thanks,
 
-Note that on the target side, calling key_invalidate() directly in
-nvmet_auth_update_key() would make nvme_dhchap_validate_key() fail for any
-in-flight authentication using old_key, contrary to the commit message.
-
-[ ... ]
-
-> diff --git a/drivers/nvme/target/auth.c b/drivers/nvme/target/auth.c
-> index 02467180fabc1..0b2aad63c8c97 100644
-> --- a/drivers/nvme/target/auth.c
-> +++ b/drivers/nvme/target/auth.c
-
-[ ... ]
-
-> @@ -193,6 +205,10 @@ u8 nvmet_setup_auth(struct nvmet_ctrl *ctrl, struct =
-nvmet_sq *sq, bool reset)
-> =20
->  	if (!host->dhchap_key) {
->  		pr_debug("No authentication provided\n");
-> +		key_put(ctrl->host_key);
-> +		ctrl->host_key =3D NULL;
-> +		key_put(ctrl->ctrl_key);
-> +		ctrl->ctrl_key =3D NULL;
->  		goto out_unlock;
->  	}
-
-[Severity: High]
-Can dropping ctrl->host_key and ctrl->ctrl_key here cause a use-after-free
-on a concurrent I/O queue authentication?
-
-On qid 0, nvmet_execute_auth_send() holds only sq0->auth_lock and
-nvmet_setup_auth() takes only shared nvmet_config_sem.  An I/O queue in
-nvmet_auth_reply() or nvmet_auth_success1() holds only its own
-sqN->auth_lock and passes ctrl->host_key without a key_get() pin:
-
-CPU0 (qid 0)                        CPU1 (qid >=3D 1)
-nvmet_execute_auth_send()           nvmet_execute_auth_send()
-  mutex_lock(&sq0->auth_lock)         mutex_lock(&sqN->auth_lock)
-  nvmet_setup_auth(ctrl, sq0, true)   nvmet_auth_reply()
-    down_read(&nvmet_config_sem)        if (!ctrl->host_key) ...
-    key_put(ctrl->host_key)             nvmet_auth_host_hash()
-      /* last ref dropped */              nvme_auth_transform_key(
-    ctrl->host_key =3D NULL                   ctrl->host_key, ...)
-                                            down_read(&key->sem)
-                                              <-- use-after-free
-
-Once an admin clears or replaces a generated key in configfs,
-ctrl->host_key holds the final reference, so key_put() on qid 0 frees it
-while CPU1 locks key->sem in nvme_auth_transform_key().  The key
-replacement path later in nvmet_setup_auth() has the same race.
-
-Serializing updates and reads of ctrl->host_key and ctrl->ctrl_key with a
-controller-wide lock, pinning with key_get() around
-nvme_auth_transform_key(), and updating the pointer before key_put()
-would close this race.
-
-[Severity: Low]
-When reset is true, should this !host->dhchap_key branch return a non-zero
-failure status instead of 0?
-
-During qid 0 re-authentication, nvmet_execute_auth_send() expects a
-non-zero return to abort with NVME_AUTH_DHCHAP_MESSAGE_FAILURE1.
-Returning 0 after clearing ctrl->host_key sends a challenge before failing
-in nvmet_auth_reply(), and makes nvmet_check_auth_status() return true for
-qid 0.
-
-Returning a failure status such as NVME_AUTH_DHCHAP_FAILURE_NOT_USABLE
-when reset is true would abort immediately at negotiate.
-
-> diff --git a/drivers/nvme/target/configfs.c b/drivers/nvme/target/configf=
-s.c
-> index dc99478f8c0d1..3137d701420ea 100644
-> --- a/drivers/nvme/target/configfs.c
-> +++ b/drivers/nvme/target/configfs.c
-> @@ -2248,11 +2248,15 @@ static ssize_t nvmet_host_dhchap_key_show(struct =
-config_item *item,
->  	down_read(&key->sem);
->  	ret =3D nvme_dhchap_validate_key(key);
->  	if (!ret) {
-> -		ret =3D key->type->read(key, page, PAGE_SIZE);
-> -		if (ret > 0) {
-> -			page[ret] =3D '\n';
-> -			ret++;
-> -		}
-> +		if (host->dhchap_key_generated) {
-> +			ret =3D key->type->read(key, page, PAGE_SIZE);
-> +			if (ret > 0) {
-> +				page[ret] =3D '\n';
-> +				ret++;
-> +			}
-> +		} else
-> +			ret =3D scnprintf(page, PAGE_SIZE,
-> +					"%d\n", key_serial(key));
->  	}
->  	up_read(&key->sem);
->  	key_put(key);
-
-[Severity: Low]
-Should nvmet_host_dhchap_key_show() and nvmet_host_dhchap_ctrl_key_show()
-format key serials as 0x%08x to match the host sysfs attributes, and
-should Documentation/ABI/stable/configfs-nvmet be updated?
-
-All four host sysfs attributes (dhchap_secret, dhchap_ctrl_secret,
-kxchap_host_key, kxchap_ctrl_key) emit 0x%08x, whereas target configfs
-emits decimal %d.
-
-Documentation/ABI/stable/configfs-nvmet still states that dhchap_key and
-dhchap_ctrl_key accept only "DHHC-1:" strings, without documenting the
-numeric key serial input in nvmet_auth_set_key() or serial read-back.
-
-The commit message also omits these target configfs ABI changes, the new
-kxchap_host_key=3D and kxchap_ctrl_key=3D fabrics connect options, and the =
-hex
-serial read-back on host dhchap_secret and dhchap_ctrl_secret.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-dhchap-key=
-ring-v4-v12-0-e6c531595986@kernel.org?part=3D11
+Mimi
