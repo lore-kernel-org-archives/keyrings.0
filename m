@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797586987;
-	b=Pk0zwGbRgBD/6wGmefXTZmtAFvrwIvE/Ldwr8FCkzvjv414Uu5mzUfOOrSh5LjIKvWTx
-	 zj6l8ubuBP8bZm0ySnn2uuYM1OLGnMqs1w+VskTiXyoAwlIoUWcC/OZfXiLrVA+PsTtja
-	 s9xtN01EQi9CN13Gu9CNOMr6VWezZhW1RTYCVnbqSJOBV7siq4SRqJmvR7cvisUqTXtha
-	 qFQJ4bc8uCtcA8h0IhtinDNZBZ5W+vzQrvdW+DbAFBHXXe6CNOlaS6v4I0V9YQtq+8Aj4
-	 mAnHcREYp2xJaPzrX+U90wWTAG/IgaVsYWXKcEof39mL7AyoVMo7NsgP83q0Ir/7Mig==
+	t=1797587059;
+	b=PofGZoRZ9/ZA0A/uA1s60K5caTq4nv3GVLaegyXxdsI/2Oj7x7R2mJIyEgz+rQhdrr5i
+	 zAPT6gTOfhi/KaMpbm8ObBJGqtedSKS7qKn20TV/r3ZcAHActCyYAZbKk0Qthb6zAJXBu
+	 K/h9ph6kwH+UD/6D+U5geup45Mz8ULqPA/9Nsbh5D2SyOeqJUn33b1kR923EFjDwbel+1
+	 3FtlhY+OnD59LAJ9bW7TXcKvrZb2waT26Ir2kCSQHjWRS2LkGt9CWeYmXeH5BhoXGrW70
+	 Vs6mcopQ0f01KIBldf/EK/RPH6bTKXLP0P6uuiTWRP8QiItpok8Ot6XHnKZsjNXliAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797586987;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797587059;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=7pjapET59r+eVViH7pv76CC5c9yfZXv8HtE1PnAYswM=;
-	b=nmAK0FsZcqqjjRkiCfkDTkXdcUbQ+YexqWR3n7EK5FKG/zUPO/cFHWVZ4Nt5r5UiPJHY
-	 hSndoyBgpvIVWJSGTevx1QPRtoAefgYbcL3upBl+HsKTuGGh7YUPoXKGRBP2Gkgop3cOU
-	 YnU+hiPy1m3991R0G16L8D3zqGQ9GruJpj5cXfzKd3YBBTAEj5X6cquEyI/rCMBkmqyf5
-	 yTttLE06Wu9hIHDpNhwbLDSobYFu4LQjen68yalllSEnSsZq0bsdHRPc4HBPRPsf2Rtmk
-	 Jhn4MWabzlja706yRFUYF5hgsZIXOCvldJ+kftbJCfmWThuGlSd4bwDPCjXs4sRpLNA==
+	bh=Tukw2uBMDErh/8DwIJmqdykBzVWEhAhkWF8j71QuzYc=;
+	b=exbKueggaNLO6pEnbfifM1vHzZTjxcR89qqt0nO20aK6NAVvDF6J2+X6mbowmw5B+V99
+	 UdmZxXGv0m0XCyX40f8IqVWDFAmEcVN2cNFbz2aA9QKUTM7d5oVIJYUMzA1Iyvnkfonah
+	 wimNr39kYTjPKviIKXxHmVDILKQdzDkPibRyTADQahUF5Nsm+egO3+Uxz2s9HVW8xAQrN
+	 15LNVDvHqawLGRmQntk7WZSXzHSS02DYrehbbmeEhB/18egh4Ez/BzlW1O/9pNgyk6peH
+	 fyIWX4Dw14qDzXRoSjzqObuDRTw+RzOA2m+KJgeGW215pnvGbTCKLdGgmyPouQMs2+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lvw89F7W;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O574kKNA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFED3606A32D
-	for <keyrings@vger.kernel.org>; Fri, 18 Dec 2026 09:43:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EB87606A32D
+	for <keyrings@vger.kernel.org>; Fri, 18 Dec 2026 09:44:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lvw89F7W
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A81FD1F000DB;
-	Fri, 18 Dec 2026 09:43:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O574kKNA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 84F201F000D9;
+	Fri, 18 Dec 2026 09:44:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797586987;
-	bh=7pjapET59r+eVViH7pv76CC5c9yfZXv8HtE1PnAYswM=;
+	s=k20260515; t=1797587059;
+	bh=Tukw2uBMDErh/8DwIJmqdykBzVWEhAhkWF8j71QuzYc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=lvw89F7Wh307x3ULn84+xgyRmuMj5UOa/HMAlCythEC8dgN0d/hwhvepX7NxnmWhD
-	 HI5bSWrZGrL++EGUu5UJi/UfGcNtm7SoJVj51lm2oJB0e5ph+ll5ycRB5Dg7K+6s42
-	 E7nSSd+HBakP+gjJ3cqedlTKxnmV25JfMYt0a1Aep9Uw8t8PrltJKeOutHHpbguqiy
-	 DQ3+jmKYHkhp0z8bKyBex/g0imOEAo3sl7icPfFIo2U05gAyoQXHyOSGvvV1nC2Snq
-	 jPeHofnff0+4NbS39Kjcl3aCie10lFp0uA+4rvHpYOv/dSoh+/WctIQexHu4Bb8b4q
-	 IOYnBDf8oaYCQ==
-Message-ID: <sashiko-outbox-277221@kernel.org>
+	b=O574kKNAC97eUsQkDiPUocCoAoNftLBz6Vt8qx8isyiHJBIps71VRbx/43HVfXvCT
+	 8I4bFztFmEbECP6RMUvYvNrJG8cGrrEFbqNYFphn9XQwaRCtaRX2zRC47zOSksyvaf
+	 wlNYem46HEpdTyw8LfeO1YoReD5R2I72L/YfhQIBbnLej2FR2sNe/dH832XqgRqWOJ
+	 g5gSoZmWCvfvXftH6mEjpPYbrkQ7nLrPZ/7VrcVPtGTIkhd2vc/feA51yV13dbCGGb
+	 SpN4+/YZuYCmi8lr9BRf3mlEY3oNgTc8yzUxbBoQlDLBTZU/X5xe7Cnr/v7AC6bRm7
+	 BYTfDWTq1MiEg==
+Message-ID: <sashiko-outbox-277223@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v10 05/11] nvme-auth: wait for authentication to finish
- when changing keys
+Subject: Re: [PATCH v10 08/11] nvme-auth: switch to use 'struct key'
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Hannes Reinecke" <hare@kernel.org>, "Keith Busch" <kbusch@kernel.org>, "Jens
  Axboe" <axboe@kernel.dk>, "Christoph Hellwig" <hch@lst.de>, "Sagi Grimberg" <sagi@grimberg.me>, "Hannes
@@ -53,9 +52,9 @@ To: "Hannes Reinecke" <hare@kernel.org>, "Keith Busch" <kbusch@kernel.org>, "Jen
  Khan" <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Kees
  Cook" <kees@kernel.org>, "Gustavo A. R. Silva" <gustavoars@kernel.org>
 Cc: linux-nvme@lists.infradead.org, keyrings@vger.kernel.org
-In-Reply-To: <20261218-dhchap-keyring-v4-v10-5-12bb3090bc9a@kernel.org>
+In-Reply-To: <20261218-dhchap-keyring-v4-v10-8-12bb3090bc9a@kernel.org>
 References: <20261218-dhchap-keyring-v4-v10-0-12bb3090bc9a@kernel.org>
- <20261218-dhchap-keyring-v4-v10-5-12bb3090bc9a@kernel.org>
+ <20261218-dhchap-keyring-v4-v10-8-12bb3090bc9a@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: keyrings@vger.kernel.org
@@ -67,124 +66,118 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 09:43:06 +0000
+Date: Fri, 18 Dec 2026 09:44:18 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [High] nvme-auth: UAF and double-free of dhchap secret across
-  nvme_auth_stop()
-- [Medium] nvme-auth: unsynchronized stop, key swap, and flush_work() in
-  sysfs stores
+- [Medium] nvme-keyring: uninitialized keyref used in
+  nvme_dhchap_psk_create()
+- [Medium] nvme-auth: key_invalidate() on unlinked dhchap keys triggers
+  global keyring GC
 --
 
-commit 7b673db256fe1133db2269fd05a4a3c248936fbf
+commit 87c0fca8ea1805b06a05b052738205eee1dfa812
 Author: Hannes Reinecke <hare@kernel.org>
 
-nvme-auth: wait for authentication to finish when changing keys
+nvme-auth: switch to use 'struct key'
 
-This commit moves nvme_auth_stop() after parsing the new secret and adds
-flush_work() after queuing dhchap_auth_work in dhchap_secret_store() and
-dhchap_ctrl_secret_store().
+This commit replaces the internal struct nvme_dhchap_key representation with
+kernel struct key objects of the 'dhchap' key type across the common, host,
+and target NVMe authentication paths.
 
-> diff --git a/drivers/nvme/host/sysfs.c b/drivers/nvme/host/sysfs.c
-> index 35f871e3e0c0a..13f3229b36a53 100644
-> --- a/drivers/nvme/host/sysfs.c
-> +++ b/drivers/nvme/host/sysfs.c
-> @@ -843,7 +843,6 @@ static ssize_t dhchap_secret_store(struct device *dev,
->  	if (!dhchap_secret)
->  		return -ENOMEM;
->  	memcpy(dhchap_secret, buf, count);
-> -	nvme_auth_stop(ctrl);
->  	if (strcmp(dhchap_secret, opts->dhchap_secret)) {
->  		struct nvme_dhchap_key *key, *host_key;
->  		int ret;
-> @@ -854,17 +853,21 @@ static ssize_t dhchap_secret_store(struct device *d=
-ev,
->  			return ret;
->  		}
->  		kfree_sensitive(opts->dhchap_secret);
-> +		nvme_auth_stop(ctrl);
->  		opts->dhchap_secret =3D dhchap_secret;
+> diff --git a/drivers/nvme/common/keytype-dhchap.c b/drivers/nvme/common/k=
+eytype-dhchap.c
+> index d282d327091a9..04162c913d341 100644
+> --- a/drivers/nvme/common/keytype-dhchap.c
+> +++ b/drivers/nvme/common/keytype-dhchap.c
 
-[Severity: High]
-Can calling nvme_auth_stop() between kfree_sensitive(opts->dhchap_secret) a=
-nd
-the reassignment of opts->dhchap_secret cause a use-after-free?
+[ ... ]
 
-nvme_auth_stop() sleeps in cancel_work_sync(&ctrl->dhchap_auth_work) while
-in-flight authentication completes across queues.  No lock protects
-opts->dhchap_secret, so a concurrent sysfs read or write sees the freed
-pointer for that entire window:
-
-CPU0                               CPU1
-dhchap_secret_store()
-  kfree_sensitive(opts->dhchap_secret)
-  nvme_auth_stop(ctrl)
-    cancel_work_sync(...)  [sleeps]
-                                   dhchap_secret_show()
-                                     sysfs_emit(..., opts->dhchap_secret)
-                                       <-- use-after-free
-  opts->dhchap_secret =3D dhchap_secret
-
-A concurrent writer in dhchap_secret_store() can also pass the freed pointer
-to strcmp() and double free it with kfree_sensitive().  The same regression
-exists for opts->dhchap_ctrl_secret in dhchap_ctrl_secret_store().
-
-Moving nvme_auth_stop() before kfree_sensitive() and synchronizing pointer
-replacement before freeing avoids this.  Later commit "nvme: parse dhchap
-keys during option parsing" removes these fields, but this patch breaks
-bisectability and carries a Fixes tag for stable backports.
-
->  		host_key =3D ctrl->host_key;
->  		mutex_lock(&ctrl->dhchap_auth_mutex);
->  		ctrl->host_key =3D key;
->  		mutex_unlock(&ctrl->dhchap_auth_mutex);
->  		nvme_auth_free_key(host_key);
-> -	} else
-> +	} else {
->  		kfree_sensitive(dhchap_secret);
-> +		nvme_auth_stop(ctrl);
+> +struct key *nvme_dhchap_psk_create(const char *data, size_t data_len)
+> +{
+> +	struct key *key =3D ERR_PTR(-ENOKEY);
+> +	const struct cred *cred =3D current_cred();
+> +	char *description;
+> +	key_ref_t keyref;
+> +	uuid_t key_uuid;
+> +	int ret;
+> +
+> +	if (data =3D=3D NULL || !data_len)
+> +		return ERR_PTR(-EINVAL);
+> +
+> +	generate_random_uuid(key_uuid.b);
+> +	description =3D kasprintf(GFP_KERNEL, "%pU", &key_uuid);
+> +	if (!description)
+> +		return ERR_PTR(-ENOMEM);
+> +
+> +	key =3D key_alloc(&nvme_dhchap_psk_key_type, description,
+> +			GLOBAL_ROOT_UID, GLOBAL_ROOT_GID, cred, 0,
+> +			KEY_ALLOC_NOT_IN_QUOTA, NULL);
+> +	if (IS_ERR(key)) {
+> +		pr_warn("failed to create dhchap psk '%s', error %ld\n",
+> +			description, PTR_ERR(keyref));
+> +		goto out_free;
 > +	}
->  	/* Start re-authentication */
->  	dev_info(ctrl->device, "re-authenticating controller\n");
->  	queue_work(nvme_wq, &ctrl->dhchap_auth_work);
-> +	flush_work(&ctrl->dhchap_auth_work);
+> +
+> +	/* instantiate it and link it into the target keyring */
+> +	ret =3D key_instantiate_and_link(key, data, data_len, NULL, NULL);
+> +	if (ret < 0) {
+> +		pr_warn("instantiate dhchap psk '%s' failed, error %ld\n",
+> +			description, PTR_ERR(keyref));
+> +		key_put(key);
+> +		key =3D ERR_PTR(ret);
+> +	} else {
+> +		pr_debug("generated dhchap psk %08x\n", key_serial(key));
+> +	}
 
 [Severity: Medium]
-Does flush_work(&ctrl->dhchap_auth_work) guarantee that re-authentication h=
-as
-finished when key stores or other authentication paths run concurrently?
+Does this pass an uninitialized keyref to PTR_ERR() in both error paths?
 
-kernfs only serializes writes per open file descriptor, and no outer lock
-covers nvme_auth_stop(), key replacement, queue_work(), and flush_work()
-across dhchap_secret_store() and dhchap_ctrl_secret_store():
+keyref is never assigned, which breaks CONFIG_WERROR=3Dy builds with
+-Wuninitialized and logs uninitialized stack data when key_alloc() or
+key_instantiate_and_link() fails (e.g., on a malformed DHHC-1 secret).
+Dropping keyref and logging PTR_ERR(key) and ret (with %d) fixes both.
 
-CPU0                               CPU1
-dhchap_secret_store()
-  queue_work(nvme_wq, ...)
-                                   dhchap_ctrl_secret_store()
-                                     nvme_auth_stop(ctrl)
-                                       cancel_work_sync(...)
-  flush_work(&ctrl->dhchap_auth_work)
-    <-- returns without authenticating
+[ ... ]
 
-Because cancel_work_sync() cancels pending work without running it, CPU0 can
-return to userspace before authentication runs on any queue.
+> diff --git a/drivers/nvme/host/auth.c b/drivers/nvme/host/auth.c
+> index 295e0a9533c89..bec593cba7cd7 100644
+> --- a/drivers/nvme/host/auth.c
+> +++ b/drivers/nvme/host/auth.c
 
-Two other races can mutate ctrl->host_key or ctrl->ctrl_key during an active
-handshake.  An NVME_SC_AUTH_REQUIRED completion in __nvme_complete_rq() can
-re-queue dhchap_auth_work between nvme_auth_stop() and the key swap.
+[ ... ]
 
-Reconnect and TLS paths (nvmf_connect_admin_queue(), nvmf_connect_io_queue(=
-),
-and tls_configured_key_store()) also queue per-queue chap->auth_work direct=
-ly
-via nvme_auth_negotiate(), which bypasses nvme_auth_stop() altogether.
+> @@ -1090,11 +1108,13 @@ void nvme_auth_free(struct nvme_ctrl *ctrl)
+>  		kvfree(ctrl->dhchap_ctxs);
+>  	}
+>  	if (ctrl->host_key) {
+> -		nvme_auth_free_key(ctrl->host_key);
+> +		key_invalidate(ctrl->host_key);
+> +		key_put(ctrl->host_key);
+>  		ctrl->host_key =3D NULL;
+>  	}
+>  	if (ctrl->ctrl_key) {
+> -		nvme_auth_free_key(ctrl->ctrl_key);
+> +		key_invalidate(ctrl->ctrl_key);
+> +		key_put(ctrl->ctrl_key);
+>  		ctrl->ctrl_key =3D NULL;
+>  	}
+>  }
 
-Serializing the stop, key swap, queue_work(), and flush_work() sequence with
-a dedicated outer mutex and coordinating with direct nvme_auth_negotiate()
-callers would enforce the wait guarantee.
+[Severity: Medium]
+Is key_invalidate() needed here when keys created by
+nvme_dhchap_psk_create() are never linked into a keyring?
+
+nvme_dhchap_psk_create() calls key_instantiate_and_link() with a NULL
+keyring, so no keyring holds a link to these keys.  key_invalidate()
+still calls key_schedule_gc_links(), forcing key_garbage_collector() to
+walk key_serial_tree and run keyring_gc() on every keyring in the kernel.
+
+Using key_put() alone still destroys the unreferenced key on controller
+teardown or secret rotation without scanning all keyrings.  The same
+pattern also appears in nvme_auth_init_ctrl(), dhchap_secret_store(),
+dhchap_ctrl_secret_store(), nvmet_setup_auth(), and nvmet_destroy_auth().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-dhchap-key=
-ring-v4-v10-0-12bb3090bc9a@kernel.org?part=3D5
+ring-v4-v10-0-12bb3090bc9a@kernel.org?part=3D8
