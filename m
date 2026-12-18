@@ -1,111 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.140
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797607009;
-	b=1RCkRY24bqEvWA249fmh8txH40lni7UCf4h7a6GLNHJw8vicQdf5vHAGUo+OVQmA3dIC
-	 pkzg9Y4TzevxZ1qBMHqjoDKl+KdTe2cXYUXRwq7j6rLZ23NduBCe2KDPvh05vHX8dWwyS
-	 F/+c+lUZhyqqyaUb6RHzS/6RKrdUZ2v22aQlob1jgwf7ECeXGUiAalgzRVx3qp+1SLvgU
-	 vBCmSEQg13GB8aqZtfXHfl44S0pn6Z1ixBgfCQ7+OUYcTw1J8bF602wGjocoMefvFNGFZ
-	 MyoG+wXKd60pIJHYylBuRlCDNEkLre+zML4wZAC6+2Mg7jbmPsNonfnFazCEPrqTouQ==
+	t=1797607367;
+	b=f06CigiPCuSCvVAc7Q+r+UYorDgsvxJhygCXud4s+W8G3zURU53bWRCrzZzA/2Fdkpy+
+	 J5VL9zep5sPA9fFmMFuRQUmAuZT7+uZ9rDOGwZ6i0GSrLPP5W0AwKCGftTcCf5L2UacTo
+	 js9rz3EmMm0MXW2YfOYDt8pqyjNsY/jfQq8AAgwgLy6dgo2EIPwk674GHPmHClO6SZ3jS
+	 Oc5kmlj/KjHHQ6VBygqPzoPGqyziCZpC4KzVOw6WxICleU9jR5HZXfLGumGtANhGnLaoq
+	 kNbPK9eQ0JSlFjzYoyBEwCp4zU0h2Ik9KONQ51EzXZtYsw3AJ0Zj/sGX/Vtgl3J1fLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797607009;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=JVRflCBp8eOzXhpTXq4SBraZl2DcTOfLeK9COh5Oa8c=;
-	b=CGLkn6wFTBout6OO5w6h/Lz6XN1lv3WijXAOLH065laOx26239yw9sf3Y7K+jG8T0uW7
-	 GtQWKpkkIsTapyqSc+L8jZ8oanSctd4MorahogBuq5jhx1YLA4hI0yhPxIst8np2jxQgA
-	 gppTaR+3s2R0zTNUfyXhWvrg3ylFd7fdyUMP8Ba9qTPxqDZSYT+2ert7ZAg8ih2GAcA3s
-	 QAfjOrrBPiigfjarOQoHjGvnJXtARXlv/qPCPRZZf/tR/WA8PDkNM4rtWXHGYS47mnlJ9
-	 vbA9b+OZ0WSxFABVeLZCRyphWgPWs2q8sauqQCjLaaXOZzGpPU7SMM4hQ1LHs2W8gAg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797607367;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Spam-Flag:X-Spam-Score:
+	 X-Spamd-Result:X-Spam-Level;
+	bh=P859/I2Q/r8UagNMaaSQ6BNTbfEkxUbBkw/kQ3eHWk8=;
+	b=GXO2KtWiZqWuzFxS4AcFKoaPhXC+xx52Wem0XHhfsvAajK9NRTqGSljFvGeL/hlMtiwa
+	 +cMZ/Tlmh7mkXrWNxpvH6dtjA1SuCYvny/mk/ri35InHcAbirA3LQsDsGI0lR7HqIw1+j
+	 pX8MBddYXYKBiej3cPWMflT8PsgOLb4RYbuOxIoLfX7Z7io+U72Qhi/WS5YgthyrJWbic
+	 1GLMd8bMAO1QQETZP5Xik1MoMtfI6zNTX85QnzUrvSSX2hWQJA7zeAO4zVSOCX4yLYnk0
+	 7egaPQLXrhxJOIwRTnF+inloKMcPQ9pEeX9fhff08GDeFNa0b86zWmWdwtozuqCeVkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bacik.io;
-	spf=pass smtp.mailfrom=bacik.io;
-	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b="ocz6nn/Q";
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=HDwLO+NT;
-	arc=none smtp.remote-ip=202.12.124.140
-Received: from flow-b5-smtp.messagingengine.com (flow-b5-smtp.messagingengine.com [202.12.124.140])
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=bfHhpGNB;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=ngKDFqoH;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=bfHhpGNB;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=ngKDFqoH;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3D6A606A6A1
-	for <keyrings@vger.kernel.org>; Fri, 18 Dec 2026 15:16:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3D6A606A6A1
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9535606A32D
+	for <keyrings@vger.kernel.org>; Fri, 18 Dec 2026 15:22:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9535606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=ocz6nn/Q;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=HDwLO+NT
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailflow.stl.internal (Postfix) with ESMTP id 448B413008ED
-	for <keyrings@vger.kernel.org>; Fri, 18 Dec 2026 10:16:47 -0500 (EST)
-Received: from phl-imap-04 ([10.202.2.82])
-  by phl-compute-02.internal (MEProxy); Fri, 18 Dec 2026 10:16:47 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1797607002;
-	 x=1797610602; bh=JVRflCBp8eOzXhpTXq4SBraZl2DcTOfLeK9COh5Oa8c=; b=
-	ocz6nn/QkGbbUjpIZ0/zJMeIKelO3gRoF5ax6POAt645L3aWMdpJl+oI7xTg2S5i
-	dpirFQWJkVAkiIdB4ePz5sfgAQHNi+r6pMJ+/ZXEif6F7clOST2iYQomcZmxvD03
-	A3s10IOtuBv71sfyjhGyQGBYEY3Wci0mpjZ8EaTWhDgjS5OsYKSyPEzbFOVMhfd0
-	s9F4nIVtG0+vRdH5ZvHkwVLbKRk5AMFQvnx4nemNq6m1tkpnpvHn862U7ooA6XAc
-	+Lj3PtcoAPsz11sju1oFtfWL0msX+m5bJHTamgyG6cqAMfLLYiO3u6bNKbdP7OWv
-	W7p3jK4R7aWFme3iBPa/uA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797607002; x=
-	1797610602; bh=JVRflCBp8eOzXhpTXq4SBraZl2DcTOfLeK9COh5Oa8c=; b=H
-	DwLO+NTlmeGQh0P51HUZzKud/u6mZA3XJCECIv65OTUiQQHvC2xp7ANq8lFqpb0u
-	/Lwg/usY+1bLHMERYG3Yr/rqVOBJzoR7SXiJB+zGA9I4fT2DKEygdXM0pePVaCwT
-	nzGMMXblZnk8sadgD6q5bs1GIJJEXgIr+T1MmbCk/ZFZ7XkOmutXSCvAY/TFLN+6
-	Db/UNnUXbh+yq/N0gpIcGunn8e9LHisJPJl+W+J6oY2SluWPBbS0AAe/yDOK1cga
-	n27wsf6IsnDAun10sp8HVIc2TvAI/eiJrxfrwN+a9/4e7PA7X71Isp7Yz+gCBnms
-	mVN5xvz+LDCGbTIoAg+vA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=bacik.io a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797607002; d=bacik.io;
-	mf=PGpvc2VmQGJhY2lrLmlvPg==;
-	rt=PGtleXJpbmdzQHZnZXIua2VybmVsLm9yZz4=;
-	s=fm1:rsa-sha256:KcR3kOdhkkcYlzvYi/ueyxN+mCObeeU3YvsnR2GAFXRJupY
-	Hwv8OV2+jZ+cdR+CClarJGTPMIGnEVbOWZHbp9L38n2cR+76H4gKUeML5oYYfD4C
-	kaQ9/i8hQrptCOYjRsN6t+vJDEYIF3qcbb0xDc8KvvxUjGlDTUPpGIni0I8ZObVV
-	X/H/NpcqXMBxoEvZT9ivbTlpJGBO4if00P8mYpJfkFq85ML3GTyWUEz7zYBZIaUo
-	+0QVScWNIhD9HI4TRWYj87DX0XtPbII8OF15tFGxleun6Yj5WhWum2G/XmcanC0d
-	iB6QvCJDzvMMlEXn1Sxf5+/AinK/BYcDpWS2fbw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:O1S++qTiEwwNlt0tw4ygIwXN/EHug/6B/fDkr3Ol9Ms=:F1UhhbeFaZgLCiSSj8b4h9MMFXlPCfjNAu8teKLiAYI=;
-X-ME-Sender: <xms:Wk4laxJ5HB2DkRnXOIIQop3uZ_mbex3p3x1m0Iz6-28v6HgGTfuFcw>
-    <xme:Wk4la3-MDA7_8cV3a5kO_zt1xjNTLUgOd50v2B356wB-ceKghQqybtgfiHO2OGEfr
-    49ya6_W8YNQK3rLPYn87cM3BogwrXXKTdyvM8PrZS1CoklhwcCPyj5d>
-X-ME-Proxy-Cause: dmFkZTGKVXcnKUJH2lIlNKOTC+vAtneByvCZwYZhR++DepsBSPokluE7UO4cx94pAx0WY7
-    Om07zn0YJwnXiv2WdQ18Y0LtDR72is/Gd0MzrLb/c3bRMxQ4D2HLN8xyUKUBs29Q8q+ai2
-    FqylL7ettg7JCTA+tEW7n/5Sq7ql9TNl1+CQPh66Pls4n+BCy4haey5hVfLMixNCpUR7YB
-    jcMCHbM1+QwvGgh6vQfQkTfpLRVR5Gf0SvFBnO7s9u/yMgDKEOeXXsDmNtdK5vEf+czZC+
-    1qK1fynLPHGcXhD0ke0HXH4CXrQXVgUBo60KHMZTfw3GxP36oaySdO4bipEH4GZgY+jegf
-    aKNr276nC6w3WqH4htFczlTs2mUwafgH6hiYiuAdGRtP0kD3QLIV7Q+ytB7gEyleDxwvxk
-    eEfeTV8LQDbarxlF0aHDybfGAjvxB3ZGJ6dxXItWcc7nZ2bPOc4yR3pNeYjpb2LhpRNec8
-    42Bsf5P5K6VHd57/Y9pLeZ03FMYTtKqUbre+qB867/qaVhsw4LFa/s+TDosazII0jTQSVP
-    bhAgtlGkHEWEtyOcaQXeHp1YeZzvFBqRMd+r729d0aHLHmWhgAYy9dfRgSEtYbRFnCPgXZ
-    7DTuvOIPsiWowlPNkTGDghj+0gdpp+6iuPAwGdkoyZv/yPXIaTnrwjzpVsyQ
-X-ME-Proxy: <xmx:Wk4la0G1BgmZkgh__aIcdXEGU0IfrDcLQ97WdHtq1sCZHuoLxbwC2A>
-    <xmx:Wk4la8kznLMOem8_g1hq_YnyWSZeCs-5uvITlgagN1RDMtfsX1ngsg>
-    <xmx:Wk4la6U3tRlqFUS-wI-we6URCfvZs6Q5mTp3GdAfTm0MTvW7aeumLg>
-    <xmx:Wk4law0oNMCXy_VuN69ZYNVrob1NfGE3VX5czMY13EOa0xtPO7r9Gg>
-    <xmx:Wk4la7ctlPO7rHUEjTlGdBC73AJbuIbkuXFQ9n3o9QBWrjGL5X6Gt_It>
-Feedback-ID: i236e4a9b:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id 1EC5EB6006E; Fri, 18 Dec 2026 10:16:42 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=bfHhpGNB;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=ngKDFqoH;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=bfHhpGNB;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=ngKDFqoH
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 1ACF01F7B6;
+	Fri, 18 Dec 2026 15:22:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797607355; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=P859/I2Q/r8UagNMaaSQ6BNTbfEkxUbBkw/kQ3eHWk8=;
+	b=bfHhpGNBcbcNeZOPsycL5Z6Q3s0kxRKnMLyB0fz5kIlbz2mNN8855U9SklBPJa0zQoe+lw
+	XdCGj9wKo+kzI6SFar86/4qB4rKYNzTEdB5GaZ7TzrD3pNF9LTurNJL3A6P41cNYGe7K7V
+	rWPs5MN16/THs9u8G8yka0Sl+pZUtZ4=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797607355;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=P859/I2Q/r8UagNMaaSQ6BNTbfEkxUbBkw/kQ3eHWk8=;
+	b=ngKDFqoHXV03OmirbKIxyn7bwlngIU9INDH0lQY9m5BDGQsC0dobRiWFbt7Oazoy1dQNGb
+	ykQbsdIHBKxTnSCg==
+Authentication-Results: smtp-out2.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797607355; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=P859/I2Q/r8UagNMaaSQ6BNTbfEkxUbBkw/kQ3eHWk8=;
+	b=bfHhpGNBcbcNeZOPsycL5Z6Q3s0kxRKnMLyB0fz5kIlbz2mNN8855U9SklBPJa0zQoe+lw
+	XdCGj9wKo+kzI6SFar86/4qB4rKYNzTEdB5GaZ7TzrD3pNF9LTurNJL3A6P41cNYGe7K7V
+	rWPs5MN16/THs9u8G8yka0Sl+pZUtZ4=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797607355;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=P859/I2Q/r8UagNMaaSQ6BNTbfEkxUbBkw/kQ3eHWk8=;
+	b=ngKDFqoHXV03OmirbKIxyn7bwlngIU9INDH0lQY9m5BDGQsC0dobRiWFbt7Oazoy1dQNGb
+	ykQbsdIHBKxTnSCg==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id D57111348F;
+	Fri, 18 Dec 2026 15:22:34 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id pg4WMbpPJWtyMwAAD6G6ig
+	(envelope-from <hare@suse.de>); Fri, 18 Dec 2026 15:22:34 +0000
+Message-ID: <59a3c7a3-46f2-4edf-b75d-6a0e73c548c4@suse.de>
+Date: Fri, 18 Dec 2026 16:22:34 +0100
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -115,627 +106,195 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: A_jicILu1-_c
-Date: Fri, 18 Dec 2026 10:16:20 -0500
-From: "Josef Bacik" <josef@bacik.io>
-To: "Christian Brauner" <brauner@kernel.org>,
- "Alexander Viro" <viro@zeniv.linux.org.uk>
-Cc: "Jan Kara" <jack@suse.cz>, "Jeff Layton" <jlayton@kernel.org>,
- "Chuck Lever" <cel@kernel.org>, "Amir Goldstein" <amir73il@gmail.com>,
- "Miklos Szeredi" <miklos@szeredi.hu>, "Aleksa Sarai" <aleksa@amutable.com>,
- "Alexander Mikhalitsyn" <alexander@mihalicyn.com>,
- "Jann Horn" <jannh@google.com>, "Kees Cook" <kees@kernel.org>,
- "Andy Lutomirski" <luto@kernel.org>,
- =?UTF-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>,
- =?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>,
- "Colin Walters" <walters@verbum.org>, "Paul Moore" <paul@paul-moore.com>,
- "Serge Hallyn" <sergeh@kernel.org>, "David Howells" <dhowells@redhat.com>,
- "Jarkko Sakkinen" <jarkko@kernel.org>, "Jens Axboe" <axboe@kernel.dk>,
- "Eric Dumazet" <eric.dumazet@gmail.com>,
- "Kuniyuki Iwashima" <kuniyu@google.com>, "Paolo Abeni" <pabeni@redhat.com>,
- "Willem de Bruijn" <willemb@google.com>,
- "David S. Miller" <davem@davemloft.net>, "Jakub Kicinski" <kuba@kernel.org>,
- "Simon Horman" <horms@kernel.org>,
- "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
- linux-fsdevel@vger.kernel.org, linux-api@vger.kernel.org,
- linux-security-module@vger.kernel.org, keyrings@vger.kernel.org,
- netdev@vger.kernel.org, io-uring@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Message-Id: <20261218-b4-ofd-seals-v3-9-93593b025d9b@bacik.io>
-In-Reply-To: <20261218-b4-ofd-seals-v3-0-93593b025d9b@bacik.io>
-References: <20261218-b4-ofd-seals-v3-0-93593b025d9b@bacik.io>
-Subject: [PATCH RFC v3 09/15] fs: add F_OFD_SEAL_BENEATH
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v11 11/11] nvme-auth: distinguish between generated and
+ pre-provisioned keys
+To: sashiko-reviews@lists.linux.dev, Hannes Reinecke <hare@kernel.org>,
+ Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+ Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
+ Chaitanya Kulkarni <kch@nvidia.com>, Eric Biggers <ebiggers@kernel.org>,
+ David Howells <dhowells@redhat.com>, Jarkko Sakkinen <jarkko@kernel.org>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
+ "Gustavo A. R. Silva" <gustavoars@kernel.org>
+Cc: linux-nvme@lists.infradead.org, keyrings@vger.kernel.org,
+ Martin Belanger <martin.nvme.dev@gmail.com>,
+ Martin Belanger <martin.belanger@dell.com>
+References: <20261218-dhchap-keyring-v4-v11-0-4f55c49de35a@kernel.org>
+ <20261218-dhchap-keyring-v4-v11-11-4f55c49de35a@kernel.org>
+ <sashiko-outbox-277814@kernel.org>
+Content-Language: en-US
+From: Hannes Reinecke <hare@suse.de>
+In-Reply-To: <sashiko-outbox-277814@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Spam-Flag: NO
+X-Spam-Score: -11.79
+X-Spamd-Result: default: False [-11.79 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	XM_UA_NO_VERSION(0.01)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	RCPT_COUNT_TWELVE(0.00)[19];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	RCVD_TLS_ALL(0.00)[];
+	TO_DN_SOME(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	FREEMAIL_CC(0.00)[lists.infradead.org,vger.kernel.org,gmail.com,dell.com];
+	RCVD_COUNT_TWO(0.00)[2];
+	TAGGED_RCPT(0.00)[];
+	MID_RHS_MATCH_FROM(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.de:email]
+X-Spam-Level: 
 
-A task that gets a directory can leave it with "..", a symlink or fchdir().
-There's RESOLVE_BENEATH, but that's up to the task itself.
+On 12/18/26 2:46 PM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issues to consider:
+> - [High] nvmet-auth: unsynchronized ctrl key release in
+>    nvmet_setup_auth() causes UAF
+> - [Low] nvme-auth: undocumented target configfs key serial ABI and
+>    format mismatch
+> - [Low] nvmet-auth: nvmet_setup_auth() returns 0 after clearing keys on
+>    re-auth
+> --
+> 
+> commit 64512fa198fc4a6d42a918fa36b05e3d11932b6c
+> Author: Hannes Reinecke <hare@kernel.org>
+> 
+> nvme-auth: distinguish between generated and pre-provisioned keys
+> 
+> This commit tracks whether DH-HMAC-CHAP keys were auto-generated or
+> pre-provisioned, adds host kxchap_host_key and kxchap_ctrl_key fabrics
+> connect options and sysfs re-authentication support, and allows target
+> configfs host attributes to accept pre-provisioned key serials.
+> 
+> [ ... ]
+> 
+>> diff --git a/drivers/nvme/target/auth.c b/drivers/nvme/target/auth.c
+>> index 02467180fabc1..0b2aad63c8c97 100644
+>> --- a/drivers/nvme/target/auth.c
+>> +++ b/drivers/nvme/target/auth.c
+> 
+> [ ... ]
+> 
+>> @@ -193,6 +205,10 @@ u8 nvmet_setup_auth(struct nvmet_ctrl *ctrl, struct nvmet_sq *sq, bool reset)
+>>   
+>>   	if (!host->dhchap_key) {
+>>   		pr_debug("No authentication provided\n");
+>> +		key_put(ctrl->host_key);
+>> +		ctrl->host_key = NULL;
+>> +		key_put(ctrl->ctrl_key);
+>> +		ctrl->ctrl_key = NULL;
+>>   		goto out_unlock;
+>>   	}
+>>   	host_key = key_get(host->dhchap_key);
+> 
+> [Severity: High]
+> Can dropping ctrl->host_key and ctrl->ctrl_key here cause a use-after-free
+> when an I/O queue authenticates concurrently?
+> 
+> nvmet_execute_auth_send() on qid 0 calls nvmet_setup_auth() while holding
+> only sq0->auth_lock and shared nvmet_config_sem.  An I/O queue (qid >= 1)
+> holds only its own sqN->auth_lock when nvmet_auth_reply() ->
+> nvmet_auth_host_hash() (or nvmet_auth_success1() -> nvmet_auth_ctrl_hash())
+> passes ctrl->host_key or ctrl->ctrl_key directly to nvme_auth_transform_key()
+> without taking a key reference.
+> 
+Added a mutex for the next version.
 
-Add F_OFD_SEAL_BENEATH, which does the same for every lookup that starts at
-the directory, so it fails with EXDEV if it would leave it.  A directory
-that's opened like this gets the same seals, or openat(fd, ".") would get
-rid of them.
+> If the administrator clears or replaces the host key in configfs so that
+> ctrl holds the last reference, a remote initiator can trigger:
+> 
+> CPU0 (qid 0)                       CPU1 (qid >= 1)
+> nvmet_execute_auth_send()          nvmet_execute_auth_send()
+>    mutex_lock(&sq0->auth_lock)        mutex_lock(&sqN->auth_lock)
+>    nvmet_setup_auth(..., true)        nvmet_auth_reply()
+>      down_read(&nvmet_config_sem)       nvmet_auth_host_hash()
+>      key_put(ctrl->host_key)              nvme_auth_transform_key(
+>        /* last ref dropped */                 ctrl->host_key, ...)
+>      ctrl->host_key = NULL                  down_read(&key->sem)
+>                                               <-- use-after-free
+> 
+> The key replacement path later in nvmet_setup_auth() also calls key_put()
+> on the old ctrl->host_key and ctrl->ctrl_key without controller-wide
+> serialization, and nvmet_check_auth_status() reads ctrl->host_key
+> locklessly.  Pinning the key under a controller-wide lock (or holding
+> per-SQ key references) before calling nvme_auth_transform_key() would avoid
+> the race.
+> 
+> [Severity: Low]
+> Should nvmet_setup_auth() return an error when host->dhchap_key is NULL and
+> reset is true?
+> 
+> During admin queue re-authentication, nvmet_execute_auth_send() calls
+> nvmet_setup_auth(ctrl, req->sq, true) and checks dhchap_status to abort
+> immediately with NVME_AUTH_DHCHAP_MESSAGE_FAILURE1.  Returning 0 after
+> clearing ctrl->host_key lets the exchange proceed to a challenge only to
+> fail unconditionally in nvmet_auth_reply() when it sees !ctrl->host_key.
+> Returning NVME_AUTH_DHCHAP_FAILURE_NOT_USABLE when reset is true would
+> fail immediately while keeping ret == 0 for initial connect.
+> 
+> [ ... ]
+> 
+>> diff --git a/drivers/nvme/target/configfs.c b/drivers/nvme/target/configfs.c
+>> index dc99478f8c0d1..3137d701420ea 100644
+>> --- a/drivers/nvme/target/configfs.c
+>> +++ b/drivers/nvme/target/configfs.c
+>> @@ -2248,11 +2248,15 @@ static ssize_t nvmet_host_dhchap_key_show(struct config_item *item,
+>>   	down_read(&key->sem);
+>>   	ret = nvme_dhchap_validate_key(key);
+>>   	if (!ret) {
+>> -		ret = key->type->read(key, page, PAGE_SIZE);
+>> -		if (ret > 0) {
+>> -			page[ret] = '\n';
+>> -			ret++;
+>> -		}
+>> +		if (host->dhchap_key_generated) {
+>> +			ret = key->type->read(key, page, PAGE_SIZE);
+>> +			if (ret > 0) {
+>> +				page[ret] = '\n';
+>> +				ret++;
+>> +			}
+>> +		} else
+>> +			ret = scnprintf(page, PAGE_SIZE,
+>> +					"%d\n", key_serial(key));
+>>   	}
+>>   	up_read(&key->sem);
+>>   	key_put(key);
+> 
+> [Severity: Low]
+> Should target configfs format pre-provisioned key serials consistently with
+> host sysfs and update Documentation/ABI/stable/configfs-nvmet?
+> 
+> nvmet_host_dhchap_key_show() and nvmet_host_dhchap_ctrl_key_show() emit
+> decimal ("%d\n"), whereas all four host sysfs attributes (dhchap_secret,
+> dhchap_ctrl_secret, kxchap_host_key, and kxchap_ctrl_key) emit 0x-prefixed
+> hexadecimal ("0x%08x\n").
+> 
+> Documentation/ABI/stable/configfs-nvmet was not updated and still states
+> that dhchap_key and dhchap_ctrl_key only accept "DHHC-1:" strings,
+> contradicting the numeric key serial input in nvmet_auth_set_key() and the
+> serial read-back here.  The commit message also omits the new
+> kxchap_host_key= and kxchap_ctrl_key= fabrics connect options, the host
+> dhchap_secret and dhchap_ctrl_secret hex serial read-back change, and the
+> target configfs key serial input and read-back changes.
+> 
+Fixed documentation and output stirngs for the next version.
 
-Everything that turns the open file into a path fails with EPERM, because a
-path doesn't have seals: fchdir(), fchroot(), open_tree(), move_mount(),
-open_by_handle_at() and using it as an overlayfs layer.  Following
-/proc/pid/fd to it fails with EXDEV.
+Cheers,
 
-mount_setattr() and fspick() fail with EPERM too.  Otherwise whoever gets a
-detached mount that's read-only could make it writable, in a user namespace
-of their own.
-
-Moving a directory out of the sealed one fails with EXDEV as well, because
-it could be opened without the seal there.  So does moving one into it.  If
-somebody already has that one open, ".." would lead out.
-
-RESOLVE_BENEATH returns EAGAIN if a rename or a mount races with "..".
-openat() and the like have never done that, so if it's only because of the
-seal, use path_is_under() to check if the lookup is still beneath the
-directory.
-
-Signed-off-by: Josef Bacik <josef@bacik.io>
----
- fs/exec.c                  |  13 +++-
- fs/fhandle.c               |   4 ++
- fs/fsopen.c                |   2 +-
- fs/namei.c                 | 134 ++++++++++++++++++++++++++++++++-----
- fs/namespace.c             |  15 +++--
- fs/ofd_seals.c             |   4 +-
- fs/open.c                  |   7 ++
- fs/overlayfs/params.c      |   6 ++
- include/linux/namei.h      |   3 +-
- include/linux/ofd_seals.h  |   8 ++-
- include/uapi/linux/fcntl.h |   1 +
- 11 files changed, 169 insertions(+), 28 deletions(-)
-
-diff --git a/fs/exec.c b/fs/exec.c
-index 7b93382730ed8..34d9e4122f862 100644
---- a/fs/exec.c
-+++ b/fs/exec.c
-@@ -26,6 +26,7 @@
- #include <linux/kernel_read_file.h>
- #include <linux/slab.h>
- #include <linux/file.h>
-+#include <linux/ofd_seals.h>
- #include <linux/fdtable.h>
- #include <linux/mm.h>
- #include <linux/stat.h>
-@@ -1510,6 +1511,13 @@ static void free_bprm(struct linux_binprm *bprm)
- 	kfree(bprm);
- }
- 
-+static bool fd_sealed_beneath(int fd)
-+{
-+	CLASS(fd_raw, f)(fd);
-+
-+	return !fd_empty(f) && file_sealed(fd_file(f), F_OFD_SEAL_BENEATH);
-+}
-+
- static struct linux_binprm *alloc_bprm(int fd, struct filename *filename, int flags)
- {
- 	struct linux_binprm *bprm;
-@@ -1549,8 +1557,11 @@ static struct linux_binprm *alloc_bprm(int fd, struct filename *filename, int fl
- 		 * the interpreter.  This makes for a better user experience
- 		 * than having the interpreter start and then immediately fail
- 		 * when it finds the executable is inaccessible.
-+		 *
-+		 * The interpreter cannot follow /dev/fd/N of a directory with
-+		 * F_OFD_SEAL_BENEATH either.
- 		 */
--		if (get_close_on_exec(fd))
-+		if (get_close_on_exec(fd) || fd_sealed_beneath(fd))
- 			bprm->interp_flags |= BINPRM_FLAGS_PATH_INACCESSIBLE;
- 
- 		bprm->filename = bprm->fdpath;
-diff --git a/fs/fhandle.c b/fs/fhandle.c
-index 0af3f557eaf67..4770245eef29c 100644
---- a/fs/fhandle.c
-+++ b/fs/fhandle.c
-@@ -12,6 +12,7 @@
- #include <linux/uaccess.h>
- #include <linux/compat.h>
- #include <linux/nsfs.h>
-+#include <linux/ofd_seals.h>
- #include "internal.h"
- #include "mount.h"
- 
-@@ -173,6 +174,9 @@ static int get_path_anchor(int fd, struct path *root)
- 		CLASS(fd, f)(fd);
- 		if (fd_empty(f))
- 			return -EBADF;
-+		/* The handle may be of a file that is not beneath @fd. */
-+		if (file_sealed(fd_file(f), F_OFD_SEAL_BENEATH))
-+			return -EPERM;
- 		*root = fd_file(f)->f_path;
- 		path_get(root);
- 		return 0;
-diff --git a/fs/fsopen.c b/fs/fsopen.c
-index c139cec2f1fe9..863eceefd896d 100644
---- a/fs/fsopen.c
-+++ b/fs/fsopen.c
-@@ -179,7 +179,7 @@ SYSCALL_DEFINE3(fspick, int, dfd, const char __user *, path, unsigned int, flags
- 		       FSPICK_EMPTY_PATH)) != 0)
- 		return -EINVAL;
- 
--	lookup_flags = LOOKUP_FOLLOW | LOOKUP_AUTOMOUNT;
-+	lookup_flags = LOOKUP_FOLLOW | LOOKUP_AUTOMOUNT | LOOKUP_UNSEALED;
- 	if (flags & FSPICK_SYMLINK_NOFOLLOW)
- 		lookup_flags &= ~LOOKUP_FOLLOW;
- 	if (flags & FSPICK_NO_AUTOMOUNT)
-diff --git a/fs/namei.c b/fs/namei.c
-index 0648a707b89f6..493d83ab02d62 100644
---- a/fs/namei.c
-+++ b/fs/namei.c
-@@ -756,12 +756,16 @@ struct nameidata {
- 	int		dfd;
- 	vfsuid_t	dir_vfsuid;
- 	umode_t		dir_mode;
-+	unsigned int	start_seals;	/* if dfd has F_OFD_SEAL_BENEATH */
-+	struct path	*start_out;	/* path of that dfd, for rename */
- } __randomize_layout;
- 
- #define ND_ROOT_PRESET 1
- #define ND_ROOT_GRABBED 2
- #define ND_JUMPED 4
- #define ND_SEALED_FILE 8
-+#define ND_SEALED_DIR 16
-+#define ND_SEAL_SCOPED 32
- 
- static void __set_nameidata(struct nameidata *p, int dfd, struct filename *name)
- {
-@@ -779,6 +783,7 @@ static void __set_nameidata(struct nameidata *p, int dfd, struct filename *name)
- 	 * e.g., when alloc_empty_file() fails in do_file_open().
- 	 */
- 	p->total_link_count = old ? old->total_link_count : 0;
-+	p->start_out = NULL;
- 	p->saved = old;
- 	current->nameidata = p;
- }
-@@ -1195,6 +1200,9 @@ int nd_jump_link(const struct path *path)
- 	/* Not currently safe for scoped-lookups. */
- 	if (unlikely(nd->flags & LOOKUP_IS_SCOPED))
- 		goto err;
-+	/* Nothing would keep the rest of the walk beneath the directory. */
-+	if (unlikely(nd->state & ND_SEALED_DIR))
-+		goto err;
- 
- 	path_put(&nd->path);
- 	nd->path = *path;
-@@ -1212,16 +1220,20 @@ int nd_jump_link(const struct path *path)
-  * @file: the open file that the walk starts at or is about to jump to
-  *
-  * If @file has F_OFD_SEAL_REOPEN, only a lookup with LOOKUP_INSPECT may end
-- * there.  Does nothing if there is no walk, as for readlink() of a link in
-+ * there.  If it is a directory with F_OFD_SEAL_BENEATH, nd_jump_link() will not
-+ * jump to it.  Does nothing if there is no walk, as for readlink() of a link in
-  * /proc/pid/fd.
-  */
- void nd_lands_on_file(const struct file *file)
- {
- 	struct nameidata *nd = current->nameidata;
- 
--	/* a directory does not take the seal */
--	if (nd && file_sealed(file, F_OFD_SEAL_REOPEN))
-+	if (!nd)
-+		return;
-+	if (file_sealed(file, F_OFD_SEAL_REOPEN))
- 		nd->state |= ND_SEALED_FILE;
-+	if (file_sealed(file, F_OFD_SEAL_BENEATH))
-+		nd->state |= ND_SEALED_DIR;
- }
- 
- static inline void put_link(struct nameidata *nd)
-@@ -2292,6 +2304,32 @@ static struct dentry *follow_dotdot(struct nameidata *nd)
- 	return dget(nd->path.dentry);
- }
- 
-+/*
-+ * A rename or a mount raced with "..", which may have led above nd->root.
-+ * Callers of openat2() asked for a scoped lookup and have to retry.  But if the
-+ * lookup is scoped because of F_OFD_SEAL_BENEATH, the caller does not expect
-+ * -EAGAIN, so check where the walk is.
-+ */
-+static const char *dotdot_raced(struct nameidata *nd)
-+{
-+	unsigned int m_seq, r_seq;
-+
-+	if (!(nd->state & ND_SEAL_SCOPED))
-+		return ERR_PTR(-EAGAIN);
-+	if (nd->flags & LOOKUP_RCU)
-+		return ERR_PTR(-ECHILD);
-+
-+	/* Count races anew from here, or each ".." that follows checks again. */
-+	m_seq = __read_seqcount_begin(&mount_lock.seqcount);
-+	r_seq = __read_seqcount_begin(&rename_lock.seqcount);
-+	smp_rmb();
-+	if (!path_is_under(&nd->path, &nd->root))
-+		return ERR_PTR(-EXDEV);
-+	nd->m_seq = m_seq;
-+	nd->r_seq = r_seq;
-+	return NULL;
-+}
-+
- static const char *handle_dots(struct nameidata *nd, enum last_type type)
- {
- 	if (type == LAST_DOTDOT) {
-@@ -2322,9 +2360,9 @@ static const char *handle_dots(struct nameidata *nd, enum last_type type)
- 			 */
- 			smp_rmb();
- 			if (__read_seqcount_retry(&mount_lock.seqcount, nd->m_seq))
--				return ERR_PTR(-EAGAIN);
-+				return dotdot_raced(nd);
- 			if (__read_seqcount_retry(&rename_lock.seqcount, nd->r_seq))
--				return ERR_PTR(-EAGAIN);
-+				return dotdot_raced(nd);
- 		}
- 	}
- 	return NULL;
-@@ -2742,6 +2780,17 @@ static int link_path_walk(const char *name, struct nameidata *nd)
- 	}
- }
- 
-+/*
-+ * A directory that is opened through one with F_OFD_SEAL_BENEATH gets the same
-+ * seals, or openat(fd, ".") would get rid of them.
-+ */
-+static int nd_inherit_seals(const struct nameidata *nd, struct file *file)
-+{
-+	if (likely(!nd->start_seals) || !d_is_dir(file->f_path.dentry))
-+		return 0;
-+	return file_add_seals(file, nd->start_seals);
-+}
-+
- /* must be paired with terminate_walk() */
- static const char *path_init(struct nameidata *nd, unsigned flags)
- {
-@@ -2759,10 +2808,11 @@ static const char *path_init(struct nameidata *nd, unsigned flags)
- 	else
- 		nd->seq = nd->next_seq = 0;
- 
--	/* only path_lookupat() needs LOOKUP_INSPECT */
--	nd->flags = flags & ~LOOKUP_INSPECT;
-+	/* only path_lookupat() and path_init() need these */
-+	nd->flags = flags & ~(LOOKUP_INSPECT | LOOKUP_UNSEALED);
- 	nd->state |= ND_JUMPED;
--	nd->state &= ~ND_SEALED_FILE;
-+	nd->state &= ~(ND_SEALED_FILE | ND_SEALED_DIR | ND_SEAL_SCOPED);
-+	nd->start_seals = 0;
- 
- 	/*
- 	 * Restart the count for every attempt so that a retry after -ECHILD
-@@ -2838,6 +2888,17 @@ static const char *path_init(struct nameidata *nd, unsigned flags)
- 		if (!*s)
- 			nd_lands_on_file(fd_file(f));
- 
-+		if (unlikely(file_sealed(fd_file(f), F_OFD_SEAL_BENEATH))) {
-+			if (flags & LOOKUP_UNSEALED)
-+				return ERR_PTR(-EPERM);
-+			nd->start_seals = READ_ONCE(fd_file(f)->f_seals);
-+			if (!(flags & LOOKUP_IS_SCOPED)) {
-+				nd->state |= ND_SEAL_SCOPED;
-+				nd->flags |= LOOKUP_BENEATH;
-+				flags |= LOOKUP_BENEATH;
-+			}
-+		}
-+
- 		nd->path = fd_file(f)->f_path;
- 		if (flags & LOOKUP_RCU) {
- 			nd->inode = nd->path.dentry->d_inode;
-@@ -2955,6 +3016,11 @@ static int path_parentat(struct nameidata *nd, unsigned flags,
- 		*parent = nd->path;
- 		nd->path.mnt = NULL;
- 		nd->path.dentry = NULL;
-+		if (unlikely(nd->start_seals) && nd->start_out &&
-+		    (nd->flags & LOOKUP_BENEATH)) {
-+			*nd->start_out = nd->root;
-+			path_get(nd->start_out);
-+		}
- 	}
- 	terminate_walk(nd);
- 	return err;
-@@ -2964,7 +3030,7 @@ static int path_parentat(struct nameidata *nd, unsigned flags,
- static int __filename_parentat(int dfd, struct filename *name,
- 			       unsigned int flags, struct path *parent,
- 			       struct qstr *last, enum last_type *type,
--			       const struct path *root)
-+			       const struct path *root, struct path *start)
- {
- 	int retval;
- 	struct nameidata nd;
-@@ -2972,6 +3038,7 @@ static int __filename_parentat(int dfd, struct filename *name,
- 	if (IS_ERR(name))
- 		return PTR_ERR(name);
- 	set_nameidata(&nd, dfd, name, root);
-+	nd.start_out = start;
- 	retval = path_parentat(&nd, flags | LOOKUP_RCU, parent);
- 	if (unlikely(retval == -ECHILD))
- 		retval = path_parentat(&nd, flags, parent);
-@@ -2990,7 +3057,8 @@ static int filename_parentat(int dfd, struct filename *name,
- 			     unsigned int flags, struct path *parent,
- 			     struct qstr *last, enum last_type *type)
- {
--	return __filename_parentat(dfd, name, flags, parent, last, type, NULL);
-+	return __filename_parentat(dfd, name, flags, parent, last, type, NULL,
-+				   NULL);
- }
- 
- static struct dentry *__start_dirop(struct dentry *parent, struct qstr *name,
-@@ -3142,7 +3210,7 @@ int vfs_path_parent_lookup(struct filename *filename, unsigned int flags,
- {
- 	enum last_type type;
- 	int err =  __filename_parentat(AT_FDCWD, filename, flags, parent, last,
--				       &type, root);
-+				       &type, root, NULL);
- 	if (err)
- 		return err;
- 	if (unlikely(type != LAST_NORM)) {
-@@ -5015,6 +5083,8 @@ static int do_open(struct nameidata *nd,
- 		mnt_drop_write(mnt);
- 		mntput(mnt);
- 	}
-+	if (!error)
-+		error = nd_inherit_seals(nd, file);
- 	if (!error && unlikely(op->seals))
- 		error = file_add_seals(file, op->seals);
- 	return error;
-@@ -5147,6 +5217,8 @@ static int do_o_path(struct nameidata *nd, unsigned flags,
- 	if (!error) {
- 		audit_inode(nd->name, path.dentry, 0);
- 		error = vfs_open(&path, file);
-+		if (!error)
-+			error = nd_inherit_seals(nd, file);
- 		if (!error && unlikely(op->seals))
- 			error = file_add_seals(file, op->seals);
- 		path_put(&path);
-@@ -6403,6 +6475,25 @@ int vfs_rename(struct renamedata *rd)
- }
- EXPORT_SYMBOL(vfs_rename);
- 
-+/*
-+ * A directory that is moved out of one with F_OFD_SEAL_BENEATH could be opened
-+ * without the seals, and ".." of one that is moved into it would lead out.  So
-+ * both lookups have to start at a sealed directory, and both parents have to be
-+ * beneath both starts.
-+ */
-+static bool rename_crosses_seal(const struct path *old_start,
-+				const struct path *old_parent,
-+				const struct path *new_start,
-+				const struct path *new_parent)
-+{
-+	if (!old_start->dentry || !new_start->dentry)
-+		return true;
-+	return !path_is_under(old_parent, old_start) ||
-+	       !path_is_under(new_parent, old_start) ||
-+	       !path_is_under(old_parent, new_start) ||
-+	       !path_is_under(new_parent, new_start);
-+}
-+
- int filename_renameat2(int olddfd, struct filename *from,
- 		       int newdfd, struct filename *to, unsigned int flags)
- {
-@@ -6411,6 +6502,7 @@ int filename_renameat2(int olddfd, struct filename *from,
- 	struct qstr old_last, new_last;
- 	enum last_type old_type, new_type;
- 	struct delegated_inode delegated_inode = { };
-+	struct path old_start = {}, new_start = {};
- 	unsigned int lookup_flags = 0;
- 	bool should_retry = false;
- 	int error;
-@@ -6423,13 +6515,13 @@ int filename_renameat2(int olddfd, struct filename *from,
- 		return -EINVAL;
- 
- retry:
--	error = filename_parentat(olddfd, from, lookup_flags, &old_path,
--				  &old_last, &old_type);
-+	error = __filename_parentat(olddfd, from, lookup_flags, &old_path,
-+				    &old_last, &old_type, NULL, &old_start);
- 	if (error)
- 		return error;
- 
--	error = filename_parentat(newdfd, to, lookup_flags, &new_path, &new_last,
--				  &new_type);
-+	error = __filename_parentat(newdfd, to, lookup_flags, &new_path,
-+				    &new_last, &new_type, NULL, &new_start);
- 	if (error)
- 		goto exit1;
- 
-@@ -6477,6 +6569,14 @@ int filename_renameat2(int olddfd, struct filename *from,
- 			goto exit_unlock;
- 	}
- 
-+	if (unlikely(old_start.dentry || new_start.dentry) &&
-+	    (d_is_dir(rd.old_dentry) ||
-+	     ((flags & RENAME_EXCHANGE) && d_is_dir(rd.new_dentry))) &&
-+	    rename_crosses_seal(&old_start, &old_path, &new_start, &new_path)) {
-+		error = -EXDEV;
-+		goto exit_unlock;
-+	}
-+
- 	error = security_path_rename(&old_path, rd.old_dentry,
- 				     &new_path, rd.new_dentry, flags);
- 	if (error)
-@@ -6495,8 +6595,12 @@ int filename_renameat2(int olddfd, struct filename *from,
- exit2:
- 	if (retry_estale(error, lookup_flags))
- 		should_retry = true;
-+	path_put(&new_start);
-+	new_start = (struct path){};
- 	path_put(&new_path);
- exit1:
-+	path_put(&old_start);
-+	old_start = (struct path){};
- 	path_put(&old_path);
- 	if (should_retry) {
- 		should_retry = false;
-diff --git a/fs/namespace.c b/fs/namespace.c
-index aa51ee0e68618..f62a70b9c2271 100644
---- a/fs/namespace.c
-+++ b/fs/namespace.c
-@@ -3468,7 +3468,7 @@ static struct file *vfs_open_tree(int dfd, const char __user *filename, unsigned
- {
- 	int ret;
- 	struct path path __free(path_put) = {};
--	int lookup_flags = LOOKUP_AUTOMOUNT | LOOKUP_FOLLOW;
-+	int lookup_flags = LOOKUP_AUTOMOUNT | LOOKUP_FOLLOW | LOOKUP_UNSEALED;
- 
- 	BUILD_BUG_ON(OPEN_TREE_CLOEXEC != O_CLOEXEC);
- 
-@@ -4956,11 +4956,14 @@ SYSCALL_DEFINE5(move_mount,
- 		CLASS(fd_raw, f_to)(to_dfd);
- 		if (fd_empty(f_to))
- 			return -EBADF;
-+		/* The ".." of the mount would lead out of the directory. */
-+		if (file_sealed(fd_file(f_to), F_OFD_SEAL_BENEATH))
-+			return -EPERM;
- 
- 		to_path = fd_file(f_to)->f_path;
- 		path_get(&to_path);
- 	} else {
--		lflags = 0;
-+		lflags = LOOKUP_UNSEALED;
- 		if (flags & MOVE_MOUNT_T_SYMLINKS)
- 			lflags |= LOOKUP_FOLLOW;
- 		if (flags & MOVE_MOUNT_T_AUTOMOUNTS)
-@@ -4980,13 +4983,14 @@ SYSCALL_DEFINE5(move_mount,
- 		if (fd_empty(f_from))
- 			return -EBADF;
- 		/* Once it is attached, the file could be opened again by name. */
--		if (file_sealed(fd_file(f_from), F_OFD_SEAL_REOPEN))
-+		if (file_sealed(fd_file(f_from),
-+				F_OFD_SEAL_REOPEN | F_OFD_SEAL_BENEATH))
- 			return -EPERM;
- 
- 		return vfs_move_mount(&fd_file(f_from)->f_path, &to_path, mflags);
- 	}
- 
--	lflags = 0;
-+	lflags = LOOKUP_UNSEALED;
- 	if (flags & MOVE_MOUNT_F_SYMLINKS)
- 		lflags |= LOOKUP_FOLLOW;
- 	if (flags & MOVE_MOUNT_F_AUTOMOUNTS)
-@@ -5512,7 +5516,8 @@ SYSCALL_DEFINE5(mount_setattr, int, dfd, const char __user *, path,
- 	int err;
- 	struct path target;
- 	struct mount_kattr kattr;
--	unsigned int lookup_flags = LOOKUP_AUTOMOUNT | LOOKUP_FOLLOW;
-+	unsigned int lookup_flags = LOOKUP_AUTOMOUNT | LOOKUP_FOLLOW |
-+				    LOOKUP_UNSEALED;
- 
- 	if (flags & ~(AT_EMPTY_PATH |
- 		      AT_RECURSIVE |
-diff --git a/fs/ofd_seals.c b/fs/ofd_seals.c
-index 7abd8208fcf7b..564576aa23ce0 100644
---- a/fs/ofd_seals.c
-+++ b/fs/ofd_seals.c
-@@ -56,10 +56,10 @@ int file_add_seals(struct file *file, unsigned int seals)
- 
- 	/*
- 	 * Opening the file again gives an open file without seals, so the other
--	 * seals need F_OFD_SEAL_REOPEN.
-+	 * seals need F_OFD_SEAL_REOPEN, or F_OFD_SEAL_BENEATH for a directory.
- 	 */
- 	if (seals)
--		seals |= F_OFD_SEAL_REOPEN & known;
-+		seals |= (F_OFD_SEAL_REOPEN | F_OFD_SEAL_BENEATH) & known;
- 
- 	guard(spinlock)(&file->f_lock);
- 	WRITE_ONCE(file->f_seals, file->f_seals | seals);
-diff --git a/fs/open.c b/fs/open.c
-index e0382c212a72d..77c2cfc543886 100644
---- a/fs/open.c
-+++ b/fs/open.c
-@@ -590,6 +590,10 @@ SYSCALL_DEFINE1(fchdir, unsigned int, fd)
- 	if (!d_can_lookup(fd_file(f)->f_path.dentry))
- 		return -ENOTDIR;
- 
-+	/* Nothing would keep lookups in the working directory beneath it. */
-+	if (file_sealed(fd_file(f), F_OFD_SEAL_BENEATH))
-+		return -EPERM;
-+
- 	error = file_permission(fd_file(f), MAY_EXEC | MAY_CHDIR);
- 	if (!error)
- 		set_fs_pwd(current->fs, &fd_file(f)->f_path);
-@@ -654,6 +658,9 @@ SYSCALL_DEFINE2(fchroot, int, fd, unsigned int, flags)
- 		if (!d_can_lookup(fd_file(f)->f_path.dentry))
- 			return -ENOTDIR;
- 
-+		if (file_sealed(fd_file(f), F_OFD_SEAL_BENEATH))
-+			return -EPERM;
-+
- 		error = file_permission(fd_file(f), MAY_EXEC | MAY_CHDIR);
- 		if (error)
- 			return error;
-diff --git a/fs/overlayfs/params.c b/fs/overlayfs/params.c
-index acc3391231bfd..b53d2c1d32418 100644
---- a/fs/overlayfs/params.c
-+++ b/fs/overlayfs/params.c
-@@ -3,6 +3,7 @@
- #include <linux/fs.h>
- #include <linux/module.h>
- #include <linux/namei.h>
-+#include <linux/ofd_seals.h>
- #include <linux/fs_context.h>
- #include <linux/fs_parser.h>
- #include <linux/posix_acl_xattr.h>
-@@ -482,6 +483,11 @@ static int ovl_parse_layer(struct fs_context *fc, struct fs_parameter *param,
- 	struct path layer_path __free(path_put) = {};
- 	int err = 0;
- 
-+	/* The overlay would show the directory without the seals. */
-+	if (param->type == fs_value_is_file &&
-+	    file_sealed(param->file, F_OFD_SEAL_BENEATH))
-+		return -EPERM;
-+
- 	switch (param->type) {
- 	case fs_value_is_string:
- 		err = ovl_kern_path(param->string, &layer_path, layer);
-diff --git a/include/linux/namei.h b/include/linux/namei.h
-index 2aae71fb39093..12feca607336c 100644
---- a/include/linux/namei.h
-+++ b/include/linux/namei.h
-@@ -26,7 +26,8 @@ enum { MAX_NESTED_LINKS = 8 };
- #define LOOKUP_CACHED		BIT(9) /* Only do cached lookup */
- #define LOOKUP_PARENT		BIT(10)	/* Looking up final parent in path */
- #define LOOKUP_INSPECT		BIT(11)	/* Caller won't use the file, only look at it */
--/* 4 spare bits for pathwalk */
-+#define LOOKUP_UNSEALED		BIT(12)	/* Don't start at F_OFD_SEAL_BENEATH */
-+/* 3 spare bits for pathwalk */
- 
- /* These tell filesystem methods that we are dealing with the final component... */
- #define LOOKUP_OPEN		BIT(16)	/* ... in open */
-diff --git a/include/linux/ofd_seals.h b/include/linux/ofd_seals.h
-index 9304d8fb556f5..5009331e9db45 100644
---- a/include/linux/ofd_seals.h
-+++ b/include/linux/ofd_seals.h
-@@ -7,12 +7,14 @@
- #include <linux/fs.h>
- 
- /*
-- * The seals that each kind of file takes.  A directory takes none, because
-- * openat(fd, ".") gives a new open file that would not have them.
-+ * The seals that each kind of file takes.  A directory can always be opened
-+ * again and changed through itself, with openat(fd, ".") and the like, so it
-+ * takes F_OFD_SEAL_BENEATH instead of F_OFD_SEAL_REOPEN and F_OFD_SEAL_META.
-  */
- #define OFD_SEALS_FILE		(F_OFD_SEAL_REOPEN | F_OFD_SEAL_FLAGS | \
- 				 F_OFD_SEAL_IOCTL | F_OFD_SEAL_META)
--#define OFD_SEALS_DIR		0
-+#define OFD_SEALS_DIR		(F_OFD_SEAL_FLAGS | F_OFD_SEAL_IOCTL | \
-+				 F_OFD_SEAL_BENEATH)
- #define OFD_SEALS_SOCK		OFD_SEALS_FILE
- 
- /**
-diff --git a/include/uapi/linux/fcntl.h b/include/uapi/linux/fcntl.h
-index 192b656d87f00..96d7a424d9665 100644
---- a/include/uapi/linux/fcntl.h
-+++ b/include/uapi/linux/fcntl.h
-@@ -102,6 +102,7 @@ struct delegation {
- #define F_OFD_SEAL_FLAGS	0x0002	/* prevent changes of the file flags */
- #define F_OFD_SEAL_META		0x0004	/* prevent changes of the inode */
- #define F_OFD_SEAL_IOCTL	0x0008	/* prevent most ioctls */
-+#define F_OFD_SEAL_BENEATH	0x0010	/* prevent leaving the directory */
- 
- /*
-  * Types of directory notifications that may be requested.
-
+Hannes
+-- 
+Dr. Hannes Reinecke                  Kernel Storage Architect
+hare@suse.de                                +49 911 74053 688
+SUSE Software Solutions GmbH, Frankenstr. 146, 90461 Nürnberg
+HRB 36809 (AG Nürnberg), GF: I. Totev, A. McDonald, W. Knoblich
