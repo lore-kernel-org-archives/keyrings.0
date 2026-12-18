@@ -1,101 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797610596;
-	b=4Z+v0Q0g+LXx9NYb5q0/SZqvzkSqw/BLh4kltwilE539kMBA16FxYwW+GKxkbVI9zjGw
-	 o1IF6Zprr8+Aa+oI+R67U78MpPawywQSH6/LaUEsafstiMyR6NeAvmHmQJsGigk3UWq16
-	 FY979kAEGV8HdgX+fQZWk+vF7afe2DBEwp4qayzrb8Hv5ATAfGhMQOjXZ06/OZgWbmq5Y
-	 uYr4GJsmWA1JzSHMPGWcK3LWvxSEgU1pt7om4JmvkW1MhR/FFJQ824rC3fAGNfBABuKoD
-	 O1AMCxJIXFcuq9/GwrxgJjwS5/ZmhfcCgT9F/8Q9ATwYT9Z+qz/mytg4hX+mDWWKySA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797610596;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=+Fg9Ny/U8Wwge/K0/bwAo5jOBKHXDvl3vXQkEsEdF70=;
-	b=Xjjy7fFW0UdQ2XU+6DlgkXZakvTL8JDOs6Z/U37gGC0ag6fDy6x0sz7UIxeltHoOUQSn
-	 r2qVwpnLMet6XuldkgfELE7Yrx1sLLPcWvOS1RO0jMBsU0faHBJEtvD3QGAIFWiOfebyr
-	 OeNGswi7ceYAkEWn6x5ggthsLyL7L3+DNgWUlk7+V0fLYXLl7/kUz5U9JCOvNszeZzfd3
-	 R5YxJXhyp5i3hqzwPmXA1hAXHwAjgA5FMy32P1fqMcbQMgryU3G5hYI58Y54OkXF6wg11
-	 JCEBjyfo6He/vQSDWhyci3a4b+r0sXPLMmCcx7A9UK8G3XeiatUetvz2sLHdP8/ZLvg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=amacapital.net;
-	spf=pass smtp.mailfrom=amacapital.net;
-	dkim=pass header.d=amacapital-net.20260707.gappssmtp.com header.i=@amacapital-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ob0xJXKd;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.50
-Received: from mail-qv1-f50.google.com (mail-qv1-f50.google.com [209.85.219.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797610633;
+	b=ade4vj8yoh9+tSb8BGAJlH/ioN51d3W2qYiFIg9Qm8X0NizZPWvUQgrB3vsItZsdcqtt
+	 OFnekTl64VZQ4JQlU/kDjucnm0xNpgF2PJ7GLiU325hta0MiG7eSznHMxdxWtIG4KLXNq
+	 zRn2ACwpVsDpFTVM1+wWXyVR5maPHZJfpvNVLSSaNVx02isBeJtsbseFDOJ+6s5WCAe0/
+	 3MeHN1JzO4gymbEnQPIrQVUS4P9cvOulViHOGKOEmhkPDFb3otMl12YhZB8u+RJJ/AjJW
+	 TYRoMJdGFVb+ccU4WjJxuu8qH0J8P9OLqe5M2ZjHKpV3WdcvqKQFswDlIjmfzY3esIA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797610633;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Wjn/6p8JCoMrmgNmg1XScTclFLxy9usOjyZPpHQrcdY=;
+	b=x2QzzidqOmiHnoKAVUXcsQxJyThxUZJZT9rW5rNuCXFFqK6SyFtBRDtiDozR+y9iynEY
+	 D3F300UlJiwxyUGw7b7Cqx7guTRPg/VKPWC+MrVGl5OjXGINIgCpknrHmIYRuOOJ+aFJV
+	 2IX2emfw8rUaCCgVwUitHIOq06IkrIbU4mARO/AXiNegbqY4YU+EGIP1F8gLFLiirsO/9
+	 ikagKxEECx5Twd1n4BHFFNxG8UWELwDDi3NJznhgjNMLDtz4aDG9RgqQ3gGHK8gyEfOkM
+	 TAAjEDny5f6NGCCBV7hr+SGbo454fYmNNhD1FvOFhI2eZGXCBDC31o6D6+99/r7SxiQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uqfwc9nz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03CEE606A337
-	for <keyrings@vger.kernel.org>; Fri, 18 Dec 2026 16:16:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03CEE606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amacapital.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amacapital.net
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 882F3606A33C;
+	Fri, 18 Dec 2026 16:17:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amacapital-net.20260707.gappssmtp.com header.i=@amacapital-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ob0xJXKd
-Received: by mail-qv1-f50.google.com with SMTP id 6a1803df08f44-923f3cc84f5so14254986d6.2
-        for <keyrings@vger.kernel.org>; Fri, 18 Dec 2026 08:16:35 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797610595; cv=none;
-        d=google.com; s=arc-20260327;
-        b=hwsapityJm02EKah63buD1A6z7xZ9Ocm7U6Pl8BbDnKCVqqeybfkh434Kxd0C53Bv6
-         buxJXlXVg4Nw9D24n9lTbF57k3T8aC0SQDkwyo1qPcGgMuScbA2Fy09x9xGl19bB+tyY
-         QGGAxjBWmdG3qziZg/OHU/51NBm+PGohTm24BbpnIRUzar9vB5vHkDdZJl5K/D7DNFtq
-         VdCy9coUcUUhkdMEUyhcrDTIJRI4dS7ro78o5OXGUyPU5MQ3+GscMvbhAoX0R3BUWmOa
-         eA8wadeDlyGUrnrJTp1vqwzaTQjErZ8HUsZvp2KdvjOt4YCD2zLTFoD/UFNjM+543t4z
-         snRw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=+Fg9Ny/U8Wwge/K0/bwAo5jOBKHXDvl3vXQkEsEdF70=;
-        fh=weW5xsG7qXBZXhIe5YvFqSVMC++V2VAV3dee+8hZ2M0=;
-        b=FkPO8Ehr6GPDsHMTRk76rsxIccLd6fwcnZhHLIFjgasYj5rmwQvgp8KJ+0iherXMuF
-         evxvaOJJrgfMBj/Xi4xCibMsP3KIKgSI29j3tO+g3JxICgfacqWUQMmzerXa5J+xxqz0
-         MjE/A6EkW1eVaTKKoq47fxctxm1+2WHRiVqVPKfkSMjzp5ridzno7iLBoXyRoJr9q+k+
-         6KM1/BVR5XrMf0We9n//CPrJtUKz8cEpROlyFSAbx2ooCDghNN535CzXH/m4NBzO+jhR
-         2SfAYjDZ8kQtipqO6HV+dEF+ljGGawLU9HMIrdk/BlhLs/cTmCJ1bNXsQI5Cpvg9H31G
-         IDwg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=amacapital-net.20260707.gappssmtp.com; s=20260707; t=1797610595; x=1798215395; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=+Fg9Ny/U8Wwge/K0/bwAo5jOBKHXDvl3vXQkEsEdF70=;
-        b=ob0xJXKddpMMPOAF2wx17xsS0XgvVefI7a8y+PrqvkkrbXK2jsPT21GSZo69tvNaMO
-         333a48Tac7QYKnOnY0XY89KvJaYxjr8NQdCyLlxvHsuWtsHMtZmGB6ClACXm8aY9Izpr
-         8jTf6XLDShGTyFGB/Q08XtFxmeqtLriR1qUKQnE1Nnjhib+te/WXjgaV6rbb/FXwS2s5
-         2j3tbWQFPUnju5XiMQl04tgdALtmPFfpNp1uN8PCx+wiKlPqGFnweovvYeThc9rlRAm5
-         A5mVPnJHIiSgesqoopwGzYD4R25nkonfDdR2pYgQd+F/MusvOlKCc48XLEwg+q/Rl5n+
-         jjtA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797610595; x=1798215395;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+Fg9Ny/U8Wwge/K0/bwAo5jOBKHXDvl3vXQkEsEdF70=;
-        b=IFCvbzMKiQ7YS5pz7PzWAtsjf6YKmSLTNfBLtZuHeFrNDKL1EB7fHwuXNXXoiHsFio
-         5A7xU3yWYy3AR7VPwYauADIyy//yK/H/fAWNTFZPiej8NYj1S7Bs3RM96n2Ok22IuvQe
-         B6Fuqd/5QvNCwIhaZLI+MmQOD1lZPR68lBtakrevarS685NgAPmTyXbARorctutahL0j
-         FrD0x0iJPt21CsgxtW5SBM25DqefsLV2JvAEySARUxU3BItsQYC70herXS9AehRh+oyC
-         hBmVh3ZqkqnRXy0WJW5Dy/HCTcBFE06iwqnnbvQEe0Fl83/CTsmvIwV7W1PvXWHKxR1L
-         x61g==
-X-Forwarded-Encrypted: i=1; AL+hErFQp3RdzVxX/wg7HTm2kWlsSximtgThGaQxARB4eE5eTcgQZQEL+rFma55Gwkf61txcwbvfGeyy7w==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFe48nfww5CKGR6J/x83rzjZLqDBLr+Vtncfw/LYX6aoh9Zps2a
-	xYELQUzva9H7MTU0NR7d1hj0pbZiSP9RVw5ypsaVXqjJVgkH2AaRedkdLFzMzWXSjxVxpwY/TuA
-	tiSpO2PUMmoCkNT/4BvrjD4XlseJyeWvCuEwdqcRk
-X-Gm-Gg: AZFdTZe0yKWhfwDLF9woTEiTTWq4QosIp+x4Sx4leKx2BQeb66iRVdmTfoJZrBAXD/N
-	yh2u2pfrd1LRObBfzerJSlts2gh52k8tXMMJa0WyPiNiioIoD9QiXdzhr4WysI4/jhubkApzdef
-	dmQP4jqCURee8Gi8b/DQ9RlgZ3lXg0Rfu5d7VQdbCGI/CzotXn8b3qI5Xm8seCCWrAXbLXttgds
-	wM6M5N2yLYVYLyHQMBESpNzslihu/uyp9INy++t8N1FgmlrkE9UXbivXarAeisMLO/+7TkOBsH1
-	/q+dM5J+lESPcgpx5cxKQbCC7X2aXA0yPJ4FFTtz15mmcQJ0DE/+H7YAqp/l4Ue3CZc8pYnqOW/
-	ajDHgNha+sADvdRUiqx0trmvoL+6avMuUZH8FcTcZ916e+k66zEFBZ3QWvxU45exbJnvcErqeUP
-	45
-X-Received: by 2002:a05:6214:2f0d:b0:923:c6dc:a72b with SMTP id
- 6a1803df08f44-9245336d32bmr112495696d6.23.1797610594750; Fri, 18 Dec 2026
- 08:16:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uqfwc9nz
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 9BCDF1F000DE;
+	Fri, 18 Dec 2026 16:17:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797610633;
+	bh=Wjn/6p8JCoMrmgNmg1XScTclFLxy9usOjyZPpHQrcdY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Uqfwc9nz2EQWXiAMMt/s4g/H/paTmjPbvtR922HBGzaC1Ytl9PUWiqpeMRNbM+5df
+	 JnXfU/Zpk53nYrRCpMCqfCs7OCkUmOWcFedO08wpZuTJp50Nq2PK2K9yg+OtAFz8Tu
+	 K7IjEdFFNy2R6o1Ov+CJxGlXRgD+fCm3dBLlyPBxxUDuHX7S6Q85rz48Y5WUro4a6N
+	 K8LtKH1BbvxFlJoa+ZQheaDCdd6JRxGUcU00l0PGBBx0Ax67FzOM/Gn1qMEEb6aNvC
+	 8G8dzdjLz2hINZlnJPXjXEQPCDT4wcDY9Hazy0p8UFskIdN/c4DUWptadAk0VA7NlD
+	 2n/l5VLLbxt8A==
+Date: Fri, 18 Dec 2026 18:17:09 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Josef Bacik <josef@bacik.io>
+Cc: Christian Brauner <brauner@kernel.org>,
+	Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>,
+	Jeff Layton <jlayton@kernel.org>, Chuck Lever <cel@kernel.org>,
+	Amir Goldstein <amir73il@gmail.com>,
+	Miklos Szeredi <miklos@szeredi.hu>,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
+	Jann Horn <jannh@google.com>, Kees Cook <kees@kernel.org>,
+	Andy Lutomirski <luto@kernel.org>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
+	Colin Walters <walters@verbum.org>,
+	Paul Moore <paul@paul-moore.com>, Serge Hallyn <sergeh@kernel.org>,
+	David Howells <dhowells@redhat.com>, Jens Axboe <axboe@kernel.dk>,
+	Eric Dumazet <eric.dumazet@gmail.com>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>, Simon Horman <horms@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-fsdevel@vger.kernel.org, linux-api@vger.kernel.org,
+	linux-security-module@vger.kernel.org, keyrings@vger.kernel.org,
+	netdev@vger.kernel.org, io-uring@vger.kernel.org,
+	linux-kernel@vger.kernel.org, Jiri Slaby <jirislaby@kernel.org>
+Subject: Re: [PATCH RFC v3 00/15] fs: add seals to open files
+Message-ID: <ayVcharBrDg9I2RI@kernel.org>
+References: <20261218-b4-ofd-seals-v3-0-93593b025d9b@bacik.io>
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -105,62 +79,56 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210-winkt-yuppie-angezapft-4e63c719dbba@brauner>
- <8FC90E7A-1B1E-41AA-BE43-F4FCA330A65C@amacapital.net> <20261218-kernig-ringt-alzheimer-d481a59dfc60@brauner>
- <D9B2E81F-03FD-4661-88B0-DBDF7971C52D@kernel.org>
-In-Reply-To: <D9B2E81F-03FD-4661-88B0-DBDF7971C52D@kernel.org>
-From: Andy Lutomirski <luto@amacapital.net>
-Date: Fri, 18 Dec 2026 08:16:21 -0800
-X-Gm-Features: Aa3M54r8ln3rUiR5g7SGgyJDSlnIjZZeYsX7UxTPt5lhegA2MZur1qhHxQlaOJY
-Message-ID: <CALCETrVfvf6-jBAvGT=you0ccD+0kbpdWS1N4XT+Nm5tneinfw@mail.gmail.com>
-Subject: Re: CLONE_CLEAR_NNP (Re: [PATCH v2 1/4] userns: introduce capability
- bounding set for user namespaces)
-To: Kees Cook <kees@kernel.org>
-Cc: Christian Brauner <brauner@kernel.org>, Andy Lutomirski <luto@kernel.org>, selinux@vger.kernel.org, 
-	apparmor@lists.ubuntu.com, "Hallgrimur H. Gunnarsson" <halg@google.com>, 
-	Serge Hallyn <sergeh@kernel.org>, Paul Moore <paul@paul-moore.com>, 
-	James Morris <jmorris@namei.org>, David Howells <dhowells@redhat.com>, 
-	Jarkko Sakkinen <jarkko@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	=?UTF-8?B?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, 
-	Jonathan Calmels <jcalmels@3xx0.net>, Jann Horn <jannh@google.com>, 
-	=?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
-	Singh KP <kpsingh@kernel.org>, Casey Schaufler <casey@schaufler-ca.com>, 
-	Linux FS Devel <linux-fsdevel@vger.kernel.org>, 
-	LSM List <linux-security-module@vger.kernel.org>, 
-	Linux API <linux-api@vger.kernel.org>, containers@lists.linux.dev, 
-	keyrings@vger.kernel.org, 
-	"open list:DOCUMENTATION" <linux-doc@vger.kernel.org>, linux-kselftest@vger.kernel.org, 
-	LKML <linux-kernel@vger.kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261218-b4-ofd-seals-v3-0-93593b025d9b@bacik.io>
 
-On Fri, Dec 18, 2026 at 6:53=E2=80=AFAM Kees Cook <kees@kernel.org> wrote:
->
+On Fri, Dec 18, 2026 at 03:09:36PM +0000, Josef Bacik wrote:
+> Hello,
+> 
+> If you pass an fd to another task, it can do a lot more with it than you
+> might want.  It can open the file again through /proc/self/fd with a
+> different mode, do any ioctl, fchmod() it, connect a socket to something
+> else, or leave a directory with "..".  There's no way to tell it "this is a
+> handle, use it, but don't change what it is".
+> 
+> I want this for cells [1], which get their files from whoever creates them,
+> but I think it's useful for everybody who passes fds to something that they
+> don't trust.  So this adds seals to struct file, a bit like those of a
+> memfd.  Each of them takes something away from everybody who has the file,
+> and nobody can remove it:
+> 
+>     F_OFD_SEAL_REOPEN    opening it again through /proc or an empty path
+>     F_OFD_SEAL_FLAGS     changing its flags, except for O_NONBLOCK
+>     F_OFD_SEAL_META      changing its mode, owner, xattrs and so on
+>     F_OFD_SEAL_IOCTL     all ioctls, except for a few that don't hurt
+>     F_OFD_SEAL_BENEATH   leaving the directory
+>     F_OFD_SEAL_ADDR      binding or connecting the socket
+>     F_OFD_SEAL_SOCKOPT   changing the options of the socket
 
->
-> I'll go dig through the thread, but I think we don't want a way to undo N=
-NP at all. The whole point was to make it permanent, and a lot of the secco=
-mp and LSM logic is predicated on it being irreversible. Why is this flag n=
-eeded?
+I'll try this under a feature flag in my Landstrip sandbox project.
+Generally, I like the idea.
 
-The idea is that CLONE_NEWUSER | CLONE_CLEAR_NNP is both useful and safe.
+One thing I noticed, which has turned handy with larger patch sets: in
+order to quickly stablize them is to make most out of Sashiko issues,
+and maintain "an errata test" throughout the process.
 
-It's useful because people want to run entire host systems with nnp
-set but still run non-nnp containers on them.  That needs an escape
-hatch.
+It does not have to be anything too complicate, see validate.sh:
 
-It's safe because of the CLONE_NEWUSER.  If I'm a task (even
-unprivileged) and I make a new user namespace, then I automatically
-have full capabilities inside the userns, and I get to be root inside
-the userns, and I even get to set the id mappings to make myself be
-any uid/gid in the namespace.  So letting my children use setuid-root
-programs inside the namespace doesn't do anything I couldn't do
-directly,
+	https://lore.kernel.org/keyrings/20261217235106.2732079-39-jarkko@kernel.org
 
-A task in a userns is already effectively nnp relative to the outside,
-and we already rely on this.  For example, a fully unprivileged task
-can create a userns and thus acquire CAP_SYS_ADMIN inside, and then it
-can set seccomp rules without nnp.
+It would be also nice, especially if doable with bash, to check up
+things from it in the future versions, and it would be easier to 
+notify if a review comment is unaddressed.
 
---Andy
+Just an opinion/idea but something like this might make sense both with
+this and also Cells.
+
+Landstrip has a concept of shields:
+
+	https://github.com/landstrip/landstrip/README.md
+
+What I'll do is to add an experimental "cells" shield for Linux, and
+see how all this behaves.
+
+Br, Jarkko
