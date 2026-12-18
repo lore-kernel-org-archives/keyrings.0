@@ -1,48 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797601361;
-	b=3ER7YsNh/jQyu6h22JojceUEgvziHq24K+q8e/1O4xdGPZqk4nHG6SP+J2NIZyaPpYO3
-	 RPMmwtIM1idVGHjjd4k17iYwFWZCT+WTvSYXkDeu0ZA1j+TeRmAM2vocE25QJ3P5MVC14
-	 4fnFFu3DCvY14S06IzciXHSRRzSJ+zVvmuCtS5rHQT//DsMGusbhLGS7pZRt1Fz/GGLQL
-	 5Ywl8ykjFwQ5La2RN/FtIHCbQqUrfFgpehcqIWFbHMbcGjgP1B3q/aattvEQlu/xhaBK1
-	 JPU4ZiLCo6ij0xhhszUP8cgeixFzAwM5wjDoaVa9Vj0vl2ffJCSuJCULr8NtmjpQa3g==
+	t=1797601614;
+	b=Wr1lWiJuGbY/b7WdMJdkPqeOx5V58Hfr2GNg6bv9PbQIB+yfSbu1OtSbfB0FsHQQSMrc
+	 ucjknaV+84G+r116waefGZAy4ndXrlYTxNSnoophSATZQISTBqt3TlIiuVdj6zHwnhzbf
+	 UotA8mDSygiAo5IfPwsyeAnC3qg+yWFsEa5QkQhdnkDFPzKujciG2HIO+RYs33GOSK+hH
+	 rFZFltBQHEb1l+x2A6PyXyQwhtN2B9jiTVp0QKcehZTEXZCq3NI8CVTGx3LIPy1FX1Pzx
+	 uIAt1hQsFywT7CpK2+Yb21W6AXcRz5iBvUHcTa+0+K/AEXhw7avynaKlqYq5oUERpEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797601361;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797601614;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=dET+lsW1G2MzvvQJHXsfwL9UAMaBTuayk9LrmkIQqp0=;
-	b=JqptZwBzWWlfls0Vg6sRtxeHFOoiCQwpedB5jP6VD5Se9NUHspe8OJoWLE4UqY2DuvAG
-	 9qPz3RVuCNBw7ETJDw/ad2/CBLHTvMH9U5TZfzrTqZTEjyKUBnrfrqRh5UnRgY/NGCdab
-	 qS7FXTzb//2YmwCCfTGhodP0b2e3Iv2mQHyMOajXOHo7wE0g50/pttgLAXuFfdfR56B32
-	 7KvFrWP+NdHT1I5rUq1B2FBz81b9z795zbWFHXUCXOPvb3RqwRe5al53hT5e1BFaNSQjI
-	 tNTLcXXdrU2GYNPeMVH5+o+bKouIe8vYAnOWa2MRW9oMwbCEFD783AbgktqZUJ0zO1g==
+	bh=B/HwkIoURx85V7AyiuCVZMEXClocf9WZZDfS8XhUD48=;
+	b=oJT96CmGvmMExt3NH0s5Q60dBAYMKW1z82AcBcqEvzS3cFWn4kKTX0AxttfypIRhj3wW
+	 qrV7G117uFvqQurHjbEOSRzDz2/FaqyW359WbZI5awztnErz6orMhHXt9r5N0lLsm8z2L
+	 WqVrM44JZOnBGg18R3BcV69kUPEMDNE4XuXJd78ATWWW83R7DBj362W8eEFJQuEaOo6AR
+	 4GqcQSvUaTFKcfM/c48a+oQY5mzmf9If/Bu3vOMIwYuYWSPqBc9sz1LdoZKme9lDYPPe3
+	 /DDQcj1YNwcxPOewb3YDC5s290jeF+V378qCgxSxBzRq2WUYSvV/GXFjgbVeHRjNy3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AxWTAlNw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Mey6VL/7";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82ABA606A334
-	for <keyrings@vger.kernel.org>; Fri, 18 Dec 2026 13:42:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C1E2606A32D
+	for <keyrings@vger.kernel.org>; Fri, 18 Dec 2026 13:46:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AxWTAlNw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 668891F000DB;
-	Fri, 18 Dec 2026 13:42:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mey6VL/7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D3731F000DB;
+	Fri, 18 Dec 2026 13:46:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797601361;
-	bh=dET+lsW1G2MzvvQJHXsfwL9UAMaBTuayk9LrmkIQqp0=;
+	s=k20260515; t=1797601613;
+	bh=B/HwkIoURx85V7AyiuCVZMEXClocf9WZZDfS8XhUD48=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=AxWTAlNw4dfSg7kS2Z8+lYTfxT34Z79qC8E6FV8ZxoGMoTxH80rhxgPh+rD1Zz2A5
-	 KHtaGoIUGSXSGHlGlb0SI9voS4FvIcLOnr44kDv050WAmcZeCCsU5Ch/Ir6/6Od4JT
-	 wzhtlG8JmTwpKXAA5uwldiQiriU6s36X2Wl3u4IJwuy5QU6s42EhavAJKXnRJmqVA0
-	 6XHBtzf1AqZfN/tVENkearzHz5j4TzQYEI55j8KscLpg9ajU/Vbd8sVZDDiBqgSIiq
-	 8Jku0T2jtBs4UxJOlWYwLW4SQWyLyQ0yS4Gol7YD6+F252H1ppsrWo92k3yeSpaSL+
-	 2+AsE1D0v6YlA==
-Message-ID: <sashiko-outbox-277809@kernel.org>
+	b=Mey6VL/7gvY+sp1WvDouon1hIYf/PfC/QgKgh880YOjVtsfurLPnuv622e2Sa7Yxb
+	 1kHGfhwaTUOOjvTYC1vtSpuBD0Y3FNvrYrK5Rpyh/VvElptuYZXvoZWveUnZHwLYNW
+	 8sSxQqWYV8ve/q9zbBpQXCJ5uPZK0AsauEjryXThGhPHbwV2n9gLZjEJwaieuiJHtU
+	 cIhSewlhLiqKzDWZn6LukB8IBSsI86t81t40xGp0GCpIPqhv/66LrnAAZqk35Gg3Oz
+	 oUi3CckcWBCfZWcKMQD1hSOYBinTRkDOft1N8j7tg6c2Uo+fnbP6NmnauVwbGsaQxM
+	 Z5gRPtF7LawMw==
+Message-ID: <sashiko-outbox-277814@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v11 09/11] nvme: parse dhchap keys during option parsing
+Subject: Re: [PATCH v11 11/11] nvme-auth: distinguish between generated and
+ pre-provisioned keys
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Hannes Reinecke" <hare@kernel.org>, "Keith Busch" <kbusch@kernel.org>, "Jens
  Axboe" <axboe@kernel.dk>, "Christoph Hellwig" <hch@lst.de>, "Sagi Grimberg" <sagi@grimberg.me>, "Hannes
@@ -52,10 +53,10 @@ To: "Hannes Reinecke" <hare@kernel.org>, "Keith Busch" <kbusch@kernel.org>, "Jen
  Khan" <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Kees
  Cook" <kees@kernel.org>, "Gustavo A. R. Silva" <gustavoars@kernel.org>
 Cc: linux-nvme@lists.infradead.org, keyrings@vger.kernel.org, "Martin
- Belanger" <martin.belanger@dell.com>
-In-Reply-To: <20261218-dhchap-keyring-v4-v11-9-4f55c49de35a@kernel.org>
+ Belanger" <martin.nvme.dev@gmail.com>, "Martin Belanger" <martin.belanger@dell.com>
+In-Reply-To: <20261218-dhchap-keyring-v4-v11-11-4f55c49de35a@kernel.org>
 References: <20261218-dhchap-keyring-v4-v11-0-4f55c49de35a@kernel.org>
- <20261218-dhchap-keyring-v4-v11-9-4f55c49de35a@kernel.org>
+ <20261218-dhchap-keyring-v4-v11-11-4f55c49de35a@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: keyrings@vger.kernel.org
@@ -67,119 +68,141 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 13:42:40 +0000
+Date: Fri, 18 Dec 2026 13:46:52 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] nvme: kxchap sysfs serial format diverges from sibling attrs and
-  ABI doc
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] nvmet-auth: unsynchronized ctrl key release in
+  nvmet_setup_auth() causes UAF
+- [Low] nvme-auth: undocumented target configfs key serial ABI and
+  format mismatch
+- [Low] nvmet-auth: nvmet_setup_auth() returns 0 after clearing keys on
+  re-auth
 --
 
-commit e523b27feb5cb7841b9c3bbf8f9c6181c25cac4f
+commit 64512fa198fc4a6d42a918fa36b05e3d11932b6c
 Author: Hannes Reinecke <hare@kernel.org>
 
-nvme: parse dhchap keys during option parsing
+nvme-auth: distinguish between generated and pre-provisioned keys
 
-This commit moves DH-HMAC-CHAP secret parsing into fabrics option parsing by
-creating a dhchap key stored in struct nvmf_ctrl_options, and adds
-kxchap_host_key and kxchap_ctrl_key sysfs attributes to expose the key
-serials.
+This commit tracks whether DH-HMAC-CHAP keys were auto-generated or
+pre-provisioned, adds host kxchap_host_key and kxchap_ctrl_key fabrics
+connect options and sysfs re-authentication support, and allows target
+configfs host attributes to accept pre-provisioned key serials.
 
-> diff --git a/Documentation/ABI/stable/sysfs-nvme b/Documentation/ABI/stab=
-le/sysfs-nvme
-> index 1826df9161d24..eb1cf2acf72f9 100644
-> --- a/Documentation/ABI/stable/sysfs-nvme
-> +++ b/Documentation/ABI/stable/sysfs-nvme
-> @@ -183,6 +184,25 @@ Description:
->  		Only available when CONFIG_NVME_HOST_AUTH is enabled and
->  		for fabrics controllers.
+[ ... ]
+
+> diff --git a/drivers/nvme/target/auth.c b/drivers/nvme/target/auth.c
+> index 02467180fabc1..0b2aad63c8c97 100644
+> --- a/drivers/nvme/target/auth.c
+> +++ b/drivers/nvme/target/auth.c
+
+[ ... ]
+
+> @@ -193,6 +205,10 @@ u8 nvmet_setup_auth(struct nvmet_ctrl *ctrl, struct =
+nvmet_sq *sq, bool reset)
 > =20
-> +What:		/sys/class/nvme/nvmeX/kxchap_host_key
-> +What:		/sys/class/nvme/nvmeX/kxchap_ctrl_key
-> +Date:		December 2026
-> +KernelVersion:	7.4
-> +Contact:	Hannes Reinecke <hare@suse.de>
-> +Description:
-> +		kxchap_host_key: Shows the key serial (in hexadecimal format)
-> +		of the key containing the DH-HMAC-CHAP secret for this controller.
-> +		Reading returns an empty string if not set or an error code
-> +		if the key is invalid.
-> +
-> +		kxchap_ctrl_key: Shows the key serial (in hexadecimal format)
-> +		of the key containing
-> +		the DH-HMAC-CHAP controller secret for bidirectional authentication.
-> +		Same format as dhchap_key.
+>  	if (!host->dhchap_key) {
+>  		pr_debug("No authentication provided\n");
+> +		key_put(ctrl->host_key);
+> +		ctrl->host_key =3D NULL;
+> +		key_put(ctrl->ctrl_key);
+> +		ctrl->ctrl_key =3D NULL;
+>  		goto out_unlock;
+>  	}
+>  	host_key =3D key_get(host->dhchap_key);
 
-[ ... ]
+[Severity: High]
+Can dropping ctrl->host_key and ctrl->ctrl_key here cause a use-after-free
+when an I/O queue authenticates concurrently?
 
-> diff --git a/drivers/nvme/host/sysfs.c b/drivers/nvme/host/sysfs.c
-> index 3239d402a443f..313ddce553154 100644
-> --- a/drivers/nvme/host/sysfs.c
-> +++ b/drivers/nvme/host/sysfs.c
+nvmet_execute_auth_send() on qid 0 calls nvmet_setup_auth() while holding
+only sq0->auth_lock and shared nvmet_config_sem.  An I/O queue (qid >=3D 1)
+holds only its own sqN->auth_lock when nvmet_auth_reply() ->
+nvmet_auth_host_hash() (or nvmet_auth_success1() -> nvmet_auth_ctrl_hash())
+passes ctrl->host_key or ctrl->ctrl_key directly to nvme_auth_transform_key=
+()
+without taking a key reference.
 
-[ ... ]
+If the administrator clears or replaces the host key in configfs so that
+ctrl holds the last reference, a remote initiator can trigger:
 
-> +static ssize_t kxchap_host_key_show(struct device *dev,
-> +		struct device_attribute *attr, char *buf)
-> +{
-> +	struct nvme_ctrl *ctrl =3D dev_get_drvdata(dev);
-> +	struct key *key;
-> +	ssize_t count =3D 0, ret;
-> +
-> +	mutex_lock(&ctrl->dhchap_auth_mutex);
-> +	key =3D ctrl->host_key;
-> +	if (!key) {
-> +		mutex_unlock(&ctrl->dhchap_auth_mutex);
-> +		return 0;
-> +	}
-> +	down_read(&key->sem);
-> +	ret =3D nvme_dhchap_validate_key(key);
-> +	if (!ret)
-> +		count =3D sysfs_emit(buf, "0x%08x\n",
-> +				   key_serial(key));
-> +	up_read(&key->sem);
-> +	mutex_unlock(&ctrl->dhchap_auth_mutex);
-> +	return ret < 0 ? ret : count;
-> +}
-> +static DEVICE_ATTR_ADMIN_RO(kxchap_host_key);
-> +
-> +static ssize_t kxchap_ctrl_key_show(struct device *dev,
-> +		struct device_attribute *attr, char *buf)
-> +{
-> +	struct nvme_ctrl *ctrl =3D dev_get_drvdata(dev);
-> +	struct key *key;
-> +	ssize_t count =3D 0, ret;
-> +
-> +	mutex_lock(&ctrl->dhchap_auth_mutex);
-> +	key =3D ctrl->ctrl_key;
-> +	if (!key) {
-> +		mutex_unlock(&ctrl->dhchap_auth_mutex);
-> +		return 0;
-> +	}
-> +	down_read(&key->sem);
-> +	ret =3D nvme_dhchap_validate_key(key);
-> +	if (!ret)
-> +		count =3D sysfs_emit(buf, "0x%08x\n",
-> +				   key_serial(key));
-> +	up_read(&key->sem);
-> +	mutex_unlock(&ctrl->dhchap_auth_mutex);
-> +	return ret < 0 ? ret : count;
-> +}
+CPU0 (qid 0)                       CPU1 (qid >=3D 1)
+nvmet_execute_auth_send()          nvmet_execute_auth_send()
+  mutex_lock(&sq0->auth_lock)        mutex_lock(&sqN->auth_lock)
+  nvmet_setup_auth(..., true)        nvmet_auth_reply()
+    down_read(&nvmet_config_sem)       nvmet_auth_host_hash()
+    key_put(ctrl->host_key)              nvme_auth_transform_key(
+      /* last ref dropped */                 ctrl->host_key, ...)
+    ctrl->host_key =3D NULL                  down_read(&key->sem)
+                                             <-- use-after-free
+
+The key replacement path later in nvmet_setup_auth() also calls key_put()
+on the old ctrl->host_key and ctrl->ctrl_key without controller-wide
+serialization, and nvmet_check_auth_status() reads ctrl->host_key
+locklessly.  Pinning the key under a controller-wide lock (or holding
+per-SQ key references) before calling nvme_auth_transform_key() would avoid
+the race.
 
 [Severity: Low]
-Should kxchap_host_key and kxchap_ctrl_key match the format of tls_key and
-tls_configured_key, or document the 0x prefix explicitly?
+Should nvmet_setup_auth() return an error when host->dhchap_key is NULL and
+reset is true?
 
-Both kxchap_host_key_show() and kxchap_ctrl_key_show() emit "0x%08x\n",
-while sibling tls_key_show() and tls_configured_key_show() emit bare
-"%08x\n" matching /proc/keys.  Documentation/ABI/stable/sysfs-nvme does not
-mention the 0x prefix and refers to a non-existent dhchap_key attribute.
+During admin queue re-authentication, nvmet_execute_auth_send() calls
+nvmet_setup_auth(ctrl, req->sq, true) and checks dhchap_status to abort
+immediately with NVME_AUTH_DHCHAP_MESSAGE_FAILURE1.  Returning 0 after
+clearing ctrl->host_key lets the exchange proceed to a challenge only to
+fail unconditionally in nvmet_auth_reply() when it sees !ctrl->host_key.
+Returning NVME_AUTH_DHCHAP_FAILURE_NOT_USABLE when reset is true would
+fail immediately while keeping ret =3D=3D 0 for initial connect.
 
-Later commit "nvme-auth: distinguish between generated and pre-provisioned
-keys" fixes the dhchap_key reference and adds store handlers using
-kstrtos32(buf, 0, &key_id), which relies on the 0x prefix under base 0, so
-documenting the 0x prefix in sysfs-nvme would avoid stable ABI ambiguity.
+[ ... ]
+
+> diff --git a/drivers/nvme/target/configfs.c b/drivers/nvme/target/configf=
+s.c
+> index dc99478f8c0d1..3137d701420ea 100644
+> --- a/drivers/nvme/target/configfs.c
+> +++ b/drivers/nvme/target/configfs.c
+> @@ -2248,11 +2248,15 @@ static ssize_t nvmet_host_dhchap_key_show(struct =
+config_item *item,
+>  	down_read(&key->sem);
+>  	ret =3D nvme_dhchap_validate_key(key);
+>  	if (!ret) {
+> -		ret =3D key->type->read(key, page, PAGE_SIZE);
+> -		if (ret > 0) {
+> -			page[ret] =3D '\n';
+> -			ret++;
+> -		}
+> +		if (host->dhchap_key_generated) {
+> +			ret =3D key->type->read(key, page, PAGE_SIZE);
+> +			if (ret > 0) {
+> +				page[ret] =3D '\n';
+> +				ret++;
+> +			}
+> +		} else
+> +			ret =3D scnprintf(page, PAGE_SIZE,
+> +					"%d\n", key_serial(key));
+>  	}
+>  	up_read(&key->sem);
+>  	key_put(key);
+
+[Severity: Low]
+Should target configfs format pre-provisioned key serials consistently with
+host sysfs and update Documentation/ABI/stable/configfs-nvmet?
+
+nvmet_host_dhchap_key_show() and nvmet_host_dhchap_ctrl_key_show() emit
+decimal ("%d\n"), whereas all four host sysfs attributes (dhchap_secret,
+dhchap_ctrl_secret, kxchap_host_key, and kxchap_ctrl_key) emit 0x-prefixed
+hexadecimal ("0x%08x\n").
+
+Documentation/ABI/stable/configfs-nvmet was not updated and still states
+that dhchap_key and dhchap_ctrl_key only accept "DHHC-1:" strings,
+contradicting the numeric key serial input in nvmet_auth_set_key() and the
+serial read-back here.  The commit message also omits the new
+kxchap_host_key=3D and kxchap_ctrl_key=3D fabrics connect options, the host
+dhchap_secret and dhchap_ctrl_secret hex serial read-back change, and the
+target configfs key serial input and read-back changes.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-dhchap-key=
-ring-v4-v11-0-4f55c49de35a@kernel.org?part=3D9
+ring-v4-v11-0-4f55c49de35a@kernel.org?part=3D11
