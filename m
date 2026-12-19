@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797693428;
-	b=O9aXA/oCle+eT3JQXlhkqe2xNDeo93rqu4VOdFY2DxNhihNfWL4cyQmERK+En4blMwB5
-	 ap0pSRO6OOE2+BApRCRelwHdvUFw58RoodI55/GcRtyzHlbkJv0tb/UIXoPomfCibb+tQ
-	 5pORAdfbUJCUdwQAkjLg+WXwelUd0/M0Kslg9fNAVdUTYSJdfEZ18Ris/eXnL+mnIWu/p
-	 GtLTleiPvHzsAEZ0/OSGjTqmtpqscaw8Mjf8eknNkRV/XIU9r/YU2SfTk9ffXC9v5VmVk
-	 jKW+Nq0ZjVebrMiA2KnkIglfrkcCspOxTgBSBgMAlUclH+JhXMMGK2/jm8wZI4Iw+1g==
+	t=1797693430;
+	b=gdQvyXpZvkHqX8ZRsPfx5o4IXjfS3YjWCPSkVqHcbJtsUblogcRVN6WweA15spgeNMh4
+	 /MpgnwUjcpZAKV1id+c5a5+Pvkf6RtcML5FBSK+7z7nJdkfIEgGdpvcTXpk8x0eWvamMX
+	 hTUxI/XiRSPiS4gX2jd9adz8rwmTaCYlOarjfG2AFWX2FRtBi7F5NqilaU4Byg4ddOyew
+	 TERQbvxEB3kmXXcsPet7KYpcbhUv0ME2uMv3Bglnvj2U6mexydG16yo97oo04oS1I8sUd
+	 fpG7b/VvxRx+t23YKckV4NUWH/GMf18aKq+YfqqLcwYNKp1lgKDvzcLLEutG3rikgeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797693428;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797693430;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=qpvmJDlSPbIaSvpkdQxGGbxk+7jvy4XcVUwK8q3VmJ4=;
-	b=a2WdgAdVxxyGWja/yS3mqjTG82pwmLDk9BUDwDdzAlGvGRQ54t3gLW1288dMlZYRUru6
-	 mJZZgdMckxpJNCGo9/Oyg8DJ2c5IerzO3aIiTWderPVe/b2c6AyO0XHiQcv/m0jB626ex
-	 uL1nX1R8tHjpK+bp9x35idz9HPvxH0IlkJcT72bnMMGidTdnuYhSZTmk/UeACnMG5uOln
-	 miUbA3VUq/zlzUjP8nls+QBeZ7JjQp0CbbfFJXHW2KO3RClwiZlVL8GKfAleUnvz501Eh
-	 NItMzpqQu3B7IbiPhkibvxVkXrZkvbi+tamUt/+sDShVJXgdNSBy1o2jjzC+qqeJv/Q==
+	bh=vwPXTx2pr03/WcaAzWNtTm2c3Bdbzbpf9sGQ/3m89Mo=;
+	b=Y+bAWJZ8zZ3PzwOwMl2v0KprCJPVu3X/00ZVG0AdW/K7ZxqtV4wENIvDIqWBt4yFAYC3
+	 dvY/kkQOMuQbWFj0md1N+NasAS9TJwJfjfvCR72p/EFUFHqOE7RXFokXF/dbOJfmJskem
+	 h1HiuoU+gRCrRVqijPG6/TpMUqGZPlAhapslyfBhXIiXvHH+f3svE+pkj0yekG9zU7IUB
+	 RO0DDpNPwVLh7538EEXGShh/C16TA0GDpfhq0UtYyQFhCg7E/Epqf72lwk042bkM6fH7h
+	 10t/xCW6Qhh/dNsTTTHDtdaVT2W+tQewX0+MYPmhevTt1cqsnsf4mWu4RbJh+56iExg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y42kS5Bt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aKvXVSjl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 998C8606A32F;
-	Sat, 19 Dec 2026 15:17:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1664E606A32F;
+	Sat, 19 Dec 2026 15:17:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y42kS5Bt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D016A1F000D9;
-	Sat, 19 Dec 2026 15:17:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aKvXVSjl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 91C4E1F000DA;
+	Sat, 19 Dec 2026 15:17:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797693428;
-	bh=qpvmJDlSPbIaSvpkdQxGGbxk+7jvy4XcVUwK8q3VmJ4=;
+	s=k20260515; t=1797693429;
+	bh=vwPXTx2pr03/WcaAzWNtTm2c3Bdbzbpf9sGQ/3m89Mo=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Y42kS5BtjsM9pkfU05xbhPaa4JuAysviGz6/jvQbBPSI9wF5LdSncA2/dgA2C/x6i
-	 ZAyYynOyBgvH9jigNwlu0Nuvto0oyAh2GX/f6xeFGPC6gqr8olw+h66Mn656T0FTU5
-	 mgMfnJdUKOeE218+2WvbzmEkYBihtm2zMjmeQIYFVLNhkFkQnxczrZP6s4o+nnFoHm
-	 jicLb5WYzAfkkK8nqPaSySt3lpPHMP2pB1oh7SQ9uvCfv9/s/CxyHYmWu5/YaTVfKL
-	 MR4nxSBv7lKlJJUqSkuejoP6qHuiVFrB/k6+5SuDlO+M6UBz9r0Yf+p1rdW50B4uyC
-	 2VTVXksR1RXsQ==
-Message-ID: <sashiko-outbox-279578@kernel.org>
+	b=aKvXVSjlEhVTg7SvsbyxybyVkk49nbARX9dKcCXh6JOBZf4HA6kB+BRj505GxVytz
+	 Wunpjdsvy6klfAk1s+8jH/Pg9w/45lwViAyUUuKr7bfN8Lsvp678lo81itiN4o1sNI
+	 7ATli+N3D7vfv+INsdFNZJJhyjnw+8XkZW9mN798WvQa/8IiFY7U/QT2F5uESehkY2
+	 T2AwZsXQ6SPYWs4TTHCy/9vmZTzySOknYOUyigiW6lxDccZhEV0rdkt/3PyxES78II
+	 cfgP4QMBuJDEfU4G9SSnZFV+gbR83o2ls3L/I1NH5mYMAb4gt4TC1IgyPBY1ew9wrm
+	 isuLsOBV1g/hA==
+Message-ID: <sashiko-outbox-279579@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC v3 03/15] fs: let openat2() open a sealed file
+Subject: Re: [PATCH RFC v3 04/15] fs: add F_OFD_SEAL_REOPEN
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Josef Bacik" <josef@bacik.io>, "Christian Brauner" <brauner@kernel.org>, "Alexander
  Viro" <viro@zeniv.linux.org.uk>
@@ -60,9 +60,9 @@ Cc: "Jan Kara" <jack@suse.cz>, "Jeff Layton" <jlayton@kernel.org>, "Chuck
  de Bruijn" <willemb@google.com>, "David S. Miller" <davem@davemloft.net>, "Jakub
  Kicinski" <kuba@kernel.org>, "Simon Horman" <horms@kernel.org>, "Greg
  Kroah-Hartman" <gregkh@linuxfoundation.org>, linux-security-module@vger.kernel.org, keyrings@vger.kernel.org
-In-Reply-To: <20261218-b4-ofd-seals-v3-3-93593b025d9b@bacik.io>
+In-Reply-To: <20261218-b4-ofd-seals-v3-4-93593b025d9b@bacik.io>
 References: <20261218-b4-ofd-seals-v3-0-93593b025d9b@bacik.io>
- <20261218-b4-ofd-seals-v3-3-93593b025d9b@bacik.io>
+ <20261218-b4-ofd-seals-v3-4-93593b025d9b@bacik.io>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: keyrings@vger.kernel.org
@@ -74,57 +74,70 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 15:17:06 +0000
+Date: Sat, 19 Dec 2026 15:17:08 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] selftests/openat2: stale tools/include/uapi/linux/openat2.h
-  breaks build
+- [Critical] fs: NULL inode dereference in ofd_seals_known() on
+  nonexistent openat2()
 --
 
-commit 5cdf96e7997d532f2b3b0376bb48bc6e494fd1d7
+commit f5ae6da062707f83e07a2c4a43edd33dfcbc3716
 Author: Josef Bacik <josef@bacik.io>
 
-fs: let openat2() open a sealed file
+fs: add F_OFD_SEAL_REOPEN
 
-This commit adds a seals field to struct open_how so openat2() can apply
-OFD seals when opening a file, and updates the openat2 selftest helper
-for the new struct size.
+This commit adds the F_OFD_SEAL_REOPEN open file description seal to prevent
+reopening a file via /proc/self/fd, empty-path lookups, move_mount(),
+FUSE_DEV_IOC_CLONE, SIOCKCMCLONE, or PR_SET_MM_EXE_FILE.  It enables
+F_OFD_SEAL_REOPEN in OFD_SEALS_FILE and automatically adds it whenever other
+seals are set.
 
-> diff --git a/tools/testing/selftests/filesystems/openat2/helpers.h b/tool=
-s/testing/selftests/filesystems/openat2/helpers.h
-> index 3f01fb68c5a6d..d04ddf1adf7df 100644
-> --- a/tools/testing/selftests/filesystems/openat2/helpers.h
-> +++ b/tools/testing/selftests/filesystems/openat2/helpers.h
-> @@ -21,7 +21,8 @@
->  #define BUILD_BUG_ON(e) ((void)(sizeof(struct { int:(-!!(e)); })))
-> =20
->  #define OPEN_HOW_SIZE_VER0	24 /* sizeof first published struct */
-> -#define OPEN_HOW_SIZE_LATEST	OPEN_HOW_SIZE_VER0
-> +#define OPEN_HOW_SIZE_VER1	32 /* added seals */
-> +#define OPEN_HOW_SIZE_LATEST	OPEN_HOW_SIZE_VER1
-> =20
->  __maybe_unused
->  static bool needs_openat2(const struct open_how *how)
-> @@ -122,7 +123,7 @@ static void __detect_openat2_supported(void)
->  	struct open_how how =3D {};
->  	int fd;
-> =20
-> -	BUILD_BUG_ON(sizeof(struct open_how) !=3D OPEN_HOW_SIZE_VER0);
-> +	BUILD_BUG_ON(sizeof(struct open_how) !=3D OPEN_HOW_SIZE_LATEST);
-> =20
->  	/* Check openat2(2) support. */
->  	fd =3D sys_openat2(AT_FDCWD, ".", &how);
+[ ... ]
 
-[Severity: Medium]
-Does this break building the openat2 selftests when usr/include headers
-have not been installed?
+> diff --git a/include/linux/ofd_seals.h b/include/linux/ofd_seals.h
+> index 330dd5f2c8e97..da740e08e528a 100644
+> --- a/include/linux/ofd_seals.h
+> +++ b/include/linux/ofd_seals.h
+> @@ -6,8 +6,11 @@
+>  #include <linux/fcntl.h>
+>  #include <linux/fs.h>
+> =20
+> -/* The seals that each kind of file takes. */
+> -#define OFD_SEALS_FILE		0
+> +/*
+> + * The seals that each kind of file takes.  A directory takes none, beca=
+use
+> + * openat(fd, ".") gives a new open file that would not have them.
+> + */
+> +#define OFD_SEALS_FILE		F_OFD_SEAL_REOPEN
+>  #define OFD_SEALS_DIR		0
+>  #define OFD_SEALS_SOCK		OFD_SEALS_FILE
 
-tools/include/uapi/linux/openat2.h still defines a 24-byte struct
-open_how without the seals field.  The openat2 selftest Makefile falls
-back to TOOLS_INCLUDES, so building without installed headers picks up
-that stale copy and fails this BUILD_BUG_ON.
+[Severity: Critical]
+Can enabling F_OFD_SEAL_REOPEN here trigger a NULL pointer dereference in
+ofd_seals_known() when openat2() is called on a nonexistent path?
+
+With OFD_SEALS_FILE non-zero, openat2() with O_RDONLY and
+seals =3D F_OFD_SEAL_REOPEN now passes build_open_flags() and reaches
+do_open().  For an uncached nonexistent path, non-RCU lookup installs a
+negative dentry in nd->path, and do_open() calls ofd_seals_valid() before
+may_open() checks for a NULL inode:
+
+fs/ofd_seals.c:ofd_seals_known() {
+	if (d_is_dir(dentry))
+		return OFD_SEALS_DIR;
+	if (S_ISSOCK(d_inode(dentry)->i_mode))
+		return OFD_SEALS_SOCK;
+	return OFD_SEALS_FILE;
+}
+
+For a negative dentry, d_is_dir() is false and d_inode(dentry)->i_mode
+dereferences NULL, allowing an unprivileged local user to crash the kernel.
+Skipping ofd_seals_valid() on a negative dentry (or checking it after
+may_open() rejects a NULL inode with -ENOENT) would avoid both the crash
+and misreporting -EINVAL instead of -ENOENT.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-b4-ofd-sea=
-ls-v3-0-93593b025d9b@bacik.io?part=3D3
+ls-v3-0-93593b025d9b@bacik.io?part=3D4
