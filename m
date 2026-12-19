@@ -1,70 +1,77 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797693448;
-	b=bCohGzVVBe0Lkj/YV7rq2wtjQsTsWeEj09KvXJcNr4xTrP02S+9ENCOs5SUxBopv4mGK
-	 ZCeYH5nOdnrLOhlu5v0ED8MBsMG+MG4Bv6T9bVz+Q2yCf0k9MkO+UXycMKbXnPGjMmGAe
-	 AXbT4bUtfZ/JWR3NrFaDBCWFcvIcqOeHk7T267VQ6BixKdjXQfIkpMLud2x1oWKc9kc8+
-	 12QyN2PovBTYHDaXhmcvw1wIyeUcYZzqEgId6wLrTpv5vLVLHRU2ZuhVPj7kMrxwHUEhA
-	 RA95McCkzuhCMKpkxnSaY/wUXeH2qoXJVQkX4S9h5TUEg3pEh+Qgmumo7FRONVlLcMw==
+	t=1797694214;
+	b=33SPuIJzAgTIp3ebBf66m9Tsy5A3FlXROzjLW2IfqL8vVTnS9R4C07ySaG4ecbhgQSGK
+	 d4kqXBE3WmsLDf3mlApk0DvPMSZgtHTrUDn1W2hbib2T7Q2DGxvUACtMfwSUWEgxLD5Ci
+	 0POdXHUOOTA+qS31nsYpddwIr3x+YLrZRzzEhJaASoL4ySKEAkaf9Zx+ik2ZLMG7KnFI8
+	 Opk5si3RXWloCId5g2XeZJG4UR1svT/QSV19jbyBsERwwJe/nDMNYDceL2FUmOoCsUtjk
+	 Wvwihp8R3Tak214ML6gMAeFmeaUVJVJXzrshvlUoqvlY92yYCj8JZ0wc88n57ZvtArA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797693448;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=/wWvrowLil+HrkWjURCGtlhmMtXJ3c0hMB42W0rSuWk=;
-	b=yQZxIigLhXu6UA9bBWEIuK9rpl/goVS8XRj/lx/pCViR8geaPQdi519kfn6HTSfBU3Ez
-	 GCo5F/fUzjOF1RjpcFcFm47adA9C34tWyXvr0igxUy1LAwWGqwONuRa0uhBGfApqr6k6j
-	 Q+qWsh7NrCeDzRrVW5k4zZJJocnyY95vYpRix3arXgV6DRszxV6fvRZ3E6b+z+XMO4dDd
-	 wMg5B9jefw8v/MWqXqF+5I8Esp0Ie8T15zDyulQvKL67kjqYfYxJPm4Uw4Pav3LwkaLHu
-	 UhNmuQU15LlnaCPN9sTrY+H0jcV0o6poasR4qTFbRPgcdt6JKyaopnDqvMTgH4QQJow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797694214;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=DAPQmEtpj5CDMZwAIANTuRfD0i659eI+HrhIVYDw364=;
+	b=D+mQCVOOFqK1MtkmPzdM92eyoGyimb+e2GfKdcXtIjp38OdddkEIsMJY1b9jpLG9IhdD
+	 9lnqpu0+Zv00ne68ir4g6oIZrVo+DgNV/CrJNnhODOgRXRctfavNpOsKbeSplh5Yz1tWP
+	 pCh3xVZIihAfDu7HmS9bKV04NMwHluPhI0Q3AAsJeSXE0sESZ/X5dqwxly3q0gW9y8nBL
+	 FGToqZzeg0hoXseuWLJqBAqj/ZH1usbaeSFvSU4Z8t/xiM+AB4Sm3znIoW0tFPk/mnNBm
+	 KUmYrcOWBkw7fW2ZymzaVcCJ9rFmNwzGpTT+4igw0FbvXVqMxt+nJ9xHwXGwfNE47RQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BzSBfn7j;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hTZsc4oK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69A9D606A32F;
-	Sat, 19 Dec 2026 15:17:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id E0C88606A32F;
+	Sat, 19 Dec 2026 15:30:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BzSBfn7j
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A47981F000DE;
-	Sat, 19 Dec 2026 15:17:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hTZsc4oK
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id D24931F000D9;
+	Sat, 19 Dec 2026 15:30:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797693448;
-	bh=/wWvrowLil+HrkWjURCGtlhmMtXJ3c0hMB42W0rSuWk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=BzSBfn7jukXl+l/FhjIOqrtRwEOj+4z4ifhjFbR2xt43w7oG+93oX7b9nHcT8QjiI
-	 3/dKPq5VVNqyJ0HLHTsKtTpF/4ovxXz+sa538skTMPcAznb6YrtW8AUcSOLJgAZJja
-	 G6oUPs9vPkCrYEsRa312StjujllW/y3fgpiq0W/VbV8YDxY3v9076+2ujHtxHMqApV
-	 D9Y8U3j2SQyl17VdOET9CtHcgVfQOeh6XvYn0l9ck40GVawnLbR0X2v4Sa/1KllVLz
-	 c8ckBMAMqLeuIo/VMcF5nyunwbrxMVBihZciEHNesap2WuUdBsPo6828UsKrMXNwls
-	 Skv/E/epgCgCw==
-Message-ID: <sashiko-outbox-279590@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC v3 15/15] selftests: test the seals of sockets
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Josef Bacik" <josef@bacik.io>, "Christian Brauner" <brauner@kernel.org>, "Alexander
- Viro" <viro@zeniv.linux.org.uk>
-Cc: "Jan Kara" <jack@suse.cz>, "Jeff Layton" <jlayton@kernel.org>, "Chuck
- Lever" <cel@kernel.org>, "Amir Goldstein" <amir73il@gmail.com>, "Miklos
- Szeredi" <miklos@szeredi.hu>, "Aleksa Sarai" <aleksa@amutable.com>, "Alexander
- Mikhalitsyn" <alexander@mihalicyn.com>, "Jann Horn" <jannh@google.com>, "Kees
- Cook" <kees@kernel.org>, "Andy Lutomirski" <luto@kernel.org>,
- =?utf-8?b?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, =?utf-8?b?R8O8?=
- =?utf-8?b?bnRoZXIgTm9hY2s=?= <gnoack@google.com>, "Colin Walters" <walters@verbum.org>, "Paul
- Moore" <paul@paul-moore.com>, "Serge Hallyn" <sergeh@kernel.org>, "David
- Howells" <dhowells@redhat.com>, "Jarkko Sakkinen" <jarkko@kernel.org>, "Jens
- Axboe" <axboe@kernel.dk>, "Eric Dumazet" <eric.dumazet@gmail.com>, "Kuniyuki
- Iwashima" <kuniyu@google.com>, "Paolo Abeni" <pabeni@redhat.com>, "Willem
- de Bruijn" <willemb@google.com>, "David S. Miller" <davem@davemloft.net>, "Jakub
- Kicinski" <kuba@kernel.org>, "Simon Horman" <horms@kernel.org>, "Greg
- Kroah-Hartman" <gregkh@linuxfoundation.org>, linux-security-module@vger.kernel.org, keyrings@vger.kernel.org
-In-Reply-To: <20261218-b4-ofd-seals-v3-15-93593b025d9b@bacik.io>
-References: <20261218-b4-ofd-seals-v3-0-93593b025d9b@bacik.io>
- <20261218-b4-ofd-seals-v3-15-93593b025d9b@bacik.io>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797694213;
+	bh=DAPQmEtpj5CDMZwAIANTuRfD0i659eI+HrhIVYDw364=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=hTZsc4oKx8IjTOQE03QCS+DEEuKI6+mIaLYmYsIh8vrGwWyCBGPOz/rKRFbgq9Xyl
+	 2a844t5euO8rPcDYUw0B61r7x1qIRC7OkDFK1179LHPBOObB6XsUmbIBg5bRCJvy3I
+	 dd5+cBPYDPflUmzcvNKpiK318vn3avtj0yMfdB/MqJWqcRZIYTjW1hJg9P3JgyQ5x3
+	 vaTXuUnhKflGOqE/ogMCWqHLaYqRdq+9FsKg0DKCtIPHZaUHeqm+P1xjnvbFAv2c6T
+	 XJ6qKq+Q/d8pDjxx6qmbRe0CGxgmDl/H0KcrPn1T6oipXKrS3HMQFvInwLQzjF0xw/
+	 47gb5o8J1+n7g==
+Date: Sat, 19 Dec 2026 12:42:12 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: keyrings@vger.kernel.org
+Cc: linux-crypto@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-hardening@vger.kernel.org, linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	Ahmad Fatoum <a.fatoum@pengutronix.de>,
+	Ard Biesheuvel <ardb@kernel.org>, David Gstir <david@sigma-star.at>,
+	David Howells <dhowells@redhat.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
+	Hannes Reinecke <hare@kernel.org>,
+	James Bottomley <James.Bottomley@hansenpartnership.com>,
+	James Morris <jmorris@namei.org>,
+	"Jason A. Donenfeld" <Jason@zx2c4.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>,
+	Kees Cook <kees@kernel.org>, Matthew Garrett <matthewg@nvidia.com>,
+	Mimi Zohar <zohar@linux.ibm.com>, Paul Moore <paul@paul-moore.com>,
+	Peter Huewe <peterhuewe@gmx.de>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Sumit Garg <sumit.garg@kernel.org>,
+	Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
+Subject: Re: [PATCH v5 38/38] selftests: trusted-keys: Exercise TPMKey
+ policies and key recovery
+Message-ID: <ayZfhD86HpQaLfTU@kernel.org>
+References: <20261217235106.2732079-1-jarkko@kernel.org>
+ <20261217235106.2732079-39-jarkko@kernel.org>
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -74,253 +81,107 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 15:17:26 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217235106.2732079-39-jarkko@kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 8 potential
-issues to consider:
-- [Low] selftests/ofd_seals: compat_entry() skips on int80_works() error
-  return
-- [Low] selftests/ofd_seals: missing stddef.h include for offsetof() in
-  addr.c
-- [Low] selftests/ofd_seals: ring_init() callers use errno and bypass
-  ring_exit()
-- [Low] selftests/ofd_seals: failed EXPECT_EQ send/recv can hang or
-  close invalid fd
-- [Low] selftests/ofd_seals: SO_DEVMEM_DONTNEED fallback 80 is wrong on
-  parisc/sparc
-- [Low] selftests/ofd_seals: owner_stays() probes CAP_CHOWN with
-  hardcoded uid/gid 1
-- [Low] selftests/ofd_seals: ring_run_sqe() conflates ring errors with
-  CQE results
-- [Low] selftests/ofd_seals: in_child() duplicates wait_for() from
-  ofd_seals_test.h
---
+On Fri, Dec 18, 2026 at 01:51:06AM +0200, Jarkko Sakkinen wrote:
+> From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
+> 
+> The TPM2 command tests bypass the trusted key type. Use tpm2sh 1.5.1 and
+> OpenSSL to create TPMKey files and load them through keyctl. Check that
+> the recovered key decrypts a dm-crypt volume. For example, run the
+> SHA-384 PolicyOR recovery case with an empty owner authorization:
+> 
+>   TRUSTED_KEYS_EMPTY_OWNER=1 ./validate.sh -t 0x09
+> 
+> Link: https://lore.kernel.org/r/20261214021420.1799762-1-jarkko@kernel.org/
+> Link: https://lore.kernel.org/r/f93c6958f38149d82a46a205e94842cd69209dac.camel@HansenPartnership.com/
+> Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 
-commit 50fce7066c5d751f3de6bcdf4723aae936d8fa45
-Author: Josef Bacik <josef@bacik.io>
+tpm2sh v1.7.3 has experimental Remote Attestation subcommands, which
+are still experimental and I might do incompatible cli changes to
+them even between patchlevel versions.
 
-selftests: test the seals of sockets
+E.g., here's an attestation client and server in bash and socat:
 
-This commit adds selftests for F_OFD_SEAL_ADDR and F_OFD_SEAL_SOCKOPT
-covering standard socket calls, io_uring, and 32-bit compatibility
-syscalls, along with shared loopback and helper utilities in sock_util.h.
+	#!/usr/bin/env bash
+	set -euo pipefail
+	umask 077
 
-> diff --git a/tools/testing/selftests/ofd_seals/addr.c b/tools/testing/sel=
-ftests/ofd_seals/addr.c
-> new file mode 100644
-> index 0000000000000..efc537dc593b0
-> --- /dev/null
-> +++ b/tools/testing/selftests/ofd_seals/addr.c
+	ca=$(realpath -e -- "${1:?usage: bash attest.sh CA_DIR BASELINE [EVENT_LOG]}")
+	baseline=$(realpath -e -- "${2:?trusted PCR baseline required}")
+	log=/sys/kernel/security/tpm0/binary_bios_measurements
+	log=$(realpath -e -- "${3:-$log}")
+	tmp=$(mktemp -d)
+	port=23230
+	pcrs=sha256:0,2,7
+	trap 'if [[ -n ${pid:-} ]]; then kill "$pid" 2>/dev/null || :; fi
+	      rm -rf -- "$tmp"' EXIT
+	mkdir -- "$tmp/client" "$tmp/server"
 
-[ ... ]
+	send() { base64 -w0 -- "$1"; printf '\n'; }
+	recv() {
+	    local line
+	    IFS= read -r -t 90 -n 8388609 line
+	    [[ -n $line && ${#line} -le 8388608 ]]
+	    printf '%s' "$line" | base64 -d > "$1"
+	}
+	reject() { printf 'REJECT\n'; exit 1; }
 
-> +TEST(unix_datagram)
-> +{
-> +	struct sockaddr_un sun =3D { .sun_family =3D AF_UNIX };
-> +	int sv[2], fd;
-> +	char c;
-> +
-> +	/* An abstract name, so nothing is left in a directory. */
-> +	snprintf(sun.sun_path + 1, sizeof(sun.sun_path) - 1, "ofd-seals-%d",
-> +		 getpid());
-> +	fd =3D socket(AF_UNIX, SOCK_DGRAM, 0);
-> +	ASSERT_LE(0, fd);
-> +	ASSERT_EQ(0, bind(fd, (struct sockaddr *)&sun,
-> +			  offsetof(struct sockaddr_un, sun_path) + 1 +
-> +			  strlen(sun.sun_path + 1)));
-> +	ASSERT_EQ(0, socketpair(AF_UNIX, SOCK_DGRAM, 0, sv));
-> +	ASSERT_EQ(0, seal(sv[0], F_OFD_SEAL_ADDR));
-> +	EXPECT_EQ(-1, sendto(sv[0], "n", 1, 0, (struct sockaddr *)&sun,
-> +			     offsetof(struct sockaddr_un, sun_path) + 1 +
-> +			     strlen(sun.sun_path + 1)));
+	server() {
+	    cd -- "$tmp/server"
+	    local nonce
+	    recv enrollment.pem
+	    tpm2sh challenge enrollment.pem --ca "$ca" --offline \
+		--secret expected.bin -O challenge.bin >&2 || reject
+	    send challenge.bin
+	    recv response.bin
+	    cmp -s expected.bin response.bin || reject
+	    rm -- expected.bin response.bin challenge.bin
 
-[Severity: Low]
-Does addr.c need to include <stddef.h> for offsetof()?  None of the headers
-it includes pull in <stddef.h> directly, so this can fail to compile on
-musl libc or under strict POSIX headers.
+	    nonce=$(openssl rand -hex 32)
+	    printf '%s %s\n' "$nonce" "$pcrs"
+	    recv quote.bin
+	    recv boot.log
+	    tpm2sh verify enrollment.pem --nonce "$nonce" --baseline "$baseline" \
+		--event-log boot.log -I quote.bin >&2 || reject
+	    printf 'OK\n'
+	}
 
-[ ... ]
+	client() {
+	    cd -- "$tmp/client"
+	    export TPM2SH_VTPM="$PWD/cache"
+	    local ek ak nonce selection verdict
+	    ek=$(tpm2sh create-primary --ek rsa-2048:sha256)
+	    tpm2sh create "$ek" ecc-nist-p256:sha256:ecdsa -O ak.tpm \
+		--enrollment enrollment.pem >&2
+	    ak=$(tpm2sh load "$ek" -I ak.tpm)
+	    send enrollment.pem
+	    recv challenge.bin
+	    tpm2sh activate "$ak" -I challenge.bin -O response.bin >&2
+	    send response.bin
+	    rm -- response.bin challenge.bin
 
-> +TEST(io_uring)
-> +{
-> +	struct sockaddr_in sin, to;
-> +	struct io_uring_sqe sqe;
-> +	struct ring ring;
-> +	int fd, rfd;
-> +
-> +	if (ring_init(&ring))
-> +		SKIP(return, "no io_uring: %s", strerror(errno));
+	    read -r -t 90 -n 128 nonce selection
+	    [[ $nonce =~ ^[0-9a-f]{64}$ && $selection == "$pcrs" ]]
+	    cp -- "$log" boot.log
+	    tpm2sh quote "$ak" --nonce "$nonce" --pcrs "$selection" -O quote.bin >&2
+	    send quote.bin
+	    send boot.log
+	    IFS= read -r -t 90 -n 16 verdict
+	    [[ $verdict == OK ]]
+	    printf 'Attestation accepted\n' >&2
+	}
 
-[ ... ]
+	export ca baseline log tmp pcrs
+	export -f send recv reject server client
+	socat "TCP4-LISTEN:$port,bind=127.0.0.1" \
+	    'EXEC:bash -euo pipefail -c server,nofork' &
+	pid=$!
+	socat "TCP4:127.0.0.1:$port,retry=20,interval=0.1,connect-timeout=1" \
+	    'EXEC:bash -euo pipefail -c client,nofork'
+	wait "$pid"
+	unset pid
 
-> +	close(fd);
-> +	close(rfd);
-> +	close(ring.fd);
-> +}
-
-[Severity: Low]
-Should this check the negative error returned by ring_init() and tear down
-with ring_exit(&ring)?
-
-ring_init() saves -errno before calling close(r->fd) on mmap failure and
-returns that value, so formatting thread-local errno can report a stale or
-clobbered error.  Calling close(ring.fd) also bypasses the shared
-ring_exit() helper in ofd_seals_test.h.  The same applies to
-io_uring_accept() here and TEST(io_uring) in sockopt.c.
-
-[ ... ]
-
-> +#ifdef __x86_64__
-> +TEST(compat_entry)
-> +{
-> +	struct sockaddr_in *sin =3D low_page();
-> +	int fd;
-> +	long ret;
-> +
-> +	ASSERT_NE(NULL, sin);
-> +	fd =3D socket(AF_INET, SOCK_STREAM, 0);
-> +	ASSERT_LE(0, fd);
-> +	loopback(sin, 0);
-> +	if (int80_works() !=3D 1)
-> +		SKIP(return, "no 32-bit system calls on this kernel");
-
-[Severity: Low]
-Can this mask an int80_works() failure as a skip?
-
-int80_works() returns 0 when 32-bit emulation is unavailable and -1 when
-fork()/waitpid() fails or int 0x80 returns an unexpected PID without
-faulting.  Checking !=3D 1 skips on -1 instead of failing the test.  The sa=
-me
-check appears in TEST(compat_entry) in sockopt.c.
-
-[ ... ]
-
-> diff --git a/tools/testing/selftests/ofd_seals/sock_util.h b/tools/testin=
-g/selftests/ofd_seals/sock_util.h
-> new file mode 100644
-> index 0000000000000..3165f6d997a34
-> --- /dev/null
-> +++ b/tools/testing/selftests/ofd_seals/sock_util.h
-
-[ ... ]
-
-> +static inline int in_child(int (*fn)(int), int fd)
-> +{
-> +	int status;
-> +	pid_t pid =3D fork();
-> +
-> +	if (pid < 0)
-> +		return -1;
-> +	if (!pid)
-> +		_exit(fn(fd));
-> +	if (waitpid(pid, &status, 0) !=3D pid || !WIFEXITED(status))
-> +		return -1;
-> +	return WEXITSTATUS(status);
-> +}
-
-[Severity: Low]
-Can in_child() reuse wait_for(pid) from ofd_seals_test.h instead of
-duplicating the waitpid() and WIFEXITED()/WEXITSTATUS() logic?
-
-> +
-> +/* Run the request in @sqe and return its result: what the call would re=
-turn. */
-> +static inline int ring_run_sqe(struct ring *r, const struct io_uring_sqe=
- *sqe)
-> +{
-> +	int res, err;
-> +
-> +	*ring_sqe(r) =3D *sqe;
-> +	err =3D ring_run(r, &res);
-> +	return err ? err : res;
-> +}
-
-[Severity: Low]
-Can ring_run_sqe() hide a ring_run() transport failure as an expected CQE
-result?
-
-ring_run() returns negative errors from io_uring_enter() separately from
-the CQE result in *res, but ring_run_sqe() merges them.  In addr.c's
-TEST(io_uring), where fd is sealed before any SQE runs and every check
-expects -EPERM, an io_uring_enter() failure with -EPERM would silently pass
-all four assertions without exercising F_OFD_SEAL_ADDR.
-
-[ ... ]
-
-> diff --git a/tools/testing/selftests/ofd_seals/sockopt.c b/tools/testing/=
-selftests/ofd_seals/sockopt.c
-> new file mode 100644
-> index 0000000000000..3141b9bf1955f
-> --- /dev/null
-> +++ b/tools/testing/selftests/ofd_seals/sockopt.c
-
-[ ... ]
-
-> +#ifndef SO_DEVMEM_DONTNEED
-> +#define SO_DEVMEM_DONTNEED	80
-> +#endif
-
-[Severity: Low]
-Is hardcoding SO_DEVMEM_DONTNEED to 80 safe on parisc and sparc?
-
-SO_DEVMEM_DONTNEED is architecture-specific (0x4050 on parisc, 0x0059 on
-sparc).  When libc headers do not define it, passing 80 to setsockopt() in
-TEST(setsockopt_refused) is rejected by do_sock_setsockopt() with EPERM,
-causing EXPECT_NE(EPERM, errno) to fail.  Including <asm/socket.h> would
-pick up the right value.
-
-[ ... ]
-
-> +TEST(owner_stays)
-> +{
-> +	int fd =3D socket(AF_INET, SOCK_DGRAM, 0), path;
-> +	char link[64], old[64];
-> +	struct stat st;
-> +
-> +	ASSERT_LE(0, fd);
-> +	if (fchown(fd, 1, 1))
-> +		SKIP(return, "may not give a socket away: %s", strerror(errno));
-> +	snprintf(link, sizeof(link), "/proc/self/fd/%d", fd);
-> +	path =3D open(link, O_PATH);
-> +	ASSERT_LE(0, path);
-> +	snprintf(old, sizeof(old), "/proc/self/fd/%d", path);
-> +	ASSERT_EQ(0, chown(old, 2, 2));
-
-[Severity: Low]
-Can the fchown(fd, 1, 1) probe pass when the test lacks CAP_CHOWN or
-mapped IDs?
-
-If the test runs unprivileged as uid/gid 1, fchown(fd, 1, 1) is a no-op
-that succeeds without CAP_CHOWN, so the later chown(old, 2, 2) fails with
-EPERM instead of skipping.  In a user namespace where 1 is mapped but 2 or
-3 is not, chown(old, 2, 2) or fchown(fd, -1, 3) similarly fails with
-EINVAL instead of skipping.
-
-[ ... ]
-
-> +	EXPECT_EQ(1, sendmsg(sv[0], &msg, 0));
-> +	memset(&u, 0, sizeof(u));
-> +	msg.msg_controllen =3D sizeof(u.buf);
-> +	iov.iov_base =3D &byte;
-> +	EXPECT_EQ(1, recvmsg(sv[1], &msg, 0));
-> +	EXPECT_EQ('c', byte);
-> +	cmsg =3D CMSG_FIRSTHDR(&msg);
-> +	ASSERT_NE(NULL, cmsg);
-> +	EXPECT_EQ(SCM_RIGHTS, cmsg->cmsg_type);
-> +	memcpy(&copy, CMSG_DATA(cmsg), sizeof(int));
-> +	close(copy);
-
-[Severity: Low]
-Should these sendmsg(), recvmsg(), and SCM_RIGHTS checks use ASSERT_EQ
-instead of EXPECT_EQ?
-
-If sendmsg() fails, execution falls through into a blocking recvmsg() on
-the same thread until the harness times out.  If recvmsg() fails, u.buf
-remains zeroed with msg_controllen unchanged, so CMSG_FIRSTHDR() is
-non-NULL and close(copy) closes fd 0.  The same send/recv hang pattern
-appears in control_data() here and in udp_connected() and unix_datagram()
-in addr.c.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-b4-ofd-sea=
-ls-v3-0-93593b025d9b@bacik.io?part=3D15
+Br, Jarkko
