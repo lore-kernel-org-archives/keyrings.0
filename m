@@ -1,76 +1,71 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797692991;
-	b=NtJFMiX8mm44uFlWSp5fnHofLo/TPsF50pzSfQrS36poD505gHEaYMcJb/dOAoqRjJPe
-	 /IB2JlC5KcDAm5xuPHxH9rlB0V9yjbDGfhwLDJO3Cbg+SA0b+zIfDl/eV43T92voVJkF6
-	 IVUo6Y8zCOSkO5B7gSMVmHhR1l7+5b0qTrZZUXS0wxzZySRzw2A/uGQK7pDE0SR2MNWGf
-	 vPs4bm5fkUIAavwx0ivdpGhKxzk8xWqu6/y3NYId/aFD7eUT9mHXxonqdxCkMNEmbLOgF
-	 iMVyfRlDeImZpA3S4V1JmfmDWWcvjOgiYgF4hWzcYUOl98lI2kxP0/J1CpOxfK3Ppgg==
+	t=1797693426;
+	b=5J47G8oHu2brvLsBqCf3DMDWDlTUjOFv9R2WWFUOIbHpHXBaZOWpx0eu0q8Y16WUPtbZ
+	 6tUXAoEtaz30lddxDiaCKHRtbefnhbayTpqCblWCjXCs2g7+yWd23obTuobrtZm7GVquN
+	 KihcpNg/MY/YImQz3rk8EvBu4sMcilhGPnfgH+dSzcKekpHkiS2/dCWF9LZEn1ZvkbZnL
+	 BdS500etN/ciy8D37iWTnV6DQV3oN3m66IfIbc6hsf/W87SzxIo4F9Hr2PTtkLdTWnC0N
+	 rTC9sQQdo9OlnuwU9uajRiWx9ZjeBup7JrkLJt93chr4JKIUOccuxqUaoCFpS7d4UqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797692991;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=nPvS09hExEQUSbKarX1yKNjTQvuwSwDahhtwCxl9vBc=;
-	b=hBYWkd09JxjDYEBp8eGdSpsOWE9/GmrWwyKPuuRJbWc6EtJ8qHeBktTEOok2tvW1r5v2
-	 JOp90/A0UqMPrU0Ym6a5+DwLVfnB46BOeeiQGtgO68UtSortvezZ23Kv+F3nsdxXVoZl4
-	 PJKK4riY6y60klfJxbg7ejTU0OZuVFakUFcRAodORdpbrAHhGlrvTpkhv/kAN60jAC2fl
-	 w7FW48H3tnc+scb0xNvfDuRFWH6sYNkH5PdgG5QCXlrjfa3DiLzNmosMkaztXuvUUnR36
-	 swanSTp18oPx7NfdOvQiPjo0BBOSoT5m2NFTvzc+DNIf0O2xmT6OrV2LOEUXDyJQL5w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797693426;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=LlWYVsoS2jCfb+XcUvjrR0FIh90jw8lvEtvjJtjVzmU=;
+	b=XLQCr8tcizCjomosBtsfQdcAUkDzTHbpSkBrP9UyzwJjm2pNzfatDe188NB9hiluC6XX
+	 KcZ/Lvh/DIbrFWBwh0RcWrHTgir0hG1Gr6vDHxslh7UQu58Mn4lacOgUGXZKbciP7bNAm
+	 +C+YbxPukL8JYDkgAQNHjjYE3OYFIAKRF3af6gsAw5mpLNrzrIsTxNPSzj4oqtj1aJuUP
+	 6sHRNJ68+ex06D/jC9t1+nrM1//U94v+aIRjNIbD0fU4gV2ep9qovEsrQpbIksC872oD0
+	 5LtYzcjx3TJMxH60SbaEqxj3f9dUb5lvVx6ZKHuh9/fVcZJSCYmDlOF13FmFWHmeDcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EWd4QscN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IOrJ8boK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id D1FA2606A32F;
-	Sat, 19 Dec 2026 15:09:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 984B6606A32F;
+	Sat, 19 Dec 2026 15:17:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EWd4QscN
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 0D40A1F000D9;
-	Sat, 19 Dec 2026 15:09:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IOrJ8boK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2AA601F000D9;
+	Sat, 19 Dec 2026 15:17:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797692991;
-	bh=nPvS09hExEQUSbKarX1yKNjTQvuwSwDahhtwCxl9vBc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=EWd4QscN87x7BoduotVeHbmC6D7yJ3NA0qVC4vvI2WTFa/4BJizq+gHG+i9SpmydN
-	 uQtNi+CSt3avzIM/WrEjayACfwbExDvuGBTLgvhf9U3lYpsOTgBHFOq1bnCP4rOlzL
-	 yLPXKWcX8N/iq1SlJUx73rVcwtmaYfavv9m9CajH3BFihr0YihokAcZFqGVeM0iU/s
-	 9d0jVaUBkLDgTLykU5sgGCR/U85z2yV8bbli0cmO1/IZ6+EpXAC8NiVyrE8R9Uu+9r
-	 pcE8zIFrxv+11ZzAky4BAJYeIv512cnG3NHuTbONmAYEdrFzJ2L6FVr4gtU4eefjfI
-	 RBYHRRhZ4uABQ==
-Date: Sat, 19 Dec 2026 12:21:50 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: keyrings@vger.kernel.org
-Cc: linux-crypto@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-hardening@vger.kernel.org, linux-integrity@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	Ahmad Fatoum <a.fatoum@pengutronix.de>,
-	Ard Biesheuvel <ardb@kernel.org>, David Gstir <david@sigma-star.at>,
-	David Howells <dhowells@redhat.com>,
-	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Eric Snowberg <eric.snowberg@oracle.com>,
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
-	Hannes Reinecke <hare@kernel.org>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	James Morris <jmorris@namei.org>,
-	"Jason A. Donenfeld" <Jason@zx2c4.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>,
-	Kees Cook <kees@kernel.org>, Matthew Garrett <matthewg@nvidia.com>,
-	Mimi Zohar <zohar@linux.ibm.com>, Paul Moore <paul@paul-moore.com>,
-	Peter Huewe <peterhuewe@gmx.de>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Roberto Sassu <roberto.sassu@huawei.com>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Sumit Garg <sumit.garg@kernel.org>
-Subject: Re: [PATCH v5 00/38] KEYS: trusted: Embedded TPMKey policy
-Message-ID: <ayZavgRi7GnbNXO7@kernel.org>
-References: <20261217235106.2732079-1-jarkko@kernel.org>
- <ayVjrI4vl73ewgq8@kernel.org>
- <ayXvrMMxuND785Ti@kernel.org>
+	s=k20260515; t=1797693426;
+	bh=LlWYVsoS2jCfb+XcUvjrR0FIh90jw8lvEtvjJtjVzmU=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=IOrJ8boK8IVnlkI1mMTyrpGz3t19MbIonygvSTWyRDVkjHIzBVw7zlhalDLeLH+oh
+	 n27RBcnz59JgM51dxNZUO7/IIWt6i5nKk5q8j0xbzFnIKciQFL1xW5f4hQv7AYtAZ+
+	 5Ro119eTlbSwFLQ5G2uFc9KgLahlH22aND/YjQzvK1omuW9i46LEuKE4jlFTcOg0sT
+	 4bDFGIH9a19KOqBFeihg8ZfGUeN7fNAQ8UhZ1C5tbB+s9Q3J2F1IZ0kaoVrlnYwzkG
+	 F2e1Ms2Fj0HhXx9L0TGlA/cMwJI5dYDcEuk5/Cu+rHl2R7GqjCDphaXr/PMGGlIGcg
+	 rUVx4oDlz1lpQ==
+Message-ID: <sashiko-outbox-279577@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH RFC v3 02/15] fs: add F_OFD_ADD_SEALS and
+ F_OFD_GET_SEALS
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Josef Bacik" <josef@bacik.io>, "Christian Brauner" <brauner@kernel.org>, "Alexander
+ Viro" <viro@zeniv.linux.org.uk>
+Cc: "Jan Kara" <jack@suse.cz>, "Jeff Layton" <jlayton@kernel.org>, "Chuck
+ Lever" <cel@kernel.org>, "Amir Goldstein" <amir73il@gmail.com>, "Miklos
+ Szeredi" <miklos@szeredi.hu>, "Aleksa Sarai" <aleksa@amutable.com>, "Alexander
+ Mikhalitsyn" <alexander@mihalicyn.com>, "Jann Horn" <jannh@google.com>, "Kees
+ Cook" <kees@kernel.org>, "Andy Lutomirski" <luto@kernel.org>,
+ =?utf-8?b?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, =?utf-8?b?R8O8?=
+ =?utf-8?b?bnRoZXIgTm9hY2s=?= <gnoack@google.com>, "Colin Walters" <walters@verbum.org>, "Paul
+ Moore" <paul@paul-moore.com>, "Serge Hallyn" <sergeh@kernel.org>, "David
+ Howells" <dhowells@redhat.com>, "Jarkko Sakkinen" <jarkko@kernel.org>, "Jens
+ Axboe" <axboe@kernel.dk>, "Eric Dumazet" <eric.dumazet@gmail.com>, "Kuniyuki
+ Iwashima" <kuniyu@google.com>, "Paolo Abeni" <pabeni@redhat.com>, "Willem
+ de Bruijn" <willemb@google.com>, "David S. Miller" <davem@davemloft.net>, "Jakub
+ Kicinski" <kuba@kernel.org>, "Simon Horman" <horms@kernel.org>, "Greg
+ Kroah-Hartman" <gregkh@linuxfoundation.org>, linux-security-module@vger.kernel.org, keyrings@vger.kernel.org
+In-Reply-To: <20261218-b4-ofd-seals-v3-2-93593b025d9b@bacik.io>
+References: <20261218-b4-ofd-seals-v3-0-93593b025d9b@bacik.io>
+ <20261218-b4-ofd-seals-v3-2-93593b025d9b@bacik.io>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -80,53 +75,140 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayXvrMMxuND785Ti@kernel.org>
+Date: Sat, 19 Dec 2026 15:17:04 +0000
 
-On Sat, Dec 19, 2026 at 04:45:04AM +0200, Jarkko Sakkinen wrote:
-> On Fri, Dec 18, 2026 at 06:47:40PM +0200, Jarkko Sakkinen wrote:
-> > On Fri, Dec 18, 2026 at 01:50:28AM +0200, Jarkko Sakkinen wrote:
-> > > OVERVIEW
-> > > ========
-> > > ...
-> > 
-> > All the Sashiko issues have been fixed and overall things are more
-> > polished but nothing really outstanding that would shift the big
-> > picture.
-> 
-> I'll split this into two parts: the driver improvements part and the
-> integrity part:
-> 
-> - The driver part will start from v1.
-> - The integrity part will hold and continue from v6 after the driver
->   part has been completed.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] fs: F_OFD_ADD_SEALS and ofd_seals_known() mishandle O_PATH
+  descriptors
+- [Medium] security: missing SELinux and Smack file_fcntl() checks for
+  OFD seals
+- [Medium] fs: ofd_seals_may_add() omits fsuid and fsgid privilege-drop
+  checks
+- [Low] fs: ofd_seals_in_place() leaves unopenable BPF token fds
+  impossible to seal
+--
 
-$ git diff --stat next/master..tpm-driver-improvements    |tail -1
- 24 files changed, 1192 insertions(+), 1503 deletions(-)
+commit 8f658605cedba044e21d6bc7bb591e483fc582d0
+Author: Josef Bacik <josef@bacik.io>
 
-Improves performance and stability on device node binding, resource
-manager, tpm_tis IRQ/poll path latency and zeros out post-initialization
-kalloc's i.e., fallibility will be only defined by TPM command success.
-Also, removes the patch set horrible HMAC boilerplate (will be handled
-inside `tpm_transmit_cmd()`).
+fs: add F_OFD_ADD_SEALS and F_OFD_GET_SEALS
 
-/dev/tpmr0 device handling is something I've wanted improve for long
-time so I implemented that as the cherry on top, and improved further
-patches, which are cherry picked from here.
+This commit adds per-open-file-description seals stored in struct file
+along with the F_OFD_ADD_SEALS and F_OFD_GET_SEALS fcntl() commands.
+In-place sealing via fcntl() is restricted to sockets, character devices,
+and anonymous inodes, and requires matching opener credentials or
+CAP_SYS_ADMIN in the opener's user namespace.
 
-I think this is a subset that is pretty no-brainer for anyone, and a
-better starting point overall to do integrity part later on. Now
-this patch set has no focus, regardless of quality (good or bad)
-of the patches.
+> diff --git a/fs/fcntl.c b/fs/fcntl.c
+> index d83c3f929bc61..35f4808993cbe 100644
+> --- a/fs/fcntl.c
+> +++ b/fs/fcntl.c
 
-I think that one ladder building monster patch set was mandatory
-to do at first because now I know what kind of blocks I need,
-and this helped to uplift tpm2sh maturity heavily.
+[ ... ]
 
-I mean it was mandatory if we EVER want to get this done (and
-we will).
+> @@ -558,6 +559,10 @@ static long do_fcntl(int fd, unsigned int cmd, unsig=
+ned long arg,
+>  	case F_GET_SEALS:
+>  		err =3D memfd_fcntl(filp, cmd, argi);
+>  		break;
+> +	case F_OFD_ADD_SEALS:
+> +	case F_OFD_GET_SEALS:
+> +		err =3D ofd_seals_fcntl(filp, cmd, argi);
+> +		break;
+>  	case F_GET_RW_HINT:
+>  		err =3D fcntl_get_rw_hint(filp, arg);
+>  		break;
 
-Great ending for the season...
+[Severity: Medium]
+Should selinux_file_fcntl() and smack_file_fcntl() mediate
+F_OFD_ADD_SEALS and F_OFD_GET_SEALS?
 
-Br, Jarkko
+selinux_file_fcntl() calls file_has_perm(cred, file, 0) for other
+per-file commands such as F_SETFL and F_GETFL, but omits both new
+commands and returns 0.  A confined task without fd:use can still query
+seals, or seal a shared file after setcon() preserves process_cookie.
+
+Similarly, smack_file_fcntl() enforces MAY_WRITE for F_SETOWN and
+F_SETSIG, but lets F_OFD_ADD_SEALS fall through to default and return 0
+without a MAY_WRITE check.
+
+> @@ -592,6 +597,8 @@ static int check_fcntl_cmd(unsigned cmd)
+>  	case F_GETFD:
+>  	case F_SETFD:
+>  	case F_GETFL:
+> +	case F_OFD_ADD_SEALS:
+> +	case F_OFD_GET_SEALS:
+>  		return 1;
+>  	}
+>  	return 0;
+
+[Severity: Medium]
+Is F_OFD_ADD_SEALS intended to work on O_PATH descriptors?
+
+Because ofd_seals_in_place() only checks inode->i_mode and
+IS_ANON_FILE() without checking FMODE_PATH, an O_PATH descriptor for a
+character device or filesystem Unix socket node can be sealed in place
+even though do_dentry_open() gave it empty_fops without opening it.
+
+In addition, ofd_seals_known() checks S_ISSOCK(d_inode(dentry)->i_mode)
+rather than verifying the file is an open socket, which misclassifies an
+O_PATH descriptor to a filesystem socket node as OFD_SEALS_SOCK and lets
+it accept socket-only seals.
+
+[ ... ]
+
+> diff --git a/fs/ofd_seals.c b/fs/ofd_seals.c
+> new file mode 100644
+> index 0000000000000..66ab0e3a02f84
+> --- /dev/null
+> +++ b/fs/ofd_seals.c
+
+[ ... ]
+
+> +static bool ofd_seals_in_place(const struct inode *inode)
+> +{
+> +	return IS_ANON_FILE(inode) || S_ISSOCK(inode->i_mode) ||
+> +	       S_ISCHR(inode->i_mode);
+> +}
+
+[Severity: Low]
+Does this leave unopenable pseudo-files like BPF token descriptors
+impossible to seal?
+
+bpf_token_create() allocates an unlinked S_IFREG bpffs inode without
+S_ANON_INODE and leaves inode->i_fop set to no_open_fops, which fails
+open with -ENXIO.  A BPF token fd can therefore neither be reopened via
+openat2() nor sealed in place with F_OFD_ADD_SEALS.
+
+[ ... ]
+
+> +static bool ofd_seals_may_add(const struct file *file)
+> +{
+> +	const struct cred *opener =3D file->f_cred, *cred =3D current_cred();
+> +
+> +	if (cred->process_cookie =3D=3D opener->process_cookie &&
+> +	    cred->user_ns =3D=3D opener->user_ns &&
+> +	    uid_eq(cred->euid, opener->euid) &&
+> +	    gid_eq(cred->egid, opener->egid) &&
+> +	    cap_issubset(opener->cap_permitted, cred->cap_permitted))
+> +		return true;
+> +	return ns_capable(opener->user_ns, CAP_SYS_ADMIN);
+> +}
+
+[Severity: Medium]
+Does ofd_seals_may_add() miss privilege drops via setfsuid() or
+setfsgid()?
+
+A task that drops privileges via setfsuid() or setfsgid() still passes
+this check, because cap_task_fix_setuid() only clears CAP_FS_MASK from
+cap_effective and leaves cap_permitted unchanged.
+
+That lets a lowered-privilege task irreversibly seal an open file still
+used by a more-privileged child or sibling thread.  commit_creds()
+checks fsuid and fsgid alongside euid, egid, and capabilities for the
+same reason.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-b4-ofd-sea=
+ls-v3-0-93593b025d9b@bacik.io?part=3D2
