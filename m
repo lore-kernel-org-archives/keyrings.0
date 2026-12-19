@@ -1,102 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797684050;
-	b=xVH8rLPOqRufbyPgI1qxnb0CWigTX7DgxbRJEnuK3y4ftfR1ppoQVxnWpCPkpnDZkilR
-	 wFbh/iW60RlTRrkzEQqYRPdaKsUgjuQStqyCJIApCP/oK5lhK6lJrbH4XUwuRDzOw69bf
-	 99iVG+7Y2HFCx9vssk1ieCKakEOfHxTpKZXYc+2+nFog+cxQF3wNAQirEHXA8/UC2I9ms
-	 kaIlqVf1jXvqPDfhMxvo07275QMY3AXEaARBOXALKj8FH3+ehQonGH67yGwzdllOwrpK4
-	 w3AL8/ERajeMGmfLH9+liRkP5387boakdo/30m3UIh5ysuQsSS058+Ssw6msiZJ+yGA==
+	t=1797692991;
+	b=NtJFMiX8mm44uFlWSp5fnHofLo/TPsF50pzSfQrS36poD505gHEaYMcJb/dOAoqRjJPe
+	 /IB2JlC5KcDAm5xuPHxH9rlB0V9yjbDGfhwLDJO3Cbg+SA0b+zIfDl/eV43T92voVJkF6
+	 IVUo6Y8zCOSkO5B7gSMVmHhR1l7+5b0qTrZZUXS0wxzZySRzw2A/uGQK7pDE0SR2MNWGf
+	 vPs4bm5fkUIAavwx0ivdpGhKxzk8xWqu6/y3NYId/aFD7eUT9mHXxonqdxCkMNEmbLOgF
+	 iMVyfRlDeImZpA3S4V1JmfmDWWcvjOgiYgF4hWzcYUOl98lI2kxP0/J1CpOxfK3Ppgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797684050;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Spam-Flag:X-Spam-Score:
-	 X-Spamd-Result:X-Spam-Level;
-	bh=zuFrdRIb9MLaYmMbW1H2dtQs/7/kjbTb1mWGluC2xDU=;
-	b=s/pvZA6lTS92IovPflNgt6tmcmq2OIiHtrmcNXMq7AUCiOyNXstAWFO7nv0cus09dWiH
-	 XtEWjgami5oAqhNXGVl0E1tdeDeTqx01WdWzicy4JgWnIpA1w9mS6J4RPWbwcqhCKzVEe
-	 3R02tUBMC3c8b08oq3zZRTTWW3HTgLhxLBAsr0AWRb99BDmgORgJFA0gGHkaDkkDEkwbe
-	 ebux/iMBgB4T/wpbHCFi9NyS4JO4VZCIJ4UI87HEFric8YFskKKurwgSM78OhNrOM6+ng
-	 ZYfSWtJdB0O4Ug9Tq5I2bziXe7rF/XO3FMVe+nexG5/JxnNEZYCTglsfLJwstgGMRNg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797692991;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=nPvS09hExEQUSbKarX1yKNjTQvuwSwDahhtwCxl9vBc=;
+	b=hBYWkd09JxjDYEBp8eGdSpsOWE9/GmrWwyKPuuRJbWc6EtJ8qHeBktTEOok2tvW1r5v2
+	 JOp90/A0UqMPrU0Ym6a5+DwLVfnB46BOeeiQGtgO68UtSortvezZ23Kv+F3nsdxXVoZl4
+	 PJKK4riY6y60klfJxbg7ejTU0OZuVFakUFcRAodORdpbrAHhGlrvTpkhv/kAN60jAC2fl
+	 w7FW48H3tnc+scb0xNvfDuRFWH6sYNkH5PdgG5QCXlrjfa3DiLzNmosMkaztXuvUUnR36
+	 swanSTp18oPx7NfdOvQiPjo0BBOSoT5m2NFTvzc+DNIf0O2xmT6OrV2LOEUXDyJQL5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=gbKhK3eV;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="/ZjKKBeL";
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=gbKhK3eV;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="/ZjKKBeL";
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EWd4QscN;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7DED606A32F;
-	Sat, 19 Dec 2026 12:40:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7DED606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id D1FA2606A32F;
+	Sat, 19 Dec 2026 15:09:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=gbKhK3eV;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=/ZjKKBeL;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=gbKhK3eV;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=/ZjKKBeL
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 0032A22253;
-	Sat, 19 Dec 2026 12:40:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797684041; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=zuFrdRIb9MLaYmMbW1H2dtQs/7/kjbTb1mWGluC2xDU=;
-	b=gbKhK3eVGJ4s2ZtctLwvGt2OlK+D5rDwVK/ysP72COrx12AUr30cEhiyNmI0FlH99pj9+l
-	Fb0bDdKXq8lNUdnMQO8zJlBRgY/aYbj1tMdNM0UTdfJzWvazZyHcsdgEjdlGa1F4Q4IoqX
-	D9xnv2HMeX4JKhknqhSj7xjbSOLktAI=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797684041;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=zuFrdRIb9MLaYmMbW1H2dtQs/7/kjbTb1mWGluC2xDU=;
-	b=/ZjKKBeLgJtA13pSH5QV0QZl6POJXrUB8hVkPWhDFS5eHd6JFp8GnjPkaxS2GmXKi87sVE
-	ioJJEoNc6n1KTmBA==
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797684041; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=zuFrdRIb9MLaYmMbW1H2dtQs/7/kjbTb1mWGluC2xDU=;
-	b=gbKhK3eVGJ4s2ZtctLwvGt2OlK+D5rDwVK/ysP72COrx12AUr30cEhiyNmI0FlH99pj9+l
-	Fb0bDdKXq8lNUdnMQO8zJlBRgY/aYbj1tMdNM0UTdfJzWvazZyHcsdgEjdlGa1F4Q4IoqX
-	D9xnv2HMeX4JKhknqhSj7xjbSOLktAI=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797684041;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=zuFrdRIb9MLaYmMbW1H2dtQs/7/kjbTb1mWGluC2xDU=;
-	b=/ZjKKBeLgJtA13pSH5QV0QZl6POJXrUB8hVkPWhDFS5eHd6JFp8GnjPkaxS2GmXKi87sVE
-	ioJJEoNc6n1KTmBA==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id D807E1363A;
-	Sat, 19 Dec 2026 12:40:39 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id s2VIMEd7JmvQUgAAD6G6ig
-	(envelope-from <hare@suse.de>); Sat, 19 Dec 2026 12:40:39 +0000
-Message-ID: <81c98d2a-3f72-43bd-b061-ec21a95fb00c@suse.de>
-Date: Sat, 19 Dec 2026 13:40:39 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EWd4QscN
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 0D40A1F000D9;
+	Sat, 19 Dec 2026 15:09:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797692991;
+	bh=nPvS09hExEQUSbKarX1yKNjTQvuwSwDahhtwCxl9vBc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=EWd4QscN87x7BoduotVeHbmC6D7yJ3NA0qVC4vvI2WTFa/4BJizq+gHG+i9SpmydN
+	 uQtNi+CSt3avzIM/WrEjayACfwbExDvuGBTLgvhf9U3lYpsOTgBHFOq1bnCP4rOlzL
+	 yLPXKWcX8N/iq1SlJUx73rVcwtmaYfavv9m9CajH3BFihr0YihokAcZFqGVeM0iU/s
+	 9d0jVaUBkLDgTLykU5sgGCR/U85z2yV8bbli0cmO1/IZ6+EpXAC8NiVyrE8R9Uu+9r
+	 pcE8zIFrxv+11ZzAky4BAJYeIv512cnG3NHuTbONmAYEdrFzJ2L6FVr4gtU4eefjfI
+	 RBYHRRhZ4uABQ==
+Date: Sat, 19 Dec 2026 12:21:50 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: keyrings@vger.kernel.org
+Cc: linux-crypto@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-hardening@vger.kernel.org, linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	Ahmad Fatoum <a.fatoum@pengutronix.de>,
+	Ard Biesheuvel <ardb@kernel.org>, David Gstir <david@sigma-star.at>,
+	David Howells <dhowells@redhat.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
+	Hannes Reinecke <hare@kernel.org>,
+	James Bottomley <James.Bottomley@hansenpartnership.com>,
+	James Morris <jmorris@namei.org>,
+	"Jason A. Donenfeld" <Jason@zx2c4.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>,
+	Kees Cook <kees@kernel.org>, Matthew Garrett <matthewg@nvidia.com>,
+	Mimi Zohar <zohar@linux.ibm.com>, Paul Moore <paul@paul-moore.com>,
+	Peter Huewe <peterhuewe@gmx.de>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Sumit Garg <sumit.garg@kernel.org>
+Subject: Re: [PATCH v5 00/38] KEYS: trusted: Embedded TPMKey policy
+Message-ID: <ayZavgRi7GnbNXO7@kernel.org>
+References: <20261217235106.2732079-1-jarkko@kernel.org>
+ <ayVjrI4vl73ewgq8@kernel.org>
+ <ayXvrMMxuND785Ti@kernel.org>
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -106,66 +80,53 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v12 00/11] nvme-auth: switch to use the kernel keyring
-To: Jens Axboe <axboe@kernel.dk>, Hannes Reinecke <hare@kernel.org>,
- Keith Busch <kbusch@kernel.org>, Christoph Hellwig <hch@lst.de>,
- Sagi Grimberg <sagi@grimberg.me>, Chaitanya Kulkarni <kch@nvidia.com>,
- Eric Biggers <ebiggers@kernel.org>, David Howells <dhowells@redhat.com>,
- Jarkko Sakkinen <jarkko@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
- "Gustavo A. R. Silva" <gustavoars@kernel.org>
-Cc: linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
- keyrings@vger.kernel.org, linux-doc@vger.kernel.org,
- linux-hardening@vger.kernel.org, Martin Belanger <martin.belanger@dell.com>,
- Ben Boeckel <mathstuf@gmail.com>, Martin Belanger <martin.nvme.dev@gmail.com>
-References: <20261218-dhchap-keyring-v4-v12-0-e6c531595986@kernel.org>
- <f5585ab8-0ef4-45da-938d-d8775246b0fe@kernel.dk>
-Content-Language: en-US
-From: Hannes Reinecke <hare@suse.de>
-In-Reply-To: <f5585ab8-0ef4-45da-938d-d8775246b0fe@kernel.dk>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Spam-Flag: NO
-X-Spam-Score: -11.79
-X-Spamd-Result: default: False [-11.79 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	SUSPICIOUS_RECIPS(1.50)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	XM_UA_NO_VERSION(0.01)[];
-	URIBL_BLOCKED(0.00)[imap1.dmz-prg2.suse.org:helo,suse.de:email];
-	ARC_NA(0.00)[];
-	TAGGED_RCPT(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	RCPT_COUNT_TWELVE(0.00)[22];
-	MIME_TRACE(0.00)[0:+];
-	RCVD_TLS_ALL(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	TO_DN_SOME(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	FREEMAIL_CC(0.00)[lists.infradead.org,vger.kernel.org,dell.com,gmail.com];
-	MID_RHS_MATCH_FROM(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.de:email]
-X-Spam-Level: 
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayXvrMMxuND785Ti@kernel.org>
 
-On 12/18/26 4:54 PM, Jens Axboe wrote:
-> Will you stop respinning ours after spamming with a v11?
+On Sat, Dec 19, 2026 at 04:45:04AM +0200, Jarkko Sakkinen wrote:
+> On Fri, Dec 18, 2026 at 06:47:40PM +0200, Jarkko Sakkinen wrote:
+> > On Fri, Dec 18, 2026 at 01:50:28AM +0200, Jarkko Sakkinen wrote:
+> > > OVERVIEW
+> > > ========
+> > > ...
+> > 
+> > All the Sashiko issues have been fixed and overall things are more
+> > polished but nothing really outstanding that would shift the big
+> > picture.
 > 
-yes, sorry.
+> I'll split this into two parts: the driver improvements part and the
+> integrity part:
+> 
+> - The driver part will start from v1.
+> - The integrity part will hold and continue from v6 after the driver
+>   part has been completed.
 
-Cheers,
+$ git diff --stat next/master..tpm-driver-improvements    |tail -1
+ 24 files changed, 1192 insertions(+), 1503 deletions(-)
 
-Hannes
--- 
-Dr. Hannes Reinecke                  Kernel Storage Architect
-hare@suse.de                                +49 911 74053 688
-SUSE Software Solutions GmbH, Frankenstr. 146, 90461 Nürnberg
-HRB 36809 (AG Nürnberg), GF: I. Totev, A. McDonald, W. Knoblich
+Improves performance and stability on device node binding, resource
+manager, tpm_tis IRQ/poll path latency and zeros out post-initialization
+kalloc's i.e., fallibility will be only defined by TPM command success.
+Also, removes the patch set horrible HMAC boilerplate (will be handled
+inside `tpm_transmit_cmd()`).
+
+/dev/tpmr0 device handling is something I've wanted improve for long
+time so I implemented that as the cherry on top, and improved further
+patches, which are cherry picked from here.
+
+I think this is a subset that is pretty no-brainer for anyone, and a
+better starting point overall to do integrity part later on. Now
+this patch set has no focus, regardless of quality (good or bad)
+of the patches.
+
+I think that one ladder building monster patch set was mandatory
+to do at first because now I know what kind of blocks I need,
+and this helped to uplift tpm2sh maturity heavily.
+
+I mean it was mandatory if we EVER want to get this done (and
+we will).
+
+Great ending for the season...
+
+Br, Jarkko
