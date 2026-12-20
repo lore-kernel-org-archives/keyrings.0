@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797753794;
-	b=uv/D1430tIyM73ueXR+uBVIOEky1Jg75CjTIvLnWxbHEkMYDcxQ8zem/stlde02llMnG
-	 M7+50cgnp5HpZ+KLbvmdQ9Y+HM/3LJX3tpzYLo4bPkYzUnzSyqwLm3+ZiiBLujvDLx0Zm
-	 wLGazWiqeBAUyVVtlXVZMyhEmAXmjNdV2pG/xzpXVNTaU4LEK/RZy6EeAqX6l2TK3zp+s
-	 BVEdLs83RLRl1aS+BpTdLktZybpEWX0a08Euxo0koMVQyG/BS8aPLSBS70S0dapiOkpbv
-	 2cur8IzmqzEPzlj1Q4e6GnDfB2+wuNTDmdD5ZCJOQOGwqBYUVxK4PdT34l2oS8ZrH8g==
+	t=1797763959;
+	b=Y0xYRIqPWloLpf4+V00EMhF+ZVeYJA7FAKcWVD/N0end/ax6v54MmF66EwjIpQSXADBK
+	 pTfHKQKZRGQYKa2CvQUF9WctRLGM/64BeYhdQh8UEgtDb1dGjtiT+M5uZV/P09Y36oRMw
+	 qVtIliObk1yREC62Uq3qsUSsbz9tGIeJDLdXGdDqDvFZLDXk/pVJFwrjrvAntFLnAqWt7
+	 +Itk8b4NYdrharRMwywoYdLC3ACYC7A/m6Z9iqen4bfKnpCizSP/gvE/TTxtmQ0X9GUyj
+	 mNE+H7dNYPVWmxYvqBhgyiMRUEAQi+xc2Ann/Fn+2FoUlm9n0wVeoNQweunJPJgNWHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797753794;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797763959;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=QO5bCkE0ikdQIdlTsFqftz0LPwjfu9Gjk9FpvdIx874=;
-	b=etwyNbnolcsMmqKt2qo4nVGgz8b7zM7tLJN4MQNBpIse+bHOcLZ2g8BQQSucQs3gzYrD
-	 HMiAijLnYXYNnx0k4/3976zuyqq78JtvIm9te7kb7bfZrim4zhyUry73GOh0OLxF/irkX
-	 yYb4Ubugjo3beyRA18kMDRN41NlOE7XFgtXg43PqUl+JiSZ/AP4tBbdloAnYt+LFmR6oQ
-	 4pUoW2UWZcIPYjVNBjsFG7Yrg5brkWgfpvc2Qg8bTRzOxpG8Tk06JaJ96Ny/GklYOlOd/
-	 xzScoCKqvp8kt83bJJnuqSGp3+z8lUoByipcyTpKmhAtkjatXnihmSG3n+XDmatsqsA==
+	bh=eRCYnJQUdFnEvPaUNQNQwqnSEtkPjOQ2zBUL/WorWnI=;
+	b=k5EvAg1x0rAz9XlUlvjgZMjsfc+bgGk110bgeVG4qLnuZGAVYVVlDnIJBJ1WGsm44hTP
+	 pa7uj8T9jYgfiQdNDf33LknmezG3ZWLhxXOXQOZgnTQ/ZBaBE+dqpCIO8jguUXpyE7Ssp
+	 ED8riX/bG0h3wwK3g0WNEiYxUBBrOOptBNPEvJWjbU7JvvEfudXceiCyvZ6SZ+02diVek
+	 W7HoN4P24T5dhGrKK/kLXPjT71qtG45vty57+gLpXcPvXP7zyZn84ZgCiOSrwKM9FIJ3E
+	 IpEzLsDqkivcfVhKWN9rR/Jz/mhWYTKsd5BD25AHPVhs37F2QvaiRVYwohTSUjsbuDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QAUcSo6r;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VVjeEifr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id AEB7A606A31A;
-	Sun, 20 Dec 2026 08:03:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 92E31606A31A;
+	Sun, 20 Dec 2026 10:52:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QAUcSo6r
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id C0F3A1F000D9;
-	Sun, 20 Dec 2026 08:03:13 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VVjeEifr
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id C69B81F000D9;
+	Sun, 20 Dec 2026 10:52:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797753794;
-	bh=QO5bCkE0ikdQIdlTsFqftz0LPwjfu9Gjk9FpvdIx874=;
+	s=k20260515; t=1797763959;
+	bh=eRCYnJQUdFnEvPaUNQNQwqnSEtkPjOQ2zBUL/WorWnI=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=QAUcSo6rQajMyxa+VGJCk46T9ETu0/hCGhHbmD1INK6W2WIptXwxuVsvLB2qAU8WR
-	 i08J6DMk+ViYUSpQje/TzSsOiNq6AUUZ089ij3Kzj3NP0V6rld79N5DqWlkhtohL9W
-	 Ji8WPn5gZiiptCMBOaQr/Iv1ljmRE9FZryV2X63AuIKR4cHvacjv+bUocpEFCPNqHT
-	 U3QuSwT2pvLtVNoSFs02iNRmTGCBzq2da/s+ud7rYLXM70JJwWxoHlQlAQccfXtNPt
-	 SAenz4knAkNXpgXk1tpHY8/NABXb1Ph6c1Msqz0NXyJdrhuE/OLsDhUa+bjR3+yxzw
-	 6645dGw5n59nA==
-Date: Sun, 20 Dec 2026 10:03:10 +0200
+	b=VVjeEifrSvzYxr1lY8GIbAPqK+xHNliFRzr5lrdUxHtKwB9qLf+93jnbSZ+6KoZSw
+	 yc9j9/hwwJceaclpG2I7CAgfteOEyA59x5DiwanRBZKNWwv81gbzgOboiprcSrKXoK
+	 7DXpLRcSPSsStas/AiCr29AcdUETUl5F6UfQGzbM7ozCq1+XavWiJx+t9NFMCNyLSL
+	 zv0mNGVvqwexZVt4QaIwqdEKwoQ9+AONRBsQMLNOvDpfmLNxLRXHHLPCy6/OiAe69x
+	 lQlzAUsH9TCbh/mrR9hEwyqduC2xKgruddSe+uJjPkv9IuLPHqrknGsuDoHDi2uuEU
+	 w4Mj6AQrcWpIQ==
+Date: Sun, 20 Dec 2026 12:52:35 +0200
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: keyrings@vger.kernel.org
 Cc: linux-crypto@vger.kernel.org, linux-hardening@vger.kernel.org,
@@ -69,11 +69,10 @@ Cc: linux-crypto@vger.kernel.org, linux-hardening@vger.kernel.org,
 	Shrikanth Hegde <sshegde@linux.ibm.com>,
 	Stefan Berger <stefanb@linux.vnet.ibm.com>,
 	Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
-Subject: Re: [PATCH v2 21/25] tpm2-sessions: Trim away the out-of-date
- documentation
-Message-ID: <ayeLvt7VF4gAa7Ky@kernel.org>
+Subject: Re: [PATCH v2 02/25] tpm: vtpm_proxy: Honor O_NONBLOCK on reads
+Message-ID: <ayezc_NFWte7eKo7@kernel.org>
 References: <20261220023749.2382873-1-jarkko@kernel.org>
- <20261220023749.2382873-22-jarkko@kernel.org>
+ <20261220023749.2382873-3-jarkko@kernel.org>
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -85,19 +84,44 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261220023749.2382873-22-jarkko@kernel.org>
+In-Reply-To: <20261220023749.2382873-3-jarkko@kernel.org>
 
-On Sun, Dec 20, 2026 at 04:37:44AM +0200, Jarkko Sakkinen wrote:
+On Sun, Dec 20, 2026 at 04:37:25AM +0200, Jarkko Sakkinen wrote:
 > From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 > 
-> Trim away the out-of-date documentation. It'll be replaced with up to date
-> documentation.
+> vtpm_proxy_fops_read() waits for a TPM command even when the emulator
+> sets O_NONBLOCK. If two readers wake up for the same command, the
+> second can return zero bytes because the first already cleared req_len.
 > 
+> Check req_len under buf_lock. If no command is available, return
+> -EAGAIN for O_NONBLOCK. Otherwise, wait and check req_len again after
+> acquiring buf_lock.
+> 
+> The wait condition and the status callback run without buf_lock. Use
+> atomic bit operations for the flags and pair the lockless reads of the
+> request and response lengths with WRITE_ONCE().
+> 
+> Fixes: 6f99612e2500 ("tpm: Proxy driver for supporting multiple emulated TPMs")
 > Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 
-Out of band patch that I forgot to drop. Nothing to do with this and
-meant as fixup to fold to another patch in TPMKey patch set.
+I'll drop the two tpm_vtpm_proxy patches from this series, and
+make a dedicated series for it.
 
-Will be dropped, has an implicit NAK, and can be safely ignored.
+I have more improvements for it and it is not interesting for
+the integrity features.
+
+It's main use case is e.g. SoC's in FPGA R&D/preproduction; or
+where I've seen it being used.  However, it lacks the main
+feature for this use case, which would be boot time deployment,
+which it existentially must have.
+
+With FPGA given extra slow init and constant triggering have
+devastating effect too. It's like if on ASIC we get the init
+to 50 ms then on FPGA it will be 1000 ms.
+
+Performance comes first but boot ime use case will need to
+be addressed because it actually has a niche but important
+user segement in CPU/SoC/silicon R&D, which it right now
+just serves extremely badly.
 
 Br, Jarkko
