@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797734319;
-	b=vL0sKuheCc/NuAadBpxOiAmmYZ8mOyCY28j+TEIQlRFZQi3TYusOr+kUICXqozMSixYq
-	 gAjuAb7203GI3s7WG7sbuZNm5Bg4tk6CnYzOh2j60+SLKpXalIQoEdIYLZNum0aztOdP7
-	 9nhwhDUdf7Uc7EjRdx067v4XbDV9Q/tOd6iC3vxWKaXwYMAXiQWR+iSkXN4pmcP47Ch24
-	 fNSN26i5sPmGfFHb4xBCuWNCZONTLdvbdZSxDWCEwtLKOo/qRvUfAOllxBKuG6eyHcyyj
-	 ndKJm8867rbPvT6uhvmUTq5yeO3/irb8MrZ2udrb0FXex2ADAmKYpOdf/+4rV3kB/Aw==
+	t=1797734324;
+	b=5mV4BfVEoGvekmguPgBkqVzkutQOwSPoVL0uMBbm+xMLYO+Y1Wl8OEV+AIyAk2VVdcHk
+	 3ZUWs394YcSmU90AsZCjNB/awLamHg89mwdd9qqIDT8/iqYwDS8679eN1PlySDA/34+2M
+	 9Icg67SCt7BVbxT5OJdyYSLu80eHrsZ4snAehUbF7Mfuvp2rPp0+WrnK0998gksotmETV
+	 tAfPXEk3OWVRPTA7A16tauSngsA2m5/PUa+hJHypT+3HqVbA4s6Rf7z57U0ab9HVUrGzT
+	 TqBKJzNgLq5jEOW6lelnVsgYr9ym/bGdw0loUzqRktF5eyjzhMmws/dVRDkfuVAAc6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797734319;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797734324;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=A1ndwYvCBsBt9Ov60icQN8aLsGn26u9soO9LOQal8jc=;
-	b=IMO/rWCPErNiR0dr2cOyR6CSI5Iy04sywaGg4XuSfGYrlrjlYqp416ys04gwbAEutAx3
-	 R/9sywi3ZSeaBKMcMhAV4EmNTHxCKUjHj6j28eXe3cKPf/5k5KmRtBhuAYt8Csvi/a+ff
-	 wCq7FKcCDtxIN6LfbrrUvGyAkFoK5kNdvwIbfiK2Tfp6xlp0jLSxizd9B7UJPYaur3DYl
-	 puDm4U6Uh07q4rcNGHYO2Ap0JniyD0Ww39Yy+u3dce+UogDTA6bWASeVBqDiHTSc7dZIT
-	 R/WpbPA2NDjAP/NC5MyfisuGYKL/jaJ7mjKXJebVLFkTeLceNhO/TTqEV/n55J0btzg==
+	bh=wf22quikJ6urU8bIGCKTeVJQ3BjsI/yPvgVH48z/cDE=;
+	b=gi9G/5a1rb17a18YCjPWBN0Av/5parew3tEGKy0W0vnGMC19RdDLkgS2w9isMSeSiZjq
+	 OeRw56V5XzGUUfgyo4WdS5mRfmUwrnvnA/T14lkA0IyIXaS2uaMXgQ3Ow4jiJDw9+zRVM
+	 NQHVD918+wo8sfaZTWhQgZXbSy3oz6WUe1ae25zTiD2okVB83m55BsG1C2yQPM329+5S3
+	 dJfLNV/CV4TDk6cn+TSA+LfxmuJ6jhbsGTJI5qpzF/4kO4dziXcT55NvepBU5YCJ6jSWZ
+	 8mLcBagqJE2i7qF9fbvnuCu4z3D4VPwHN0BmU3eqLpfL3Gztntd3+Q2CXV65vOOqj4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bwZvHDWa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fgwpnc7O;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id DCA37606A332;
-	Sun, 20 Dec 2026 02:38:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id E6822606A333;
+	Sun, 20 Dec 2026 02:38:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bwZvHDWa
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id EB9051F000DC;
-	Sun, 20 Dec 2026 02:38:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fgwpnc7O
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 0FB611F000DE;
+	Sun, 20 Dec 2026 02:38:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797734319;
-	bh=A1ndwYvCBsBt9Ov60icQN8aLsGn26u9soO9LOQal8jc=;
+	s=k20260515; t=1797734323;
+	bh=wf22quikJ6urU8bIGCKTeVJQ3BjsI/yPvgVH48z/cDE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bwZvHDWamZMDXlCztMx0MhcllDorPqc/CU77osY9R4PrYGfd1hKVgT8dRZ9rdil8o
-	 nzwW5v4+gifu0i1dpwiivMG/B0BhbDBSH0idRRB7vLRHjFayewJOglvYPQwXzWu4k9
-	 lY4bPlmvYXqH/U2r8TxIv+xM86yBciT8uCPP+kc9aGF0PEqZFwJnEcD4IVTbZKlaNs
-	 rRq7GXsdsGeT/rV5WhwCFUlIF+p5g3tDQN8UAwrEHfE00RUKDQPCpB921EydcXm9EX
-	 0gEMQzVTlx5TWwISkmQQMQqK2CHhxp83cs5qIgQHzal5fSnhh5u4eW+vCOzmWx+W/H
-	 F6Df6iHWoUy9w==
+	b=fgwpnc7OHrj/P85Nn18sPrEY9++An6Zc6tO+FOjb0luRGABjHC4EQmfMz8Uv5qc6O
+	 7ivk3ycyHNa9Y16PxKCgAW/QOEQgUIWDwT5hRt1pBe4L01q4zMUVOKFZ1GyCg+WO7v
+	 OLSeJVXcsdNbiP2xZUVPbwTCVquMmPWggsu3OZnfELc5ZG/awpjX7vL0ayshiGgtdG
+	 G/8EKyu9in09f9sdJQiBvjjm+BSVexwUlwArtpPYYC1zzFTIF/K/mDmSgK2mk7lVu0
+	 Ysn85q4XVhikqqpJfYHC80K6EUucYY0GB4UeZaPdX+yUXl34W21E9szgduF2ii/DHp
+	 61OMm/stjTh8w==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: keyrings@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -71,11 +71,10 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	"Serge E. Hallyn" <serge@hallyn.com>,
 	Shrikanth Hegde <sshegde@linux.ibm.com>,
 	Stefan Berger <stefanb@linux.vnet.ibm.com>,
-	Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>,
-	Jonathan McDowell <noodles@meta.com>
-Subject: [PATCH v2 09/25] tpm: Look up command attributes once per TPM space command
-Date: Sun, 20 Dec 2026 04:37:32 +0200
-Message-ID: <20261220023749.2382873-10-jarkko@kernel.org>
+	Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
+Subject: [PATCH v2 10/25] tpm: Copy only modified data in tpm2_save_space()
+Date: Sun, 20 Dec 2026 04:37:33 +0200
+Message-ID: <20261220023749.2382873-11-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261220023749.2382873-1-jarkko@kernel.org>
 References: <20261220023749.2382873-1-jarkko@kernel.org>
@@ -92,254 +91,255 @@ Content-Transfer-Encoding: 8bit
 
 From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 
-Validation, command mapping and response mapping each search the same
-command table. Look up the attributes once during validation and carry
-them through both mapping steps.
+Even a single live context costs two 16 KiB buffer copies in each
+direction. Load directly from the per-file buffers. After saving both
+objects and sessions, copy back only the bytes written to the workspace.
 
-Cc: Jason Gunthorpe <jgg@ziepe.ca>
-Cc: Jonathan McDowell <noodles@meta.com>
-Cc: linux-integrity@vger.kernel.org
-Reviewed-by: Jonathan McDowell <noodles@meta.com>
 Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 ---
- drivers/char/tpm/tpm2-cmd.c   |  4 +-
- drivers/char/tpm/tpm2-space.c | 73 ++++++++++++++---------------------
- include/linux/tpm.h           |  2 +-
- include/linux/tpm_command.h   |  3 ++
- 4 files changed, 33 insertions(+), 49 deletions(-)
+ drivers/char/tpm/tpm.h        |  6 +--
+ drivers/char/tpm/tpm2-space.c | 95 ++++++++++++++++-------------------
+ 2 files changed, 47 insertions(+), 54 deletions(-)
 
-diff --git a/drivers/char/tpm/tpm2-cmd.c b/drivers/char/tpm/tpm2-cmd.c
-index d58c306f7d93..431f4fa6111b 100644
---- a/drivers/char/tpm/tpm2-cmd.c
-+++ b/drivers/char/tpm/tpm2-cmd.c
-@@ -766,12 +766,10 @@ int tpm2_auto_startup(struct tpm_chip *chip)
+diff --git a/drivers/char/tpm/tpm.h b/drivers/char/tpm/tpm.h
+index 212ca2410c93..6bc996fe42ca 100644
+--- a/drivers/char/tpm/tpm.h
++++ b/drivers/char/tpm/tpm.h
+@@ -127,15 +127,15 @@ int tpm2_find_cc(struct tpm_chip *chip, u32 cc);
+ int tpm2_init_space(struct tpm_space *space, unsigned int buf_size);
+ void tpm2_del_space(struct tpm_chip *chip, struct tpm_space *space);
+ void tpm2_flush_space(struct tpm_chip *chip);
+-int tpm2_prepare_space(struct tpm_chip *chip, struct tpm_space *space, u8 *cmd,
+-		       size_t cmdsiz);
++int tpm2_prepare_space(struct tpm_chip *chip, const struct tpm_space *space,
++		       u8 *cmd, size_t cmdsiz);
+ int tpm2_commit_space(struct tpm_chip *chip, struct tpm_space *space, void *buf,
+ 		      size_t *bufsiz);
+ int tpm_devs_add(struct tpm_chip *chip);
+ void tpm_devs_remove(struct tpm_chip *chip);
+ int tpm2_save_context(struct tpm_chip *chip, u32 handle, u8 *buf,
+ 		      unsigned int buf_size, unsigned int *offset);
+-int tpm2_load_context(struct tpm_chip *chip, u8 *buf,
++int tpm2_load_context(struct tpm_chip *chip, const u8 *buf,
+ 		      unsigned int *offset, u32 *handle);
  
- int tpm2_find_cc(struct tpm_chip *chip, u32 cc)
- {
--	u32 cc_mask;
- 	int i;
- 
--	cc_mask = 1 << TPM2_CC_ATTR_VENDOR | GENMASK(15, 0);
- 	for (i = 0; i < chip->nr_commands; i++)
--		if (cc == (chip->cc_attrs_tbl[i] & cc_mask))
-+		if (cc == (chip->cc_attrs_tbl[i] & TPM2_CC_MASK))
- 			return i;
- 
- 	return -1;
+ void tpm_bios_log_setup(struct tpm_chip *chip);
 diff --git a/drivers/char/tpm/tpm2-space.c b/drivers/char/tpm/tpm2-space.c
-index 5b0f233db898..a3e893e85462 100644
+index a3e893e85462..d52bfc480a8a 100644
 --- a/drivers/char/tpm/tpm2-space.c
 +++ b/drivers/char/tpm/tpm2-space.c
-@@ -221,19 +221,13 @@ static bool tpm2_map_to_phandle(struct tpm_space *space, void *handle)
- 	return true;
+@@ -55,10 +55,10 @@ void tpm2_del_space(struct tpm_chip *chip, struct tpm_space *space)
+ 	kfree(space->session_buf);
  }
  
--static int tpm2_map_command(struct tpm_chip *chip, u32 cc, u8 *cmd)
-+static int tpm2_map_command(struct tpm_chip *chip, u32 attrs, u8 *cmd)
+-int tpm2_load_context(struct tpm_chip *chip, u8 *buf,
++int tpm2_load_context(struct tpm_chip *chip, const u8 *buf,
+ 		      unsigned int *offset, u32 *handle)
  {
- 	struct tpm_space *space = &chip->work_space;
- 	unsigned int nr_handles;
--	u32 attrs;
- 	__be32 *handle;
- 	int i;
- 
--	i = tpm2_find_cc(chip, cc);
--	if (i < 0)
--		return -EINVAL;
--
--	attrs = chip->cc_attrs_tbl[i];
- 	nr_handles = (attrs >> TPM2_CC_ATTR_CHANDLES) & GENMASK(2, 0);
- 
- 	handle = (__be32 *)&cmd[TPM_HEADER_SIZE];
-@@ -247,15 +241,13 @@ static int tpm2_map_command(struct tpm_chip *chip, u32 cc, u8 *cmd)
- 	return 0;
- }
- 
--static int tpm_find_and_validate_cc(struct tpm_chip *chip,
--				    struct tpm_space *space,
--				    const void *cmd, size_t len)
-+static int tpm_find_and_validate_cc(struct tpm_chip *chip, const void *cmd,
-+				    size_t len, u32 *cc_attrs)
- {
--	const struct tpm_header *header = (const void *)cmd;
--	int i;
--	u32 cc;
--	u32 attrs;
-+	const struct tpm_header *header = cmd;
- 	unsigned int nr_handles;
-+	u32 cc, attrs;
-+	int i;
- 
- 	if (len < TPM_HEADER_SIZE || !chip->nr_commands)
- 		return -EINVAL;
-@@ -264,36 +256,35 @@ static int tpm_find_and_validate_cc(struct tpm_chip *chip,
- 
- 	i = tpm2_find_cc(chip, cc);
- 	if (i < 0) {
--		dev_dbg(&chip->dev, "0x%04X is an invalid command\n",
--			cc);
-+		dev_dbg(&chip->dev, "0x%04X is an invalid command\n", cc);
- 		return -EOPNOTSUPP;
- 	}
- 
- 	attrs = chip->cc_attrs_tbl[i];
- 	nr_handles =
- 		4 * ((attrs >> TPM2_CC_ATTR_CHANDLES) & GENMASK(2, 0));
--	if (len < TPM_HEADER_SIZE + 4 * nr_handles)
--		goto err_len;
--
--	return cc;
--err_len:
--	dev_dbg(&chip->dev, "%s: insufficient command length %zu", __func__,
--		len);
--	return -EINVAL;
-+	if (len < TPM_HEADER_SIZE + 4 * nr_handles) {
-+		dev_dbg(&chip->dev, "%s: insufficient command length %zu",
-+			__func__, len);
-+		return -EINVAL;
-+	}
-+
-+	*cc_attrs = attrs;
-+	return 0;
- }
- 
- int tpm2_prepare_space(struct tpm_chip *chip, struct tpm_space *space, u8 *cmd,
- 		       size_t cmdsiz)
- {
-+	u32 attrs;
+-	struct tpm2_context *ctx;
++	const struct tpm2_context *ctx;
+ 	unsigned int body_size;
  	int rc;
--	int cc;
  
- 	if (!space)
- 		return 0;
+@@ -69,7 +69,7 @@ int tpm2_load_context(struct tpm_chip *chip, u8 *buf,
+ 	tpm_buf_init(tbuf, TPM_BUFSIZE);
+ 	tpm_buf_reset(tbuf, TPM2_ST_NO_SESSIONS, TPM2_CC_CONTEXT_LOAD);
  
--	cc = tpm_find_and_validate_cc(chip, space, cmd, cmdsiz);
--	if (cc < 0)
--		return cc;
-+	rc = tpm_find_and_validate_cc(chip, cmd, cmdsiz, &attrs);
-+	if (rc)
-+		return rc;
+-	ctx = (struct tpm2_context *)&buf[*offset];
++	ctx = (const struct tpm2_context *)&buf[*offset];
+ 	body_size = sizeof(*ctx) + be16_to_cpu(ctx->blob_size);
+ 	tpm_buf_append(tbuf, &buf[*offset], body_size);
  
- 	memcpy(&chip->work_space.context_tbl, &space->context_tbl,
- 	       sizeof(space->context_tbl));
-@@ -310,13 +301,13 @@ int tpm2_prepare_space(struct tpm_chip *chip, struct tpm_space *space, u8 *cmd,
- 		return rc;
- 	}
+@@ -158,7 +158,7 @@ void tpm2_flush_space(struct tpm_chip *chip)
+ 	tpm2_flush_sessions(chip, space);
+ }
  
--	rc = tpm2_map_command(chip, cc, cmd);
-+	rc = tpm2_map_command(chip, attrs, cmd);
- 	if (rc) {
- 		tpm2_flush_space(chip);
- 		return rc;
- 	}
+-static int tpm2_load_space(struct tpm_chip *chip)
++static int tpm2_load_space(struct tpm_chip *chip, const struct tpm_space *src)
+ {
+ 	struct tpm_space *space = &chip->work_space;
+ 	unsigned int offset;
+@@ -175,7 +175,7 @@ static int tpm2_load_space(struct tpm_chip *chip)
+ 			return -EFAULT;
+ 		}
  
--	chip->last_cc = cc;
-+	chip->last_cc_attrs = attrs;
+-		rc = tpm2_load_context(chip, space->context_buf, &offset,
++		rc = tpm2_load_context(chip, src->context_buf, &offset,
+ 				       &space->context_tbl[i]);
+ 		if (rc)
+ 			return rc;
+@@ -187,8 +187,7 @@ static int tpm2_load_space(struct tpm_chip *chip)
+ 		if (!space->session_tbl[i])
+ 			continue;
+ 
+-		rc = tpm2_load_context(chip, space->session_buf,
+-				       &offset, &handle);
++		rc = tpm2_load_context(chip, src->session_buf, &offset, &handle);
+ 		if (rc == -ENOENT) {
+ 			/* load failed, just forget session */
+ 			space->session_tbl[i] = 0;
+@@ -273,8 +272,8 @@ static int tpm_find_and_validate_cc(struct tpm_chip *chip, const void *cmd,
  	return 0;
  }
  
-@@ -356,27 +347,18 @@ static u32 tpm2_map_to_vhandle(struct tpm_space *space, u32 phandle, bool alloc)
- 	return TPM2_HT_TRANSIENT | (0xFFFFFF - i);
+-int tpm2_prepare_space(struct tpm_chip *chip, struct tpm_space *space, u8 *cmd,
+-		       size_t cmdsiz)
++int tpm2_prepare_space(struct tpm_chip *chip, const struct tpm_space *space,
++		       u8 *cmd, size_t cmdsiz)
+ {
+ 	u32 attrs;
+ 	int rc;
+@@ -286,29 +285,25 @@ int tpm2_prepare_space(struct tpm_chip *chip, struct tpm_space *space, u8 *cmd,
+ 	if (rc)
+ 		return rc;
+ 
+-	memcpy(&chip->work_space.context_tbl, &space->context_tbl,
++	memcpy(chip->work_space.context_tbl, space->context_tbl,
+ 	       sizeof(space->context_tbl));
+-	memcpy(&chip->work_space.session_tbl, &space->session_tbl,
++	memcpy(chip->work_space.session_tbl, space->session_tbl,
+ 	       sizeof(space->session_tbl));
+-	memcpy(chip->work_space.context_buf, space->context_buf,
+-	       space->buf_size);
+-	memcpy(chip->work_space.session_buf, space->session_buf,
+-	       space->buf_size);
+ 
+-	rc = tpm2_load_space(chip);
+-	if (rc) {
+-		tpm2_flush_space(chip);
+-		return rc;
+-	}
++	rc = tpm2_load_space(chip, space);
++	if (rc)
++		goto err_flush;
+ 
+ 	rc = tpm2_map_command(chip, attrs, cmd);
+-	if (rc) {
+-		tpm2_flush_space(chip);
+-		return rc;
+-	}
++	if (rc)
++		goto err_flush;
+ 
+ 	chip->last_cc_attrs = attrs;
+ 	return 0;
++
++err_flush:
++	tpm2_flush_space(chip);
++	return rc;
  }
  
--static int tpm2_map_response_header(struct tpm_chip *chip, u32 cc, u8 *rsp,
--				    size_t len)
-+static int tpm2_map_response_header(struct tpm_chip *chip, u8 *rsp)
+ static bool tpm2_add_session(struct tpm_chip *chip, u32 handle)
+@@ -456,20 +451,21 @@ static int tpm2_map_response_body(struct tpm_chip *chip, u8 *rsp, size_t len)
+ 	return 0;
+ }
+ 
+-static int tpm2_save_space(struct tpm_chip *chip)
++static int tpm2_save_space(struct tpm_chip *chip, struct tpm_space *dst)
  {
  	struct tpm_space *space = &chip->work_space;
- 	struct tpm_header *header = (struct tpm_header *)rsp;
- 	u32 phandle;
- 	u32 phandle_type;
- 	u32 vhandle;
--	u32 attrs;
--	int i;
- 
- 	if (be32_to_cpu(header->return_code) != TPM2_RC_SUCCESS)
- 		return 0;
- 
--	i = tpm2_find_cc(chip, cc);
--	/* sanity check, should never happen */
--	if (i < 0)
--		return -EFAULT;
--
--	attrs = chip->cc_attrs_tbl[i];
--	if (!((attrs >> TPM2_CC_ATTR_RHANDLE) & 1))
-+	if (!(chip->last_cc_attrs & BIT(TPM2_CC_ATTR_RHANDLE)))
- 		return 0;
- 
- 	phandle = be32_to_cpup((__be32 *)&rsp[TPM_HEADER_SIZE]);
-@@ -416,18 +398,19 @@ struct tpm2_cap_handles {
- 	__be32 handles[];
- } __packed;
- 
--static int tpm2_map_response_body(struct tpm_chip *chip, u32 cc, u8 *rsp,
--				  size_t len)
-+static int tpm2_map_response_body(struct tpm_chip *chip, u8 *rsp, size_t len)
- {
- 	struct tpm_space *space = &chip->work_space;
- 	struct tpm_header *header = (struct tpm_header *)rsp;
- 	struct tpm2_cap_handles *data;
-+	u32 cc;
- 	u32 phandle;
- 	u32 phandle_type;
- 	u32 vhandle;
+-	unsigned int offset;
++	unsigned int context_size = 0;
++	unsigned int session_size = 0;
  	int i;
- 	int j;
+ 	int rc;
  
-+	cc = chip->last_cc_attrs & TPM2_CC_MASK;
- 	if (cc != TPM2_CC_GET_CAPABILITY ||
- 	    be32_to_cpu(header->return_code) != TPM2_RC_SUCCESS) {
- 		return 0;
-@@ -525,13 +508,13 @@ int tpm2_commit_space(struct tpm_chip *chip, struct tpm_space *space,
+-	for (i = 0, offset = 0; i < ARRAY_SIZE(space->context_tbl); i++) {
++	for (i = 0; i < ARRAY_SIZE(space->context_tbl); i++) {
+ 		if (!(space->context_tbl[i] && ~space->context_tbl[i]))
+ 			continue;
+ 
+ 		rc = tpm2_save_context(chip, space->context_tbl[i],
+ 				       space->context_buf, space->buf_size,
+-				       &offset);
++				       &context_size);
+ 		if (rc == -ENOENT) {
+ 			space->context_tbl[i] = 0;
+ 			continue;
+@@ -480,13 +476,13 @@ static int tpm2_save_space(struct tpm_chip *chip)
+ 		space->context_tbl[i] = ~0;
+ 	}
+ 
+-	for (i = 0, offset = 0; i < ARRAY_SIZE(space->session_tbl); i++) {
++	for (i = 0; i < ARRAY_SIZE(space->session_tbl); i++) {
+ 		if (!space->session_tbl[i])
+ 			continue;
+ 
+ 		rc = tpm2_save_context(chip, space->session_tbl[i],
+ 				       space->session_buf, space->buf_size,
+-				       &offset);
++				       &session_size);
+ 		if (rc == -ENOENT) {
+ 			/* handle error saving session, just forget it */
+ 			space->session_tbl[i] = 0;
+@@ -496,49 +492,46 @@ static int tpm2_save_space(struct tpm_chip *chip)
+ 		}
+ 	}
+ 
++	if (context_size)
++		memcpy(dst->context_buf, space->context_buf, context_size);
++	if (session_size)
++		memcpy(dst->session_buf, space->session_buf, session_size);
++
+ 	return 0;
+ }
+ 
+ int tpm2_commit_space(struct tpm_chip *chip, struct tpm_space *space,
+ 		      void *buf, size_t *bufsiz)
+ {
+-	struct tpm_header *header = buf;
++	const struct tpm_header *header = buf;
+ 	int rc;
+ 
  	if (!space)
  		return 0;
  
--	rc = tpm2_map_response_header(chip, chip->last_cc, buf, *bufsiz);
-+	rc = tpm2_map_response_header(chip, buf);
- 	if (rc) {
- 		tpm2_flush_space(chip);
- 		goto out;
- 	}
+ 	rc = tpm2_map_response_header(chip, buf);
+-	if (rc) {
+-		tpm2_flush_space(chip);
+-		goto out;
+-	}
++	if (rc)
++		goto err_flush;
  
--	rc = tpm2_map_response_body(chip, chip->last_cc, buf, *bufsiz);
-+	rc = tpm2_map_response_body(chip, buf, *bufsiz);
- 	if (rc) {
- 		tpm2_flush_space(chip);
- 		goto out;
-diff --git a/include/linux/tpm.h b/include/linux/tpm.h
-index 0f97abc82846..be042af1135d 100644
---- a/include/linux/tpm.h
-+++ b/include/linux/tpm.h
-@@ -153,7 +153,7 @@ struct tpm_chip {
- #endif /* CONFIG_ACPI */
+ 	rc = tpm2_map_response_body(chip, buf, *bufsiz);
+-	if (rc) {
+-		tpm2_flush_space(chip);
+-		goto out;
+-	}
++	if (rc)
++		goto err_flush;
  
- 	struct tpm_space work_space;
--	u32 last_cc;
-+	u32 last_cc_attrs;
- 	u32 nr_commands;
- 	u32 *cc_attrs_tbl;
+-	rc = tpm2_save_space(chip);
+-	if (rc) {
+-		tpm2_flush_space(chip);
+-		goto out;
+-	}
++	rc = tpm2_save_space(chip, space);
++	if (rc)
++		goto err_flush;
  
-diff --git a/include/linux/tpm_command.h b/include/linux/tpm_command.h
-index 9ea1ee3cbef1..5f8cc0feb5f8 100644
---- a/include/linux/tpm_command.h
-+++ b/include/linux/tpm_command.h
-@@ -3,6 +3,7 @@
- #define __LINUX_TPM_COMMAND_H__
+ 	*bufsiz = be32_to_cpu(header->length);
  
- #include <crypto/sha2.h>
-+#include <linux/bits.h>
+-	memcpy(&space->context_tbl, &chip->work_space.context_tbl,
++	memcpy(space->context_tbl, chip->work_space.context_tbl,
+ 	       sizeof(space->context_tbl));
+-	memcpy(&space->session_tbl, &chip->work_space.session_tbl,
++	memcpy(space->session_tbl, chip->work_space.session_tbl,
+ 	       sizeof(space->session_tbl));
+-	memcpy(space->context_buf, chip->work_space.context_buf,
+-	       space->buf_size);
+-	memcpy(space->session_buf, chip->work_space.session_buf,
+-	       space->buf_size);
  
- /*
-  * == TPM 1 Family Chips ==
-@@ -258,6 +259,8 @@ enum tpm2_cc_attrs {
- 	TPM2_CC_ATTR_VENDOR	= 29,
- };
- 
-+#define TPM2_CC_MASK (BIT(TPM2_CC_ATTR_VENDOR) | GENMASK(15, 0))
+ 	return 0;
+-out:
 +
- enum tpm2_permanent_handles {
- 	TPM2_RH_NULL		= 0x40000007,
- 	TPM2_RS_PW		= 0x40000009,
++err_flush:
++	tpm2_flush_space(chip);
+ 	dev_err(&chip->dev, "%s: error %d\n", __func__, rc);
+ 	return rc;
+ }
 -- 
 2.47.3
 
