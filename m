@@ -1,65 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.36.144.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797768189;
-	b=ZO5fnhNVwx3vL0kxsOIm+KQavCzBRydbJDig8sRDUpLc9VSbakJoCb5O0wej5TAtx4so
-	 95OUxjtKEX2qijkU5maJ6HV41aFPlawroQBhHlXnQVHw5TJ9f4/st6nTwn4ogm9aU6+uA
-	 /x2qVxlDyYmERYeZly75vnyp4bWcPSL5XhksT0CrO4WRPW3DuF/5r7Hnzhai5r0Y9r/63
-	 tw35m9Y0Bq+FxhxZ0y1aOMgpnxnJJQL0RAuvBucsgVNNy9pt7aaCs5W9t8vqb4HVMCMm6
-	 HFDC77GjZo9t010dQDiu/JFYmS4fYH78ikWBQCN8eW0pN2yYOYwgw+UL0/suPQ2YfNg==
+	t=1797774916;
+	b=wXdoMy9hJu2fNnV/iuEobeBrLCvDJpxnR32YMcBP6pFVwCHW/QX4aDWh+8+4V4jnzmww
+	 RRRb1vSj3z4krCHml257AZf77D4YokQ4XUH9WM0frqZDnf3vzYgjB3usztwWENpUN68s/
+	 U1nSMW6rZ69qIc8trXH5STxZ8O4mzCQzTw7M28hqlURN5MXFpn6fEnBSYxgpUxr5/xsaL
+	 ypxO2rhxT2ZKtbPOaqJYCKgk11lPJEcFkmmqVcIUrcTou6vDKMuyCWjYNXmaK69pswySX
+	 wgEaSSzfZ3Q8Hhl6NQV9pJc2JhR7nA4oZAjOiTF3Q10wMrinOF/S2ER7AKxNSpxV26Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797768189;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=MA/RLWH06U8mJsA4jFdwSxEmpkAHFaVfLs5aJDNydX8=;
-	b=rDjFzbVxKQAXWciDxYDMbWAC2msgpvwLA+Jtvl7BjVLsIM5xtXUjCp0l64fcTYJY2AjR
-	 V3tg1MIiAPViJMBeWQs/WtVYNk8ed0BDBPE6iIGSlFgiXRm2HLZP6j+1z7u1gb/x7Qglf
-	 6/IxswDW6fVOnrFoMQPirHQMvm0/ngEaOCGzBaBrhlfzbJGTgq3wEdGOSV8Jw3oA7++am
-	 gnqMOMefeMn6VGwvtZ5zdxUIrYOXvdgYep8+3Z4WHKfZBVcq1G6ZZNf5D2ISwsOooXMsz
-	 pz32abvfCBRWY+ck6CL62jWiazYpeQzPMw3uB3M+5A7XAxRl+mF8EECkKWfYvqsuC4g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797774916;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=rc6LkCsvWEutRGeRI2NcPyZEW7iUqqqo8x+tzCi/vUE=;
+	b=IwTWHWjztglwMn3Yk0cFIrPb2P0RWclyGP6SeChIZVXr0DvdldJB0A4PaTvHm/UEHnQa
+	 K1J/HYJLPz1FHqW/ckGfWeyYgnTLMP6Hfxy654NL5c1EjrpJ4Wj35I0LtXUYB4JbFtHgA
+	 HA4ZXogK+oJTuoia0jcCx9di6D9XzS0yGI/Vr1NCmKIp66wJBd5W8xCuz8ZCPdfOAD6l9
+	 tHCBj4w8Xq0k4usmAh9CBS5/GtHMqZZUOCzlppdbBsiAnUfBOOEn3PH23G6yA8/X5NZq8
+	 +lylg+VkWIeKnPJE4mczfKLX+4u/8iRrNIzG4ewOiT2FEN5BT/TZT9aTKJ9MehaAszw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yoxcu.de;
-	spf=pass smtp.mailfrom=yoxcu.de;
-	dkim=pass header.d=yoxcu.de header.i=@yoxcu.de header.a=rsa-sha256 header.s=dkim header.b="QTS/I6Tj";
-	arc=none smtp.remote-ip=194.36.144.171
-Received: from morty.yoxcu.de (morty.yoxcu.de [194.36.144.171])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FiUEb3rg;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C4BC606A31A;
-	Sun, 20 Dec 2026 12:03:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C4BC606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=yoxcu.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yoxcu.de
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id B895E606A31A;
+	Sun, 20 Dec 2026 13:55:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=yoxcu.de header.i=@yoxcu.de header.a=rsa-sha256 header.s=dkim header.b=QTS/I6Tj
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 6832C1D83502;
-	Sun, 20 Dec 2026 13:02:53 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yoxcu.de; s=dkim;
-	t=1797768179; h=from:subject:date:message-id:to:cc:mime-version:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=MA/RLWH06U8mJsA4jFdwSxEmpkAHFaVfLs5aJDNydX8=;
-	b=QTS/I6TjmuR7NxoQdZFyuvNcONk1XEqnwHnNe4uyjaKhzNpgBuq4fWgij8gO9//7aRAj1b
-	TeThwLf9P0RxtyC9pMf6KaGt/UJDvgESnXyj+NIG6WTmYoYiq6EOvsx+6MgzAQQmxiAevk
-	oFdubXxB5Vc9tvKLDZc0N1/SyQcpbA+sYeY9NU9m8f4BIkZsz1RIJ+h83NDJWf2IU/jP9F
-	tAa/ULI4Rsfoq6+dzEb366W5mIA8/GZNfs6pETFDkCvu4dTFeqVwpYyyKNNWj5BZzyrfx7
-	AiQQ4vyGHbC8r3TYk1rljU/Te3gc6UhHmL4XBzfnNDsWDeOm+AMbA5MFUopJiA==
-From: Michael Auer <mick@yoxcu.de>
-To: Laveesh Bansal <laveeshb@laveeshbansal.com>
-Cc: Herbert Xu <herbert@gondor.apana.org.au>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FiUEb3rg
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 0A98A1F000D9;
+	Sun, 20 Dec 2026 13:55:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797774916;
+	bh=rc6LkCsvWEutRGeRI2NcPyZEW7iUqqqo8x+tzCi/vUE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=FiUEb3rgMbEdeLthKKCx7QvucWfjBlTA5xaKzwhPL1eK1fdsD8d0Vl6PFQJdYXzkM
+	 IoOkd9iU+kGmk6Fvmx2+a/nnlZRr5OP3RBibg5z5uccGg/doIZGaHkfJHoDxUpHVgI
+	 Lb9NPhixyTPCntxoGxXXi4V7AK4RnUJgGk+Seo9sMAmIQYbSJEQwZ0MWBXf4mMhX+f
+	 22pJaVPAkVIh4hWNKcfdffMiNs7qSoPA8ivGoMwHtOrB8R7gBG38nuf45Xbk3VfzBo
+	 bcU6Z0qR1T4W0bdtaPhAERmLkfsSpUDDm6bgdByQAu0IDubW7nhN4NkknmsLPUPqSm
+	 u5wDf3JBEEpTw==
+Date: Sun, 20 Dec 2026 15:55:12 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: keyrings@vger.kernel.org
+Cc: linux-crypto@vger.kernel.org, linux-hardening@vger.kernel.org,
+	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linuxppc-dev@lists.ozlabs.org,
+	linux-security-module@vger.kernel.org,
+	Ard Biesheuvel <ardb@kernel.org>,
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
 	David Howells <dhowells@redhat.com>,
-	Lukas Wunner <lukas@wunner.de>,
-	Ignat Korchagin <ignat@linux.win>,
-	"David S. Miller" <davem@davemloft.net>,
-	Maximilian Stahlberg <maximilian.stahlberg@uni-bremen.de>,
-	keyrings@vger.kernel.org,
-	linux-crypto@vger.kernel.org
-Subject: Re: [PATCH 0/2] X.509: Accept a certificate with an empty subject
-Date: Sun, 20 Dec 2026 13:02:37 +0100
-Message-ID: <20261220120240.2485763-1-mick@yoxcu.de>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261112074246.99421-1-laveeshb@laveeshbansal.com>
-References: <20261112074246.99421-1-laveeshb@laveeshbansal.com>
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
+	James Bottomley <James.Bottomley@hansenpartnership.com>,
+	James Morris <jmorris@namei.org>,
+	Jasob Gunthorpe <jason.gunthorpe@obsidianresearch.com>,
+	"Jason A. Donenfeld" <Jason@zx2c4.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>, Kees Cook <kees@kernel.org>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	Paul Moore <paul@paul-moore.com>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shrikanth Hegde <sshegde@linux.ibm.com>,
+	Stefan Berger <stefanb@linux.vnet.ibm.com>,
+	Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
+Subject: Re: [PATCH v2 02/25] tpm: vtpm_proxy: Honor O_NONBLOCK on reads
+Message-ID: <ayfeQLbAzidyTY5q@kernel.org>
+References: <20261220023749.2382873-1-jarkko@kernel.org>
+ <20261220023749.2382873-3-jarkko@kernel.org>
+ <ayezc_NFWte7eKo7@kernel.org>
+ <aye0UlSQioaDdTaC@kernel.org>
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -69,30 +84,57 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <aye0UlSQioaDdTaC@kernel.org>
 
-Hi,
+On Sun, Dec 20, 2026 at 12:56:22PM +0200, Jarkko Sakkinen wrote:
+> On Sun, Dec 20, 2026 at 12:52:39PM +0200, Jarkko Sakkinen wrote:
+> > On Sun, Dec 20, 2026 at 04:37:25AM +0200, Jarkko Sakkinen wrote:
+> > > From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
+> > > 
+> > > vtpm_proxy_fops_read() waits for a TPM command even when the emulator
+> > > sets O_NONBLOCK. If two readers wake up for the same command, the
+> > > second can return zero bytes because the first already cleared req_len.
+> > > 
+> > > Check req_len under buf_lock. If no command is available, return
+> > > -EAGAIN for O_NONBLOCK. Otherwise, wait and check req_len again after
+> > > acquiring buf_lock.
+> > > 
+> > > The wait condition and the status callback run without buf_lock. Use
+> > > atomic bit operations for the flags and pair the lockless reads of the
+> > > request and response lengths with WRITE_ONCE().
+> > > 
+> > > Fixes: 6f99612e2500 ("tpm: Proxy driver for supporting multiple emulated TPMs")
+> > > Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
+> > 
+> > I'll drop the two tpm_vtpm_proxy patches from this series, and
+> > make a dedicated series for it.
+> > 
+> > I have more improvements for it and it is not interesting for
+> > the integrity features.
+> > 
+> > It's main use case is e.g. SoC's in FPGA R&D/preproduction; or
+> > where I've seen it being used.  However, it lacks the main
+> > feature for this use case, which would be boot time deployment,
+> > which it existentially must have.
+> > 
+> > With FPGA given extra slow init and constant triggering have
+> > devastating effect too. It's like if on ASIC we get the init
+> > to 50 ms then on FPGA it will be 1000 ms.
+> 
+> This thought came up after I got "ASIC versions" init from
+> 1000 ms down to 50 ms, which is already much more acceptable.
+> It was quite horrible to work on a RISC-V SoC on FPGA with
+> the current driver few years ago.
 
-I hit the same problem with another eduroam RADIUS server (LRZ, Munich).
-Its leaf has an empty subject, the identity only in a critical
-subjectAltName, and an ECDSA P-384 key. add_key("asymmetric") returned
-EBADMSG, so iwd 3.12 could not verify the server chain and PEAP failed
-with a bad_certificate alert.
+So to put other words: I know it can be useful when you need it
+so let's fix it:
 
-I backported patch 1 to a 7.1-rc1 based kernel on a OnePlus 6 (sdm845).
-With it the leaf parses and links into a keyring restricted with
-key_or_keyring:<CA>:chain, and iwd now completes PEAP on that network,
-also on autoconnect. The ECDSA P-384 leaf is a case the new KUnit test
-does not cover.
+1. Performance and availability stuff that I'm working on now.
+2. Boot-time static executable payload.  We'll see when.
 
-Patch 2 passes 4/4 under UML on top of mainline, and x509_empty_subject
-fails with -EBADMSG when patch 1 is reverted.
+Second is a sudoku of options but it can't be as tricky as SGX
+at least. I try a bunch of approaches at one point. 
 
-Tested-by: Michael Auer <mick@yoxcu.de>
-
-I used an AI coding assistant (Claude Code) to prepare the backport and
-run the tests. The PEAP result is from my phone on the real network.
-
-Thanks,
-Michael
+Br, Jarkko
