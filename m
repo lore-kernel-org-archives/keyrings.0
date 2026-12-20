@@ -1,82 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797732814;
-	b=OSLwf+LeFECKYxIuKiCNDXktx89csKdNGj8TkaEjDMMKFCXZ9vSaJHlGi9548CrY5U20
-	 GF5/6P3pIhNsY4jivTLcR9jKlC2VCoEZ6fjbITAga6vpi8rOapE7Rr/THxtjzAA0HIHuU
-	 AWr/rfwu7V7llkNzL+camSgt9XetS4qzD/15PrRZeO3l1WXXuY9vHxt4NOKmkocDCi25g
-	 CVCwfUJISsrgwQIeKrGQTJaTXWcY/fs/a4HpQxGjJbmoSDB+pwusQRQCWpMJqgFE3mUy9
-	 ys7RamhL7ZuMeh+rmumqDstAlPDYAQBuG5loPiVvgNmM3UdTGFvDubVAvGzA+F8mVDA==
+	t=1797734283;
+	b=mDvNENMX5kKwS4RRoFTJ+JpATDOw/56by+djP3ceIMtPD/EEqmAuPyd7nEe39399MiYc
+	 BuPpTHEqL+St5WIT9uuMOTnuAIwR4nKHLMQi6oVOEsAQg+SPortvwZBlOa/qWHVupb6Ak
+	 0sXsCuOmU6eT5DZs4ilM5ldriNsYO4l/1i10LNYivAaetl7AFFIzO4941+8nTEI0yrLG7
+	 YSeetiRfZfYhfCrSZKHLmBzfKwYilCohio1+xaC7oWZSMIu3X5hTJzcz3c7iZejsb1SBM
+	 Q6ILH7tHwko55LgQIY8eohefGXC2Fo8AI+F1IJPzkg9TeWSEvx6MuIBvVk384zh12mw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797732814;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=qRErESOuOqkG298I+CYVOFljXpJGEAqfBQVX94Brsjo=;
-	b=iJXZob/RD1FfLeeqc1uRQxn5cDNi1uq2sC9c5m6/PJTvq0mMlHhw8RWPlnRtNQ5eKbR0
-	 Cg/TVCRHnkHF4fSAH6gSfelWYTnyFY5t11IArSpSofLfFZnVx599fcIjJQB277PX8oBmf
-	 m0tCyfaFmbDg0j9AI2Y7f/r9h6X3v/6UoYjysGvWdRX5JQuiV6TMfkixAhI8ip+OrSGPP
-	 MdptC3Q7KSEXoFClryDTHCZpUKywIDJWhePafkRV1BVQoCdRVDhFgvClaYG3XBSeZvIqD
-	 6FB2QyGOyckc/GLJ4mXYCtjf8lHBlsRbCB3wBvg0X3BsXueWbQkQ0k2A7U0PSH+OXDg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797734283;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=hKLz7DcoGCdwxLzBjaicES7Nme4qjx8AJzZ4+ZGnk9k=;
+	b=HptESHtT23GNkH/Cjv9HQIjeTIqjPxRgHHo+pzbOYA+uJzFJWcmkO+HdAwpLg4XKorkW
+	 0DpWzQ2FbSnpN9es05Sy8MMzi+Vf5/ABLtT2av5oAmAlcqlvz3Qkoj7zattGdEPICt62e
+	 9q02c7ACoi+J1VlDEsOrv/B0uC2P3gvBS92rLSTAb8U8mRHEmwJPoWcZZsYAPsqTXiKKe
+	 Jc/R+wN0g4OXhrGY9DQnSh3NLsyv/kody1QQxB4mgFI5o5Hf7xYkJuawPG7318ADPYbNY
+	 umIC3hDmJjAVikTbFEXR/n/0EwqCoxHTB8yDWJ6Ce1CNrKLXtfOR2Cr1daFoZ4sprtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b="otjX/+4b";
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kzCVOL4q;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66188606A32F;
-	Sun, 20 Dec 2026 02:13:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66188606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 9E8D6606A31A;
+	Sun, 20 Dec 2026 02:38:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=otjX/+4b
-Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BK0LiBL1482086;
-	Sun, 20 Dec 2026 02:13:16 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=qRErES
-	OuOqkG298I+CYVOFljXpJGEAqfBQVX94Brsjo=; b=otjX/+4be4Kir7tUd0Jjlv
-	nkOVPdK0gxMBVqxKfB8mTnDvcEWj3sX4bnH3OTGokoGeGNgvjxlXPDrUEVyp96qo
-	kSEkUcdQtGXA0PiKa3Ip9aJNJvlMUSX/GoJL+q633RP7W8XfyFzD6bAMMzacfiwV
-	U23Tst4An8AQxMdXkhUVsXKXGuRGV5XCoG/vYJ5fiUU2wW0YiTJOz5PLDVWFj0/3
-	9umzF/G2M+EnMHk5qe0FbueUGiXFl+RxNL9JVYLIylaJV53DKDoDio+UR9yYkHnO
-	RIMwIX87ZQJl8viZ2B5ZF1hQ4U3chHhbbn9FSnSyyPSaKKUeUvugg1FrPm2yVufg
-	==
-Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jnkp4u58h-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Sun, 20 Dec 2026 02:13:15 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BJN4SMh1053364;
-	Sun, 20 Dec 2026 02:13:14 GMT
-Received: from smtprelay05.dal12v.mail.ibm.com ([172.16.1.7])
-	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jnkdett5n-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Sun, 20 Dec 2026 02:13:14 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com [10.241.53.100])
-	by smtprelay05.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BK2DDM346399786
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Sun, 20 Dec 2026 02:13:14 GMT
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id D7EB7581CE;
-	Sun, 20 Dec 2026 02:13:13 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 641B9581CB;
-	Sun, 20 Dec 2026 02:13:09 +0000 (GMT)
-Received: from [9.67.74.240] (unknown [9.67.74.240])
-	by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Sun, 20 Dec 2026 02:13:09 +0000 (GMT)
-Message-ID: <d624b25a-22d2-4060-b182-4465698deb8e@linux.ibm.com>
-Date: Sun, 20 Dec 2026 07:43:07 +0530
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kzCVOL4q
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id B19131F000DA;
+	Sun, 20 Dec 2026 02:38:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797734283;
+	bh=hKLz7DcoGCdwxLzBjaicES7Nme4qjx8AJzZ4+ZGnk9k=;
+	h=From:To:Cc:Subject:Date;
+	b=kzCVOL4qCbMqGvTuQyehb1uyA38Js1ozwkpGagyDxbs+oaJciuN4kB+orCV3vRCG2
+	 /D+6n0KS8yKG8CvAB84NMKhgINFOyuxRrQqzjVX3aNFiuvcCBiz2FC+WW+gLb3xqZf
+	 Fv4kkxS1LogPawLGHzRz8fjmckGkGdLvOF000oYeu/9PpPoctxOeUcLNOEjeBXlUdm
+	 57WKW9yIdfXlHqAbHiHNjPl1Lx3G++3sgnNT40+gC8VqZxKrFpdwXbYQZEMdstOoal
+	 I75EU0dvMvCkb168zM/HFP05Hhs/lKycyvBPRLChxEBqbwlG9FR3ntDbENzFKbW1Wc
+	 a9U4nxwCbrdQw==
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: keyrings@vger.kernel.org
+Cc: Jarkko Sakkinen <jarkko@kernel.org>,
+	linux-crypto@vger.kernel.org,
+	linux-hardening@vger.kernel.org,
+	linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linuxppc-dev@lists.ozlabs.org,
+	linux-security-module@vger.kernel.org,
+	Ard Biesheuvel <ardb@kernel.org>,
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
+	James Bottomley <James.Bottomley@HansenPartnership.com>,
+	James Morris <jmorris@namei.org>,
+	Jasob Gunthorpe <jason.gunthorpe@obsidianresearch.com>,
+	"Jason A. Donenfeld" <Jason@zx2c4.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Kees Cook <kees@kernel.org>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	Paul Moore <paul@paul-moore.com>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shrikanth Hegde <sshegde@linux.ibm.com>,
+	Stefan Berger <stefanb@linux.vnet.ibm.com>
+Subject: [PATCH v2 00/25] tpm: Refurbish tpm_transmit_cmd()
+Date: Sun, 20 Dec 2026 04:37:23 +0200
+Message-ID: <20261220023749.2382873-1-jarkko@kernel.org>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -86,268 +84,141 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 7/9] pseries/plpks: add HCALLs for PKWM wrapping key
- life cycle management
-To: sashiko-reviews@lists.linux.dev, keyrings@vger.kernel.org
-Cc: maddy@linux.ibm.com, ritesh.list@gmail.com, sshegde@linux.ibm.com,
-        mpe@ellerman.id.au, npiggin@gmail.com, christophe.leroy@csgroup.eu,
-        James.Bottomley@HansenPartnership.com, jarkko@kernel.org,
-        zohar@linux.ibm.com, linux-security-module@vger.kernel.org,
-        nayna@linux.ibm.com, rnsastry@linux.ibm.com
-References: <20261216105019.981823-1-ssrish@linux.ibm.com>
- <20261216105019.981823-8-ssrish@linux.ibm.com>
- <sashiko-outbox-272954@kernel.org>
-Content-Language: en-US
-From: Srish Srinivasan <ssrish@linux.ibm.com>
-In-Reply-To: <sashiko-outbox-272954@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIwMDAwNyBTYWx0ZWRfX6sQz9LisUMq3
- gT0H5k+BlErziOxMUiFK3pZNJs9jZZk4amHOBzzwsBpCudN8KQ6WBEhwPDiC0QeOWwUM1a3IUOn
- v0cwVt51SkDFt1ea1LQ4HzyBagNBFz4=
-X-Proofpoint-GUID: 2uyrgZe5onIGlvOOz4GWJJiDoXbnZ-2h
-X-Proofpoint-ORIG-GUID: JARs6JecidzJdCPJojHmkdF1dJO97yvB
-X-Authority-Analysis: v=2.4 cv=ccZHPXDM c=1 sm=1 tr=0 ts=6b2739bc cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=VwQbUJbxAAAA:8
- a=VnNF1IyMAAAA:8 a=r2RAwybZ32dvYu1HsLoA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIwMDAwNyBTYWx0ZWRfXz+O2tWUdXptp
- 7OjuwhpGlQXp5vRNbh/BpFHoQiLSSW3ie22CP4KHFqZ80KVE2qJE4Ys7AZftQTGhAkN6M/2c4kN
- 83jhemrP3W8foluGyjIOY53GxVvTQ4nTKP0T8krV921HiDmyVEM0BjTqCiNg+ZX5kVm9+eb4HDR
- BKsIRlluJYMhfpi8Bcrm2hJyJ43QGtMeSVXCxdz3X4OyjNdkm03hDeobYci59NAM5BBRzA08dKI
- RgNaWrbQ4PdaZJ5Hgo+VKocb9Oy5ABv6M4QwN2ALSTfHJK+W1bmAfxNbrRiofE5cIa5C9A9N7gb
- M9FJueENZ/0osmKrQtFe3rrFFOADeQ6FzTXcfUJRwFKRdR8z9CA/rsdtt0H80SHKgdbo2SkjXWg
- 48FUTWBIcW2jSKy37bMNdmCc8hDLn9YixSdROrkRd4SmRauMiQrA/A8cG5ceE7SNFOV9q6hbAMm
- kRYi8OLUaFBCeatY1zA==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-19_06,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 bulkscore=0 adultscore=0 impostorscore=0 priorityscore=1501
- phishscore=0 clxscore=1015 malwarescore=0 spamscore=0 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612200007
+Content-Transfer-Encoding: 8bit
+
+OVERVIEW
+========
+
+Two things motivated this series:
+
+1. A failed 8 KiB allocation can cause the driver to skip TPM2_Shutdown
+   or leave a context loaded. Reuse one command buffer per chip instead
+   of allocating one for each command.
+2. HMAC boilerplate obscures the TPM commands in five callers. Compute
+   the command HMAC and verify the response HMAC in tpm_transmit_cmd().
+
+BREAKDOWN
+=========
+
+01-06  Unsorted bug fixes.
+07-08  TIS driver latency optimizations.
+09-13  Refurbishment of tpm2-space (/dev/tpmrmX).
+14-20  Reducing allocations with a shared chip->buf.
+21-22  Migrating TPM 2.0 HMAC boilerplate to tpm_transmit_cmd().
+23-25  Adding a new TCG subsystem.
+
+CHANGES
+=======
+
+v2:
+- Use atomic bit operations for the vTPM proxy state flags. Pair
+  lockless reads of the request and response lengths with WRITE_ONCE().
+- Include <linux/bits.h> in <linux/tpm_command.h> for BIT() and GENMASK().
+- Clarify in the commit message that only the /dev/tpmrmX cdev changes
+  parent. The sysfs hierarchy stays the same.
+- Keep buf->capacity so that the first handle after the 10-byte TPM
+  header stays aligned on a four-byte boundary. Check this at build time.
+- Validate the size of the authorization area before appending another
+  session. Reject invalid command buffers before transmission.
+- Fix the spelling of TCG_ALG_ECDSA in the commit message.
+
+VERSIONS
+========
+
+[v1] https://lore.kernel.org/r/20261220011037.1461168-1-jarkko@kernel.org/
+
+Cc: keyrings@vger.kernel.org
+Cc: linux-crypto@vger.kernel.org
+Cc: linux-hardening@vger.kernel.org
+Cc: linux-integrity@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: linuxppc-dev@lists.ozlabs.org
+Cc: linux-security-module@vger.kernel.org
+Cc: Ard Biesheuvel <ardb@kernel.org>
+Cc: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+Cc: David Howells <dhowells@redhat.com>
+Cc: Dmitry Kasatkin <dmitry.kasatkin@gmail.com>
+Cc: Eric Biggers <ebiggers@kernel.org>
+Cc: Eric Snowberg <eric.snowberg@oracle.com>
+Cc: "Gustavo A. R. Silva" <gustavoars@kernel.org>
+Cc: James Bottomley <James.Bottomley@HansenPartnership.com>
+Cc: James Morris <jmorris@namei.org>
+Cc: Jasob Gunthorpe <jason.gunthorpe@obsidianresearch.com>
+Cc: "Jason A. Donenfeld" <Jason@zx2c4.com>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>
+Cc: Kees Cook <kees@kernel.org>
+Cc: Madhavan Srinivasan <maddy@linux.ibm.com>
+Cc: Michael Ellerman <mpe@ellerman.id.au>
+Cc: Mimi Zohar <zohar@linux.ibm.com>
+Cc: Nicholas Piggin <npiggin@gmail.com>
+Cc: Paul Moore <paul@paul-moore.com>
+Cc: "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
+Cc: Roberto Sassu <roberto.sassu@huawei.com>
+Cc: "Serge E. Hallyn" <serge@hallyn.com>
+Cc: Shrikanth Hegde <sshegde@linux.ibm.com>
+Cc: Stefan Berger <stefanb@linux.vnet.ibm.com>
+
+James Bottomley (1):
+  tcg: Add hash and HMAC helpers for TCG algorithm identifiers
+
+Jarkko Sakkinen (24):
+  tpm: vtpm_proxy: Allow the emulator to retry reads and writes
+  tpm: vtpm_proxy: Honor O_NONBLOCK on reads
+  tpm: Drain callbacks when cdev registration fails
+  tpm: ibmvtpm: Release resources when probe fails
+  tpm: Validate the primary before returning its handle
+  tpm2-sessions: Reject mismatched response session attributes
+  tpm: tpm_tis: Avoid redundant TPM_STS reads after waiting for VALID
+  tpm: tpm_tis: Defer the relinquish settling period
+  tpm: Look up command attributes once per TPM space command
+  tpm: Copy only modified data in tpm2_save_space()
+  tpm: Make chip->dev the parent of the /dev/tpmrmX cdev
+  tpm: Simplify TPM2 space setup and /dev/tpmrmX cleanup
+  tpm: Allocate work_space only for /dev/tpmrmX
+  tpm2-sessions: Resolve handle names before building commands
+  tpm: Reuse a per-chip command buffer
+  tpm2-sessions: Drop TPM2_NAME_SIZE
+  tpm: Use a static parameter body in tpm2_create_primary()
+  tpm-buf: Remove sized buffer support
+  tpm-buf: Remove buf->handles
+  tpm-buf: Make tpm_buf_read*() fallible
+  tpm2-sessions: Trim away the out-of-date documentation
+  tpm: Do HMAC computation in tpm_transmit_cmd()
+  tcg: Move algorithm identifiers to linux/tcg.h
+  MAINTAINERS: Add an entry for the TCG headers
+
+ MAINTAINERS                               |  10 +
+ drivers/char/tpm/st33zp24/st33zp24.c      |   4 +-
+ drivers/char/tpm/tpm-buf.c                | 208 ++----
+ drivers/char/tpm/tpm-chip.c               |  52 +-
+ drivers/char/tpm/tpm-dev.c                |  11 +
+ drivers/char/tpm/tpm-interface.c          |  73 +-
+ drivers/char/tpm/tpm-sysfs.c              |  78 +-
+ drivers/char/tpm/tpm.h                    |  74 +-
+ drivers/char/tpm/tpm1-cmd.c               |  90 +--
+ drivers/char/tpm/tpm2-cmd.c               | 357 +++------
+ drivers/char/tpm/tpm2-sessions.c          | 867 ++++++++++------------
+ drivers/char/tpm/tpm2-space.c             | 298 +++-----
+ drivers/char/tpm/tpm_ibmvtpm.c            |  51 +-
+ drivers/char/tpm/tpm_tis_core.c           |  80 +-
+ drivers/char/tpm/tpm_tis_core.h           |   1 +
+ drivers/char/tpm/tpm_vtpm_proxy.c         | 120 +--
+ drivers/char/tpm/tpmrm-dev.c              |  14 +-
+ include/linux/tcg.h                       |  24 +
+ include/linux/tcg_hash.h                  | 157 ++++
+ include/linux/tpm.h                       |  78 +-
+ include/linux/tpm_buf.h                   |  44 +-
+ include/linux/tpm_command.h               |  44 +-
+ lib/crypto/Kconfig                        |   9 +
+ security/integrity/ima/ima_crypto.c       |   4 +-
+ security/keys/trusted-keys/trusted_tpm1.c | 138 ++--
+ security/keys/trusted-keys/trusted_tpm2.c | 172 ++---
+ 26 files changed, 1393 insertions(+), 1665 deletions(-)
+ create mode 100644 include/linux/tcg.h
+ create mode 100644 include/linux/tcg_hash.h
 
 
-On 12/16/26 5:26 PM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 7 potential
-> issues to consider:
-> - [Medium] pseries/plpks: 64KB order-4 alloc in
->    plpks_is_wrapping_key_revoked()
-> - [Medium] pseries/plpks: missing flush confirmation on revoke and
->    unrevoke
-> - [Low] pseries/plpks: plpks_get_object_labels() leaks raw format
->    without byte length
-> - [Low] pseries/plpks: _plpks_get_config() sets revokesupport before
->    validation
-> - [Low] pseries/plpks: data race on revokesupport in _plpks_get_config()
-> - [Low] pseries/plpks: plpks_get_object_labels() churns and
->    over-allocates buffers
-> - [Low] pseries/plpks: undisclosed removal of wrapping key check in
->    plpks_read_var()
-> --
->
-> commit e71fe3b53ed30c84fdd6e0f63e2862ffd825cea5
-> Author: Srish Srinivasan <ssrish@linux.ibm.com>
->
-> pseries/plpks: add HCALLs for PKWM wrapping key life cycle management
->
-> This commit adds support for H_PKS_REVOKE_OBJECT, H_PKS_UNREVOKE_OBJECT,
-> and H_PKS_GET_OBJECTLABELS along with kernel APIs to revoke, unrevoke,
-> delete, query revocation status, and list labels for PKWM wrapping keys.
->
->> diff --git a/arch/powerpc/include/asm/plpks.h b/arch/powerpc/include/asm/plpks.h
->> index 8b2ffb27db5a6..8259ca405639a 100644
->> --- a/arch/powerpc/include/asm/plpks.h
->> +++ b/arch/powerpc/include/asm/plpks.h
-> [ ... ]
->
->> +int plpks_get_object_labels(u8 **output_buf, u64 *output_count,
->> +			    char *comp_prefix);
-> [Severity: Low]
-> Should plpks_get_object_labels() return parsed label names or at least
-> an explicit output byte length instead of raw hypervisor records?
->
-> Each entry copied into *output_buf is in the raw H_PKS_GET_OBJECTLABELS
-> wire format (a 2-byte big-endian length followed by the file-private
-> struct label_attr header and the name), and output_buf_offset is
-> discarded before returning.  Callers have to open-code wire decoding
-> and skip internal label metadata without a total byte-length bound.
-> Returning structured entries such as struct plpks_var_name_list, or
-> documenting the wire format alongside an output byte length, would keep
-> the internal layout encapsulated in plpks.c.
->
->> diff --git a/arch/powerpc/platforms/pseries/plpks.c b/arch/powerpc/platforms/pseries/plpks.c
->> index d5adc563f71f0..26105b7573bcd 100644
->> --- a/arch/powerpc/platforms/pseries/plpks.c
->> +++ b/arch/powerpc/platforms/pseries/plpks.c
-> [ ... ]
->
->> @@ -315,6 +336,7 @@ static int _plpks_get_config(void)
->>   	signedupdatealgorithms = be64_to_cpu(config->signedupdatealgorithms);
->>   	wrappingfeatures = be64_to_cpu(config->wrappingfeatures);
->>   	wrapsupport = config->flags & PPC_BIT8(PLPKS_WRAP_INTERFACE_BIT);
->> +	revokesupport = config->flags & PPC_BIT8(PLPKS_REVOKE_INTERFACE_BIT);
->>   
->>   	// Validate that the numbers we get back match the requirements of the spec
->>   	if (maxpwsize < 32) {
-> [Severity: Low]
-> Can revokesupport stay true if PLPKS initialization fails?
->
-> _plpks_get_config() sets revokesupport before the spec validation checks
-> that follow, and neither the error path nor pseries_plpks_init() on a
-> plpks_gen_password() failure clears it.  Later callers of
-> plpks_revoke_wrapping_key() or plpks_unrevoke_wrapping_key() would then
-> bypass the !plpks_revoke_is_supported() -ENXIO guard and proceed into
-> construct_auth() with an uninitialized ospassword.
->
-> [ ... ]
->
->> @@ -838,9 +860,6 @@ static int plpks_read_var(u8 consumer, struct plpks_var *var)
->>   	if (var->namelen > PLPKS_MAX_NAME_SIZE)
->>   		return -EINVAL;
->>   
->> -	if (var->policy & PLPKS_WRAPPINGKEY)
->> -		return -EPERM;
->> -
->>   	auth = construct_auth(consumer);
->>   	if (IS_ERR(auth))
->>   		return PTR_ERR(auth);
-> [Severity: Low]
-> Was removing the PLPKS_WRAPPINGKEY check from plpks_read_var()
-> intentional?
+base-commit: 0caf783ff13f7742f816097f9beab830026a5983
+-- 
+2.47.3
 
-
-This is not needed, will drop it.
-
-
->
-> The commit message does not mention this change, which reverses commit
-> 0d0eafedcaf4 ("pseries/plpks: fix error code for wrapping key reads").
-> plpks_is_wrapping_key_revoked() passes a zero-initialized local
-> read_var, so it does not trigger this check, and no other in-tree caller
-> needs it removed.  If the removal is intended, it should be explained in
-> the commit message or split out; otherwise it can be dropped.
->
-> [ ... ]
->
->> +bool plpks_revoke_is_supported(void)
->> +{
->> +	return revokesupport;
->> +}
->> +EXPORT_SYMBOL_GPL(plpks_revoke_is_supported);
-> [Severity: Low]
-> Is there a data race on revokesupport when
-> /sys/firmware/plpks/config/used_space is read concurrently with a revoke
-> or unrevoke operation?
->
-> CPU0                              CPU1
-> used_space_show()
->    plpks_get_usedspace()
->      _plpks_get_config()
->        revokesupport = ...         plpks_revoke_wrapping_key()
->                                      plpks_revoke_is_supported()
->                                        return revokesupport;  <-- data race
->
-> Both are plain unlocked accesses to the shared global, which will
-> trigger KCSAN warnings.  Setting revokesupport once at init time or
-> using READ_ONCE()/WRITE_ONCE() would avoid the race.
->
-> [ ... ]
->
->> +	rc = plpar_hcall(H_PKS_REVOKE_OBJECT, retbuf, virt_to_phys(auth),
->> +			 virt_to_phys(label), label->size, objrevokeflags);
->> +
->> +	pseries_status = rc;
->> +	rc = pseries_status_to_err(rc);
->> +
->> +	if (rc) {
->> +		pr_err("H_PKS_REVOKE_OBJECT failed. pseries_status=%d, rc=%d\n",
->> +		       pseries_status, rc);
->> +	}
->> +
->> +	if (!rc || (rc == -EPERM && retbuf[0]))
->> +		var->policy = (u32)retbuf[0];
-> [Severity: Medium]
-> Do plpks_revoke_wrapping_key() and plpks_unrevoke_wrapping_key() need to
-> call plpks_confirm_object_flushed() before returning success?
->
-> Every other persistent object mutator in plpks.c
-> (plpks_signed_update_var(), plpks_write_var(), plpks_remove_var(), and
-> plpks_gen_wrapping_key()) waits for flush confirmation via
-> plpks_confirm_object_flushed().  If PowerVM flushes policy changes
-> asynchronously like those operations, a crash or power loss before flush
-> completion could lose a revocation and leave a revoked wrapping key
-> active.
->
-> If H_PKS_REVOKE_OBJECT and H_PKS_UNREVOKE_OBJECT flush synchronously per
-> PAPR, that guarantee should be documented here and in papr_hcalls.rst.
-> If flush confirmation is added, var->policy will need to be captured
-> from retbuf[0] before polling, without running the flush errno through
-> pseries_status_to_err() again.
->
-> [ ... ]
->
->> +int plpks_is_wrapping_key_revoked(const struct plpks_var *var)
->> +{
->> +	struct plpks_var read_var = { 0 };
->> +	int rc;
->> +
->> +	if (!var || !var->name || !var->namelen)
->> +		return -EINVAL;
->> +
->> +	read_var.component = PLPKS_WRAPKEY_COMPONENT;
->> +	read_var.name = var->name;
->> +	read_var.namelen = var->namelen;
->> +	read_var.os = var->os;
->> +
->> +	rc = plpks_read_var(PLPKS_OS_OWNER, &read_var);
-> [Severity: Medium]
-> Does calling plpks_read_var() here cause an unnecessary 64KB order-4
-> allocation on every revocation check?
->
-> plpks_read_var() unconditionally allocates maxobjsize bytes with
-> kzalloc() and wipes the buffer a second time via kfree_sensitive(), even
-> though read_var.data is NULL and H_PKS_READ_OBJECT only returns a 4-byte
-> policy on -EPERM.  On PLPKS v3+ systems where maxobjsize is 0xFFFF, that
-> is a 64KB allocation (order-4 on CONFIG_PPC_4K_PAGES, above
-> PAGE_ALLOC_COSTLY_ORDER) and 128KB of zeroing on every check, including
-> under plpks_wrapkey_lock in plpks_del_wrapping_key().
->
-> Under memory fragmentation this can stall in reclaim/compaction or fail
-> with -ENOMEM, breaking revocation queries and key deletion.  Issuing
-> H_PKS_READ_OBJECT with a small scratch buffer when only the policy is
-> needed would avoid the costly allocation.
->
-> [ ... ]
->
->> +	do {
->> +		labels_buf =
->> +			kzalloc(PLPKS_OBJLABEL_BUF_SIZE, GFP_KERNEL);
->> +
->> +		if (!labels_buf) {
->> +			rc = -ENOMEM;
->> +			goto out_free_output_buf;
->> +		}
-> [ ... ]
->
->> +			output_buf_len += PLPKS_OBJLABEL_BUF_SIZE;
->> +
->> +			tmp_buf = krealloc(*output_buf, output_buf_len,
->> +					   GFP_KERNEL);
-> [Severity: Low]
-> Can plpks_get_object_labels() reuse labels_buf across H_CONTINUE
-> iterations and grow *output_buf only when needed?
->
-> Right now each iteration allocates and frees a 4KB labels_buf, and
-> unconditionally grows physically contiguous *output_buf by 4KB before
-> filtering by comp_prefix, without checking unused capacity or shrinking
-> *output_buf at the end when *output_count is non-zero.  On keystores
-> with many objects from other components, this can push *output_buf past
-> PAGE_ALLOC_COSTLY_ORDER (32KB on 4K pages) and cause O(B^2) spare-byte
-> zeroing in __do_krealloc() under init_on_alloc=1.
->
