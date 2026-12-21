@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797833692;
-	b=H/ovvY5BS8O99G1ALxP2ri3Pwh9qPHz9iQGhd7odFBp30JhlyFXih9hALDRl/232DfYq
-	 ieJmvFHTRW36R0WzTiOiou8zmzSTo9U1BGsFeVpL3+2nsu3DtPHfBNMIsO8WCUxUjFJtS
-	 Ov0+s+EAunWPyVr7bYi79W/HGWJn0mc052kglLo7LSFhgR8fL4oFAeZ4prgPc842Im2wA
-	 RcHNA6eBRwCWDtiC9DReAQ2Fbq9WM/h4Wv0e8OxifjioklJBbQwxqAdc3dWRka6dr3zaY
-	 BWjYR4qhviK+0Oa8UOj9jaN9FD5YWGLqaZvMsp21VUWKkqMNflhK9yTyrTTPalCl0dQ==
+	t=1797833696;
+	b=YBrhRc4q3f4BlxS5FHP1JsPKLHYk11ZExMc46dNp+y4sDZQy2j11AJ9S2MgJIFOfiSJp
+	 3pFpfyIbsguwANPPx06H+S9wi7usTUodlA6UcTCUQoaa3v+2xXL695l5o6faEzCQzkZHO
+	 MqOGcKXVC45jnWdyZTosRXSVdV2pim6bszg6YPKjXL6ZaaD63F8xhm5o17maPi5x8wkNt
+	 2dImPY60YByjJW1tMjxwKmBW52DsHHQUgyz6sQyXfN0w5c+DvCeQeyysz9WwK1v6MHjHc
+	 0vMmulxdrE/hK6fgpOhc8Aj1+55vCZouLX3xX901Umj4XyJYcRUQxntmYh2eeAoRGVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797833692;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797833696;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=d5Tq4BTwQdORTFLEFayjFeVFFHG52a5O1SRjDVhad3g=;
-	b=UMuuFyzEkSF3UpP42onUFZLRQl/mLvqPGm1clKRBcP6rPU+NNXzCUPUE9I9HnoNIbHM2
-	 w5zxg5sciHfyfCSQfzbNpozIBf7V29vWrUjO8ysRfTADwRS8l3LpAYmGiejD20YX/sJxi
-	 jSHaJkj/5Yu0T+rzRE1u67IbLkdYaWgJNwJbr4qevwWDZ/xGMeYtrCYmqnwLHLYPom1Rx
-	 IMqr+8bx4g0QRfU0LU1KZVkhO6KHZSi4j8h4sjqg8MvX5SwU4X58MuN6QEPMlcv2ZvGYn
-	 /0rpUZTZxrIw8b1Of9gvh/rXm0aYXgXFi9NuUFJZK4gtmxKaq+UjtsUKYX0AsatHPdQ==
+	bh=TFR6THJI+nWplQ5UFsV4jgFjPta6pdwxETqYBO81po0=;
+	b=nzGJ/T/K93nH1+aUMhGXY194V/+QcZAcSFlPCtvrK307xTYorTdafkgptAyiJn4Q5mBf
+	 d+1RevexqxdZD+sSqZkekZWKh4fCP9ftraJh7ocI7swuZ3Hk4jgaWZAnd66wGgIOnOzRW
+	 KpZfefjLiP2pFUN+IPd88eBk1tiJwn6DXxlfNf9fDvo94LFWTSr2rmCmo6D0dvUPVIkX4
+	 gCck1OdgUQq8PkYoOnNkgMUNGsdCUXIA7QSLRzjnuV+EBdgrSODoLmy+Udj9G+RAlfUFc
+	 0jsg3J67JpXo3KPbar0b6x41KquPqWF6s59vI6sI07cBBVZ7rPMblaqQuDABOnPaLhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fx63vNtN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LmAYAq7r;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 6BD1E606A333;
-	Mon, 21 Dec 2026 06:14:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 2A43B606A31A;
+	Mon, 21 Dec 2026 06:14:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fx63vNtN
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id B092F1F000D9;
-	Mon, 21 Dec 2026 06:14:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LmAYAq7r
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 4942E1F000DE;
+	Mon, 21 Dec 2026 06:14:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797833692;
-	bh=d5Tq4BTwQdORTFLEFayjFeVFFHG52a5O1SRjDVhad3g=;
+	s=k20260515; t=1797833695;
+	bh=TFR6THJI+nWplQ5UFsV4jgFjPta6pdwxETqYBO81po0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Fx63vNtNFjQvdRIBhW8/EVxUtJAmEXaHsVzxhGensWgJWNAnsp1RobDZfX9e+q7Zr
-	 Nvd764S8aCL4ITUL9UYiRx9f5HvE0WLoMkw7LljQ/yhSTiPZKBTLdQvVguUWjybYtG
-	 ufs9hSh9gnLriz18Zy9V3gQgqu5WB44Xo9HAmaeo7GGHv+H6GrvA2XvN4bXLGYNOfx
-	 RDUmX9YfX7gPFNwiBXdUbA3V59cbG17L0uM8TiI9YEza4uSSgqSwl8W1PyQNifxRyH
-	 YTXIOxBfTTGvZ8E9TwL/P6QIzvFhFpqL70ZLjrCx0qzupiXQeZWdCEWndJ93mhj387
-	 fufKXj+cYlxyg==
+	b=LmAYAq7rztx58cW8R1r496h9o2tg39OlCr++CFLYZgCsN+FxXLy/wqh80OznKq5um
+	 pqxVIm2s+Qb/WgtwhGYGiG0KZ4GmxVX9j7uWWkdlemOsIEW0iDf9Te4lNRISLiauny
+	 snmx5th0AyJcRp9u9SmE4zC95UBjBaWwhSiu4hPTXU9g/KZbUA7Yg0QWjlv5Yo/6oR
+	 FtXlS3kT2ZjWGNJg8GWsYZIsbkq+pZY7yKIA3B2iFQ9Wx90j1ZVPCJzK8CIFXs0mSk
+	 x/1cMqK1B/1GqGjbBrpdmFG0OwqIUpKsZX+vlYGo3u2SZ/7+WIxkt/01tmTtBhF1cE
+	 dgpEd7al9eyJg==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: linux-integrity@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -68,9 +68,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Stefan Berger <stefanb@linux.vnet.ibm.com>,
 	Stefano Garzarella <sgarzare@redhat.com>,
 	Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
-Subject: [PATCH 2/7] tpm: ibmvtpm: Release resources when probe fails
-Date: Mon, 21 Dec 2026 08:14:17 +0200
-Message-ID: <20261221061422.2218551-3-jarkko@kernel.org>
+Subject: [PATCH 3/7] tpm: Validate the primary before returning its handle
+Date: Mon, 21 Dec 2026 08:14:18 +0200
+Message-ID: <20261221061422.2218551-4-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261221061422.2218551-1-jarkko@kernel.org>
 References: <20261221061422.2218551-1-jarkko@kernel.org>
@@ -87,142 +87,243 @@ Content-Transfer-Encoding: 8bit
 
 From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 
-tpm_ibmvtpm_probe() returns a tpm_chip_register() error without
-releasing the IRQ, CRQ or DMA buffers. The other failures after
-request_irq() also leave the IRQ registered.
+A malformed TPM2_CreatePrimary reply can leave a transient key loaded
+and expose a partially parsed result to the caller.
 
-Route those failures through free_irq() before releasing the CRQ and
-DMA buffers. Return the original probe error.
+Check the parameter and coordinate lengths and compare the returned
+Name with the hash of the public area. Publish the handle and point only
+on success. Flush the handle on failure.
 
-Fixes: afb5abc262e9 ("tpm: two-phase chip management functions")
+Fixes: d2add27cf2b8 ("tpm: Add NULL primary creation")
 Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 ---
- drivers/char/tpm/tpm_ibmvtpm.c | 51 +++++++++++++++++++++-------------
- 1 file changed, 31 insertions(+), 20 deletions(-)
+ drivers/char/tpm/tpm2-sessions.c | 113 +++++++++++++++++--------------
+ 1 file changed, 61 insertions(+), 52 deletions(-)
 
-diff --git a/drivers/char/tpm/tpm_ibmvtpm.c b/drivers/char/tpm/tpm_ibmvtpm.c
-index 98e0fea94b59..e0e08e1b9509 100644
---- a/drivers/char/tpm/tpm_ibmvtpm.c
-+++ b/drivers/char/tpm/tpm_ibmvtpm.c
-@@ -618,7 +618,7 @@ static int tpm_ibmvtpm_probe(struct vio_dev *vio_dev,
- 	ibmvtpm = kzalloc_obj(struct ibmvtpm_dev);
- 	if (!ibmvtpm) {
- 		dev_err(dev, "kzalloc for ibmvtpm failed\n");
--		goto cleanup;
-+		goto out_free_state;
- 	}
+diff --git a/drivers/char/tpm/tpm2-sessions.c b/drivers/char/tpm/tpm2-sessions.c
+index 9608e545602c..0ac7386e7d42 100644
+--- a/drivers/char/tpm/tpm2-sessions.c
++++ b/drivers/char/tpm/tpm2-sessions.c
+@@ -1110,17 +1110,20 @@ static int tpm2_parse_create_primary(struct tpm_chip *chip, struct tpm_buf *buf,
+ {
+ 	struct tpm_header *head = (struct tpm_header *)buf->data;
+ 	off_t offset_r = TPM_HEADER_SIZE, offset_t;
+-	u16 len = TPM_HEADER_SIZE;
+ 	u32 total_len = be32_to_cpu(head->length);
++	u8 resp_name[TPM2_NULL_NAME_SIZE];
+ 	u32 val, param_len, keyhandle;
++	const u8 *ec_x, *ec_y;
++	u16 len;
  
- 	ibmvtpm->dev = dev;
-@@ -628,7 +628,7 @@ static int tpm_ibmvtpm_probe(struct vio_dev *vio_dev,
- 	crq_q->crq_addr = (struct ibmvtpm_crq *)get_zeroed_page(GFP_KERNEL);
- 	if (!crq_q->crq_addr) {
- 		dev_err(dev, "Unable to allocate memory for crq_addr\n");
--		goto cleanup;
-+		goto out_free_state;
- 	}
- 
- 	crq_q->num_entry = CRQ_RES_BUF_SIZE / sizeof(*crq_q->crq_addr);
-@@ -639,7 +639,7 @@ static int tpm_ibmvtpm_probe(struct vio_dev *vio_dev,
- 
- 	if (dma_mapping_error(dev, ibmvtpm->crq_dma_handle)) {
- 		dev_err(dev, "dma mapping failed\n");
--		goto cleanup;
-+		goto out_free_crq_page;
- 	}
- 
- 	rc = plpar_hcall_norets(H_REG_CRQ, vio_dev->unit_address,
-@@ -649,20 +649,20 @@ static int tpm_ibmvtpm_probe(struct vio_dev *vio_dev,
- 
- 	if (rc) {
- 		dev_err(dev, "Unable to register CRQ rc=%d\n", rc);
--		goto reg_crq_cleanup;
-+		goto out_unmap_crq;
- 	}
- 
- 	rc = request_irq(vio_dev->irq, ibmvtpm_interrupt, 0,
- 			 tpm_ibmvtpm_driver_name, ibmvtpm);
- 	if (rc) {
- 		dev_err(dev, "Error %d register irq 0x%x\n", rc, vio_dev->irq);
--		goto init_irq_cleanup;
-+		goto out_free_crq;
- 	}
- 
- 	rc = vio_enable_interrupts(vio_dev);
- 	if (rc) {
- 		dev_err(dev, "Error %d enabling interrupts\n", rc);
--		goto init_irq_cleanup;
-+		goto out_free_irq;
- 	}
- 
- 	init_waitqueue_head(&ibmvtpm->wq);
-@@ -675,42 +675,53 @@ static int tpm_ibmvtpm_probe(struct vio_dev *vio_dev,
- 
- 	rc = ibmvtpm_crq_send_init(ibmvtpm);
- 	if (rc)
--		goto init_irq_cleanup;
-+		goto out_free_irq;
- 
- 	rc = ibmvtpm_crq_get_version(ibmvtpm);
- 	if (rc)
--		goto init_irq_cleanup;
-+		goto out_free_irq;
- 
- 	rc = ibmvtpm_crq_get_rtce_size(ibmvtpm);
- 	if (rc)
--		goto init_irq_cleanup;
-+		goto out_free_irq;
- 
- 	if (!wait_event_timeout(ibmvtpm->crq_queue.wq,
- 				ibmvtpm->rtce_buf != NULL,
- 				HZ)) {
- 		rc = -ENODEV;
- 		dev_err(dev, "CRQ response timed out\n");
--		goto init_irq_cleanup;
-+		goto out_free_irq;
- 	}
- 
++	if (tpm_buf_length(buf) < TPM_HEADER_SIZE + 4)
++		return -EIO;
+ 	keyhandle = tpm_buf_read_u32(buf, &offset_r);
+-	if (handle)
+-		*handle = keyhandle;
+-	else
+-		tpm2_flush_context(chip, keyhandle);
 -
- 	if (!strcmp(id->compat, "IBM,vtpm20"))
- 		chip->flags |= TPM_CHIP_FLAG_TPM2;
++	if (total_len < TPM_HEADER_SIZE + 8 || total_len > tpm_buf_length(buf))
++		goto err_inval;
+ 	param_len = tpm_buf_read_u32(buf, &offset_r);
++	if (param_len > total_len - TPM_HEADER_SIZE - 8)
++		goto err_inval;
+ 	/*
+ 	 * param_len doesn't include the header, but all the other
+ 	 * lengths and offsets do, so add it to parm len to make
+@@ -1128,140 +1131,146 @@ static int tpm2_parse_create_primary(struct tpm_chip *chip, struct tpm_buf *buf,
+ 	 */
+ 	param_len += TPM_HEADER_SIZE;
  
--	return tpm_chip_register(chip);
--init_irq_cleanup:
-+	rc = tpm_chip_register(chip);
-+	if (!rc)
-+		return 0;
-+
-+out_free_irq:
-+	free_irq(vio_dev->irq, ibmvtpm);
-+out_free_crq:
- 	do {
- 		rc1 = plpar_hcall_norets(H_FREE_CRQ, vio_dev->unit_address);
- 	} while (rc1 == H_BUSY || H_IS_LONG_BUSY(rc1));
--reg_crq_cleanup:
-+
-+	/* The IRQ handler may have allocated the RTCE buffer. */
-+	if (ibmvtpm->rtce_buf) {
-+		dma_unmap_single(dev, ibmvtpm->rtce_dma_handle,
-+				 ibmvtpm->rtce_size, DMA_BIDIRECTIONAL);
-+		kfree(ibmvtpm->rtce_buf);
-+	}
-+out_unmap_crq:
- 	dma_unmap_single(dev, ibmvtpm->crq_dma_handle, CRQ_RES_BUF_SIZE,
- 			 DMA_BIDIRECTIONAL);
--cleanup:
--	if (ibmvtpm) {
--		if (crq_q->crq_addr)
--			free_page((unsigned long)crq_q->crq_addr);
--		kfree(ibmvtpm);
+-	if (param_len + 8 > total_len)
+-		return -EINVAL;
+ 	len = tpm_buf_read_u16(buf, &offset_r);
+ 	offset_t = offset_r;
+-	if (offset_r + len > tpm_buf_length(buf))
+-		return -EINVAL;
+-	if (name) {
+-		/*
+-		 * now we have the public area, compute the name of
+-		 * the object
+-		 */
+-		put_unaligned_be16(TPM_ALG_SHA256, name);
+-		sha256(&buf->data[offset_r], len, name + 2);
 -	}
-+out_free_crq_page:
-+	free_page((unsigned long)crq_q->crq_addr);
-+out_free_state:
-+	dev_set_drvdata(dev, NULL);
-+	dev_set_drvdata(&chip->dev, NULL);
-+	kfree(ibmvtpm);
++	offset_r += len;
++	if (offset_r > param_len || offset_r > tpm_buf_length(buf))
++		goto err_inval;
++
++	put_unaligned_be16(TPM_ALG_SHA256, resp_name);
++	sha256(&buf->data[offset_t], len, resp_name + 2);
  
- 	return rc;
+ 	/* validate the public key */
+ 	val = tpm_buf_read_u16(buf, &offset_t);
+ 
+ 	/* key type (must be what we asked for) */
+ 	if (val != TPM_ALG_ECC)
+-		return -EINVAL;
++		goto err_inval;
+ 	val = tpm_buf_read_u16(buf, &offset_t);
+ 
+ 	/* name algorithm */
+ 	if (val != TPM_ALG_SHA256)
+-		return -EINVAL;
++		goto err_inval;
+ 	val = tpm_buf_read_u32(buf, &offset_t);
+ 
+ 	/* object properties */
+ 	if (val != TPM2_OA_NULL_KEY)
+-		return -EINVAL;
++		goto err_inval;
+ 
+ 	/* auth policy (empty) */
+ 	val = tpm_buf_read_u16(buf, &offset_t);
+ 	if (val != 0)
+-		return -EINVAL;
++		goto err_inval;
+ 
+ 	/* symmetric key parameters */
+ 	val = tpm_buf_read_u16(buf, &offset_t);
+ 	if (val != TPM_ALG_AES)
+-		return -EINVAL;
++		goto err_inval;
+ 
+ 	/* symmetric key length */
+ 	val = tpm_buf_read_u16(buf, &offset_t);
+ 	if (val != AES_KEY_BITS)
+-		return -EINVAL;
++		goto err_inval;
+ 
+ 	/* symmetric encryption scheme */
+ 	val = tpm_buf_read_u16(buf, &offset_t);
+ 	if (val != TPM_ALG_CFB)
+-		return -EINVAL;
++		goto err_inval;
+ 
+ 	/* signing scheme */
+ 	val = tpm_buf_read_u16(buf, &offset_t);
+ 	if (val != TPM_ALG_NULL)
+-		return -EINVAL;
++		goto err_inval;
+ 
+ 	/* ECC Curve */
+ 	val = tpm_buf_read_u16(buf, &offset_t);
+ 	if (val != TPM2_ECC_NIST_P256)
+-		return -EINVAL;
++		goto err_inval;
+ 
+ 	/* KDF Scheme */
+ 	val = tpm_buf_read_u16(buf, &offset_t);
+ 	if (val != TPM_ALG_NULL)
+-		return -EINVAL;
++		goto err_inval;
+ 
+ 	/* extract public key (x and y points) */
+ 	val = tpm_buf_read_u16(buf, &offset_t);
+-	if (val != EC_PT_SZ)
+-		return -EINVAL;
+-	memcpy(chip->null_ec_key_x, &buf->data[offset_t], val);
++	if (val != EC_PT_SZ || offset_t + val > offset_r)
++		goto err_inval;
++	ec_x = &buf->data[offset_t];
+ 	offset_t += val;
+ 	val = tpm_buf_read_u16(buf, &offset_t);
+-	if (val != EC_PT_SZ)
+-		return -EINVAL;
+-	memcpy(chip->null_ec_key_y, &buf->data[offset_t], val);
++	if (val != EC_PT_SZ || offset_t + val > offset_r)
++		goto err_inval;
++	ec_y = &buf->data[offset_t];
+ 	offset_t += val;
+ 
+-	/* original length of the whole TPM2B */
+-	offset_r += len;
+-
+ 	/* should have exactly consumed the TPM2B public structure */
+ 	if (offset_t != offset_r)
+-		return -EINVAL;
+-	if (offset_r > param_len)
+-		return -EINVAL;
++		goto err_inval;
+ 
+ 	/* creation data (skip) */
+ 	len = tpm_buf_read_u16(buf, &offset_r);
+ 	offset_r += len;
+ 	if (offset_r > param_len)
+-		return -EINVAL;
++		goto err_inval;
+ 
+ 	/* creation digest (must be sha256) */
+ 	len = tpm_buf_read_u16(buf, &offset_r);
+ 	offset_r += len;
+ 	if (len != SHA256_DIGEST_SIZE || offset_r > param_len)
+-		return -EINVAL;
++		goto err_inval;
+ 
+ 	/* TPMT_TK_CREATION follows */
+ 	/* tag, must be TPM_ST_CREATION (0x8021) */
+ 	val = tpm_buf_read_u16(buf, &offset_r);
+ 	if (val != TPM2_ST_CREATION || offset_r > param_len)
+-		return -EINVAL;
++		goto err_inval;
+ 
+ 	/* hierarchy */
+ 	val = tpm_buf_read_u32(buf, &offset_r);
+ 	if (val != hierarchy || offset_r > param_len)
+-		return -EINVAL;
++		goto err_inval;
+ 
+ 	/* the ticket digest HMAC (might not be sha256) */
+ 	len = tpm_buf_read_u16(buf, &offset_r);
+ 	offset_r += len;
+ 	if (offset_r > param_len)
+-		return -EINVAL;
++		goto err_inval;
+ 
+ 	/*
+ 	 * finally we have the name, which is a sha256 digest plus a 2
+ 	 * byte algorithm type
+ 	 */
+ 	len = tpm_buf_read_u16(buf, &offset_r);
+-	if (offset_r + len != param_len + 8)
+-		return -EINVAL;
+-	if (len != SHA256_DIGEST_SIZE + 2)
+-		return -EINVAL;
++	if (offset_r + len != param_len + 8 || len != sizeof(resp_name))
++		goto err_inval;
+ 
+-	if (memcmp(chip->null_key_name, &buf->data[offset_r],
+-		   SHA256_DIGEST_SIZE + 2) != 0) {
++	if (memcmp(resp_name, &buf->data[offset_r], sizeof(resp_name)) != 0) {
++		dev_err(&chip->dev, "primary key name comparison failed\n");
++		goto err_inval;
++	}
++
++	if (name == chip->null_key_name) {
++		memcpy(chip->null_ec_key_x, ec_x, EC_PT_SZ);
++		memcpy(chip->null_ec_key_y, ec_y, EC_PT_SZ);
++	} else if (memcmp(chip->null_key_name, resp_name, sizeof(resp_name)) != 0) {
+ 		dev_err(&chip->dev, "NULL Seed name comparison failed\n");
+-		return -EINVAL;
++		goto err_inval;
+ 	}
+ 
++	if (name)
++		memcpy(name, resp_name, sizeof(resp_name));
++
++	if (handle)
++		*handle = keyhandle;
++	else
++		tpm2_flush_context(chip, keyhandle);
++
+ 	return 0;
++
++err_inval:
++	tpm2_flush_context(chip, keyhandle);
++	return -EINVAL;
  }
+ 
+ /**
 -- 
 2.47.3
 
