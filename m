@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797833707;
-	b=2iq/luPGnpIA0wX7ukXPmTa9C64arRMubVUvIw8KTLcGUj6aG6JUJOh7kw+9TJM5fNtY
-	 TW4wlA1y2683GCwSq6Xa0V20hadDe9qBJuR6+pYK/E9mq/7Rezj+jTkKI2ebh1jTlMpdN
-	 ye+86uRZ1meSBxu3zVXooP6yJsSC8cpRsg19Dk2i/TmnHHOMwYO216CZ4IlETcImp4YRH
-	 mHGHCa0JqPnsIiXOlYn9B3bmnXxj7ej3csUB1bPvcgSxyp/9R89T6BZherU1BXN8GK+7x
-	 Eb+8Hcv4XRIzrCwYDbhmQPrSbwzzED4XkFe0QXKAWgHzr1rZ5AqupKo1WacH+DfdQuA==
+	t=1797833710;
+	b=sO1UZU/tesomqcrZsfx3F0pKHkcH6IcD3GdauQlSgIJQFln2ZRVbN8h6h4UlcRKABnLz
+	 HUgYfZULg0D0ipBPdDFTKcSjUmKVBfKVM5UuACn+tlxG4wpcocnGppeHP+mbcSPHAcoMQ
+	 HlUz3iMzMGQuibSDeoEwlyTFrUpwxE3ZsBG7+T8IuCIzeeviQQe9viY+cgJwnfQcc2iY1
+	 5J7X/VszUPMvZ40IU5Lto3Dbrm7XK1QouWb5r+Iy3c6N/C4UfddI1+B4QnV7aOyrFkdBA
+	 dXw0dPmoMY50VMxpJWZgB5YvFrUGxnmMfPuLHSFYJuWR2VS7U4FNjn2lCmlwYTnDSzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797833707;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797833710;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=PiGa81RINysXGmH9TqURbYvzvprvWdq/odw4kcz1TLI=;
-	b=ShvhGfrBUL1efvLdjh0EfnlMYKT/BAu89XYD2z2LMynluGvTLxqBIRUD7DzffNTug6Yf
-	 dSYFb5GsN9EvfM3UeJoxIBzBIDQymEeszwwOrsFmdcy+LpNU0oAZB+U8fVxoQf+5s00jN
-	 AWL8NhD0nqeO695kGIiinbui1W2p8T+DsYyvdFbefaOJ6XPMSNqBgY1lTu4yzkO94ili8
-	 QYUWQ7yBeZ3crsGg0ktjBHMgVXJgcHNgjxUbVQ+fynJY90KFJh5fXn2iS1Vvy+T2+gKm2
-	 cDUmqAZ570QA0GmQbenfcD+mr7VO3ELObNFxCVrq+3ZwjNeABdFSyIRPqrCOsmSpn4g==
+	bh=T1OZU7MfM1iDGGZc1Yzr9uzUan7eW68diW7i1RyrFgs=;
+	b=MaJm4re/eP3tLuFvl0m9O8BJY7jj6aiw00hXk9lSon6PTrWKK6SufpHRrYgMtRwr2TCS
+	 3d4BNcvyYtD/RlWB6GXVp/5o2H4npsQBjHj5EnXMRLS4mM7etiM/1XSqLRmkHWfRsy/s7
+	 t77GmKmIYDnfekHu22Th7vhmTsLHEdD8fW0WjzKYzhAw3PNZzjKkH8XtZnz89RFf4pp4z
+	 um+Vxq0tZbrdykJJsl83N77iigZiEKoTXqi9H3Sj7vqpriIM8F9X86GmNNyDTIZouggM6
+	 4ei2qgqIivb8Hl/aLkk4D+7HugIVyxekh1HMB/85TNZnu9RVloXnuMWS8oXQGhoesQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dv++Zvar;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CmwEmtcZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 16623606A333;
-	Mon, 21 Dec 2026 06:15:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id C1878606A31A;
+	Mon, 21 Dec 2026 06:15:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dv++Zvar
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 24A0F1F000D9;
-	Mon, 21 Dec 2026 06:15:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CmwEmtcZ
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id C2F4A1F000D9;
+	Mon, 21 Dec 2026 06:15:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797833706;
-	bh=PiGa81RINysXGmH9TqURbYvzvprvWdq/odw4kcz1TLI=;
+	s=k20260515; t=1797833710;
+	bh=T1OZU7MfM1iDGGZc1Yzr9uzUan7eW68diW7i1RyrFgs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dv++Zvarv2SocOGdKOnBS4P5Go8vX87odJwvEb2YvWbL+qfr5jO0WUriEFR0zD8xu
-	 JBnpTf9StPKRabu5psY8exUGOgxsJq9jyd6NuGS3/cO7oXVmK31Mp7bzTx6n2RvUh/
-	 uqM4eXdzqjKCDqG28hnsl35ldKmemJpEvApYD6+5bVO1xM8ScMuyZECtvfbX06JWps
-	 P/fHb2HuvO51Rga77bIxd97ls0q1zJr2gHfXqAtijcavbChN+Oqo+o46yZKW30RAhq
-	 e7QD/XYmb1jHahnFzBYrYSp2Mm6hIX3qHrG7/pdDu5b0Vyxk0aLsNllU3d4xLLv+/f
-	 GIHkEVnzvsAeA==
+	b=CmwEmtcZ2EIF6uy0/wv21A8SsOgYg5GhrhN0wp5GARY5nrgPyVMFnLIE1K30f/S5Q
+	 AolikUMaP2WpE98SxhwqS+EyoHG4bRWItESp9hvhmH50gC1dGOMou7Iw324wIFo7Ee
+	 HtaOGZ8gm1u8mFlYaQENP17pfu8AqP9XosHQYfrSOdNIQT+x++Pv+5mLzhv9CH/pe+
+	 JYwHtNRHni+iK81tq42Dsqh2HIy6+63wfJD1pzJ1zH5kvTupRGMocSS8aqZ9GMAH3n
+	 3VxbBOBfnmcrEdLuLFZxxhsXQnbBCcyxmayZoGW0vdnjhRhEKijSIpW8PU91zPtbZF
+	 CKNCPJP3QjcpQ==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: linux-integrity@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -68,9 +68,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Stefan Berger <stefanb@linux.vnet.ibm.com>,
 	Stefano Garzarella <sgarzare@redhat.com>,
 	Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
-Subject: [PATCH 6/7] tpm: tpm_tis: Avoid redundant TPM_STS reads after waiting for VALID
-Date: Mon, 21 Dec 2026 08:14:21 +0200
-Message-ID: <20261221061422.2218551-7-jarkko@kernel.org>
+Subject: [PATCH 7/7] tpm: tpm_tis: Defer the relinquish settling period
+Date: Mon, 21 Dec 2026 08:14:22 +0200
+Message-ID: <20261221061422.2218551-8-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261221061422.2218551-1-jarkko@kernel.org>
 References: <20261221061422.2218551-1-jarkko@kernel.org>
@@ -87,148 +87,56 @@ Content-Transfer-Encoding: 8bit
 
 From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 
-After waiting for TPM_STS_VALID, the TIS driver reads TPM_STS again to
-check DATA_EXPECT during command writes or DATA_AVAIL at the end of a
-response.
-
-Return the status byte that satisfied the wait and use it for both
-checks. Fold the IRQ wait condition into wait_for_tpm_stat() to keep
-the status byte available on the interrupt path.
+TPM_TIS_SETTLE_AFTER_RELINQUISH makes every locality release wait
+for TPM_TIMEOUT, even if no command follows. Record the release time
+and wait only for the remaining interval on the next request.
 
 Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 ---
- drivers/char/tpm/tpm_tis_core.c | 50 +++++++++++++--------------------
- 1 file changed, 19 insertions(+), 31 deletions(-)
+ drivers/char/tpm/tpm_tis_core.c | 10 +++++++++-
+ drivers/char/tpm/tpm_tis_core.h |  1 +
+ 2 files changed, 10 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/char/tpm/tpm_tis_core.c b/drivers/char/tpm/tpm_tis_core.c
-index 1751a0cc283a..1eeee9327be3 100644
+index 1eeee9327be3..e0abe352e8f1 100644
 --- a/drivers/char/tpm/tpm_tis_core.c
 +++ b/drivers/char/tpm/tpm_tis_core.c
-@@ -32,21 +32,6 @@
+@@ -167,7 +167,7 @@ static int __tpm_tis_relinquish_locality(struct tpm_tis_data *priv, int l)
+ 	tpm_tis_write8(priv, TPM_ACCESS(l), TPM_ACCESS_ACTIVE_LOCALITY);
  
- static void tpm_tis_clkrun_enable(struct tpm_chip *chip, bool value);
+ 	if (test_bit(TPM_TIS_SETTLE_AFTER_RELINQUISH, &priv->flags))
+-		tpm_msleep(TPM_TIMEOUT);
++		priv->relinquish_time = ktime_get();
  
--static bool wait_for_tpm_stat_cond(struct tpm_chip *chip, u8 mask,
--					bool check_cancel, bool *canceled)
--{
--	u8 status = chip->ops->status(chip);
--
--	*canceled = false;
--	if ((status & mask) == mask)
--		return true;
--	if (check_cancel && chip->ops->req_canceled(chip, status)) {
--		*canceled = true;
--		return true;
--	}
--	return false;
--}
--
- static u8 tpm_tis_filter_sts_mask(u8 int_mask, u8 sts_mask)
- {
- 	if (!(int_mask & TPM_INTF_STS_VALID_INT))
-@@ -69,14 +54,13 @@ static int wait_for_tpm_stat(struct tpm_chip *chip, u8 mask,
- 	DEFINE_WAIT_FUNC(wait, woken_wake_function);
- 	unsigned long stop;
- 	u8 status;
--	bool canceled = false;
- 	u8 sts_mask;
- 	int ret = 0;
- 
- 	/* check current status */
- 	status = chip->ops->status(chip);
- 	if ((status & mask) == mask)
--		return 0;
-+		return status;
- 
- 	sts_mask = mask & (TPM_STS_VALID | TPM_STS_DATA_AVAIL |
- 			   TPM_STS_COMMAND_READY);
-@@ -89,9 +73,13 @@ static int wait_for_tpm_stat(struct tpm_chip *chip, u8 mask,
- 		ret = -ETIME;
- 		add_wait_queue(queue, &wait);
- again:
--		if (wait_for_tpm_stat_cond(chip, sts_mask, check_cancel,
--					   &canceled)) {
--			ret = canceled ? -ECANCELED : 0;
-+		status = chip->ops->status(chip);
-+		if ((status & sts_mask) == sts_mask) {
-+			ret = 0;
-+			goto out;
-+		}
-+		if (check_cancel && chip->ops->req_canceled(chip, status)) {
-+			ret = -ECANCELED;
- 			goto out;
- 		}
- 
-@@ -118,13 +106,13 @@ static int wait_for_tpm_stat(struct tpm_chip *chip, u8 mask,
- 
- 	mask &= ~sts_mask;
- 	if (!mask) /* all done */
--		return 0;
-+		return status;
- 	/* process status changes without irq support */
- 	do {
- 		usleep_range(priv->timeout_min, priv->timeout_max);
- 		status = chip->ops->status(chip);
- 		if ((status & mask) == mask)
--			return 0;
-+			return status;
- 	} while (time_before(jiffies, stop));
- 	return -ETIME;
+ 	return 0;
  }
-@@ -382,12 +370,12 @@ static int tpm_tis_try_recv(struct tpm_chip *chip, u8 *buf, size_t count)
- 		goto out;
- 	}
+@@ -191,6 +191,14 @@ static int __tpm_tis_request_locality(struct tpm_chip *chip, int l)
+ 	unsigned long stop, timeout;
+ 	long rc;
  
--	if (wait_for_tpm_stat(chip, TPM_STS_VALID, chip->timeout_c,
--				&priv->int_queue, false) < 0) {
-+	status = wait_for_tpm_stat(chip, TPM_STS_VALID, chip->timeout_c,
-+				   &priv->int_queue, false);
-+	if (status < 0) {
- 		size = -ETIME;
- 		goto out;
- 	}
--	status = tpm_tis_status(chip);
- 	if (status & TPM_STS_DATA_AVAIL) {
- 		dev_err(&chip->dev, "Error left over data\n");
- 		size = -EIO;
-@@ -470,15 +458,15 @@ static int tpm_tis_send_data(struct tpm_chip *chip, const u8 *buf, size_t len)
++	if (priv->relinquish_time) {
++		s64 remaining = TPM_TIMEOUT * USEC_PER_MSEC;
++
++		remaining -= ktime_us_delta(ktime_get(), priv->relinquish_time);
++		if (remaining > TPM_TIMEOUT_RANGE_US)
++			usleep_range(remaining - TPM_TIMEOUT_RANGE_US, remaining);
++	}
++
+ 	if (check_locality(chip, l))
+ 		return l;
  
- 		count += burstcnt;
- 
--		if (wait_for_tpm_stat(chip, TPM_STS_VALID, chip->timeout_c,
--					&priv->int_queue, false) < 0) {
-+		status = wait_for_tpm_stat(chip, TPM_STS_VALID, chip->timeout_c,
-+					   &priv->int_queue, false);
-+		if (status < 0) {
- 			if (test_bit(TPM_TIS_STATUS_VALID_RETRY, &priv->flags))
- 				rc = -EAGAIN;
- 			else
- 				rc = -ETIME;
- 			goto out_err;
- 		}
--		status = tpm_tis_status(chip);
- 		if (!itpm && (status & TPM_STS_DATA_EXPECT) == 0) {
- 			rc = -EIO;
- 			dev_err(&chip->dev, "TPM_STS_DATA_EXPECT should be set. sts = 0x%08x\n",
-@@ -492,15 +480,15 @@ static int tpm_tis_send_data(struct tpm_chip *chip, const u8 *buf, size_t len)
- 	if (rc < 0)
- 		goto out_err;
- 
--	if (wait_for_tpm_stat(chip, TPM_STS_VALID, chip->timeout_c,
--				&priv->int_queue, false) < 0) {
-+	status = wait_for_tpm_stat(chip, TPM_STS_VALID, chip->timeout_c,
-+				   &priv->int_queue, false);
-+	if (status < 0) {
- 		if (test_bit(TPM_TIS_STATUS_VALID_RETRY, &priv->flags))
- 			rc = -EAGAIN;
- 		else
- 			rc = -ETIME;
- 		goto out_err;
- 	}
--	status = tpm_tis_status(chip);
- 	if (!itpm && (status & TPM_STS_DATA_EXPECT) != 0) {
- 		rc = -EIO;
- 		dev_err(&chip->dev, "TPM_STS_DATA_EXPECT should be unset. sts = 0x%08x\n",
+diff --git a/drivers/char/tpm/tpm_tis_core.h b/drivers/char/tpm/tpm_tis_core.h
+index 741130056876..8612f4d85bf1 100644
+--- a/drivers/char/tpm/tpm_tis_core.h
++++ b/drivers/char/tpm/tpm_tis_core.h
+@@ -35,6 +35,7 @@ struct tpm_tis_data {
+ 	struct tpm_chip *chip;
+ 	u32 did_vid;
+ 	struct mutex locality_count_mutex;
++	ktime_t relinquish_time;
+ 	unsigned int locality_count;
+ 	int locality;
+ 	int irq;
 -- 
 2.47.3
 
