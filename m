@@ -1,56 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797833710;
-	b=sO1UZU/tesomqcrZsfx3F0pKHkcH6IcD3GdauQlSgIJQFln2ZRVbN8h6h4UlcRKABnLz
-	 HUgYfZULg0D0ipBPdDFTKcSjUmKVBfKVM5UuACn+tlxG4wpcocnGppeHP+mbcSPHAcoMQ
-	 HlUz3iMzMGQuibSDeoEwlyTFrUpwxE3ZsBG7+T8IuCIzeeviQQe9viY+cgJwnfQcc2iY1
-	 5J7X/VszUPMvZ40IU5Lto3Dbrm7XK1QouWb5r+Iy3c6N/C4UfddI1+B4QnV7aOyrFkdBA
-	 dXw0dPmoMY50VMxpJWZgB5YvFrUGxnmMfPuLHSFYJuWR2VS7U4FNjn2lCmlwYTnDSzQ==
+	t=1797835134;
+	b=lnXWu2qUv9ZD3M2yuizegQjsQmdQc4lWn0x8O7t9ymMjl8lyC0iWadbgPoG6TgUukemS
+	 UdxDiYUmZFgLkT1cf7xRWczFSNemkGW9ndcApQd4uVdAo11Ijui19eH7AKfKOcrxO5bB6
+	 9cL+ZRY2uGGcdU7K+X4GZchQI3DGbTieF2MzD0+5kdSYE4qrbpRnAw0M9gcfy458tZDsn
+	 txF5/ZlLZ24hWNM20YoHPMHCPgWVlFIO9aenIanT1nGf2ulOTQ7FCUl2GPNCPsAxByZ2l
+	 4K4F5ODknmIJv1JouIKrjwEWhkWrai0ylESRTurg1ysjtkTT4Jmm5qW3bV7Ry3hRbKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797833710;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=T1OZU7MfM1iDGGZc1Yzr9uzUan7eW68diW7i1RyrFgs=;
-	b=MaJm4re/eP3tLuFvl0m9O8BJY7jj6aiw00hXk9lSon6PTrWKK6SufpHRrYgMtRwr2TCS
-	 3d4BNcvyYtD/RlWB6GXVp/5o2H4npsQBjHj5EnXMRLS4mM7etiM/1XSqLRmkHWfRsy/s7
-	 t77GmKmIYDnfekHu22Th7vhmTsLHEdD8fW0WjzKYzhAw3PNZzjKkH8XtZnz89RFf4pp4z
-	 um+Vxq0tZbrdykJJsl83N77iigZiEKoTXqi9H3Sj7vqpriIM8F9X86GmNNyDTIZouggM6
-	 4ei2qgqIivb8Hl/aLkk4D+7HugIVyxekh1HMB/85TNZnu9RVloXnuMWS8oXQGhoesQQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797835134;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=L95zVghnvXKoJDG5S28ekhx4iDa1cZqYReZGgRI/9ow=;
+	b=xDEJU91ZG3c3WlBHctG6ULGTr2AuWy6xCzbx8AUSSJeEj45P8hCU4L5cXL3Cz9cj4gJJ
+	 KRL7wSEkLeFDzs3aK4PulM29zJGmiIRTvdi1rMlRSYqrowxf4nseeoOUKkDIZ8sg8TsCe
+	 nDm9Nn8QkVBYwdTVpKnarz2MUhMeuyY0I+UruQUaL+VPTWgziucBkU+uIR7FKZ94HWZ+c
+	 AQzLchhF1ajXj5Hgp6TZ0rjReb7rusgHrfV34j3a3FU1j82ZHxyn08nBWqwWw/fmZV0fm
+	 2fNeULpiZ+Ut9cnJImzqEVeLJVTsqI49jQzjyg3SwEKUMkFTRHrZgB5hIqHc9v/V0yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CmwEmtcZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lsLFbKFJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id C1878606A31A;
-	Mon, 21 Dec 2026 06:15:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id E4E26606A31A;
+	Mon, 21 Dec 2026 06:38:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CmwEmtcZ
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id C2F4A1F000D9;
-	Mon, 21 Dec 2026 06:15:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lsLFbKFJ
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 02ACC1F000D9;
+	Mon, 21 Dec 2026 06:38:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797833710;
-	bh=T1OZU7MfM1iDGGZc1Yzr9uzUan7eW68diW7i1RyrFgs=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CmwEmtcZ2EIF6uy0/wv21A8SsOgYg5GhrhN0wp5GARY5nrgPyVMFnLIE1K30f/S5Q
-	 AolikUMaP2WpE98SxhwqS+EyoHG4bRWItESp9hvhmH50gC1dGOMou7Iw324wIFo7Ee
-	 HtaOGZ8gm1u8mFlYaQENP17pfu8AqP9XosHQYfrSOdNIQT+x++Pv+5mLzhv9CH/pe+
-	 JYwHtNRHni+iK81tq42Dsqh2HIy6+63wfJD1pzJ1zH5kvTupRGMocSS8aqZ9GMAH3n
-	 3VxbBOBfnmcrEdLuLFZxxhsXQnbBCcyxmayZoGW0vdnjhRhEKijSIpW8PU91zPtbZF
-	 CKNCPJP3QjcpQ==
+	s=k20260515; t=1797835133;
+	bh=L95zVghnvXKoJDG5S28ekhx4iDa1cZqYReZGgRI/9ow=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=lsLFbKFJrn3cyk+g5aP5wvGAZ2E7rMeXIQn4JmiIm3oXaln1rnTTGH0Z/8cngG1Xm
+	 g1dev2gEW3HscY010cULs8GXKxKyxnmLJKkPk0hx8YTPhJ6xcArD4mTRsQ4Tfvg8kD
+	 myQh7aaaW+vftJUFJH3f6I82B5LiW9e0xOCOX1f/3myOXTouC7yXae3z2csZz/z8WT
+	 WC2cpysoxnzjpzdyajm7FjMRoh58yVT6WmXPys+P5hc9IDW/Gab2r1IzdBVamZ6r0p
+	 0oY1chr2QkuEgthGUb4P6UuU9qetx+d/rj9bOUhFQCvHWkw4bzWr4zx1zPYQVrJb2/
+	 FmlZHc+0VFaJA==
+Date: Mon, 21 Dec 2026 08:38:50 +0200
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: linux-integrity@vger.kernel.org
-Cc: Jarkko Sakkinen <jarkko@kernel.org>,
-	keyrings@vger.kernel.org,
-	linuxppc-dev@lists.ozlabs.org,
+Cc: keyrings@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
 	linux-security-module@vger.kernel.org,
-	Ard Biesheuvel <ardb@kernel.org>,
-	Arun Menon <armenon@redhat.com>,
+	Ard Biesheuvel <ardb@kernel.org>, Arun Menon <armenon@redhat.com>,
 	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
 	David Howells <dhowells@redhat.com>,
 	Eric Biggers <ebiggers@kernel.org>,
-	James Bottomley <James.Bottomley@HansenPartnership.com>,
+	James Bottomley <James.Bottomley@hansenpartnership.com>,
 	James Morris <jmorris@namei.org>,
 	Jasob Gunthorpe <jason.gunthorpe@obsidianresearch.com>,
 	Jason Gunthorpe <jgg@ziepe.ca>,
@@ -66,13 +64,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Shrikanth Hegde <sshegde@linux.ibm.com>,
 	Siddharth Chintamaneni <sidchintamaneni@gmail.com>,
 	Stefan Berger <stefanb@linux.vnet.ibm.com>,
-	Stefano Garzarella <sgarzare@redhat.com>,
-	Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
-Subject: [PATCH 7/7] tpm: tpm_tis: Defer the relinquish settling period
-Date: Mon, 21 Dec 2026 08:14:22 +0200
-Message-ID: <20261221061422.2218551-8-jarkko@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261221061422.2218551-1-jarkko@kernel.org>
+	Stefano Garzarella <sgarzare@redhat.com>
+Subject: Re: [PATCH 0/7] tpm: Unsorted collection of bug fixes
+Message-ID: <ayjJemnoihTr7HfF@kernel.org>
 References: <20261221061422.2218551-1-jarkko@kernel.org>
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
@@ -83,60 +77,41 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261221061422.2218551-1-jarkko@kernel.org>
 
-From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
+On Mon, Dec 21, 2026 at 08:14:15AM +0200, Jarkko Sakkinen wrote:
+> OVERVIEW
+> ========
+> 
+> Gathered the patches from [1] and [2], with the excepton of tpm_tis
+> patches, which are low-hanging fruit perf tweaks. [3] is addressing
+> tpm_vtpm_proxy issues, including associated bug fixes.
+> 
+> BREAKDOWN
+> =========
+> 
+>   01-02 Drain callbacks and release resources on probe failure.
+>   03-04 Validate the NULL primary and the response session attributes.
+>   05    Check public_len before reading objectAttributes.
+>   06-07 Avoid redundant TPM_STS reads and defer the settling period
+>         until the next locality request.
 
-TPM_TIS_SETTLE_AFTER_RELINQUISH makes every locality release wait
-for TPM_TIMEOUT, even if no command follows. Record the release time
-and wait only for the remaining interval on the next request.
+No Sashiko issues.
 
-Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
----
- drivers/char/tpm/tpm_tis_core.c | 10 +++++++++-
- drivers/char/tpm/tpm_tis_core.h |  1 +
- 2 files changed, 10 insertions(+), 1 deletion(-)
+> 
+> REFERENCES
+> ==========
+> 
+> [1] [PATCH v2 00/25] tpm: Refurbish tpm_transmit_cmd()
+>     https://lore.kernel.org/r/20261220023749.2382873-1-jarkko@kernel.org/
+> [2] [PATCH v5 00/38] KEYS: trusted: Embedded TPMKey policy
+>     https://lore.kernel.org/r/20261217235106.2732079-1-jarkko@kernel.org/
 
-diff --git a/drivers/char/tpm/tpm_tis_core.c b/drivers/char/tpm/tpm_tis_core.c
-index 1eeee9327be3..e0abe352e8f1 100644
---- a/drivers/char/tpm/tpm_tis_core.c
-+++ b/drivers/char/tpm/tpm_tis_core.c
-@@ -167,7 +167,7 @@ static int __tpm_tis_relinquish_locality(struct tpm_tis_data *priv, int l)
- 	tpm_tis_write8(priv, TPM_ACCESS(l), TPM_ACCESS_ACTIVE_LOCALITY);
- 
- 	if (test_bit(TPM_TIS_SETTLE_AFTER_RELINQUISH, &priv->flags))
--		tpm_msleep(TPM_TIMEOUT);
-+		priv->relinquish_time = ktime_get();
- 
- 	return 0;
- }
-@@ -191,6 +191,14 @@ static int __tpm_tis_request_locality(struct tpm_chip *chip, int l)
- 	unsigned long stop, timeout;
- 	long rc;
- 
-+	if (priv->relinquish_time) {
-+		s64 remaining = TPM_TIMEOUT * USEC_PER_MSEC;
-+
-+		remaining -= ktime_us_delta(ktime_get(), priv->relinquish_time);
-+		if (remaining > TPM_TIMEOUT_RANGE_US)
-+			usleep_range(remaining - TPM_TIMEOUT_RANGE_US, remaining);
-+	}
-+
- 	if (check_locality(chip, l))
- 		return l;
- 
-diff --git a/drivers/char/tpm/tpm_tis_core.h b/drivers/char/tpm/tpm_tis_core.h
-index 741130056876..8612f4d85bf1 100644
---- a/drivers/char/tpm/tpm_tis_core.h
-+++ b/drivers/char/tpm/tpm_tis_core.h
-@@ -35,6 +35,7 @@ struct tpm_tis_data {
- 	struct tpm_chip *chip;
- 	u32 did_vid;
- 	struct mutex locality_count_mutex;
-+	ktime_t relinquish_time;
- 	unsigned int locality_count;
- 	int locality;
- 	int irq;
--- 
-2.47.3
+> [3] [PATCH v3 0/8] tpm: Refurbish the vTPM proxy driver
+>     https://lore.kernel.org/linux-integrity/20261220174406.2545901-1-jarkko@kernel.org/
 
+Neither Sashiko issues in [3].
+
+Br, Jarkko
