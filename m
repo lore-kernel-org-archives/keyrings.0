@@ -1,67 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873335;
-	b=TWPu2eAv2w8foMyyJd6HeQf4zSWXKNuACYdUkhlRGyRCDwUApfGOwu5fvtvKO2RiCElO
-	 SlRp0xqEethYWrb3f4UkG16On31dZgjpUK8ED6ZwrbhWJ9HfVPvyuu7VBZ1pJtN3w6IKa
-	 FpPvFhh3zl2u9OqztNar71IYbvT+uFtrtu+wozup07e57je+dz27bcbJOfuefjujEw3rx
-	 o0zlNONEOpxrfZ9Hen4bBPz/ttw1WUk9AHIH5KaweFKEyp8gSFE7qhsTY86D60zhv/LWd
-	 4nXasxXvIeoJmBWTVnW6ilP2laUcZsRpAbqDB5jeHTKIguo4e7aao4W+dCkrFo4UXBA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873335;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=lGQQ2rMVw+iw1uIxn2ysSTdyDs1HZC9ghG5UpmitAWA=;
-	b=Cp/gpHtvfw/0+fK1SHvSRnRdnDL5uYHQP/xfahOKCKdBH1IYAu9asXH1LiwwjBxKLclO
-	 u4awToIhw51DbguNuE0ijuPcr6Kxj5gY4MtW0oHR161yhV0OGKE77FFYGPLiDwiIPI+mC
-	 AHT30FK0opccGou+QH5W6VhbSaya/JfeCm8jGvZhUyPOC0P7Nmfx8oIQTIquPRgRUTIYa
-	 w9Ndat4xk+h6adPTM7QSXru0+spUBQCB4ZI12IgaaF6X7RyoRrJafYds85Z1xlgjk9qdg
-	 YwyBWDI4V2/xuJ8Mm2Mb4KvnQ9nCjlNUR2pctbWX615PRb/QqimcwOO8QDsp/e28Ucw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oissqxaj;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.169
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797873817;
+	b=pXFCuC71fzX7SVeRlZ6mQWSJAgO5KJR2FHfM8Lkrfj/h5k/UpqOU5HO01wGtUPBt71QU
+	 LD7ImoBlYtVn0ssYK+87gVzcHOVofCy573jbF2rarO7wY0/vVPqJr0PMxxhjrU7VbMSEF
+	 0mi/Es1G1AGHznL8zQfLRQ04s/JxrKYuKWYhhJh5MdX6CE6U3PydqsCpL/6IoOLNLT4il
+	 ghE21zEceGx5qcyC8VueJwExVhnJfcxkfM3SMy5yyR5fru1jx76e0q4ebh6FB1E05ehGE
+	 1NJ7u1FvsCPSwQlUF39EJd+7dWRKTLcpq50LHtIKLXJV67QaEBEp9edp5k4wx8ctESA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873817;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=usqVJ0J63lJ8bZUGy4fim8sVIpFrw7V5J4VmlXSpSXg=;
+	b=Nwg5rZK+4ZbZWEDiIBRsn+PvIs/4c/GVqXDWzws/kvE+vsnFH7lISPevgZGKWmCz1QtV
+	 kFUe7LWOSoyc7XL5NC+MQ4txm7t5QMwO16uvbi5HnN4JNYq4dTC4uhqMhnCW2HeYlksbL
+	 4IpMAsZ1TfpIwd/lWRVAHr/rwH4tta3+uSVTaqCOqxB0OHlEZN04UjYi2+ONExURi7R13
+	 CraL5jqLTkF/TVAbJy8Z+xHC//6OckBLOzVEdN7YuB6mmTDVpf3U/AlChnb3OoiHI4JLs
+	 vy92TxVKbAZyxr95oNggd6pr82Ug38iRWctq+xA7kEAtsWIxAWYlNpJTCXg7U1DGDeQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=amacapital.net;
+	spf=pass smtp.mailfrom=amacapital.net;
+	dkim=pass header.d=amacapital-net.20260707.gappssmtp.com header.i=@amacapital-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="SE/XU+FL";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.169
+Received: from mail-lj1-f169.google.com (mail-lj1-f169.google.com [209.85.208.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 819A9606A33B;
-	Mon, 21 Dec 2026 17:15:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3253F60BBC15
+	for <keyrings@vger.kernel.org>; Mon, 21 Dec 2026 17:23:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3253F60BBC15
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amacapital.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amacapital.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oissqxaj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C93D71F000E7;
-	Mon, 21 Dec 2026 17:15:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873335;
-	bh=lGQQ2rMVw+iw1uIxn2ysSTdyDs1HZC9ghG5UpmitAWA=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Oissqxajjp9d1xMnZZqNUpqCY449BTIRxArka61SJBKibmkhlVrntVsnU1tGxwVA6
-	 xKpzsJ9teDCsctEdn97USJBll2sLoMyqNP5peJuI1SsBKDrcQur//WsC0PEIGidws4
-	 PHGgnhVImJzhKMvGwK/oN2w5VQ7KQs5mdLV4SDHo/vFYZXM/D91YmnfMwwfkiAEKfX
-	 BTXOhU5YMK0L4C2AKovlBQb5jaTgYipT7624SCXiNVtCtGAjAeNWkOqAJzhhLLXgIA
-	 4lUJ8+ke/RjRXSkYwpK5baO6wuEJuIAB0ZkvLubqvHgHlQ3ULS76q+6V+Y6ax5qRpB
-	 L7X1idVpspaxg==
-From: Sasha Levin <sashal@kernel.org>
-To: patches@lists.linux.dev,
-	stable@vger.kernel.org
-Cc: Srish Srinivasan <ssrish@linux.ibm.com>,
-	Jarkko Sakkinen <jarkko@kernel.org>,
-	Sasha Levin <sashal@kernel.org>,
-	jejb@linux.ibm.com,
-	zohar@linux.ibm.com,
-	dhowells@redhat.com,
-	paul@paul-moore.com,
-	jmorris@namei.org,
-	serge@hallyn.com,
-	linux-integrity@vger.kernel.org,
-	keyrings@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] keys/trusted/tpm2: Validate TPM2_Create object sizes separately
-Date: Mon, 21 Dec 2026 11:49:50 -0500
-Message-ID: <20261221171316.1184659-75-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
-References: <20261221171316.1184659-1-sashal@kernel.org>
+	dkim=pass (2048-bit key) header.d=amacapital-net.20260707.gappssmtp.com header.i=@amacapital-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=SE/XU+FL
+Received: by mail-lj1-f169.google.com with SMTP id 38308e7fff4ca-3b471f641e1so67791fa.1
+        for <keyrings@vger.kernel.org>; Mon, 21 Dec 2026 09:23:36 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797873815; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Xbrq8gnHE3Uqt/qPGOg9CJK2beZHI9gYzVMrY4teKgCin+k1QqfCEMKawnfHVXohGI
+         lIHFYLjiu1v083saHboCw+y0fVUknWz6eNU9MHb1k+kEjvrLe5s5IVsN3TfdXXMj+xNA
+         DYpNcVZwS44wNtur6rIi+cS7l/uje7Nc0L73NOx/odbVNGarCnQ5Jut6Qap8iuWiQ8+e
+         50g/f6hvXDQDAyHYp7FU0T0JFBYJNWP4qEzbPgtfJGp+V/I8gz6dL6pPdqp1AHrU0XWh
+         wMQ1X6UiwfwkIIW27b73vWFJlKgDFa7nrDjlXc3C96FyI2s085TFgqFpFfSjNgKRDqqW
+         FqwA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=usqVJ0J63lJ8bZUGy4fim8sVIpFrw7V5J4VmlXSpSXg=;
+        fh=SPtDK4dXN+mp6Yhr9H7Lkqi5zqOVN5+hNsdLRLm7OPU=;
+        b=mYOoJp3JOI7+e2BHlHYrJ/RM2uLOeWrSfteVDcpK6hQiFMZEYRbGr3eHmCz4l7xrss
+         08OZnWBqf/z/LD14Y3wczV6dsaOAwO83c+YWhAKCxUM+4CUnAlo67MqLzo1igrVUHtMg
+         SUd0FRL+EDCmOgoNSKQDvktZqrnyWMWlbtyAg36ehC+sgn5I+kvspgvmbvQfqKnULy+Z
+         Gas+56n/MHkgipUikz/0T0WYJGNMIxfqGTQXKeJO/037DJ2JBXBerDTZ8RgL9lp7AluF
+         iGgWNLx3x1b8WL7CnRUu2ST9UNBqTekjUXZN+nHUIAfdlvv8BNDnrvETW8fBdlj3hHer
+         v1TQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=amacapital-net.20260707.gappssmtp.com; s=20260707; t=1797873815; x=1798478615; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=usqVJ0J63lJ8bZUGy4fim8sVIpFrw7V5J4VmlXSpSXg=;
+        b=SE/XU+FL3qLhSzomfCfJ6oyUsYCGDWfvEe2aMKX6xcF/ydkXih0RvP8V5bDEdnWCj0
+         xjJDItfvQhUIV7acvt37vyzZNKhJhnrj22PSfEgaVUl0HgwEXT9u3WKsXEVwawVoc3J+
+         vwp1zmCu/TiAr8T3i4rwSVYvNyKIjDa16SwPCHeYHzb29iIfRZHCycET7qnhaLKVJdmY
+         HjcMHFxiZ6XPjkaG1Y0/R5JUNgmeZuMkrJ0l35dCwQWasDAiW7Hbo3bT3naY4GEsFuL6
+         2yx1payrGSQmw2WwLSIggyStAKyoKf5QBdl9iEB4ukY1eAsAa2ed+l5dri2wtwtBv3Uw
+         EBEw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797873815; x=1798478615;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=usqVJ0J63lJ8bZUGy4fim8sVIpFrw7V5J4VmlXSpSXg=;
+        b=z/OJh85d4ba0GWfhOzliYEjVmCW3Tan1jTcgSA5OEhLcZ0SBEqeCQS0DKwq2OsBkDU
+         ZbalQDZibmERs/8l0en6mEl059FNhuQMBIz3uHK/KESe6DduNS2LjO73qRtYmpy0FgkD
+         gwqKrD+G0cazxdjLTpsJWr5XtOkyoZaiS8UNBs1GrMulKtnEDe5hK6GAleZWwSmyv3Eo
+         Dt6t+Mb52u2Mff6B3Y5T0rIuEFnXwh8LzKn7N7n9Nq1DyRJLIoPpQ4Gujyn+PEyMdzXV
+         in+/0RZjYhtlO3cd3VFZjISszVeRMDk8+ZEHig4TRpUzM4dQLq03posasvXq4XjXNu9i
+         yCog==
+X-Forwarded-Encrypted: i=1; AL+hErGStrQda1dBZ/YsIoONLSWDM67H0j8B5zV1nM/kfsnXi6NcnJm6hAyl8pNP8yj+OzlU8sfxlbHn0Q==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHPkh5uNLe5yoCWPqLQ/9cn0vR9y0tj26Q1wW+L7PgZ84CUyKX/
+	S7Yjg4hYXeezTnoetIYs1zhFSAQMEt6F5aXezvtX+d432+h4xgyfiyStCUUsQKeIbnCSKXKCgKA
+	GiTdZ7W/sxqDYKVw2OjgYcobejR9KbjP5hUFxr0Ja
+X-Gm-Gg: AZFdTZcD9aQhttIAZLgC72gNSULGglDpSE01GgOsnHYwfUeVJzuyzJd8UB55O4KjOU8
+	xnJN8MO1zli7yCxw+Yy75Khq3zyfatYTcTf3By+V5Ju/K71EHi1HajZIFs08i1YGWB/3Mx2lJQs
+	GYPyMxlfuapoDzZbAlYdp2nUuofdVoUWIr2cmzCVEuMUA3CXgid8EDepvHbowFj+O/3dlFHZRqO
+	J03rEnvBQLCURsY17jsRivwP1YHGDiOzvGbmF6bxTRBxp5gzAGenqyXaskQo4WcOTUZo5v6zKyh
+	4Wqi+z6UNOhJH/ugzY+X6EzmJZpdbjROvU7vHbV/g010M5tCNLasYj1PR9QqhyeoBRbPJON9woZ
+	ux76Xd5aUwuxB2+aTGUJpw0p8cwn4mf/NHO9B7Qy7Lv0lnEVjy5mkQKg=
+X-Received: by 2002:a05:651c:1511:b0:3b3:aac0:3d0f with SMTP id
+ 38308e7fff4ca-3be72227d44mr20585691fa.14.1797873814813; Mon, 21 Dec 2026
+ 09:23:34 -0800 (PST)
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -71,373 +104,185 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-stable: review
-X-Patchwork-Hint: Ignore
-X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+References: <20261210-winkt-yuppie-angezapft-4e63c719dbba@brauner>
+ <8FC90E7A-1B1E-41AA-BE43-F4FCA330A65C@amacapital.net> <20261218-kernig-ringt-alzheimer-d481a59dfc60@brauner>
+ <D9B2E81F-03FD-4661-88B0-DBDF7971C52D@kernel.org> <CALCETrVfvf6-jBAvGT=you0ccD+0kbpdWS1N4XT+Nm5tneinfw@mail.gmail.com>
+ <1797613639.94342a57146408d7@kernel.org> <CALCETrUbmDupjCDdCOAXYoOShnkygZu0zpWM0zfQa5+F8OVi9g@mail.gmail.com>
+ <1797617882.e1a12170592c97ac@kernel.org> <CALCETrUK3=i1cpdDyUFYNoP4te=uqGnWbjEVrGT3hn6P09tpOQ@mail.gmail.com>
+ <ayiJ2TSMqSwcV6EK@hallyn.com>
+In-Reply-To: <ayiJ2TSMqSwcV6EK@hallyn.com>
+From: Andy Lutomirski <luto@amacapital.net>
+Date: Mon, 21 Dec 2026 09:23:22 -0800
+X-Gm-Features: Aa3M54omU60SIZljCKzSr9-XO1s6r0ZfXrJZnDju2ENU-4xCY4q4ieRzXWSJW5Y
+Message-ID: <CALCETrVQo=kNk20-RHST3hfOpvk89=hfEh8G8EfbS17PX-VnPA@mail.gmail.com>
+Subject: Re: CLONE_CLEAR_NNP (Re: [PATCH v2 1/4] userns: introduce capability
+ bounding set for user namespaces)
+To: "Serge E. Hallyn" <serge@hallyn.com>
+Cc: Kees Cook <kees@kernel.org>, Christian Brauner <brauner@kernel.org>, 
+	Andy Lutomirski <luto@kernel.org>, selinux@vger.kernel.org, apparmor@lists.ubuntu.com, 
+	"Hallgrimur H. Gunnarsson" <halg@google.com>, Serge Hallyn <sergeh@kernel.org>, Paul Moore <paul@paul-moore.com>, 
+	James Morris <jmorris@namei.org>, David Howells <dhowells@redhat.com>, 
+	Jarkko Sakkinen <jarkko@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	=?UTF-8?B?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, 
+	Jonathan Calmels <jcalmels@3xx0.net>, Jann Horn <jannh@google.com>, 
+	=?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
+	Singh KP <kpsingh@kernel.org>, Casey Schaufler <casey@schaufler-ca.com>, 
+	Linux FS Devel <linux-fsdevel@vger.kernel.org>, 
+	LSM List <linux-security-module@vger.kernel.org>, 
+	Linux API <linux-api@vger.kernel.org>, containers@lists.linux.dev, 
+	keyrings@vger.kernel.org, 
+	"open list:DOCUMENTATION" <linux-doc@vger.kernel.org>, linux-kselftest@vger.kernel.org, 
+	LKML <linux-kernel@vger.kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: Srish Srinivasan <ssrish@linux.ibm.com>
+On Sun, Dec 20, 2026 at 6:07=E2=80=AFPM Serge E. Hallyn <serge@hallyn.com> =
+wrote:
+>
+> On Sat, Dec 19, 2026 at 10:46:05AM -0800, Andy Lutomirski wrote:
+> > On Fri, Dec 18, 2026 at 10:58=E2=80=AFAM Kees Cook <kees@kernel.org> wr=
+ote:
+> > >
+> > > I think you're right about the hooks. NNP needs them because an LSM p=
+olicy
+> > > may rely on it, but nobody can rely on a new flag that's documented t=
+o
+> > > go away with the next user namespace.
+> > >
+> > > I'd want two things from it:
+> > >
+> > > - A name and a prctl() of its own, so that nobody takes it for NNP by
+> > >   mistake. PR_GET_NO_NEW_PRIVS and "NoNewPrivs:" in /proc/$pid/status
+> > >   would keep reporting only NNP.
+> > > - It doesn't count where we ask for NNP today, as in seccomp, Landloc=
+k,
+> > >   and io_uring.
+> >
+> > I think this latter one may almost completely defeat the purpose.
+> >
+> > I thought about all this yesterday and overnight, and here's a sort of
+> > philosophical answer in the form of a counterfactual scenario:
+> >
+> > Suppose we we back in time (or had enormous staffing or, um, enormous
+> > LLM resources) and we designed a spiritually Linux-like system from
+> > scratch.  And we wanted to get the security model right, remembering
+> > all the lessons from the last few decades.  I bet we would settle on
+> > something where exec (or spawn) just starts a process and does nothing
+> > that that a process couldn't do itself.  The evolution of a task's
+>
+> I haven't read this thread in enough detail, but felt I should point out
+> that this idea flies in the face of "type enforcement" in systems like
+> selinux, a well thought out and studied system where the new execution
+> domain very much is dependant on what is being executed.  Exec is in
+> fact the main place where auto transitions happen.
+>
+> Can you be a bit more precise about what you do propose as the
+> credential or privilege switching mechanism?  It sounds like you are
+> suggesting that new privilege only comes in a VM or a container?  So
+> once init launches something, it can never change privilege again?
 
-[ Upstream commit 9dbaf2346de978331f202d1a700b07af84c5795b ]
+No, that's not what I'm trying to say.
 
-TPM2_Create returns outPrivate, outPublic, creationData, creationHash and
-creationTicket in its response parameter area. However, only outPrivate and
-outPublic are included in the trusted key blob. The size of the blob is
-therefore not determined by the size of the complete response parameter
-area.
+In my idealized model, processes/tasks would have a tree (just like in
+most OSes including Linux).  But there would be two rules that Linux
+does not have:
 
-tpm2_seal_trusted() currently compares the size of the complete response
-parameter area against MAX_BLOB_SIZE. This can reject a valid response
-when the remaining response outputs cause the entire response parameter
-area to exceed MAX_BLOB_SIZE, even though the outPrivate and outPublic
-TPM2B structures consumed by tpm2_key_encode() remain small enough to be
-encoded in the key blob.
+1. The ordinary spawn API never grants privilege: if task A directly
+spawns task B, then task B cannot do anything that task A could not
+have done.
 
-This is observed when creating larger trusted keys using the swtpm TPM 2.0
-emulator backed by libtpms.
+2. The ordinary spawn API grants complete control over the child: if
+task A directly spawns task B, then task A may fully control task B.
 
-For example, requesting a 113-byte key succeeds, 114 fails.
+and there would be a couple features that Linux makes somewhat
+awkward.  First, there would be real capability passing.  Second, the
+process tree would be less entangled with terminals and such -- it
+should be completely non-awkward for task C to ask task I to spawn D
+where D lives in C's terminal.  And third, I'm fine with having tasks
+have types, labels, etc, and even a way to attest to their labels (but
+labels need to have an appropriately transitive definition here: a
+task should not be able to arbitrarily label its children).
 
-~$ keyctl add trusted trusted_key1 "new 113 keyhandle=0x81000001" @u
-520504613
-~$ keyctl add trusted trusted_key2 "new 114 keyhandle=0x81000001" @u
-add_key: Argument list too long
-~$
+In this model, no_new_privs is basically implicit.
 
-Remove the MAX_BLOB_SIZE check on the complete response parameter area.
-Instead, use the response length passed to tpm2_key_encode() to validate
-that the outPrivate and outPublic TPM2B structures are fully contained
-in the response before accessing them.
+But I think that TE works even better than it does in Linux.  It just
+feels a little different.  Let's suppose that we want to use TE to
+make some rules: let's make it so that /home/user/.ssh can only be
+accessed by ssh, sshd and ssh-agent.  We can make up labels for sshd,
+ssh and ssh-agent.  sshd gets its label from systemd.  But ssh is
+tricky.
 
-Previously, a response parameter area larger than MAX_BLOB_SIZE was
-rejected with -E2BIG before ASN.1 encoding. With this change, if the
-resulting encoded blob does not fit in payload->blob, the error returned by
-asn1_encode_sequence() is propagated instead.
+In Linux, if I'm in bash and I do:
 
-Also, use scope-based cleanup to simplify resource management.
+$ ssh host
 
-Signed-off-by: Srish Srinivasan <ssrish@linux.ibm.com>
-Link: https://lore.kernel.org/r/20260926184203.479203-1-ssrish@linux.ibm.com
-Reviewed-by: Jarkko Sakkinen <jarkko@kernel.org>
-Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
+then, with SELinux running, a transition rule gets evaluated
+implicitly as part of the execve() call and, if no_new_privs is not
+set, then ssh gets labeled ssh_t:user. [0]
 
-LLM Generated explanations, may be completely bogus:
+In my hypothetical system, that doesn't work at all.  If bash is
+labeled user:user/bash, then at best ssh can get labeled
+user:user/bash/ssh, and user:user/bash/ssh can only do things that
+user:user/bash can do, which had better not include accessing
+/home/user/.ssh.
 
-I recommend backporting this to v7.3.6 (YES). It isn't a crash fix. It
-fixes a documented key-creation request that fails, and it adds bounds
-checks on data returned by the TPM. It needs a small context change to
-apply.
+So instead bash doesn't directly spawn ssh.  Bash observes that the
+user wants to run ssh and calls out to the user's service manager,
+which is part of the user's TCB.  So bash says:
 
-## Phase 1: Commit message
+"Hey user:user/tcb, I'm user:user/bash.  Please run ssh host in my
+terminal.  Here's the capability to launch into my terminal."
 
-- **1.1** Record: subsystem `keys/trusted/tpm2`. Verb "Validate", which
-  here is a correctness fix. The intent is to stop rejecting valid
-  TPM2_Create responses, and to check the outPrivate/outPublic sizes
-  against the actual response length.
-- **1.2** Record: tags are `Signed-off-by: Srish Srinivasan` (IBM),
-  `Link: lore 20260926184203.479203-1-ssrish@linux.ibm.com`, `Reviewed-
-  by: Jarkko Sakkinen` (TPM/KEYS-TRUSTED maintainer), and `Signed-off-
-  by: Jarkko Sakkinen`. There are no Reported-by, Tested-by, Fixes or
-  Cc: stable tags.
-- **1.3** Record:
-  - **Bug:** `tpm2_seal_trusted()` compares the size of the whole
-    TPM2_Create response parameter area against MAX_BLOB_SIZE (512).
-    That area includes outPrivate, outPublic, creationData, creationHash
-    and creationTicket, but only outPrivate and outPublic go into the
-    blob.
-  - **Symptom:** `keyctl add trusted k "new 114 keyhandle=..."` fails
-    with E2BIG ("Argument list too long"); 113 works. The documented
-    range is 32–128 bytes.
-  - **Where seen:** swtpm/libtpms. No kernel version is named.
-- **1.4** Record: this is an open bug fix (wrongly rejected valid
-  input). It also hides a hardening change: the TPM-supplied TPM2B sizes
-  are now checked against the response length before being dereferenced.
+the service manager runs its AAA code and decides that this is okay.
+It spawns ssh into the terminal with label user:user/tcb/ssh.  And the
+MAC policy grants the appopriate access.
 
-## Phase 2: Diff analysis
+sshd, in contrast, can probably get its label directly as
+systemd/service:sshd or something.
 
-- **2.1** Record: one file, `security/keys/trusted-keys/trusted_tpm2.c`,
-  +24/−18. Two functions change, `tpm2_key_encode()` and
-  `tpm2_seal_trusted()`. It is a single-file surgical change.
-- **2.2** Record, before → after per hunk:
-  - **`tpm2_key_encode()`, before:** `priv_len` (a u16) is read from the
-    TPM data without any check against `len`. `get_unaligned_be16(src +
-    priv_len)` can read up to about 64 KB past the 4096-byte response
-    buffer. A size of 0xFFFE or 0xFFFF wraps the u16 when 2 is added.
-  - **`tpm2_key_encode()`, after:** `len < 4` returns -EINVAL. `priv_len
-    + 2 > len` and `priv_len + pub_len > len` return -EIO. The lengths
-    are now u32. Scratch memory uses `__free(kfree)`, which replaces the
-    goto/kfree error path.
-  - **`tpm2_seal_trusted()`:** the `blob_len > MAX_BLOB_SIZE` check is
-    dropped. The TPM_BUF_INVALID check and the `buf->length - offset <
-    blob_len` check stay.
-- **2.3** Record: two things are fixed. The main one is a logic fix: a
-  size check applied to the wrong quantity. The second is memory safety:
-  TPM-provided sizes were not validated before access. That second issue
-  (a 2-byte out-of-bounds read) is only reachable with a malformed or
-  malicious TPM response.
-- **2.4** Record: the output is still bounded. `asn1_encode_sequence()`
-  limits writes to `sizeof(payload->blob)`, and the scratch-size WARN
-  check is unchanged. No new write path. Low regression risk. One
-  caveat: on 64-bit, a response whose `blob_len` has the top bit set
-  becomes negative as an `int`. That passed the old check and still
-  passes after this patch, so it is neither fixed nor introduced here.
+Notably, bash is free to set seccomp and io_uring task restrictions,
+but those restrictions are not inherited by ssh, because ssh is not
+actually bash's direct child.
 
-## Phase 3: Git history
 
-- **3.1** Record:
-  - The parsing in `tpm2_key_encode()` comes from f2219745250f ("use
-    ASN.1 TPM2 key format", v5.13).
-  - The E2BIG check goes back to 2e19e10131a08 (2019), reworked by
-    3d9e043dab0a0.
-  - Since v5.13 only priv and pub are stored, but the whole-area check
-    was kept. It has been overly strict ever since.
-- **3.2** Record: there is no Fixes: tag. The logical origin is
-  f2219745250f, which is in this tree.
-- **3.3** Record: the mainline parent is d909d83901496 ("move TPM-
-  specific fields into struct trusted_key_tpm"). It is part of the PKWM
-  refactor series and is not in this tree. That causes only a context
-  difference: `private->` versus `options->`. No mainline follow-up
-  fixes to 9dbaf2346de97 exist.
-- **3.4** Record: the author (IBM) is an active contributor to trusted
-  keys (the PKWM series, f92d0ccb05bf9). The maintainer reviewed the
-  patch over three revisions.
-- **3.5** Record: there is no functional prerequisite. `__free()`
-  already exists and is used in this file.
+Now we run a Linux container.  Per #2 above, it's completely fine for
+a task (whatever unprivileged program decided to run the container) to
+start the container tasks under completely different rules, so long as
+the container itself can't do anything that the parent can't do.  If
+that means that no_new_privs=3D0 inside the container, that's fine --
+nothing in the container will ever gain a privilege that the parent
+didn't have unless the container convinces an outside service to grant
+a privilege.  (And the container can't even *talk to* outside services
+without permission from the manager.)
 
-## Phase 4: Mailing list
 
-- **4.1** Record: `b4 dig -a` found three revisions, v1 (09-02), v2
-  (09-10) and v3 (09-27). The applied version is v3, the latest. Jarkko
-  asked for simpler checks, for -EIO instead of -EFAULT, and for
-  `__free`. He then gave Reviewed-by: "leaves the tree to cleaner
-  state". There were no NAKs. The Sashiko bot made one Low-severity
-  style remark about mixing goto and `__free` in `tpm2_seal_trusted()`,
-  which was not acted on. No one asked for stable.
-- **4.2** Record: the TPM maintainer (Jarkko) reviewed it on linux-
-  integrity.
-- **4.3** Record: there is no separate bug report. The commit message
-  has a reproducer.
-- **4.4** Record: this is a standalone patch, not part of a series.
-- **4.5** Record: there is no thread on the stable list.
 
-## Phase 5: Code semantics
+[0] I'm pretending that ssh_t:user is the label for this particular
+user's ssh client.  I imagine that selinux can do this, possibly with
+extreme awkwardness.  I try to never write selinux policies.
 
-- **5.1** Record: `tpm2_key_encode()` and `tpm2_seal_trusted()`.
-- **5.2** Record: `tpm2_seal_trusted()` is the TPM2 `seal` operation of
-  trusted keys. It runs from `trusted_instantiate()` on
-  `add_key("trusted", "new N ...")`. `tpm2_key_encode()` has only this
-  one caller.
-- **5.3** Record: the callees are the `asn1_encode_*` helpers and
-  `kmalloc`. The data comes from `tpm_transmit_cmd()` into a kzalloc'd
-  TPM_BUFSIZE buffer.
-- **5.4** Record: the path is reachable from userspace via `keyctl add
-  trusted`. The E2BIG failure is deterministic for key sizes above the
-  TPM's overhead threshold.
-- **5.5** Record: the load path (`tpm2_key_decode()`) already limits
-  priv+pub to MAX_BLOB_SIZE, so blobs from the patched seal path stay
-  loadable. The sibling bounds fixes 114f00d738f15 and 11077cbcc2695 are
-  in this tree; the latter was tagged Cc: stable (v5.13+).
+>
+> There's a strong push right now to use large centralized network
+> services to hand out credentials and resources (like user namespace
+> ranges) and ban setuid (or filecap) executables entirely.  I've also
+> previously submitted p9auth patches, but centralized services have
+> their downsides (for instance challenge in providing separation that
+> TE provides) and completely lose their advantage when they become
+> large, complicated, consolidated, and frequently updated.  So I'm
+> curious what you're envisioning.
 
-## Phase 6: Local tree
+Did the above answer the question?
 
-- **6.1** Record: the tree is v7.3.6. The buggy check (line 339) and the
-  unchecked parsing (lines 34–40) are both present.
-- **6.2** Record: as-is, `git apply --check` fails on the `private->`
-  context. After changing `private->blobauth_len`/`keyhandle` to
-  `options->` and dropping the `private` declaration line, `git apply
-  --recount --check` succeeds on all 5 hunks.
-- **6.3** Record: no equivalent fix is in this tree.
+(FWIW, I really really dislike selinux, primarily because it does not
+work the way
 
-## Phase 7: Subsystem
 
-- **7.1** Record: `security/keys`, TPM2 trusted keys. IMPORTANT (used
-  for EVM, encrypted keys and dm-crypt key material on TPM systems).
-- **7.2** Record: actively maintained, with several 2026 fixes in this
-  file.
+In any case, I'm not actually advocating that Linux fully implement my
+dream, although I think it would be nice.  But I am trying to argue
+that no_new_privs=3D1 is a bit like my dream, and this sort of
+interpretation of no_new_privs=3D1 is fully compatible with running a
+container that has no_new_privs=3D0 inside.  And Linux could spell that
+CLONE_CLEAR_NNP | CLONE_NEWUSER.
 
-## Phase 8: Impact and risk
-
-- **8.1** Record: users of TPM2 trusted keys, including VMs whose vTPM
-  is swtpm/libtpms.
-- **8.2** Record: triggered on any trusted-key creation whose full
-  TPM2_Create response exceeds 512 bytes. With swtpm that means 114–128
-  byte keys.
-  - A policy digest (outPublic) or blobauth (outPrivate sensitive area)
-    lowers that threshold byte for byte. This follows from the template
-    the kernel sends, but I did not test it.
-  - Triggering needs permission to add trusted keys.
-- **8.3** Record: a documented operation fails with E2BIG. Severity
-  MEDIUM, with no crash. The hardening part covers a LOW-severity out-
-  of-bounds read from a malformed TPM response.
-- **8.4** Record: moderate benefit, low risk (42 lines in one file,
-  maintainer-reviewed, output still bounded, in mainline since v7.4-rc1
-  with no follow-ups).
-
-## Phase 9: Synthesis
-
-- **9.1** Record:
-  - **For:** documented key sizes don't work, and the reproducer is
-    deterministic. The fix adds validation of untrusted TPM sizes (u16
-    wrap, out-of-bounds header read). It is small, reviewed by the
-    maintainer over three revisions, has no follow-ups, and blob
-    compatibility is kept.
-  - **Against:** no crash or corruption. The limitation has existed for
-    years. The `__free` cleanup is mixed in. A context adjustment is
-    needed.
-  - **Unresolved:** whether hardware TPMs hit the same threshold; only
-    swtpm is shown.
-- **9.2** Record:
-  1. Obviously correct and tested: PASS (reviewed; reproducer in the
-     commit message).
-  2. Real bug: PASS.
-  3. Important: borderline PASS (a valid documented request fails; also
-     hardening).
-  4. Small and contained: PASS.
-  5. No new features or APIs: PASS (it removes a wrong limit).
-  6. Applies here: PASS with a trivial context adaptation.
-- **9.3** Record: none of the exception categories apply.
-- **9.4** Record: YES.
-
-## Verification
-
-- [Phase 1] Parsed the tags: there is no Fixes, Cc: stable or Reported-
-  by; Jarkko gave Reviewed-by and committed it.
-- [Phase 2] Read the mainline diff (`git show 9dbaf2346de97`): +24/−18
-  in one file.
-- [Phase 3] `git describe HEAD` = v7.3.6. Blame: the parsing comes from
-  f2219745250f (in v5.13) and the E2BIG lines go back to 2e19e10131a08
-  and 3d9e043dab0a0.
-- [Phase 3] `git merge-base --is-ancestor d909d83901496 HEAD` shows it
-  is not in this tree, and it is a refactor only.
-- [Phase 3] `git log 9dbaf2346de97..origin/master` on the file shows no
-  follow-up fixes. The commit is in v7.4-rc1 through rc5.
-- [Phase 4] `b4 dig -a` found v1/v2/v3. Fetched all three threads with
-  `lei`: Jarkko's review is as described above, with no NAK and no
-  stable request. The v1 base had no `private->`, which confirms the
-  context dependency is cosmetic.
-- [Phase 4] A stable-list search for the subject found nothing.
-- [Phase 5] Confirmed in the local file:
-  - `tpm2_key_encode()` has a single caller.
-  - The response buffer is `kzalloc(TPM_BUFSIZE)`.
-  - The load path keeps `priv_len + pub_len > MAX_BLOB_SIZE`.
-  - Documentation gives the 32–128 byte range, and trusted_core.c
-    enforces MAX_KEY_SIZE.
-- [Phase 6] `git apply --check` of the raw patch fails on context. The
-  adapted patch (`private->` changed to `options->`) passes `git apply
-  --recount --check` on all 5 hunks.
-- UNVERIFIED:
-  - Whether hardware TPMs hit the same 113-byte threshold.
-  - The exact threshold reduction with policy digests, blobauth or
-    larger hash algorithms. I had no swtpm or tpm2-tools to measure it.
-
-**YES**
-
- security/keys/trusted-keys/trusted_tpm2.c | 42 +++++++++++++----------
- 1 file changed, 24 insertions(+), 18 deletions(-)
-
-diff --git a/security/keys/trusted-keys/trusted_tpm2.c b/security/keys/trusted-keys/trusted_tpm2.c
-index a9b8a31a637ce..2b5d26a0a38d1 100644
---- a/security/keys/trusted-keys/trusted_tpm2.c
-+++ b/security/keys/trusted-keys/trusted_tpm2.c
-@@ -24,24 +24,36 @@ static int tpm2_key_encode(struct trusted_key_payload *payload,
- 			   u8 *src, u32 len)
- {
- 	const int SCRATCH_SIZE = PAGE_SIZE;
--	u8 *scratch = kmalloc(SCRATCH_SIZE, GFP_KERNEL);
--	u8 *work = scratch, *work1;
--	u8 *end_work = scratch + SCRATCH_SIZE;
-+	u8 *scratch __free(kfree) = NULL;
-+	u8 *work, *work1;
-+	u8 *end_work;
- 	u8 *priv, *pub;
--	u16 priv_len, pub_len;
-+	u32 priv_len, pub_len;
- 	int ret;
- 
-+	if (len < 4)
-+		return -EINVAL;
-+
- 	priv_len = get_unaligned_be16(src) + 2;
--	priv = src;
-+	if (priv_len + 2 > len)
-+		return -EIO;
- 
-+	priv = src;
- 	src += priv_len;
- 
- 	pub_len = get_unaligned_be16(src) + 2;
-+	if (pub_len + priv_len > len)
-+		return -EIO;
-+
- 	pub = src;
- 
-+	scratch = kmalloc(SCRATCH_SIZE, GFP_KERNEL);
- 	if (!scratch)
- 		return -ENOMEM;
- 
-+	work = scratch;
-+	end_work = scratch + SCRATCH_SIZE;
-+
- 	work = asn1_encode_oid(work, end_work, tpm2key_oid,
- 			       asn1_oid_len(tpm2key_oid));
- 
-@@ -49,10 +61,9 @@ static int tpm2_key_encode(struct trusted_key_payload *payload,
- 		unsigned char bool[3], *w = bool;
- 		/* tag 0 is emptyAuth */
- 		w = asn1_encode_boolean(w, w + sizeof(bool), true);
--		if (WARN(IS_ERR(w), "BUG: Boolean failed to encode")) {
--			ret = PTR_ERR(w);
--			goto err;
--		}
-+		if (WARN(IS_ERR(w), "BUG: Boolean failed to encode"))
-+			return PTR_ERR(w);
-+
- 		work = asn1_encode_tag(work, end_work, 0, bool, w - bool);
- 	}
- 
-@@ -64,8 +75,7 @@ static int tpm2_key_encode(struct trusted_key_payload *payload,
- 	 */
- 	if (WARN(work - scratch + pub_len + priv_len + 14 > SCRATCH_SIZE,
- 		 "BUG: scratch buffer is too small")) {
--		ret = -EINVAL;
--		goto err;
-+		return -EINVAL;
- 	}
- 
- 	work = asn1_encode_integer(work, end_work, options->keyhandle);
-@@ -78,15 +88,10 @@ static int tpm2_key_encode(struct trusted_key_payload *payload,
- 	if (IS_ERR(work1)) {
- 		ret = PTR_ERR(work1);
- 		pr_err("BUG: ASN.1 encoder failed with %d\n", ret);
--		goto err;
-+		return ret;
- 	}
- 
--	kfree(scratch);
- 	return work1 - payload->blob;
--
--err:
--	kfree(scratch);
--	return ret;
- }
- 
- struct tpm2_key_context {
-@@ -336,10 +341,11 @@ int tpm2_seal_trusted(struct tpm_chip *chip,
- 		goto out;
- 
- 	blob_len = tpm_buf_read_u32(buf, &offset);
--	if (blob_len > MAX_BLOB_SIZE || buf->flags & TPM_BUF_INVALID) {
-+	if (buf->flags & TPM_BUF_INVALID) {
- 		rc = -E2BIG;
- 		goto out;
- 	}
-+
- 	if (buf->length - offset < blob_len) {
- 		rc = -EFAULT;
- 		goto out;
--- 
-2.53.0
-
+--Andy
