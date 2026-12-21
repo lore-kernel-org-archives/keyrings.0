@@ -1,100 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.169
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797873817;
-	b=pXFCuC71fzX7SVeRlZ6mQWSJAgO5KJR2FHfM8Lkrfj/h5k/UpqOU5HO01wGtUPBt71QU
-	 LD7ImoBlYtVn0ssYK+87gVzcHOVofCy573jbF2rarO7wY0/vVPqJr0PMxxhjrU7VbMSEF
-	 0mi/Es1G1AGHznL8zQfLRQ04s/JxrKYuKWYhhJh5MdX6CE6U3PydqsCpL/6IoOLNLT4il
-	 ghE21zEceGx5qcyC8VueJwExVhnJfcxkfM3SMy5yyR5fru1jx76e0q4ebh6FB1E05ehGE
-	 1NJ7u1FvsCPSwQlUF39EJd+7dWRKTLcpq50LHtIKLXJV67QaEBEp9edp5k4wx8ctESA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873817;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=usqVJ0J63lJ8bZUGy4fim8sVIpFrw7V5J4VmlXSpSXg=;
-	b=Nwg5rZK+4ZbZWEDiIBRsn+PvIs/4c/GVqXDWzws/kvE+vsnFH7lISPevgZGKWmCz1QtV
-	 kFUe7LWOSoyc7XL5NC+MQ4txm7t5QMwO16uvbi5HnN4JNYq4dTC4uhqMhnCW2HeYlksbL
-	 4IpMAsZ1TfpIwd/lWRVAHr/rwH4tta3+uSVTaqCOqxB0OHlEZN04UjYi2+ONExURi7R13
-	 CraL5jqLTkF/TVAbJy8Z+xHC//6OckBLOzVEdN7YuB6mmTDVpf3U/AlChnb3OoiHI4JLs
-	 vy92TxVKbAZyxr95oNggd6pr82Ug38iRWctq+xA7kEAtsWIxAWYlNpJTCXg7U1DGDeQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=amacapital.net;
-	spf=pass smtp.mailfrom=amacapital.net;
-	dkim=pass header.d=amacapital-net.20260707.gappssmtp.com header.i=@amacapital-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="SE/XU+FL";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.169
-Received: from mail-lj1-f169.google.com (mail-lj1-f169.google.com [209.85.208.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797875095;
+	b=pDFwZ9ip+F6LnfNnZCmPZwzyLq7JjA79QgOeqeKP3jnoSKfG01pOgaJy0ZzEu3CVCTqR
+	 keelOYQhcS4E1SWAe+xVujdp4831pqGnLaCyCiLRaiM9uQWZ7u9rUqo/ih7KB5u5vWsks
+	 wj7rptBk+7IyVOvwdP3CDt8uorN+bhEv/LD+xHNFEXjUCm9ShF8t6ELlzRcd++Io1AG8l
+	 +GZv+BR4dwOsnplVkr1LJEcBVHi4gAfVmDgwc0kj8kobYbZ/iv8xsJ17U5hPBNdsJy17Z
+	 HW02OuMaxmZ8mIoeU13yn5irDYem22jVsn3uvzTI9MOSo3bZ3jVFUOcHxTud6SlmUMw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875095;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=rZBuy8qk8Mhd2O+DMKPj3xgXKFInBilZ/DMmwkpakws=;
+	b=5SPVl2dgQrKxLU1HgavjMbkgxRIZTqEgUG+u0XqdLGYBMXpeIVk09w2HDMH0x26+DQy/
+	 eM5c6wM/fTj3hDfAv/TmSHXEMsHuLrQfcZtx0UhXbigtzbeVwZLa3XvMVYprMmi16GvKL
+	 u+AcfStim5JsYKlsxr5wD4wo6ibU4cFlQLGHP/t5w4GEr5ooKjB0hiFoT9PjWppWnPTU1
+	 fOITt8HZDQ0uVlrl6sWLLItkV6k6XddoBc+o4KYfjzcpk+TXfHGFxB4YeUWi6fDbzLxnJ
+	 Kh9cymK2/k5aHwsdVVDNYo9Ly5OiOuw7rkT1ZUqkMqBw2UOJ9bVIdjoRP8t9KU1VnzQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WQ+40YeJ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3253F60BBC15
-	for <keyrings@vger.kernel.org>; Mon, 21 Dec 2026 17:23:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3253F60BBC15
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amacapital.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amacapital.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BFB66073B75;
+	Mon, 21 Dec 2026 17:44:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amacapital-net.20260707.gappssmtp.com header.i=@amacapital-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=SE/XU+FL
-Received: by mail-lj1-f169.google.com with SMTP id 38308e7fff4ca-3b471f641e1so67791fa.1
-        for <keyrings@vger.kernel.org>; Mon, 21 Dec 2026 09:23:36 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797873815; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Xbrq8gnHE3Uqt/qPGOg9CJK2beZHI9gYzVMrY4teKgCin+k1QqfCEMKawnfHVXohGI
-         lIHFYLjiu1v083saHboCw+y0fVUknWz6eNU9MHb1k+kEjvrLe5s5IVsN3TfdXXMj+xNA
-         DYpNcVZwS44wNtur6rIi+cS7l/uje7Nc0L73NOx/odbVNGarCnQ5Jut6Qap8iuWiQ8+e
-         50g/f6hvXDQDAyHYp7FU0T0JFBYJNWP4qEzbPgtfJGp+V/I8gz6dL6pPdqp1AHrU0XWh
-         wMQ1X6UiwfwkIIW27b73vWFJlKgDFa7nrDjlXc3C96FyI2s085TFgqFpFfSjNgKRDqqW
-         FqwA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=usqVJ0J63lJ8bZUGy4fim8sVIpFrw7V5J4VmlXSpSXg=;
-        fh=SPtDK4dXN+mp6Yhr9H7Lkqi5zqOVN5+hNsdLRLm7OPU=;
-        b=mYOoJp3JOI7+e2BHlHYrJ/RM2uLOeWrSfteVDcpK6hQiFMZEYRbGr3eHmCz4l7xrss
-         08OZnWBqf/z/LD14Y3wczV6dsaOAwO83c+YWhAKCxUM+4CUnAlo67MqLzo1igrVUHtMg
-         SUd0FRL+EDCmOgoNSKQDvktZqrnyWMWlbtyAg36ehC+sgn5I+kvspgvmbvQfqKnULy+Z
-         Gas+56n/MHkgipUikz/0T0WYJGNMIxfqGTQXKeJO/037DJ2JBXBerDTZ8RgL9lp7AluF
-         iGgWNLx3x1b8WL7CnRUu2ST9UNBqTekjUXZN+nHUIAfdlvv8BNDnrvETW8fBdlj3hHer
-         v1TQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=amacapital-net.20260707.gappssmtp.com; s=20260707; t=1797873815; x=1798478615; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=usqVJ0J63lJ8bZUGy4fim8sVIpFrw7V5J4VmlXSpSXg=;
-        b=SE/XU+FL3qLhSzomfCfJ6oyUsYCGDWfvEe2aMKX6xcF/ydkXih0RvP8V5bDEdnWCj0
-         xjJDItfvQhUIV7acvt37vyzZNKhJhnrj22PSfEgaVUl0HgwEXT9u3WKsXEVwawVoc3J+
-         vwp1zmCu/TiAr8T3i4rwSVYvNyKIjDa16SwPCHeYHzb29iIfRZHCycET7qnhaLKVJdmY
-         HjcMHFxiZ6XPjkaG1Y0/R5JUNgmeZuMkrJ0l35dCwQWasDAiW7Hbo3bT3naY4GEsFuL6
-         2yx1payrGSQmw2WwLSIggyStAKyoKf5QBdl9iEB4ukY1eAsAa2ed+l5dri2wtwtBv3Uw
-         EBEw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797873815; x=1798478615;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=usqVJ0J63lJ8bZUGy4fim8sVIpFrw7V5J4VmlXSpSXg=;
-        b=z/OJh85d4ba0GWfhOzliYEjVmCW3Tan1jTcgSA5OEhLcZ0SBEqeCQS0DKwq2OsBkDU
-         ZbalQDZibmERs/8l0en6mEl059FNhuQMBIz3uHK/KESe6DduNS2LjO73qRtYmpy0FgkD
-         gwqKrD+G0cazxdjLTpsJWr5XtOkyoZaiS8UNBs1GrMulKtnEDe5hK6GAleZWwSmyv3Eo
-         Dt6t+Mb52u2Mff6B3Y5T0rIuEFnXwh8LzKn7N7n9Nq1DyRJLIoPpQ4Gujyn+PEyMdzXV
-         in+/0RZjYhtlO3cd3VFZjISszVeRMDk8+ZEHig4TRpUzM4dQLq03posasvXq4XjXNu9i
-         yCog==
-X-Forwarded-Encrypted: i=1; AL+hErGStrQda1dBZ/YsIoONLSWDM67H0j8B5zV1nM/kfsnXi6NcnJm6hAyl8pNP8yj+OzlU8sfxlbHn0Q==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHPkh5uNLe5yoCWPqLQ/9cn0vR9y0tj26Q1wW+L7PgZ84CUyKX/
-	S7Yjg4hYXeezTnoetIYs1zhFSAQMEt6F5aXezvtX+d432+h4xgyfiyStCUUsQKeIbnCSKXKCgKA
-	GiTdZ7W/sxqDYKVw2OjgYcobejR9KbjP5hUFxr0Ja
-X-Gm-Gg: AZFdTZcD9aQhttIAZLgC72gNSULGglDpSE01GgOsnHYwfUeVJzuyzJd8UB55O4KjOU8
-	xnJN8MO1zli7yCxw+Yy75Khq3zyfatYTcTf3By+V5Ju/K71EHi1HajZIFs08i1YGWB/3Mx2lJQs
-	GYPyMxlfuapoDzZbAlYdp2nUuofdVoUWIr2cmzCVEuMUA3CXgid8EDepvHbowFj+O/3dlFHZRqO
-	J03rEnvBQLCURsY17jsRivwP1YHGDiOzvGbmF6bxTRBxp5gzAGenqyXaskQo4WcOTUZo5v6zKyh
-	4Wqi+z6UNOhJH/ugzY+X6EzmJZpdbjROvU7vHbV/g010M5tCNLasYj1PR9QqhyeoBRbPJON9woZ
-	ux76Xd5aUwuxB2+aTGUJpw0p8cwn4mf/NHO9B7Qy7Lv0lnEVjy5mkQKg=
-X-Received: by 2002:a05:651c:1511:b0:3b3:aac0:3d0f with SMTP id
- 38308e7fff4ca-3be72227d44mr20585691fa.14.1797873814813; Mon, 21 Dec 2026
- 09:23:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WQ+40YeJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E6471F000E8;
+	Mon, 21 Dec 2026 17:44:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797875095;
+	bh=rZBuy8qk8Mhd2O+DMKPj3xgXKFInBilZ/DMmwkpakws=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=WQ+40YeJcQu2zOCLQQAP7cHky5vDB6R7jkN6oySam/6NV0WE1LLZMQB9x3U/CyVOn
+	 MwszjhJdOOmQsuogLb+LzAuVIRgMeNuHQlYfiVlYmsCnyrccI4FbaZ69rc5DozRSvS
+	 y5LLBj47uM21LQ0Ytd9BGKqYr6jY/WEkw+7TFpYnCyceShLBZXflNWNzrMchhWkHXf
+	 zfeyBSWi5Bg3MB75GwBApalp0mrQU30TEtpkBpOtsk7ZGKdP0SZ/Q14mHcXGLCw+Jt
+	 ewvzrW4R81K5iGsyOweKjavBZTTcYssFlNZZyweu1J24rhVMe6XoCG/lz4p2Nou2Hb
+	 EQDfWH35+vATw==
+From: Sasha Levin <sashal@kernel.org>
+To: patches@lists.linux.dev,
+	stable@vger.kernel.org
+Cc: Jarkko Sakkinen <jarkko@kernel.org>,
+	Sumit Garg <sumit.garg@oss.qualcomm.com>,
+	Sasha Levin <sashal@kernel.org>,
+	sumit.garg@linaro.org,
+	jejb@linux.ibm.com,
+	zohar@linux.ibm.com,
+	dhowells@redhat.com,
+	paul@paul-moore.com,
+	jmorris@namei.org,
+	serge@hallyn.com,
+	linux-integrity@vger.kernel.org,
+	keyrings@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3] KEYS: trusted: TEE: Disable sysfs bind attributes
+Date: Mon, 21 Dec 2026 12:05:53 -0500
+Message-ID: <20261221171316.1184659-1038-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
+References: <20261221171316.1184659-1-sashal@kernel.org>
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -104,185 +72,319 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210-winkt-yuppie-angezapft-4e63c719dbba@brauner>
- <8FC90E7A-1B1E-41AA-BE43-F4FCA330A65C@amacapital.net> <20261218-kernig-ringt-alzheimer-d481a59dfc60@brauner>
- <D9B2E81F-03FD-4661-88B0-DBDF7971C52D@kernel.org> <CALCETrVfvf6-jBAvGT=you0ccD+0kbpdWS1N4XT+Nm5tneinfw@mail.gmail.com>
- <1797613639.94342a57146408d7@kernel.org> <CALCETrUbmDupjCDdCOAXYoOShnkygZu0zpWM0zfQa5+F8OVi9g@mail.gmail.com>
- <1797617882.e1a12170592c97ac@kernel.org> <CALCETrUK3=i1cpdDyUFYNoP4te=uqGnWbjEVrGT3hn6P09tpOQ@mail.gmail.com>
- <ayiJ2TSMqSwcV6EK@hallyn.com>
-In-Reply-To: <ayiJ2TSMqSwcV6EK@hallyn.com>
-From: Andy Lutomirski <luto@amacapital.net>
-Date: Mon, 21 Dec 2026 09:23:22 -0800
-X-Gm-Features: Aa3M54omU60SIZljCKzSr9-XO1s6r0ZfXrJZnDju2ENU-4xCY4q4ieRzXWSJW5Y
-Message-ID: <CALCETrVQo=kNk20-RHST3hfOpvk89=hfEh8G8EfbS17PX-VnPA@mail.gmail.com>
-Subject: Re: CLONE_CLEAR_NNP (Re: [PATCH v2 1/4] userns: introduce capability
- bounding set for user namespaces)
-To: "Serge E. Hallyn" <serge@hallyn.com>
-Cc: Kees Cook <kees@kernel.org>, Christian Brauner <brauner@kernel.org>, 
-	Andy Lutomirski <luto@kernel.org>, selinux@vger.kernel.org, apparmor@lists.ubuntu.com, 
-	"Hallgrimur H. Gunnarsson" <halg@google.com>, Serge Hallyn <sergeh@kernel.org>, Paul Moore <paul@paul-moore.com>, 
-	James Morris <jmorris@namei.org>, David Howells <dhowells@redhat.com>, 
-	Jarkko Sakkinen <jarkko@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	=?UTF-8?B?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, 
-	Jonathan Calmels <jcalmels@3xx0.net>, Jann Horn <jannh@google.com>, 
-	=?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
-	Singh KP <kpsingh@kernel.org>, Casey Schaufler <casey@schaufler-ca.com>, 
-	Linux FS Devel <linux-fsdevel@vger.kernel.org>, 
-	LSM List <linux-security-module@vger.kernel.org>, 
-	Linux API <linux-api@vger.kernel.org>, containers@lists.linux.dev, 
-	keyrings@vger.kernel.org, 
-	"open list:DOCUMENTATION" <linux-doc@vger.kernel.org>, linux-kselftest@vger.kernel.org, 
-	LKML <linux-kernel@vger.kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-stable: review
+X-Patchwork-Hint: Ignore
+X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Sun, Dec 20, 2026 at 6:07=E2=80=AFPM Serge E. Hallyn <serge@hallyn.com> =
-wrote:
->
-> On Sat, Dec 19, 2026 at 10:46:05AM -0800, Andy Lutomirski wrote:
-> > On Fri, Dec 18, 2026 at 10:58=E2=80=AFAM Kees Cook <kees@kernel.org> wr=
-ote:
-> > >
-> > > I think you're right about the hooks. NNP needs them because an LSM p=
-olicy
-> > > may rely on it, but nobody can rely on a new flag that's documented t=
-o
-> > > go away with the next user namespace.
-> > >
-> > > I'd want two things from it:
-> > >
-> > > - A name and a prctl() of its own, so that nobody takes it for NNP by
-> > >   mistake. PR_GET_NO_NEW_PRIVS and "NoNewPrivs:" in /proc/$pid/status
-> > >   would keep reporting only NNP.
-> > > - It doesn't count where we ask for NNP today, as in seccomp, Landloc=
-k,
-> > >   and io_uring.
-> >
-> > I think this latter one may almost completely defeat the purpose.
-> >
-> > I thought about all this yesterday and overnight, and here's a sort of
-> > philosophical answer in the form of a counterfactual scenario:
-> >
-> > Suppose we we back in time (or had enormous staffing or, um, enormous
-> > LLM resources) and we designed a spiritually Linux-like system from
-> > scratch.  And we wanted to get the security model right, remembering
-> > all the lessons from the last few decades.  I bet we would settle on
-> > something where exec (or spawn) just starts a process and does nothing
-> > that that a process couldn't do itself.  The evolution of a task's
->
-> I haven't read this thread in enough detail, but felt I should point out
-> that this idea flies in the face of "type enforcement" in systems like
-> selinux, a well thought out and studied system where the new execution
-> domain very much is dependant on what is being executed.  Exec is in
-> fact the main place where auto transitions happen.
->
-> Can you be a bit more precise about what you do propose as the
-> credential or privilege switching mechanism?  It sounds like you are
-> suggesting that new privilege only comes in a VM or a container?  So
-> once init launches something, it can never change privilege again?
+From: Jarkko Sakkinen <jarkko@kernel.org>
 
-No, that's not what I'm trying to say.
+[ Upstream commit a361f81c2db79f92e5af145d7728ab757d81f55d ]
 
-In my idealized model, processes/tasks would have a tree (just like in
-most OSes including Linux).  But there would be two rules that Linux
-does not have:
+Suppress sysfs bind and unbind attributes on trusted_key_driver so that
+userspace cannot unbind the driver and unregister key_type_trusted while
+the trusted module remains loaded.
 
-1. The ordinary spawn API never grants privilege: if task A directly
-spawns task B, then task B cannot do anything that task A could not
-have done.
+Reviewed-by: Sumit Garg <sumit.garg@oss.qualcomm.com>
+Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
 
-2. The ordinary spawn API grants complete control over the child: if
-task A directly spawns task B, then task A may fully control task B.
+LLM Generated explanations, may be completely bogus:
 
-and there would be a couple features that Linux makes somewhat
-awkward.  First, there would be real capability passing.  Second, the
-process tree would be less entangled with terminals and such -- it
-should be completely non-awkward for task C to ask task I to spawn D
-where D lives in C's terminal.  And third, I'm fine with having tasks
-have types, labels, etc, and even a way to attest to their labels (but
-labels need to have an appropriately transitive definition here: a
-task should not be able to arbitrarily label its children).
+I recommend backporting `a361f81c2db7` to the checked-out **v7.3.6**
+tree. A privileged sysfs unbind of one TEE client unregisters the global
+`trusted` key type while the module remains loaded. On this tree,
+unregistration marks existing keys of that type dead and destroys their
+payloads. Rebinding can restore the type for new keys, but it cannot
+restore those live key instances. The patch closes that administrative
+path with one driver flag and applies cleanly. [TEE
+driver](/home/sasha/linux-cve/security/keys/trusted-
+keys/trusted_tee.c:247) · [Key-type unregistration](/home/sasha/linux-
+cve/security/keys/key.c:1263) · [Payload destruction](/home/sasha/linux-
+cve/security/keys/gc.c:366)
 
-In this model, no_new_privs is basically implicit.
+### Phase 1 — Commit message
 
-But I think that TE works even better than it does in Linux.  It just
-feels a little different.  Let's suppose that we want to use TE to
-make some rules: let's make it so that /home/user/.ssh can only be
-accessed by ssh, sshd and ssh-agent.  We can make up labels for sshd,
-ssh and ssh-agent.  sshd gets its label from systemd.  But ssh is
-tricky.
+- **1.1 Record:** Subsystem `KEYS: trusted: TEE`. Action `Disable`. The
+  stated intent is to prevent userspace from manually detaching the
+  trusted-key driver through sysfs.
+- **1.2 Record:** The complete trailers are `Reviewed-by: Sumit Garg
+  <sumit.garg@oss.qualcomm.com>` and `Signed-off-by: Jarkko Sakkinen
+  <jarkko@kernel.org>`. There is no `Fixes`, `Reported-by`, `Tested-by`,
+  `Acked-by`, `Link`, or `Cc` trailer.
+- **1.3 Record:** The author identifies a lifetime mismatch. Userspace
+  can trigger device removal and key-type unregistration independently
+  of module unload. The message gives no affected version, crash trace,
+  or incident report.
+- **1.4 Record:** This is an explicit behavioral fix. The important
+  consequence established from the local code is that unregistering the
+  type also invalidates existing keys. [Submitted patch](https://lore.ke
+  rnel.org/keyrings/20261112040242.247168-9-jarkko@kernel.org/) · [Local
+  key garbage collector](/home/sasha/linux-cve/security/keys/gc.c:226)
 
-In Linux, if I'm in bash and I do:
+### Phase 2 — Diff
 
-$ ssh host
+- **2.1 Record:** One file, `security/keys/trusted-keys/trusted_tee.c`,
+  with two lines added and one removed. The sole hunk modifies the
+  static `trusted_key_driver` initializer. No function body changes.
+- **2.2 Record:** Previously the zero-initialized `suppress_bind_attrs`
+  field allowed the driver core to publish `bind` and `unbind`. Setting
+  it to `true` skips publication of both files at registration. The
+  `.name` edit changes alignment only.
+- **2.3 Record:** The bug category is object lifetime and availability.
+  A device-level control can tear down a system-wide key type. The fix
+  prevents that specific teardown path.
+- **2.4 Record:** The implementation is surgical. Automatic attachment
+  has a separate condition in `bus_add_driver()`. The compatibility cost
+  is that administrators lose both manual controls for this driver.
+  [Driver registration and attribute creation](/home/sasha/linux-
+  cve/drivers/base/bus.c:775) · [Flag definition](/home/sasha/linux-
+  cve/include/linux/device/driver.h:107)
 
-then, with SELinux running, a transition rule gets evaluated
-implicitly as part of the execve() call and, if no_new_privs is not
-set, then ssh gets labeled ssh_t:user. [0]
+### Phase 3 — Git history
 
-In my hypothetical system, that doesn't work at all.  If bash is
-labeled user:user/bash, then at best ssh can get labeled
-user:user/bash/ssh, and user:user/bash/ssh can only do things that
-user:user/bash can do, which had better not include accessing
-/home/user/.ssh.
+- **3.1 Record:** Blame attributes the registration, unregistration, and
+  original driver initializer to Sumit Garg’s `0a95ebc91305a`, *KEYS:
+  trusted: Introduce TEE based Trusted Keys*. It is an ancestor of
+  `HEAD`. The file is absent at `v5.12` and present at `v5.13-rc1`,
+  making v5.13 its first final release.
+- **3.2 Record:** The candidate has no `Fixes` target. I verified the
+  introducing commit independently through blame, its diff, release
+  tags, and ancestry.
+- **3.3 Record:** Local commits `7b7e532b58e89` and `c6ef3e90575b7`
+  migrated the driver to TEE-specific registration and bus callbacks.
+  Both are present. Upstream, the candidate follows `f8b462c497549` for
+  static-call initialization and `b8d381d5ed798` for session lifetime.
+- **3.4 Record:** Jarkko Sakkinen is a listed trusted-keys maintainer
+  and a recurring contributor to this directory. Sumit Garg is the
+  listed trusted-keys TEE maintainer and wrote the original backend.
+  [Maintainer entries](/home/sasha/linux-cve/MAINTAINERS:14457) · [TEE
+  maintainer entry](/home/sasha/linux-cve/MAINTAINERS:14496)
+- **3.5 Record:** Neither neighboring upstream change is an ancestor of
+  local `HEAD`. Neither is required for this flag. The local driver
+  already embeds `struct device_driver`, and the local driver core
+  already honors the field. Parent-device teardown remains a separate
+  issue.
 
-So instead bash doesn't directly spawn ssh.  Bash observes that the
-user wants to run ssh and calls out to the user's service manager,
-which is part of the user's TCB.  So bash says:
+### Phase 4 — Mailing-list investigation
 
-"Hey user:user/tcb, I'm user:user/bash.  Please run ssh host in my
-terminal.  Here's the capability to launch into my terminal."
+- **4.1 Record:** `b4 dig -c` matched RFC v3, and `-a` found v1 through
+  v3. A subject search found v4 through v6 as well. The v6 posting,
+  patch 8 of 13, has the **same Git patch ID** as the candidate. The
+  later v7 series omitted this hunk and proposed a separate change to
+  key-type unregistration. [Initial
+  submission](https://lore.kernel.org/linux-
+  integrity/20261102121518.1197453-2-jarkko@kernel.org/) · [b4 match](ht
+  tps://lore.kernel.org/keyrings/20261105005311.804098-7-
+  jarkko@kernel.org/) · [v6 patch](https://lore.kernel.org/keyrings/2026
+  1112040242.247168-9-jarkko@kernel.org/) · [v7 follow-up](https://lore.
+  kernel.org/keyrings/20261129170543.2915157-13-jarkko@kernel.org/)
+- **4.2 Record:** `b4 dig -w` confirmed that the recipients included
+  Sumit Garg, David Howells, James Bottomley, Mimi Zohar, `keyrings`,
+  and `linux-integrity`. Garg explicitly reviewed v5, and v6 carries his
+  trailer. I found no patch-specific NAK or request for a change in the
+  reviewed replies. [Garg’s
+  review](https://lore.kernel.org/keyrings/avF19RckYZWu_3FD@sumit-
+  xelite/)
+- **4.3 Record:** The commit provides no reporter or bug link. I found
+  no user incident, affected-user count, or hardware test report for
+  this hunk in the retrieved discussion.
+- **4.4 Record:** The series covered key garbage collection and module
+  pinning. Its cover letter distinguishes the static-call ordering fix,
+  TEE session synchronization, and suppression of the sysfs attributes.
+  Only the last behavior is under consideration here. [Series cover
+  letter](https://lists.openwall.net/linux-kernel/2026/11/12/569)
+- **4.5 Record:** I found no explicit stable nomination or objection for
+  this hunk in the retrieved replies. Direct queries to the stable
+  archive returned HTTP 403, including on retry, so a separate stable-
+  list discussion remains unverified.
 
-the service manager runs its AAA code and decides that this is okay.
-It spawns ssh into the terminal with label user:user/tcb/ssh.  And the
-MAC policy grants the appopriate access.
+### Phase 5 — Code semantics
 
-sshd, in contrast, can probably get its label directly as
-systemd/service:sshd or something.
+- **5.1 Record:** The changed object is `trusted_key_driver`. Its
+  relevant callbacks are `trusted_key_probe()` and
+  `trusted_key_remove()`. The patch changes neither body.
+- **5.2 Record:** `init_trusted()` selects the backend and calls its
+  initializer. `trusted_tee_init()` registers `trusted_key_driver`. The
+  TEE bus dispatches probe and remove through that driver’s callback
+  table. [Backend selection](/home/sasha/linux-
+  cve/security/keys/trusted-keys/trusted_core.c:376) · [TEE bus
+  callbacks](/home/sasha/linux-cve/drivers/tee/tee_core.c:1445)
+- **5.3 Record:** Probe opens the TEE context and session, then
+  registers `key_type_trusted`. Remove unregisters the type before
+  closing the session and context. The key core removes the type from
+  its lookup list and runs garbage collection. [Probe and
+  remove](/home/sasha/linux-cve/security/keys/trusted-
+  keys/trusted_tee.c:205) · [Unregistration](/home/sasha/linux-
+  cve/security/keys/key.c:1267)
+- **5.4 Record:** The verified path is `unbind_store()` → device detach
+  → `device_remove()` → TEE bus remove → `trusted_key_remove()`.
+  Existing trusted keys are marked dead. A subsequent `add_key()` for
+  `"trusted"` reaches a failed type lookup, which the creation path maps
+  to `-ENODEV` while the type is absent. [Sysfs
+  handler](/home/sasha/linux-cve/drivers/base/bus.c:235) · [Driver-core
+  removal](/home/sasha/linux-cve/drivers/base/dd.c:1357) · [Key
+  creation](/home/sasha/linux-cve/security/keys/key.c:835)
+- **5.5 Record:** The DCP and CAAM trusted-key backends unregister the
+  type in their backend exit paths. Other drivers also use
+  `suppress_bind_attrs` to opt out of manual binding. [DCP
+  exit](/home/sasha/linux-cve/security/keys/trusted-
+  keys/trusted_dcp.c:354) · [CAAM exit](/home/sasha/linux-
+  cve/security/keys/trusted-keys/trusted_caam.c:181) · [Another driver
+  using the flag](/home/sasha/linux-
+  cve/drivers/firmware/qcom/qcom_scm.c:2986)
 
-Notably, bash is free to set seccomp and io_uring task restrictions,
-but those restrictions are not inherited by ssh, because ssh is not
-actually bash's direct child.
+### Phase 6 — Local applicability
 
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
+  `1a0388846138`. The local Makefile agrees. The initializer omits the
+  flag, and the remove callback unregisters the type. [Local
+  initializer](/home/sasha/linux-cve/security/keys/trusted-
+  keys/trusted_tee.c:261)
+- **6.2 Record:** `git apply --check --verbose` succeeded at a 44-line
+  offset. I applied the unmodified commit diff to a temporary copy and
+  compiled both original and patched driver objects against this
+  checkout. GDB read the field as `false` before and `true` after. The
+  compiled `.text` was identical, and `.data` differed by exactly one
+  byte.
+- **6.3 Record:** The local file history, initializer, and driver-core
+  gate show no equivalent suppression. The checkout’s own `.config`
+  disables trusted keys and TEE. The object builds were targeted compile
+  checks, and I did not run a live OP-TEE test.
 
-Now we run a Linux container.  Per #2 above, it's completely fine for
-a task (whatever unprivileged program decided to run the container) to
-start the container tasks under completely different rules, so long as
-the container itself can't do anything that the parent can't do.  If
-that means that no_new_privs=3D0 inside the container, that's fine --
-nothing in the container will ever gain a privilege that the parent
-didn't have unless the container convinces an outside service to grant
-a privilege.  (And the container can't even *talk to* outside services
-without permission from the manager.)
+### Phase 7 — Subsystem context
 
+- **7.1 Record:** **IMPORTANT**, with platform-specific exposure. The
+  changed code implements the TEE backend of kernel trusted keys. Its
+  build is gated by `CONFIG_TRUSTED_KEYS_TEE`, and its context match
+  requires OP-TEE with registered-memory support.
+  [Kconfig](/home/sasha/linux-cve/security/keys/trusted-keys/Kconfig:41)
+  · [Context match](/home/sasha/linux-cve/security/keys/trusted-
+  keys/trusted_tee.c:196)
+- **7.2 Record:** The latest 20 local trusted-keys directory commits
+  include active maintenance of several backends. The TEE file itself
+  has only six commits in the checked-out history, beginning with its
+  introduction.
 
+### Phase 8 — Impact and risk
 
-[0] I'm pretending that ssh_t:user is the label for this particular
-user's ssh client.  I imagine that selinux can do this, possibly with
-extreme awkwardness.  I try to never write selinux policies.
+- **8.1 Record:** Affected systems have the TEE trusted-key backend
+  enabled, selected, and bound to a matching device. Consumers of
+  existing TEE-backed trusted keys can lose their live keys even though
+  the trusted module remains loaded.
+- **8.2 Record:** The trigger is an explicit administrative detach of
+  the bound client. Both sysfs attributes have mode `0200` and default
+  root ownership. No timing race is needed for the verified availability
+  failure. Its frequency in deployments is unknown. [Attribute
+  permissions](/home/sasha/linux-cve/drivers/base/bus.c:251) · [Default
+  ownership](/home/sasha/linux-cve/lib/kobject.c:50)
+- **8.3 Record:** **HIGH for affected workloads with live keys.**
+  Unregistration destroys existing payloads, and re-registering the type
+  does not recreate them. The evidence establishes loss of in-memory
+  keys and temporary loss of key creation. It does not establish a
+  kernel crash, privilege escalation, or loss of a separately saved
+  sealed blob. [Garbage collection](/home/sasha/linux-
+  cve/security/keys/gc.c:366) · [Trusted payload
+  destructor](/home/sasha/linux-cve/security/keys/trusted-
+  keys/trusted_core.c:323)
+- **8.4 Record:** The benefit outweighs the low implementation risk. A
+  device-level administrative operation currently invalidates every live
+  key of the type. The cost is concrete and narrow: workflows using this
+  driver’s manual sysfs bind or unbind files lose those operations.
+  Parent-device removal still follows its own path. [OP-TEE device
+  teardown](/home/sasha/linux-cve/drivers/tee/optee/device.c:183)
 
->
-> There's a strong push right now to use large centralized network
-> services to hand out credentials and resources (like user namespace
-> ranges) and ban setuid (or filecap) executables entirely.  I've also
-> previously submitted p9auth patches, but centralized services have
-> their downsides (for instance challenge in providing separation that
-> TE provides) and completely lose their advantage when they become
-> large, complicated, consolidated, and frequently updated.  So I'm
-> curious what you're envisioning.
+### Phase 9 — Synthesis
 
-Did the above answer the question?
+- **9.1 Record:** Evidence for backporting includes the verified
+  destruction of live keys, the TEE maintainer’s review, the existing
+  driver-core flag, the clean application, and the before-and-after
+  object check. Evidence against is the loss of an administrative
+  interface for a privileged trigger. Deployment frequency, independent
+  hardware testing, and any separate stable-list discussion remain
+  unverified.
+- **9.2 Record:** Applying the requested criteria against the [local
+  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:9):
 
-(FWIW, I really really dislike selinux, primarily because it does not
-work the way
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | The driver-core gate is
+  explicit. Both objects compiled, and the field change was verified
+  directly. Testing was at object level. |
+  | Fixes a real user-visible bug | PASS | Manual detachment unregisters
+  the global type and invalidates existing trusted keys. |
+  | Important issue | PASS | Loss of live key payloads affects every
+  consumer holding those keys on the affected system. |
+  | Small and contained | PASS | One initializer, +2/−1, one functional
+  assignment. |
+  | No new feature or API | PASS | Uses an existing driver-core flag to
+  suppress two existing controls. |
+  | Applies to this tree | PASS | The original diff applies without
+  edits and the patched object compiles. |
 
+- **9.3 Record:** No exception category applies. The technical basis is
+  a driver and key-type lifetime bug.
+- **9.4 Record:** Backport the candidate to the checked-out tree. Its
+  standalone benefit is preventing manual TEE client detachment from
+  destroying live trusted keys.
 
-In any case, I'm not actually advocating that Linux fully implement my
-dream, although I think it would be nice.  But I am trying to argue
-that no_new_privs=3D1 is a bit like my dream, and this sort of
-interpretation of no_new_privs=3D1 is fully compatible with running a
-container that has no_new_privs=3D0 inside.  And Linux could spell that
-CLONE_CLEAR_NNP | CLONE_NEWUSER.
+### Verification
 
---Andy
+| Phase | Actions and results |
+|---|---|
+| 1 | Matched the supplied subject in path-limited Git history. `git
+show` confirmed the body, author, and two trailers. |
+| 2 | Inspected the patch, numstat, driver flag declaration, and both
+driver-core attribute gates. Confirmed one functional initializer
+change. |
+| 3 | Used line-limited blame, scoped file and author logs, commit
+inspection, release-tag file checks, and `merge-base --is-ancestor`.
+Established introduction, maintainer roles, and the status of the two
+neighboring changes. |
+| 4 | Ran `b4 dig` with `-c`, `-a`, `-w`, and `-m`. Read archived
+submissions and replies, checked later revisions, and compared the v6
+and commit patch IDs. Both were
+`c2da93870719160faeb9228bc9b080ecf487ed6d`. General archive searches
+succeeded. Direct stable-list searches failed as recorded above. |
+| 5 | Semcode was unavailable. Used source searches and call-site reads
+in the driver core, TEE bus, trusted-key backends, key syscalls, and
+garbage collector to trace registration, removal, and user-visible
+effects. |
+| 6 | Verified `HEAD`, Makefile version, local configuration, file
+history, clean patch application, and both object builds. Checked the
+compiled field with GDB and compared the `.text` and `.data` sections.
+The tracked checkout was clean afterward. |
+| 7 | Read Kconfig, Kbuild, `MAINTAINERS`, the OP-TEE matching code, and
+subsystem-scoped history to establish exposure and activity. |
+| 8 | Checked sysfs mode and ownership, dead-key marking, the payload
+destructor, failed type lookup, and the independent parent-removal path.
+Severity and risk are judgments based on those effects. |
+| 9 | Compared the verified behavior and test scope with
+`Documentation/process/stable-kernel-rules.rst`. The decision relies on
+the local key-loss path. |
+
+**YES**
+
+ security/keys/trusted-keys/trusted_tee.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/security/keys/trusted-keys/trusted_tee.c b/security/keys/trusted-keys/trusted_tee.c
+index ad9c7baddcef4..87ea549f7f0b9 100644
+--- a/security/keys/trusted-keys/trusted_tee.c
++++ b/security/keys/trusted-keys/trusted_tee.c
+@@ -307,7 +307,8 @@ static struct tee_client_driver trusted_key_driver = {
+ 	.remove		= trusted_key_remove,
+ 	.id_table	= trusted_key_id_table,
+ 	.driver		= {
+-		.name		= DRIVER_NAME,
++		.name			= DRIVER_NAME,
++		.suppress_bind_attrs	= true,
+ 	},
+ };
+ 
+-- 
+2.53.0
+
