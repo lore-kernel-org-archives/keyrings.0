@@ -1,84 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.63.66.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797813500;
-	b=bgGEqf/P/Vz9MwD6BUXcfPUXpqrwqUFNC9GmtSKRWbl23BuWjWnSknb2L84V5lqLrLeo
-	 OnER/MsBSAvL/PRtGasiadB3Im9GIcqtqRstd94ugksiFAyJBX0q+7U4Q17keI0mH9vf9
-	 zE1cgRUtqmxDAyBNp5UiYZS+AN8Aq3S/YRVmK15TdFTvjxcZvssoDwSvuQ7QzIOjpWpho
-	 zTqW1NDTNich9KgEyL4kb33c7sWTTkdrmssM8TVlltPQtCUytomR4hJkOYF94QpLE/oRd
-	 uemdss1j5a1Z1jX/2jFPwNYPam/yH0wwrxGicQ/HrtBSb89fUDIUaLIqLd4RO44MFwA==
+	t=1797818851;
+	b=0YGUXCI1SPW6Lygo0T/LInByVwM6aZSa/LofSutnP3pz68WNfFic7Rz09h1weLcbNjqg
+	 BQYm6ZsEgKDzivo70MUc43bNLLuuabp4GF5+m0Ha+GcnDYnuNRpt+h9ZA4vRb1DaGHhCH
+	 xeLp+qmCv6XoqObSxN4hAaS/PmqqTRwrhflYrh8OXEKlTz0D1Ql9I0UZTRlOW2SpvcUD7
+	 qQG0h8v2/w+AXOw+/b1jbXcFCaZzz09yaRkVT0jC/ldBzkOUEY1d95RbFbh+8vxmLMj9t
+	 Gj2F1n1XKqcW3YfqVoxYD+eL+RY/t1eEWK9WnC0v37UaAGS+slD0n4CVZFm9zhjaBUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797813500;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=VvTrBjbPd56KjlzR791tF7oZ5cgm41xWv3NyyrG/rQI=;
-	b=v1hlJT8YDM4mrkb6clF6U+LK6IL4X5YSiyMCdq88geKNbWsK12IWk+NUEHNmjn1jYW/P
-	 +Hmntal6E41WF09FVTM5+xJmr4togdn+cyWwjRt1q53+O8YLY/q0MBDRYTkJQQoAVTDZ7
-	 dn8qyVi427e8Ajp3KIhJBBdel16JsB/Xn4GK/RAwIRp55CHXVlOdiWteG5azTb3pIDrTi
-	 Zw7iFzEOvd31uyXZo+O/cQOFwYLa3avaKUx3mAVBkwNe4ULK6Ci6g8PiOXbLKpxRKExok
-	 zE5QjHfAfKSwA0zIYSse36N+Jj5lVev3fG3H0L7ogoibc24eeobbOyHfmLt1sctjTUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797818851;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=qwjrbffKkj2qyqJTArIJ7K9DOELRc417PS7U2P7a+qM=;
+	b=wPiHGQg7gxPXx/S+iI41nGaWWlOgHjh5MDOou4Mg3wGM49anCujdLqR9G4OYPQVI0gEh
+	 +8jyj7/cvVeiAonpj3N8LJksm6y5aSWAOCs/X8rGaBygY3K/p5MsEhjI2OqZcLawvlZVU
+	 YaDXJ1n1200MlvAiXQ548Ve7z9OyV5sLtFw/cf7t5hCor+kt8PEN79ucHc2PMwiDnVCzn
+	 PZczCGpmJvtFuMx+z8gEFmZx0D/ZTgmJzDeKJGJq8a+ZF244XpqkI1f8tTzPyuf2VI0z2
+	 zMA2CfbtzZoLx8gSnLEfi+xXHKTZr7cwQ39F/V/rua40N4mYTtYJ+dZxS2SSqnCjlrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DfuoQpH3;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=hallyn.com;
+	spf=pass smtp.mailfrom=hallyn.com;
+	dkim=pass header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=TQOq8wSm;
+	arc=none smtp.remote-ip=178.63.66.53
+Received: from mail.hallyn.com (mail.hallyn.com [178.63.66.53])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 5B318606A31A;
-	Mon, 21 Dec 2026 00:38:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26188606A31A;
+	Mon, 21 Dec 2026 02:07:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26188606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hallyn.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hallyn.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DfuoQpH3
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 29FEB1F000D9;
-	Mon, 21 Dec 2026 00:38:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797813499;
-	bh=VvTrBjbPd56KjlzR791tF7oZ5cgm41xWv3NyyrG/rQI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=DfuoQpH3FlHZhdrscMmOzgJcIORGFaQ5u5LWSPBgDatb7/SDGSEIAUbyDTEDLcddB
-	 ymLC/KqigpvXniUNSr73uQXVP3kTGbvWUSury/QqWl3mCP7cpHgXybQ98L6m86c1zC
-	 v8FTPp22IxIDqVBVozwpNoGnfujOWtRFH9UmT6AecYxsAm63IxTdSnYKP0Iej7pLR2
-	 gtBLeouUhRor7KrktxMp/Ij+Vgn0eF1ow4WHaJnFOb2o8/12B7Kn0WlAuhxSAglZMb
-	 KFqJYQ3oYcCw0hNC2DuRavbvzaaZJuZOrbFcB0u44/N9Ea6v2Ts8b2XBCExsr2+opC
-	 3CInVPE2vsT9Q==
-Date: Mon, 21 Dec 2026 02:38:16 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: keyrings@vger.kernel.org
-Cc: linux-afs@lists.infradead.org, linux-cifs@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-integrity@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-nfs@vger.kernel.org,
-	linux-s390@vger.kernel.org, linux-security-module@vger.kernel.org,
-	netdev@vger.kernel.org, Alexander Gordeev <agordeev@linux.ibm.com>,
-	Anna Schumaker <anna@kernel.org>,
-	Benjamin Coddington <bcodding@hammerspace.com>,
-	Bharath SM <bharathsm@microsoft.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Christoph Hellwig <hch@lst.de>, David Howells <dhowells@redhat.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	James Morris <jmorris@namei.org>, Jens Axboe <axboe@kernel.dk>,
-	Jonathan Corbet <corbet@lwn.net>, Keith Busch <kbusch@kernel.org>,
-	Marc Dionne <marc.dionne@auristor.com>,
-	Mimi Zohar <zohar@linux.ibm.com>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Paulo Alcantara <pc@manguebit.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
-	Sagi Grimberg <sagi@grimberg.me>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
+	dkim=pass (2048-bit key, unprotected) header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=TQOq8wSm
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=hallyn.com; s=mail;
+	t=1797818841; bh=gJaSLBTNGDp4xps86Lc4jni7TeAWXlujMDunZAu8Np8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=TQOq8wSmUTBIuStygr6PDCMkah7vKgfZ2C0AGVCkFJGPj38be3gcgT1QN+LYdrtSV
+	 aTqtkwhN8iPH7ZqK21QMIT306p2VBsIE+PDWzbOPvB4qXnAfEhEEyJmHPpGf+dyGS6
+	 IhJKDRWietGIopV4Npfw6O4OSrAxHP4jt1nnXwDul2o+xVMhsdy592WBWEfwMpUgl/
+	 6lJDmlL7oAW66whOVh0BNuhPJ6xVU45sO243tZI/n16DZJLHAY4oBZXIXjws0gQjmk
+	 dPSYJzvQgokcmToxbgw+UzAppFBEVUnS1nUvhRsHxgjIBkQ2ka1fTUM+bhgy4ZjC0T
+	 fhRIsM188QZyQ==
+Received: by mail.hallyn.com (Postfix, from userid 1001)
+	id E8C489C4; Sun, 20 Dec 2026 20:07:21 -0600 (CST)
+Date: Sun, 20 Dec 2026 20:07:21 -0600
+From: "Serge E. Hallyn" <serge@hallyn.com>
+To: Andy Lutomirski <luto@amacapital.net>
+Cc: Kees Cook <kees@kernel.org>, Christian Brauner <brauner@kernel.org>,
+	Andy Lutomirski <luto@kernel.org>, selinux@vger.kernel.org,
+	apparmor@lists.ubuntu.com,
+	"Hallgrimur H. Gunnarsson" <halg@google.com>,
+	Serge Hallyn <sergeh@kernel.org>, Paul Moore <paul@paul-moore.com>,
+	James Morris <jmorris@namei.org>,
+	David Howells <dhowells@redhat.com>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
 	Shuah Khan <skhan@linuxfoundation.org>,
-	Shyam Prasad N <sprasad@microsoft.com>,
-	Simon Horman <horms@kernel.org>, Sumit Garg <sumit.garg@kernel.org>,
-	Sven Schnelle <svens@linux.ibm.com>, Tom Talpey <tom@talpey.com>,
-	Trond Myklebust <trondmy@kernel.org>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Willem de Bruijn <willemb@google.com>
-Subject: Re: [PATCH v10 00/15] KEYS: Drop key_type_dead
-Message-ID: <ayh0-FYG-9Jq5ezB@kernel.org>
-References: <20261221000657.335245-1-jarkko@kernel.org>
- <ayhznOESc00XmUlS@kernel.org>
+	Randy Dunlap <rdunlap@infradead.org>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Jonathan Calmels <jcalmels@3xx0.net>, Jann Horn <jannh@google.com>,
+	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
+	Singh KP <kpsingh@kernel.org>,
+	Casey Schaufler <casey@schaufler-ca.com>,
+	Linux FS Devel <linux-fsdevel@vger.kernel.org>,
+	LSM List <linux-security-module@vger.kernel.org>,
+	Linux API <linux-api@vger.kernel.org>, containers@lists.linux.dev,
+	keyrings@vger.kernel.org,
+	"open list:DOCUMENTATION" <linux-doc@vger.kernel.org>,
+	linux-kselftest@vger.kernel.org,
+	LKML <linux-kernel@vger.kernel.org>
+Subject: Re: CLONE_CLEAR_NNP (Re: [PATCH v2 1/4] userns: introduce capability
+ bounding set for user namespaces)
+Message-ID: <ayiJ2TSMqSwcV6EK@hallyn.com>
+References: <20261210-winkt-yuppie-angezapft-4e63c719dbba@brauner>
+ <8FC90E7A-1B1E-41AA-BE43-F4FCA330A65C@amacapital.net>
+ <20261218-kernig-ringt-alzheimer-d481a59dfc60@brauner>
+ <D9B2E81F-03FD-4661-88B0-DBDF7971C52D@kernel.org>
+ <CALCETrVfvf6-jBAvGT=you0ccD+0kbpdWS1N4XT+Nm5tneinfw@mail.gmail.com>
+ <1797613639.94342a57146408d7@kernel.org>
+ <CALCETrUbmDupjCDdCOAXYoOShnkygZu0zpWM0zfQa5+F8OVi9g@mail.gmail.com>
+ <1797617882.e1a12170592c97ac@kernel.org>
+ <CALCETrUK3=i1cpdDyUFYNoP4te=uqGnWbjEVrGT3hn6P09tpOQ@mail.gmail.com>
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -88,27 +91,56 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <ayhznOESc00XmUlS@kernel.org>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CALCETrUK3=i1cpdDyUFYNoP4te=uqGnWbjEVrGT3hn6P09tpOQ@mail.gmail.com>
 
-On Mon, Dec 21, 2026 at 02:32:32AM +0200, Jarkko Sakkinen wrote:
-> On Mon, Dec 21, 2026 at 02:06:42AM +0200, Jarkko Sakkinen wrote:
-> > When a module unregisters a key type, the garbage collector makes several
-> > passes over the serial tree to find live keys of that type, change their
-> > type to key_type_dead and destroy their payloads.
-> > 
-> > Let keys and keyring restrictions pin the module that provides their key
-> > type. This prevents module unload while the type is in use and removes
-> > the need for key_type_dead.
-> > 
-> > Release cached keys before module unload. Where keys can outlive their
-> > users, move the key type into a separate module so that the keys do not
-> > pin the client module.
+On Sat, Dec 19, 2026 at 10:46:05AM -0800, Andy Lutomirski wrote:
+> On Fri, Dec 18, 2026 at 10:58 AM Kees Cook <kees@kernel.org> wrote:
+> >
+> > I think you're right about the hooks. NNP needs them because an LSM policy
+> > may rely on it, but nobody can rely on a new flag that's documented to
+> > go away with the next user namespace.
+> >
+> > I'd want two things from it:
+> >
+> > - A name and a prctl() of its own, so that nobody takes it for NNP by
+> >   mistake. PR_GET_NO_NEW_PRIVS and "NoNewPrivs:" in /proc/$pid/status
+> >   would keep reporting only NNP.
+> > - It doesn't count where we ask for NNP today, as in seccomp, Landlock,
+> >   and io_uring.
 > 
-> OK, it's at least better than week ago. Good enough to continue next
-> year so spamming stops here for the time being. 
+> I think this latter one may almost completely defeat the purpose.
+> 
+> I thought about all this yesterday and overnight, and here's a sort of
+> philosophical answer in the form of a counterfactual scenario:
+> 
+> Suppose we we back in time (or had enormous staffing or, um, enormous
+> LLM resources) and we designed a spiritually Linux-like system from
+> scratch.  And we wanted to get the security model right, remembering
+> all the lessons from the last few decades.  I bet we would settle on
+> something where exec (or spawn) just starts a process and does nothing
+> that that a process couldn't do itself.  The evolution of a task's
 
-S390 patch went through both Sashiko rounds, which is great.
+I haven't read this thread in enough detail, but felt I should point out
+that this idea flies in the face of "type enforcement" in systems like
+selinux, a well thought out and studied system where the new execution
+domain very much is dependant on what is being executed.  Exec is in
+fact the main place where auto transitions happen.
 
-Br, Jarkko
+Can you be a bit more precise about what you do propose as the
+credential or privilege switching mechanism?  It sounds like you are
+suggesting that new privilege only comes in a VM or a container?  So
+once init launches something, it can never change privilege again?
+
+There's a strong push right now to use large centralized network
+services to hand out credentials and resources (like user namespace
+ranges) and ban setuid (or filecap) executables entirely.  I've also
+previously submitted p9auth patches, but centralized services have
+their downsides (for instance challenge in providing separation that
+TE provides) and completely lose their advantage when they become
+large, complicated, consolidated, and frequently updated.  So I'm
+curious what you're envisioning.
+
+-serge
