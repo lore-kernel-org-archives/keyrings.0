@@ -1,62 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797955162;
-	b=cJ0904RYwqQuiIjgYrAEkf88qt2J/qo3HWrOaBdrB9wXuF7vOMOnqtqRLDjyR3RS9kai
-	 cPz0dco9Wu/uSHo2VeHvzTwoMduksJwID6NMCtSCWScN22VbLGaqqellXUywXVqTW6Y4P
-	 QRAZjPt4RXFfvSIU+f2/+dtCPvYJwEHCR7O8uHGAePhprmIuY9Pyy32AVVc01XmtWAmRe
-	 YEowK+Cpv17qYW4IG4yTBf3UdkfU8ON2sQhDbbJoeVBCC2EI7l/61FjysS4MV1Lyi344G
-	 fxB3R5oMCuotBYpKH/iOpO820tkkhAcr2N5irL2IHUvODlKt44Xakl8dBOLZGdVnfGg==
+	t=1797961036;
+	b=bXStGNyCKZXQVnE5LCXUHlVlyxt75O49UgjXV+0s9oDDO65jrju/Bu7l1iGCBYe4jn4v
+	 xflG2mi4DbLWrJyGc1/Ywl1z+cz4NMKnv+R7vwhOvSIHFH2YBX/rkxbVwvO5LJVA+cuxV
+	 9c+KjerJmIGdPtNnWIQv+uzU9kbCt7QPntZ+vT5BZfLaXmOhwviy+W77TKXS72DfjaCc9
+	 UoUqTxpb4/h/J0z+Qv5akGwTIJk5aabYhACh4mk5gOaR3eHZJveddikthZ+do52ggvU/Y
+	 yKX8EEx3qXReo4L9UtoSHPYb2DgzGD8Tm/3by2J+hgrsNoxs/epA6SNPxG7wjGazadw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797955162;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Nid66JBsrGIYPeKbbeMnVKoBpyyHCS/v9fV711a3v5o=;
-	b=t4POTk/V3yfLnWktc58GYwMdPeY+Mck3KeqNjRLavTwzGWESz0/N6QqMZs7C6WxGF41t
-	 ZCmKiveepiUsRo0+Xj/hGpKsQmdwMZJOdrSspspEGE6iddJt+s29Ub/np40ovpty5EY5g
-	 xoePdIKVBg8SD3ox2nfy+Uxk+bwjnKmieJeQuTpXGiljFzDTbXf0R4Kt1/4epxN2SmQ4g
-	 vOv6xpjblQQumZ5OfvQDDcqxZUKo2B3Ijl5Wv8nmqIBD74fy1I1ntcCxSOuOdE3h8CR3Y
-	 86fe900HznVsopK43yKxEPg5gKxrk78cftwjT+lLfaCju5Q8GZoVP2nC7gY8alDoi+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797961036;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=gttTlly2Q6IOyW8OL3ioAvp65o5VXJLgwc5Yi6HgLkM=;
+	b=b16H9tUYr82fJkXqBOdKVfxBGj0vJHCEnHp29aVfvIw0yNIaaqQQy+P+gRSaUoPqs2cq
+	 NwQ2OYSLBppwQNlvJVPpKk0OAxq00HTmawIq456Sr6d9HznYM21YZkLAEsLRpt++UNrhc
+	 m5ogDDI1tRpUyK+7NxQjaJIh32ia2QqsPeu/WOS1NBAkmUbCEuOb4RdLICY1as5Eb9yh3
+	 ghkF4UOfa3Qn8WVDvRuN0dVpjW8lsPyZfvKOzOWf7606FeszY8l7AlqjlB8QNmBZJGkvQ
+	 dIxIxS/mYWhLcqp/5UXAmhr1DAKYOXreRklWVfHBpMlyNZK5Jqi49sVWWgSRXVRLRYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="CXGygny/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=RxakikYC;
+	arc=none smtp.remote-ip=109.224.244.18
+Received: from mail-24418.protonmail.ch (mail-24418.protonmail.ch [109.224.244.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 7EF69606A31A;
-	Tue, 22 Dec 2026 15:59:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42AB8606A334;
+	Tue, 22 Dec 2026 17:37:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42AB8606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CXGygny/
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id CCDA21F000D9;
-	Tue, 22 Dec 2026 15:59:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797955162;
-	bh=Nid66JBsrGIYPeKbbeMnVKoBpyyHCS/v9fV711a3v5o=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=CXGygny/mLKIdirLWfEYa/ldqflLLgI9+dse7+6eeuxC7mkpPxet5uoi4CPXSwph8
-	 HtvZ9Up2uCZ8cDo+fd/pMjxSP6tTP8SHA6ptkUsZPl5JoFZFxdOVHwM6MRfZ5MqOEk
-	 YRVGlmsi6hHnAfYL1vKiZVY3MgMq0VM6n6Kkn7uXW+1tOU3ryNPBmUU9GkOIqXBazD
-	 o4xCwWZBEqthiSaEDzahFxW60gEkVXdSyJvNtQy5CowRfm1I2yzmTwpxAnFKqnw/KU
-	 NDdwqemK7+g9WRMYRjOodPWPQpI1jX61D3Om/brUpO7Cj/jR4ZC1XrRSkVkxdQWtRV
-	 Z7E7o9tAKkUwQ==
-Date: Tue, 22 Dec 2026 17:59:18 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: keyrings@vger.kernel.org
-Cc: linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	David Howells <dhowells@redhat.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Ignat Korchagin <ignat@linux.win>, James Morris <jmorris@namei.org>,
-	Lukas Wunner <lukas@wunner.de>,
-	Marek =?iso-8859-1?Q?Beh=FAn?= <kabel@kernel.org>,
-	Paul Moore <paul@paul-moore.com>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Eric Biggers <ebiggers@kernel.org>
-Subject: Re: [PATCH v3] KEYS: keyctl: Introduce optional
- CONFIG_ASYMMETRIC_KEY_PKEY
-Message-ID: <ayqeVoZXTR-8-1gK@kernel.org>
-References: <20261212232652.4115402-1-jarkko@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=RxakikYC
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1797961022; x=1798220222;
+	bh=gttTlly2Q6IOyW8OL3ioAvp65o5VXJLgwc5Yi6HgLkM=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=RxakikYCxBaQ/GqNc+3sYESDTmBHGBo4MaQX/BSKSyjvzRC9uTL8NxFJ75vB+BPJ/
+	 NSM4YjirS0FXPcQIqTBGERAfoIB8wRCXEGJIgz2sfVGvtaQsI3g+MWoGoebwFUrN1g
+	 WMvx/F2ke9SPcmnx4R+/QhtTkjUYoUxFKnJsIyCD0rG6Yyni7JBmBUPQpeBD4wl38d
+	 3sDIq8gYhp/WJAUaYW293Ni7AMDurzeXpnkf6oIfxdyFuYRKvYdoqf/k3WFq/qFU1W
+	 E2Oh+IdpBQhTKxwjAJ8Td/5KN8wsD4eTGsKmBSuKwXgLIEuHDG8vpcHDr1qFZ1CS+E
+	 lxfs54kSsMe/g==
+Date: Tue, 22 Dec 2026 17:36:57 +0000
+To: David Howells <dhowells@redhat.com>, Lukas Wunner <lukas@wunner.de>, Ignat Korchagin <ignat@linux.win>, Herbert Xu <herbert@gondor.apana.org.au>
+From: Ryan Prinz <rc4d5a@protonmail.com>
+Cc: "David S . Miller" <davem@davemloft.net>, keyrings@vger.kernel.org, linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org, Ryan Prinz <rc4d5a@protonmail.com>
+Subject: [PATCH] crypto: asymmetric_keys - fix OOB read of PE section data in pefile_digest_pe_contents
+Message-ID: <20261222173631.2649876-1-rc4d5a@protonmail.com>
+Feedback-ID: 190731814:user:proton
+X-Pm-Message-ID: c3b56bf05ce5264b11cc9e02c8c317a5af2ba0d4
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -66,25 +61,67 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261212232652.4115402-1-jarkko@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On Sun, Dec 13, 2026 at 01:26:52AM +0200, Jarkko Sakkinen wrote:
-> Many kernels need in-kernel signature verification but do not need to
-> expose KEYCTL_PKEY_* operations on asymmetric keys to unprivileged
-> processes. Enabling CONFIG_ASYMMETRIC_KEY_TYPE currently does both.
-> 
-> Make these operations opt-in through CONFIG_ASYMMETRIC_KEY_PKEY, which
-> depends on CONFIG_ASYMMETRIC_KEY_TYPE and selects CONFIG_KEYCTL_PKEY.
-> Require the new option for the PKCS#8 private key parser. When it is
-> disabled, omit the keyctl() callbacks and stop selecting CRYPTO_AKCIPHER
-> from the public key subtype. In-kernel verification uses CRYPTO_SIG.
-> 
-> The Turris Omnia and MOX drivers use their own signing key type. Let
-> TURRIS_SIGNING_KEY select KEYCTL_PKEY so neither driver needs
-> ASYMMETRIC_KEY_TYPE.
+pefile_digest_pe_contents() hashes the data of each non-empty PE
+section using data_addr and raw_data_size taken from the section table
+of the untrusted image. The parser bounds the table itself but never
+the per-section fields, so a crafted PE can make the digest loop read
+up to ~4 GiB past the image buffer.
 
-Applied.
+Fixed by rejecting, with -ELIBBAD, a section whose data_addr is not
+inside the image or whose raw_data_size extends past its end.
 
-Br, Jarkko
+The digest loop runs after the PKCS#7 signature check but before the
+computed digest is compared against the signed one, so the caller only
+sees the ordinary digest mismatch.
+
+Fixes: af316fc442ef ("pefile: Digest the PE binary and compare to the PKCS#=
+7 data")
+Signed-off-by: Ryan Prinz <rc4d5a@protonmail.com>
+---
+Reproduced on a v7.4-rc6 KASAN build with a test module that calls the
+in-tree pefile_parse_binary() and pefile_digest_pe() directly, bypassing
+verify_pefile_signature() and its PKCS#7 gate, on a crafted PE
+(pelen=3D0x400, one section with data_addr=3D0x3f0 and raw_data_size=3D0x10=
+0,
+so the section extends 240 bytes past the image).  The parser accepts
+the crafted section table and the digest loop hashes past the end of
+the image buffer, which KASAN reports as a slab-out-of-bounds read
+immediately past the allocation, and the call returns -EKEYREJECTED.
+With the patch applied, the same input is rejected with -ELIBBAD
+before the out-of-bounds bytes are hashed, and the KASAN report is
+gone.
+
+AI Disclosure: An AI assistant was used to assist with the
+analysis and testing. I have verified the issue, the fix, and the
+test results myself and take responsibility for this contribution,
+per Documentation/process/coding-assistants.rst.
+
+ crypto/asymmetric_keys/verify_pefile.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/crypto/asymmetric_keys/verify_pefile.c b/crypto/asymmetric_key=
+s/verify_pefile.c
+index b83d1f1e19a3..a05788b91ee2 100644
+--- a/crypto/asymmetric_keys/verify_pefile.c
++++ b/crypto/asymmetric_keys/verify_pefile.c
+@@ -297,6 +297,12 @@ static int pefile_digest_pe_contents(const void *pebuf=
+, unsigned int pelen,
+ =09=09i =3D canon[loop];
+ =09=09if (ctx->secs[i].raw_data_size =3D=3D 0)
+ =09=09=09continue;
++=09=09if (ctx->secs[i].data_addr >=3D pelen ||
++=09=09    ctx->secs[i].raw_data_size >
++=09=09    pelen - ctx->secs[i].data_addr) {
++=09=09=09kfree(canon);
++=09=09=09return -ELIBBAD;
++=09=09}
+ =09=09ret =3D crypto_shash_update(desc,
+ =09=09=09=09=09  pebuf + ctx->secs[i].data_addr,
+ =09=09=09=09=09  ctx->secs[i].raw_data_size);
+
+--=20
+2.51.2
+
