@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797970803;
-	b=X6xGBiPXWNvoqeBG+2AJglD70ktS1p5ryteKzsp5BYUErO0lJGQ9RYjcaabh1SEdcrMJ
-	 E9KSII2tfKHzezAacR3Z6eNDjJg1Qgg+7Iaco/qXqsKljRxgt2lXeSsRtB0JMPD/3kdq8
-	 5Whu2vCpJb/3QFTTH+9TXgsyyrCJ1Wig4+mfqOVCKbkTfpTjRWOOSJhTxTYPrl8nZB16F
-	 f1peD6DR2wVb3KM3T9TjajpVmNCcaZu8PvvKZZe2RtaEH8QgDISnVBIOJF5jyKd+G5115
-	 Hul6iLzSe6P9haSUxXCXDN5/+7AKUssVt2CWk+XXg45wLZn/2ZaM9YZ77C+LJm/fTdg==
+	t=1797971119;
+	b=BWk9Ds51UZvW9nIbbZzeanZP5Yr0Zi+RruBv/AspalnxghS9lPsvAlOamqLfM/Y0EC5k
+	 VC52rto50ipCdQmSZ3ORZhK7u2yyQi8q/zXE/q5dTwBvjLxWG8Qs92rGM4xen8K02OXAn
+	 9FDJl7atwQEWz5gOxjTizFL0v2yIHhoEfqa8iFjImSfwVxRSnTuf+miG3JZO41VUs9jvy
+	 lgrUjYT/gOQJAQDnoO89OFavCoJLOBIpiBGK77Hf4XZYT3eDnC5HRqYL3PSNsXELSOps1
+	 iBvUIfj6M3mcXysM2VfiJazfgDlmXmg3HgEhWx7mwJeB7KXE7+IAKW0SA2aqUIs1Mxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797970803;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797971119;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=BWala3+GTwXliabPoPUY+SkfINPKLNqGUecDHnxjPic=;
-	b=Qgo4PZghw8FAnAPsZIPchRPYJqqaIT6xz1x+HUrI6gmUzgf1p2x9V6jPzVjYRvwPan87
-	 LXzkMmLMsKuXakloDMLjd74D2yoneuhOsaY52QRFCT1QeljB4eXJHOa2Zyy7nEZwIxUY+
-	 ZhIKOcwDhDfbAblhadYjeTDfyiwvSh5j58vG61saOyoPVnEyensCOnUw2Nk6yoI8MNonH
-	 yCA3bjqJ1lTL5AioGklQhYgd7picWnJJAkJdCAJD0h80jtSqWr1174KITbtq67KKMORpm
-	 s2QRlBoI/Ro7fZyNQW1+yZwCyBTsuw0Avpox6qvvRguKUaXOu3y+dMugMug4tPAFW6Q==
+	bh=kiXwIfERqi9ZrcI0GxYYQuuDJrRNdZudt2OgpZF7tY0=;
+	b=mEcmRpwEBr3H238wISS6nO6cEq0/KNX+kA/gVqvvl/55KEkEQp+kIA8WITdaonF2oovU
+	 jbzCveKa9siCL5b32amD24vochDkab1LpmWp6DQYAV1Vc3US3PIZyY55XB1DzmTFmUB4j
+	 34i5no+mTds838AgXnMTbE8S9706OccfozlwV3oRW2k3BsTPE8RES34Ld2HmVXNt08nNH
+	 qU8+cNJmPYjJhchX3DvrhjIsoTUj9pytFVvTWRC4WLaqaUGd/wG6SAbbb9TILf+00EnaR
+	 Bt+BfhshLkiLGHKfsrqyO7b7+yNyvd6gtb1PriXcyY0R6Ga2C5Ju8+mIGq+AyXs6rFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O+chlwRU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=isX38y5b;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id CBB17606A337;
-	Tue, 22 Dec 2026 20:20:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 86479606A336;
+	Tue, 22 Dec 2026 20:25:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O+chlwRU
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 1E19C1F000D9;
-	Tue, 22 Dec 2026 20:20:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=isX38y5b
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id D23A11F000D9;
+	Tue, 22 Dec 2026 20:25:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797970803;
-	bh=BWala3+GTwXliabPoPUY+SkfINPKLNqGUecDHnxjPic=;
+	s=k20260515; t=1797971119;
+	bh=kiXwIfERqi9ZrcI0GxYYQuuDJrRNdZudt2OgpZF7tY0=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=O+chlwRUP0Fi3BN6SEPWBn3xT01JI815ph71SNYI7LOlWOwlTkSpBBYOsalZW7zB6
-	 ywZsKz33F4c8niH4BAeKgx9iEDgqcxLr4soQV0ALVHedYS9Za9DojngVdAjJ092c3f
-	 b8saSlTAStV+wthV3Ri17A3HhMtXBbSxdrMM5v2IfK5ihsl5HQnht4cPR6ANLapcAD
-	 9AVXeNUWEHOX2TZ0QZ0SRLKFKZlkhtKWisi7DyLYKJrx1MR7oTlEin8sW2YWGDW3X8
-	 gh3J2lJ7n4qHrpfgO0fr7JZ/7uWzb3xCyd+xKQLpM2WhuJPhP5o2KMsLTzlO7iUB90
-	 xNa+9MZoYAIyA==
-Date: Tue, 22 Dec 2026 22:19:59 +0200
+	b=isX38y5bNfB+cd/DboELq6azaT05Yrw81zkzzJrjJoUB+SyJDeRgQhKUJNvxHJIqV
+	 kzJIbkxwW7CZSst6HBl8B85f48ziyZJb1Zxy6A+oobTxuyxDFODJdeiqkIlAvwNXS7
+	 KN9ONrGDKVBg7QnCWyyhAjkgOA9y+qgA4bRjpD3E1d2BycoI/YQ6ajaGWzVuxfX5i4
+	 PaxjsoGH5qz0N6I1rNcuchiqwt1Hg2nDfJxPncLrwaJFpoupNJvoUxnVXdG7/FMy3x
+	 HulSM7gIVvdBef01uPoixCH+BpPsddBxPprtapbJrqyowIFVeXiB9NJmasxSSGdyQE
+	 w2lapmmhzyXFg==
+Date: Tue, 22 Dec 2026 22:25:15 +0200
 From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Ding Feng <dingf3ng@gmail.com>
-Cc: David Howells <dhowells@redhat.com>,
-	Ridong Chen <ridong.chen@linux.dev>,
+To: Volker Diels-Grabsch <v@njh.eu>
+Cc: Mimi Zohar <zohar@linux.ibm.com>, David Howells <dhowells@redhat.com>,
 	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
-	"Serge E . Hallyn" <serge@hallyn.com>, keyrings@vger.kernel.org,
-	linux-security-module@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] KEYS: don't stop at a shortcut when looking for
- nested keyrings
-Message-ID: <ayrbb0HcE3ti8lLn@kernel.org>
-References: <20261214034052.28465-1-dingf3ng@gmail.com>
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Eric Biggers <ebiggers@kernel.org>, Dan Williams <djbw@kernel.org>,
+	keyrings@vger.kernel.org, linux-integrity@vger.kernel.org,
+	linux-security-module@vger.kernel.org, linux-crypto@vger.kernel.org,
+	nvdimm@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] KEYS: encrypted: Add soft dependency on aes
+Message-ID: <ayrcqwzkJw3W-nrS@kernel.org>
+References: <ayGJVuk8EZ_9y6We@6153f789-1cf1-4ca3-8cea-6fa7ae195a8b.njh.eu>
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -62,79 +63,92 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261214034052.28465-1-dingf3ng@gmail.com>
+In-Reply-To: <ayGJVuk8EZ_9y6We@6153f789-1cf1-4ca3-8cea-6fa7ae195a8b.njh.eu>
 
-On Mon, Dec 14, 2026 at 11:40:52AM +0800, Ding Feng wrote:
-> search_nested_keyrings() scans the slots of a keyring's root node for
-> nested keyrings. When a slot holds a shortcut, it descends into it. On the
-> way back up to the root it assumes that it came from slot 0 and that
-> nothing is left to scan, so it ignores the slots after the shortcut. Nested
-> keyrings in those slots are missed, and so are their keys.
+On Tue, Dec 15, 2026 at 07:39:18PM +0100, Volker Diels-Grabsch wrote:
+> init_encrypted() allocates "cbc(aes)" and fails the module init if that
+> does not succeed. With CONFIG_CRYPTO_AES=m the cipher is in aes.ko, and
+> because it is looked up by name, neither modules.dep nor
+> modules.softdep says so. The crypto API falls back on request_module(),
+> which cannot help where modprobe or aes.ko is missing, as in an
+> initramfs or VM image whose module set was computed ahead of time:
 > 
-> About 17 links to keys with similar index hashes are enough to create such
-> a shortcut. KEYCTL_SEARCH then does not find the keys in a missed keyring,
-> and operations that need possession of them can fail with EACCES.
+>   (aes not loaded yet)
 > 
-> Keyrings are either in the root node itself or below its slot 0, which is
-> followed before the scan starts. Skip any other shortcut or node that the
-> root points to.
+>   # echo /bin/false > /proc/sys/kernel/modprobe
+>   # modprobe encrypted-keys
 > 
-> Fixes: 4a74da044ec9 ("security/keys: fix slab-out-of-bounds in key_task_permission")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Ding Feng <dingf3ng@gmail.com>
+>   trusted_key: encrypted_key: failed to alloc_cipher (-2)
+> 
+> With NVDIMM_KEYS enabled, libnvdimm needs key_type_encrypted, so it
+> cannot be loaded either, nor can nd_pmem, nd_btt and virtio_pmem. A
+> pmem device is then unusable although no encrypted key is involved:
+> 
+>   libnvdimm: Unknown symbol key_type_encrypted (err -2)
+> 
+> Add a soft dependency on aes, so that modprobe loads it before
+> encrypted-keys and image builders that follow soft dependencies include
+> it. Tools that read only modules.dep are not helped by this.
+> 
+> Backporting note: before commit
+> 
+>   20df21a482aa ("crypto: aes - Add CBC and CBC-CTS support using library")
+> 
+> in v7.3, the generic "cbc(aes)" was built from the cbc template, so
+> v7.2 and earlier need "pre: aes cbc", even with
+> CONFIG_CRYPTO_AES=y. That is how the problem was found, in a 6.18 VM
+> that could not use its virtio-pmem device. This patch applies to those
+> trees unchanged but does not fix them. 7.3.y can take it as it is.
+> 
+> Tested in QEMU (x86_64) on v7.4-rc7 with CRYPTO_AES=m: the commands
+> above fail without this patch and succeed with it, and virtio_pmem then
+> loads as well. dracut 060 puts aes.ko into an initramfs for virtio_pmem
+> only with this patch. With CRYPTO_AES=y the problem does not occur.
+> 
+> Not tested on real hardware or on other architectures.
+
+Rewrite the commit message yourself. Fully. Can't stand that QEMU
+crap that models throw.
+
+> 
+> Fixes: 7e70cb497850 ("keys: add new key-type encrypted")
+> Cc: <stable@vger.kernel.org> # see patch description, needs adjustments for <= 7.2
 > ---
-> v2: Reworded the commit message and dropped its last two paragraphs, as Jarkko
-> asked. No change to the code.
-> v1: https://lore.kernel.org/all/20261213005534.9426-1-dingf3ng@gmail.com/
+> The 6.18.y version ("pre: aes cbc") follows as a reply to this mail, so
+> that both can be reviewed together. It is meant to be applied only once
+> this patch is in mainline.
 > 
-> This is for v7.4 and stable only. Commit 75b037b3eb6d ("KEYS: Replace
-> assoc_array with rhashtable") in linux-next removes this loop.
+> Eric's conversion of encrypted-keys to the AES-CBC library (patch 19 of [1])
+> would make the soft dependency unnecessary in mainline, but it is not
+> stable material. If you would rather have a single patch for all trees,
+> I can declare cbc here as well.
 > 
-> Tested on v7.4-rc6 in QEMU with 200 keyrings that each hold a nested keyring
-> and 17 such links. In three runs the search missed the key in 8, 3 and 13 of
-> the 200 keyrings without the patch, and in none with it.
-> 
-> Our verification tool and the AI coding assistant Claude helped to find this.
-> Claude was also used to write the patch, the test and this text.
+> Tool use: I ran into the failure myself in a NixOS 6.18 VM, and used an
+> LLM (Claude) to track this down.  The LLM then found out that mainline
+> is affected in a different way, and assisted me with the test setup
+> to check all this in a QEMU VM.
 
-I prefer not to have this because I don't understand what I should
-make of this. How this should affect on anything?
-
-You have a brief an understandable commit message i.e., I believe
-(and hope) that you've done also your own thinking too, and that
-is what matters to me.
-
-Not a fan of AI disclaimers so have to make this statement all
-the time. I can see when all is slop. It's not in this particular
-case.
+OK, so?
 
 > 
->  security/keys/keyring.c | 5 +++--
->  1 file changed, 3 insertions(+), 2 deletions(-)
+> [1] https://lore.kernel.org/r/20260707053503.209874-1-ebiggers@kernel.org
 > 
-> diff --git a/security/keys/keyring.c b/security/keys/keyring.c
-> index 357f563..7ed2016 100644
-> --- a/security/keys/keyring.c
-> +++ b/security/keys/keyring.c
-> @@ -785,9 +785,10 @@ ascend_to_node:
->  		ptr = READ_ONCE(node->slots[slot]);
+>  security/keys/encrypted-keys/encrypted.c | 1 +
+>  1 file changed, 1 insertion(+)
+> 
+> diff --git a/security/keys/encrypted-keys/encrypted.c b/security/keys/encrypted-keys/encrypted.c
+> index fca809819f8e..32768ec21661 100644
+> --- a/security/keys/encrypted-keys/encrypted.c
+> +++ b/security/keys/encrypted-keys/encrypted.c
+> @@ -1008,3 +1008,4 @@ module_exit(cleanup_encrypted);
 >  
->  		if (assoc_array_ptr_is_meta(ptr)) {
-> -			if (node->back_pointer ||
-> -			    assoc_array_ptr_is_shortcut(ptr))
-> +			if (node->back_pointer)
->  				goto descend_to_node;
-> +			/* Only root slot 0 can lead to keyrings. */
-> +			continue;
->  		}
->  
->  		if (!keyring_ptr_is_keyring(ptr))
+>  MODULE_DESCRIPTION("Encrypted key type");
+>  MODULE_LICENSE("GPL");
+> +MODULE_SOFTDEP("pre: aes");
+> 
+> base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
 > -- 
-> 2.56.1
->
-
-Thank you.
-
-Reviewed-by: Jarkko Sakkinen <jarkko@kernel.org>
+> 2.43.0
+> 
 
 Br, Jarkko
