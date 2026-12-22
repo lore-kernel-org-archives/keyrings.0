@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797898108;
-	b=vr6QhMVPWQr+PJDnSdm5jIaWP8wujYVNxzcnPI+gCwgL3b3u6+uWFs310xa2TtDIjQVP
-	 xJfdnWRHf62T+Iu0mXPH+SyOOWOi0rb1QTj+SLzUQEanzenfdT3fWaK3bZPN/t6BH4/RO
-	 j2LKn1ElaQofOGbqX6QKdc7qh/rDby/ESwO71ObUdDU7mkQtFQ9CvGXHDyAn4qAactPGD
-	 qQbSU/8vpBFL/hJ13BV+NExUsKvMoRjGkuo6OQn/Yuz/lj18p527oFAir67rUIRpbPZ2s
-	 1SvzX1c6Z0TgpGk+vbslIPds6dLNv0Q2LkKN1X1xoUVBX4qity7i5j+lw8LQoELs8UQ==
+	t=1797898114;
+	b=GSszGfoAAcHIZOPeznn2sd0KhNpWg8Qxf1LkJPgaddGzTja6eMXib7RmB80NvTGk1BnN
+	 bYN+EBcMIZXnMxgQLMGcYBX4PhrJ5znqUeaH1uP3mXFFwlPjYRgecxggWCSnmcRmF63P9
+	 37cfiAXuhNrHJoXTafmmvJ+UpRs8MgsubL7SpzlQ6bJ5FECbG2U/qlww+nsr8/iQuKOB5
+	 qYf20f33jFNMc6S3WPEFFV3HJdXXnH0m1nYle3iReI3kExGdzbWKkeKCA0Zgbfx+X3box
+	 hNZOlH+tYWNP+bXmUIu8QmrxiGaxMVqUPZ3yF6+zwYeMWyfSiHKq4a/OiwmH/DY4dDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797898108;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797898114;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=pRNdqWsFfQM6Lf+pSX4X5A5HgOYrrMBHBUkMZ2Fnv8g=;
-	b=lY2CEjjZhpfM5DZGpdeFrxDXrCuLC3rHk4pBrZeBqcgQfoWpCwkTMj63PJygNRx+SzR9
-	 Kvc2ZilX1+RhnQDaRrsn3UdTTrcFaeufmY1SVAiFAlmCzWvuxAg54KXnX/aNOROQPFJkd
-	 Ijod5uhQlD4UMFO7ihwnpMFWif3w3Q0+w6g0R4YAoa0fwANvZMfv3usz+WjlxtykKONAc
-	 CqyMtTB3oYkIpeFxh9S6ueqH282Jnj6cBW0qsgip/5lfRccl+wnI/ZlNyHn1OOFcueZXD
-	 hT0woML8Gh1ryI5+drHSFlHEFE6ErHOmbFUn609ZXIYXSjaOaBtN4NQMnYtYzvcxfvA==
+	bh=1Pe+GF5U01Byfe/noYnPB0Oklitz12Scl4w0wIRJU/8=;
+	b=XYxHvq6h0YkrudhR3lqmF3x4jENAK6nsk7Ka1yGhTBGpuavSqZd0pK3QXk5DYN02PKt9
+	 WZEIROt5fg9Sl3Xkz2ct4Ey5/LWHzVWVz0liqzG6pxZfW9pgzvPKv6tn67eUqn9pLNZZt
+	 7fF8vopj0TPbG0OIJI9pJgvwXQAh6c8liTdIFEfqm6LUUX55f5V32/TrSPU2cVQkz95NP
+	 0ASHmVUcZjXBskrjrxPofh3wjs2oW75FXJJXVrcefOKNy0/HZv8unucT+BqefVPlkKM3W
+	 Lacd7v0QtYX4LnGeHJBT3VY5kftDDnejOLVcfVQXPC/c6TYJygVmHlQHbcS7nrhUAlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cpsi3FO+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bTu3d7Mt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53636606A337;
-	Tue, 22 Dec 2026 00:08:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 855FB606A31A;
+	Tue, 22 Dec 2026 00:08:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cpsi3FO+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 81CA01F000D9;
-	Tue, 22 Dec 2026 00:08:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bTu3d7Mt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F6E11F000DD;
+	Tue, 22 Dec 2026 00:08:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797898108;
-	bh=pRNdqWsFfQM6Lf+pSX4X5A5HgOYrrMBHBUkMZ2Fnv8g=;
+	s=k20260515; t=1797898114;
+	bh=1Pe+GF5U01Byfe/noYnPB0Oklitz12Scl4w0wIRJU/8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=cpsi3FO+3KFOCygeuVDFyAHsg4nGCeQl/n+WHC+zr8Goo3/eCCgfeyXdU17BgwOhX
-	 y+KTXzk2fNL56G7JUJT3dGrdangGRmW9flj9eyXw5VkPYI/dIUwwgha0Jh9FJLa+CQ
-	 M8JELgjBZKCuf2wE0FedjYN+61d0kXyVxJLtjeD1ydczP+GoT5fu64bmARE/oWCnF6
-	 np/qRUlbDsyhzVVqo3QWUtjAvd4d5zI3LgI6lKwi0Ybj7ZWScBjSZvo2PNWMdpbr5s
-	 qFAz96sn95UzOyYZSy6FJvZSLXXDU0qrtsVTcfQvTzT2txker7QDObqaSP2UPrNW8i
-	 p8bU7DWfKA87A==
-Message-ID: <sashiko-outbox-283517@kernel.org>
+	b=bTu3d7MtruzRcV5HsgHsqjB6oivLW8MzZEkIYb5ug4vu5nEd7F8Eia2LiKJFS4FBf
+	 BbNAOqE9lFKUTbutdJL/UbW0migdlbn7Or6N05ygmURBid+Hz6EeRHffGJ+nVqSiXM
+	 oHwyarQBg2V2uCD3qXarrKk76zVjOSEZjgnFuTSR0A3LZz3LP1PO9QYiOecJ0LYoeQ
+	 EC6QLi5rw2TjVHNwoDM8b7tWFWekv4BNOA/BUAPEALA/WYN92sSsC5aFkfTGRGYuQd
+	 xmg4RXHCj3SK5/s7lRIDj4Rhkwl0R3SAuzhvF4fiW7h/Ge5aD8cd5Eh6OMR2BMTxt5
+	 eJ4lgKmDSt0SQ==
+Message-ID: <sashiko-outbox-283518@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v10 06/15] dns_resolver: Move the key type into a
- separate module
+Subject: Re: [PATCH v10 07/15] NFSv4: Clear idmap keyring cache when the
+ last client unloads
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jarkko Sakkinen" <jarkko@kernel.org>, keyrings@vger.kernel.org
 Cc: linux-cifs@vger.kernel.org, linux-s390@vger.kernel.org, linux-security-module@vger.kernel.org, "Alexander
@@ -65,9 +65,9 @@ Cc: linux-cifs@vger.kernel.org, linux-s390@vger.kernel.org, linux-security-modul
  Talpey" <tom@talpey.com>, "Trond Myklebust" <trondmy@kernel.org>, "Vasily
  Gorbik" <gor@linux.ibm.com>, "Willem de Bruijn" <willemb@google.com>, "Chuck
  Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>
-In-Reply-To: <20261221000657.335245-7-jarkko@kernel.org>
+In-Reply-To: <20261221000657.335245-8-jarkko@kernel.org>
 References: <20261221000657.335245-1-jarkko@kernel.org>
- <20261221000657.335245-7-jarkko@kernel.org>
+ <20261221000657.335245-8-jarkko@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: keyrings@vger.kernel.org
@@ -79,82 +79,130 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 00:08:26 +0000
+Date: Tue, 22 Dec 2026 00:08:28 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] dns_resolver: exit_dns_resolver() leaves failed-upcall keys
-  unreaped
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] NFSv4: non-final nfs_put_client() bypasses
+  key_drop_cached_request()
+- [Medium] NFSv4: synchronous key_gc_flush() stalls and cache wipe in
+  nfs_idmap_delete()
 --
 
-commit c01e8a99f01aa873ee947ee5db3d292a24e57146
+commit 7442f10e53ee10e25cd2419616033a2b1c3b4a52
 Author: Jarkko Sakkinen <jarkko@kernel.org>
 
-dns_resolver: Move the key type into a separate module
+NFSv4: Clear idmap keyring cache when the last client unloads
 
-This commit moves key_type_dns_resolver into a separate dns_resolver_key
-module so that cached DNS keys no longer pin dns_resolver.ko on module
-unload, and calls key_gc_flush() in exit_dns_resolver() to flush
-unreferenced DNS keys.
+This commit tracks active NFSv4 idmap clients in modular unloadable builds
+and clears the idmap keyring cache and flushes key garbage collection when
+the last client is torn down.
 
-> diff --git a/net/dns_resolver/dns_query.c b/net/dns_resolver/dns_query.c
-> index b8fb9a1245bf3..0919178df33ad 100644
-> --- a/net/dns_resolver/dns_query.c
-> +++ b/net/dns_resolver/dns_query.c
+> diff --git a/fs/nfs/nfs4idmap.c b/fs/nfs/nfs4idmap.c
+> index f629c397557da..886ded10446fe 100644
+> --- a/fs/nfs/nfs4idmap.c
+> +++ b/fs/nfs/nfs4idmap.c
 
 [ ... ]
 
-> +static void __exit exit_dns_resolver(void)
+> @@ -479,6 +494,22 @@ nfs_idmap_new(struct nfs_client *clp)
+>  	return error;
+>  }
+> =20
+> +static void nfs_idmap_clear_workfn(struct work_struct *work)
 > +{
-> +	key_revoke(dns_resolver_cache->thread_keyring);
-> +	put_cred(dns_resolver_cache);
-> +	key_gc_flush(&key_type_dns_resolver);
+> +	struct key *keyring =3D id_resolver_cache->thread_keyring;
+> +
+> +	mutex_lock(&nfs_idmap_cache_mutex);
+> +	if (atomic_read(&nfs_idmap_users)) {
+> +		mutex_unlock(&nfs_idmap_cache_mutex);
+> +		return;
+> +	}
+> +	keyring_clear(keyring);
+> +	mutex_unlock(&nfs_idmap_cache_mutex);
+> +
+> +	if (!atomic_read(&nfs_idmap_users))
+> +		key_gc_flush(&key_type_id_resolver, &key_type_id_resolver_legacy);
 > +}
+> +
+>  void
+>  nfs_idmap_delete(struct nfs_client *clp)
+>  {
+> @@ -493,6 +524,23 @@ nfs_idmap_delete(struct nfs_client *clp)
+>  	rpc_destroy_pipe_data(idmap->idmap_pipe);
+>  	put_user_ns(idmap->user_ns);
+>  	kfree(idmap);
+> +
+> +	if (!IS_MODULE(CONFIG_NFS_V4) || !IS_ENABLED(CONFIG_MODULE_UNLOAD))
+> +		return;
+> +
+> +	key_drop_cached_request(&key_type_id_resolver);
+> +	key_drop_cached_request(&key_type_id_resolver_legacy);
+> +	if (!atomic_dec_and_test(&nfs_idmap_users))
+> +		return;
 
 [Severity: Medium]
-Can exit_dns_resolver() return while DNS keys from a failed request-key
-upcall are still alive and unreaped?
+Can a departing mount task still hold a cached idmap key when a concurrent
+final unmount runs key_gc_flush()?
 
-On a failed upcall, complete_request_key() calls key_negate_and_link()
-instead of key_revoke(authkey), so the auth key is only invalidated and
-still pins the target dns_resolver key and dns_resolver_cache from the
-temporary _req.<serial> session keyring.
+nfs_idmap_delete() only runs when nfs_put_client() drops clp->cl_count to 0.
+When two NFSv4 mounts share a struct nfs_client, the first umount task drops
+cl_count from 2 to 1 in cleanup_mnt() -> nfs_free_server() ->
+nfs_put_client() and skips nfs_idmap_delete().
 
-Releasing _req.<serial> from the reaped usermodehelper task takes three
-chained RCU callbacks (delayed_put_task_struct() ->
-__put_task_struct_rcu_cb() -> put_cred_rcu()), while __key_gc_flush() only
-runs one rcu_barrier() before reaping keyrings and auth keys:
+Because resume_user_mode_work() runs task_work_run() before clearing
+current->cached_requested_key, the first task keeps its key reference live
+while the second unmount runs key_gc_flush():
 
-security/keys/gc.c:__key_gc_flush() {
-	...
-	rcu_barrier();
-	flush_workqueue(keyring_index_wq);
-	key_gc_reap_keys(types);
-	if (!key_gc_needed(types))
-		return;
+CPU0 (umount 1)                 CPU1 (umount 2)
+resume_user_mode_work()
+  task_work_run()
+    nfs_free_server()
+      nfs_put_client() (2 -> 1)
+                                nfs_free_server()
+                                  nfs_put_client() (1 -> 0)
+                                    nfs_idmap_delete()
+                                      keyring_clear()
+                                      key_gc_flush()  <-- skips CPU0's key
+  key_put(cached_requested_key)
 
-	key_gc_reap(&key_type_request_key_auth);
-	rcu_barrier();
-	rcu_barrier();
-	key_gc_reap_keys(types);
-}
+The key is then released asynchronously after umount(2) returns, leaving the
+key type in use and transiently pinning nfsv4.ko.  Dropping cached idmap ke=
+ys
+per departing server (such as in nfs4_destroy_server() before
+nfs_put_client()) in addition to nfs_idmap_delete() would avoid this.
 
-If delayed_put_task_struct() or __put_task_struct_rcu_cb() is still pending
-on entry, that first rcu_barrier() does not reach put_cred_rcu(), so
-_req.<serial> still pins the auth key when key_gc_reap() runs on
-key_type_request_key_auth.
+> +
+> +	if (!key_type_in_use(&key_type_id_resolver) &&
+> +	    !key_type_in_use(&key_type_id_resolver_legacy))
+> +		return;
+> +
+> +	queue_work(system_dfl_long_wq, &nfs_idmap_clear_work);
+> +	if (!(current->flags & (PF_WQ_WORKER | PF_MEMALLOC | PF_MEMALLOC_NOFS |
+> +				PF_MEMALLOC_NOIO)))
+> +		flush_work(&nfs_idmap_clear_work);
+>  }
 
-The two later rcu_barrier() calls and final key_gc_reap_keys() then reap
-_req.<serial> and drop the auth key's refcount to zero, but
-key_type_request_key_auth is never reaped again and the dns_resolver key
-remains live until background RCU callbacks and key_garbage_collector() run.
+[Severity: Medium]
+Won't running keyring_clear() and flush_work() here cause synchronous
+teardown stalls and cold-cache upcall storms on every last-client unmount?
 
-With commit "KEYS: Pin the backing kernel module for a key type" pinning
-dns_resolver_key.ko per live key, immediately unloading dns_resolver_key
-after rmmod dns_resolver (such as via modprobe -r dns_resolver) fails
-transiently with -EBUSY.  Draining the task and cred RCU callbacks before
-reaping keyrings and key_type_request_key_auth would avoid this.
+On modular unloadable builds, every 1-to-0 nfs_idmap_users transition blocks
+umount and failed mount retries in flush_work() -> key_gc_flush().  That
+runs global rcu_barrier(), flushes keyring_index_wq, and scans the global
+key_serial_tree under key_gc_lock and key_serial_lock with synchronize_rcu(=
+).
+
+If any id_resolver key remains referenced (for example by userspace or a
+concurrent task), __key_gc_flush() escalates to three rcu_barrier() calls
+and a second full key_serial_tree scan, which repeats synchronously on every
+failed mount retry.
+
+Unconditionally calling keyring_clear() also discards valid uid/gid mappings
+well before nfs_idmap_cache_timeout even when nfsv4 is not being unloaded,
+forcing /sbin/nfsidmap upcalls on subsequent remounts such as automount or
+ephemeral container workloads.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221000657.3352=
-45-1-jarkko@kernel.org?part=3D6
+45-1-jarkko@kernel.org?part=3D7
