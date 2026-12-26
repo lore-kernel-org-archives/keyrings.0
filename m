@@ -1,68 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.15
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798255847;
-	b=xiC7GkFDB7yiRbPDLt5wk+DokWPjTwmgk9/3bFoajAwltIFZH6ihf6NRwBo4q91DDy1G
-	 o8J5ZFuQ9BKTjF1JppiKydP5IiUPepxpKbF3CrhXwQnMHym2iyXVn9XIdNAXsgYAdqfvD
-	 aHRFfTymBHeZ6BVlNh7fPR9U4uVxFHrWYaGZZUAReou2XHHeDM9NPbHFzNMRzoDUO8b6f
-	 lEPcj1RXYbVnp20Kmy+lBzYJXshWeDWe9vTpRXlNRk/UR0TtHMBhfHktmoUqwoKnptEMm
-	 aIzlA7NxRAO80tdIc4Uy2ySc8tu8vU1OgyL83qPOd1ub7ICAQgepq+jQrbnfFrp1+tQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798255847;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-ZohoMailClient;
-	bh=hxARSoYCLMWL0Ias+7EDAa2uY6iPR3M8RSlJoBFjMVM=;
-	b=0W4OMFI4SxobRhUWcyTmsJ9PD/vNKMDs891g8so6dTtnCzuMhJJqsTZZGjggFExBo5bV
-	 +z3ETwNYwdHAZmulqJtr3hAotazAGBi0lJF9qxT1+IMzRcjQadbHx1AwQMkuOhiNoSohX
-	 ge/sKfbAjt/im8T7m9E7w6JWwSQ6uCEq03XkFowUiEMOSV3w5jNw6+fY0c7fh8dihRuDD
-	 3hDDH3ZZcvcYgDqu4yfH1WDXNtp5te4FqIu0Q5h2cpBM92fbKIyHca4QCVDukeb0HfNHW
-	 NMZ+jqvmDy1JkJk5v5osl9IDf/V44JlBqd6/OnjmPkKc5rTJkGvHF0xxEOTU+IG8Upw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=laveeshbansal.com;
-	spf=pass smtp.mailfrom=laveeshbansal.com;
-	dkim=pass header.d=laveeshbansal.com header.i=@laveeshbansal.com header.a=rsa-sha256 header.s=zoho header.b=d3np81Tx;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.15
-Received: from sender5-op-o15.zoho.com (sender5-op-o15.zoho.com [165.173.182.15])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.22
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798291753;
+	b=Ord4AqzlEV1mayF4rb3J3G7tBg9rhTNRU40yKMfOshzcqc4cLhhAjqnp40uBnYqYmguQ
+	 Y9yFRKUnHKS8IDPh6S2DSfXWy0NFll/3B+1qZzqNfxsWJXoiyAtob9TGuJz3k6+3lgI3F
+	 esJ9x368DiiWwtbXj3aA6vONDqSN/DnSC5DTPX8J/iLoXQ5tDctiwq+hI6qPTvK5KqX/e
+	 aih5TMuvXfNZXQBIBCEvkWAxBVb6Us70D6KAA9635OnvlkrFsq13ub4a4H25KTH617Ujf
+	 unJBWGYqT2yG6II4qwrrraeHu+2P8v/P6eFpHXr+cD4AMHPqbFwQahBz7mJko326vtA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798291753;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=B6Fj5ovf2WTUzWnqM2ZoAnbJV2H/ci7smo9XmV88vm0=;
+	b=Knw/Cs34mJ91E4SbTOPLD+w+QPeyY88SMDc+c4fcmJ6bb0VyQRWnEJXT5sbVwwKgLHmM
+	 QG09HdJ/bzx77vwv7zlHtwiXg+TQyJT2sdTa6yvVKfAhlJgdokNpVnHEpzHeLFbrQjpke
+	 tHd2ZKEHrQH0RSIwPxrpje5QTvlpHbPBheV/66MTkGKh/CufyS+WsflCZsHtcvIZxL5ST
+	 QPyl5fp3d/t2E10ybhycDbETrcIERnx5/qFKuBkc5kGRLPgQbpWY+AO6otued9HbfLuVL
+	 KFrLThCJXt3O9OZlaZvwPMmX9PS1lo6t7BHRKrCSfou2mfj+EIj17A9UBLUfV0m4Uzg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=YDuA7YHe;
+	arc=none smtp.remote-ip=185.70.43.22
+Received: from mail-4322.protonmail.ch (mail-4322.protonmail.ch [185.70.43.22])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98C70606A31F;
-	Sat, 26 Dec 2026 03:30:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98C70606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=laveeshbansal.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=laveeshbansal.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBE1E606A31A;
+	Sat, 26 Dec 2026 13:29:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBE1E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=laveeshbansal.com header.i=@laveeshbansal.com header.a=rsa-sha256 header.s=zoho header.b=d3np81Tx
-ARC-Seal: i=1; a=rsa-sha256; t=1798255835; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=ewwINHisr0WmEHHBW+I8kpDv4S+i6zCsuhssadS5cEi17GJ3xk4lkl8xNZAChWKodBSnBgglQPDJ9FJLjUsR8r1FwFxpsqPWJrgOBh3oY0tOuqB2GvsaHRn8DlLo1gYJUGVtPhL6feeBspdLQ48tPQlIY8EOtZmbBZPpwPWnZo8=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1798255835; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=hxARSoYCLMWL0Ias+7EDAa2uY6iPR3M8RSlJoBFjMVM=; 
-	b=MZ0Ahdz+oaTcv/NQvxnEqQDML581Xh2i03EdLFiCuVevr53Qdq8thu31tLCdG9iSzfkpxCGIh/CqE6GaQAdNFWU7WJsqQFhTlejV7x7I73xMXO6FBRe/baBwdxkpQoqfzAc/qvQ2lgbtjFBn7A8bXlbI461LJyxYdZZgiqgu+8M=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=laveeshbansal.com;
-	spf=pass  smtp.mailfrom=laveeshb@laveeshbansal.com;
-	dmarc=pass header.from=<laveeshb@laveeshbansal.com>
-DKIM-Signature: a=rsa-sha256; b=d3np81TxBtqZsIiiNMt7aVkcV74ZMYjM+14wAOi4VllV93jj9FsXfrC/zr+pvPXYfD9dRaTHgHlBHHzTP8ZAP0xnDP0ST2g0kReWWUiLdpsNkoVMclBMaTpI0Zy/S7+5gnKsH3zvm0xEL+ntde0/t+ymnXHVPNxdE9iW4lQbarU=; c=relaxed/relaxed; s=zoho; d=laveeshbansal.com; v=1; bh=hxARSoYCLMWL0Ias+7EDAa2uY6iPR3M8RSlJoBFjMVM=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1798255832764726.8525802779286;
-	Fri, 25 Dec 2026 19:30:32 -0800 (PST)
-From: Laveesh Bansal <laveeshb@laveeshbansal.com>
-To: Michael Auer <mick@yoxcu.de>
-Cc: Herbert Xu <herbert@gondor.apana.org.au>,
-	David Howells <dhowells@redhat.com>,
-	Lukas Wunner <lukas@wunner.de>,
-	Ignat Korchagin <ignat@linux.win>,
-	"David S . Miller" <davem@davemloft.net>,
-	Maximilian Stahlberg <maximilian.stahlberg@uni-bremen.de>,
-	keyrings@vger.kernel.org,
-	linux-crypto@vger.kernel.org
-Subject: Re: [PATCH 0/2] X.509: Accept a certificate with an empty subject
-Date: Fri, 25 Dec 2026 19:30:29 -0800
-Message-ID: <20261226033029.72042-1-laveeshb@laveeshbansal.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261220120240.2485763-1-mick@yoxcu.de>
-References: <20261112074246.99421-1-laveeshb@laveeshbansal.com> <20261220120240.2485763-1-mick@yoxcu.de>
+	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=YDuA7YHe
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1798291750; x=1798550950;
+	bh=B6Fj5ovf2WTUzWnqM2ZoAnbJV2H/ci7smo9XmV88vm0=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=YDuA7YHeaMvmsk0Lal1tso9bmk8fVDc4mP3izPAM71jaZbdu4I6BLiPH4DIEcq//W
+	 Xrxwt/Kkr4l5H6dM74mzVjyBTM2Rv4Q0jp6MN8DXJvlsFlxkpiBmSVhmx4FcprlmDb
+	 KBlrDOP2YyEUQBLhyFlnnpvt5QyNvw7yB+v8+DZHxqMKmGz1lUxi4P1xbWLKPWtUV1
+	 VlFjmfYDKJdLTf7vmh7Rh5yi/mJ0Uke2yoaov8rLyd1n/QR6PMJAtihkMrV3r9S/3C
+	 Cj1ACPN0F7QbD0hid75juGImz9WN0+JXfRBCs1UR4+p43G71kQ5uJb/9jZ2Lz8nSVg
+	 ae1LTrDVHL45g==
+Date: Sat, 26 Dec 2026 13:28:55 +0000
+To: David Howells <dhowells@redhat.com>, Lukas Wunner <lukas@wunner.de>, Ignat Korchagin <ignat@linux.win>
+From: Ryan Prinz <rc4d5a@protonmail.com>
+Cc: Ryan Prinz <rc4d5a@protonmail.com>, Herbert Xu <herbert@gondor.apana.org.au>, "David S . Miller" <davem@davemloft.net>, keyrings@vger.kernel.org, linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: [PATCH v4 1/2] pkcs7: Fix digest export for ML-DSA signatures
+Message-ID: <20261226132834.3387637-1-rc4d5a@protonmail.com>
+Feedback-ID: 190731814:user:proton
+X-Pm-Message-ID: ff7da95bdbfd36e73d1bbb64ce54e54a56ee1ee9
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -72,20 +61,88 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-ZohoMailClient: External
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Hi Michael
+pkcs7_get_digest() hands callers the digest of a message's content.
+Its only in-tree caller, ima_collect_modsig(), checks module hashes
+against the binary blacklist with it.
 
-> and iwd now completes PEAP on that network,
-> also on autoconnect.
+Since f3eccecd782d ("pkcs7: Allow the signing algo to do whatever
+digestion it wants itself"), ->m holds the data to be verified for
+signature algorithms that digest the data themselves, such as ML-DSA,
+rather than a content digest: the raw content when the message has no
+authenticatedAttrs, or the re-tagged signedAttrs blob when it does.
+pkcs7_get_digest() consequently returns -EINVAL in the former case
+("No digest available") and the signedAttrs blob in the latter, which
+is not a digest of the content.
 
-Thanks for testing this on a real network. It is good to know it fixes
-a second eduroam server.
+With authenticatedAttrs, pkcs7_digest() has already verified the
+messageDigest attribute against the digest it computed over the
+content, so return the attribute value in that case: it is the content
+digest under the signer's digest algorithm.  Without authenticatedAttrs
+there is no content digest, and -EINVAL is still returned as before.
 
-Just FYI -- the series was applied before your message so your Tested-by
-is not in the commit. The fix is now in mainline as de540915632c and is
-tagged for stable.
+For algorithms that don't take the data directly, the exported digest
+is unchanged.
 
-Thanks
-Laveesh
+Fixes: f3eccecd782d ("pkcs7: Allow the signing algo to do whatever digestio=
+n it wants itself")
+Signed-off-by: Ryan Prinz <rc4d5a@protonmail.com>
+---
+v4:
+ - Resending unchanged together with a reworked patch 2/2.
+
+v3:
+ - Resending unchanged together with a reworked patch 2/2.
+
+v2:
+ - Resending unchanged together with a reworked patch 2/2.
+
+Verified dynamically in QEMU against the current tree with a
+detached ML-DSA-65 message signed by OpenSSL 3.6.5 with signedAttrs:
+pkcs7_get_digest() returned the 107-byte re-tagged signedAttrs blob
+under the signer's sha256 instead of the content's sha256.  With this
+change applied, it returns the 32-byte sha256 content digest instead.
+The certificate in the message verifies.
+
+AI Disclosure: An AI assistant was used to assist with the analysis
+and testing. I have verified the issue, the fix, and the test results
+myself and take responsibility for this contribution, per
+Documentation/process/coding-assistants.rst.
+
+ crypto/asymmetric_keys/pkcs7_verify.c | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
+
+diff --git i/crypto/asymmetric_keys/pkcs7_verify.c w/crypto/asymmetric_keys=
+/pkcs7_verify.c
+index dc9b69478a52..1a44b70ed9d3 100644
+--- i/crypto/asymmetric_keys/pkcs7_verify.c
++++ w/crypto/asymmetric_keys/pkcs7_verify.c
+@@ -156,8 +156,20 @@ int pkcs7_get_digest(struct pkcs7_message *pkcs7, cons=
+t u8 **buf, u32 *len,
+ =09=09=09=09 * intermediate digest. */
+ =09}
+=20
+-=09*buf =3D sinfo->sig->m;
+-=09*len =3D sinfo->sig->m_size;
++=09/*
++=09 * For a signature algorithm that digests the data itself (e.g.
++=09 * ML-DSA), ->m holds the signed data rather than a digest of the
++=09 * content.  With authenticatedAttrs, the content digest has already
++=09 * been checked against the messageDigest attribute, so return that
++=09 * instead of the signed data.
++=09 */
++=09if (sinfo->sig->algo_takes_data && sinfo->msgdigest) {
++=09=09*buf =3D sinfo->msgdigest;
++=09=09*len =3D sinfo->msgdigest_len;
++=09} else {
++=09=09*buf =3D sinfo->sig->m;
++=09=09*len =3D sinfo->sig->m_size;
++=09}
+=20
+ =09i =3D match_string(hash_algo_name, HASH_ALGO__LAST,
+ =09=09=09 sinfo->sig->hash_algo);
+--=20
+2.51.2
+
