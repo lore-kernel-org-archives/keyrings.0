@@ -1,98 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.72.71
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798450884;
-	b=nC5OBCmx6U4OhVQCZ3j6ZQ/r9JwgsqMZrRLpQ1nNdVx0VQX5Awrjin8ysWaOdUKx8Z1z
-	 zTA0pwOF8kqjWquGLMzmB5gRLrF8+MEQUu825Rg5xcBUnFudgxv4kZnqxCVx3usxLpGB8
-	 Ts4mExOq8nIk5WYG1lHYROiLLmhSbBIIhIMy4vzrRZkCzhIYKsPAfakEkB/ny3RR+t0Z6
-	 y1/UDnb2ut+d0cXEK5Ixgt/1VX4grmk8DiSxV9ceCyINVvCVNQRMo8fAgniYeREW699Ey
-	 n8E8jUL5bOUSbMtFUy5KkCPme6tN7c0WdxOG5HARMk8Wt9474tQ1qKQLtPzSatVCN3g==
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=74.125.225.64
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1798451285;
+	b=ITsRe/UL22GAKLSqqKLejFG2zPkL6CuRukpSiaXX4pJ6QYhO7aTYGIz8PA8sBcNNpHme
+	 PG9v2Yvu+emveTrhu4+0ZvfEdDvhgPi830jgzmfF9LqaLsjj5++UlMEE1dSdS+779g7y+
+	 TslcFHrMekJwJR+rR5IHm5qoLb79Fb98/kt+3sk+tQ8pCEp2Pi/IhnoK3tR4Cj9ikOjlM
+	 v0qGYRgsWvr0orwxx05iWMIwAtUWvAU1cWTDU0nF57OkBxnXEYIgE/WNpFgq7i+E0Lckn
+	 6wW+ytm9ZZIydM5QqiUjBlF7E3w4zjZK20qE67rj6swwOA79nJ2JKty7LW+KK0aDgoA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798450884;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:
-	 X-Microsoft-Original-Message-ID:MIME-Version:
-	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=iSOPlTWALI03ozvBbBNHZPLuBinqZxMPVospReajtHc=;
-	b=l07jFbIUmgKfHuwzofaKPKbnCZFlsv7wxM7jLqWNJrrzgUT6Z9/5PNqZfokyCeoBs3yT
-	 gg/O9MrDz1vv1aQme5Zn2q96CPzSAKfCypHw+yAUanm4qwS9VgYDF3rzLkpdljF1XjT27
-	 J4UcGRJfx0eN9Y0/i3Br8s4WrqDTXn+gOyYwXtLtSfzYZSwGKbqgEqItcb25d8W4HNh0U
-	 4KXojfAAoc13ww09ikYWtzolZPK8jRJW9zgq8PhO2qIGDWGhmKkYPOcrtCXN1Uob4lr2P
-	 BxkWJFcguOt+V8OtW6sBcgyk9ZlpncgWbGHweyanWoPUU8jPCaW9EV5/1XZIZ9LxfLA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798451285;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:MIME-Version:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=HKPfAOU3kJhG2QVW7z/QU3pQFWjo4rUIHXg2NwP4gXc=;
+	b=ModyuQlNqQRUESVncyJz4feYP699vyIHR46mffgV8Ji9TCLUHvqFAN8GYEwCMYR3jnvo
+	 aY1ywI1SqqCHEn4aTG3R4f/itpp2urtw5Tz9VtdE4dpRRHWf7wdzUk9YbWT1NHprMcF18
+	 JHyp4LP2xfysPig7GPikWffutW+ZHVcy7nWeV80pNrpKCAQXD4ZZ906R8MxaYmNTl91Ql
+	 no5AYxxZHBVFIKk+FVk1yD+RBg15VpHrQ5jMH5dKejTVgKDvuHlIBoSFcKN+6bmsUomJi
+	 xWGqtyX+GNbEuh6urzFZEiL7VokjF/KABdCG/q9Blb1GeaXLczqnM8y3JT0GM7vtZHA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=outlook.com;
-	spf=pass smtp.mailfrom=outlook.com;
-	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=dNWq6WZy;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.72.71
-Received: from SY5PR01CU010.outbound.protection.outlook.com (mail-australiaeastazolkn19012071.outbound.protection.outlook.com [52.103.72.71])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MVlLSgBE;
+	arc=fail smtp.remote-ip=74.125.225.64
+Received: from mail-wr2-f0.google.com (mail-wr2-f0.google.com [74.125.225.64])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16CDF606A31F;
-	Mon, 28 Dec 2026 09:41:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16CDF606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2348F606A31F
+	for <keyrings@vger.kernel.org>; Mon, 28 Dec 2026 09:48:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2348F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=dNWq6WZy
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ilAWDdTFYsvUo5amKqWdqCw7rudwff7w1/TcqfdLo28/rD/VLUgOorQJ5h8IYEgqRqamUk9dnRUVkXJgXWReC/oZassDvuqvFH/dQxe1/HJ/NOB5go9jGjXbxBFEqzJ51uoJg9i4Sm1vYDHoUqtkc5ALtnSHIwVMbEJYFqsyfRLWKDUFdUC+4e7Y+uaNfSBrVcrIwMFYv0HW8EHwkspc0qTq7ld8JOZIKCirOfFagwcsyAsaqfeUDYZ3oZKgDrmCLCcxGOwCjEXZEyj1cwV+MOoreUSkq15bxOFHLq6dBKKO3zUwkHFulu2hd2bUVN9mEf7gLNpOxue1X4nd4og5AA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=iSOPlTWALI03ozvBbBNHZPLuBinqZxMPVospReajtHc=;
- b=GnVl6YKADijsuZD3gqZqvw4+H1AFOLD+hQ5cFln0c8kB+k0xHrASDB3kUbRNp0ht45Pnc3VlpbkJChN8a6zD5080AsereL+ulE4IcDU3NJ1BLibJYkF7Uu2c6uuLYZRj+fxBRWDEoAu8k6DO4YgEkRbQXHXzq6eslt4NU92hb5Ltxqw5DrSN/LTN7XGwmbiRPPdpxzXcFLWBUmhrdV6OJf8oBpNyY3FTQDN2wFg1/PZGmgp4D5x8pxZu++Vsj6KKEXNiR9xEQ9skwCAwDJFPOHMRxrd9WCI7YTMgf0bZ+Q3Jow/xBOJGUv9pdn3KAXGYYfGjc1O82THm79dsMjQn9w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=iSOPlTWALI03ozvBbBNHZPLuBinqZxMPVospReajtHc=;
- b=dNWq6WZyYoskTgu/CLsHCydlESPREIdV5Vflhpq0XsXokQg1Zclhwsa9OEWt/A1BfL3UvAnsPmggkuxEBROwKvD2nUv0NKW3oKA97bJwlde9EMv7t42fdJlh/xooqoQT0fURZzaXoGOdVmhLIEqpWRU0pzbaGAspt+IjeJjC3tQ4G4cddqQpJfd8YtOmJUd9pjBS5lpMZZpcMkJbnwRIaSP4/XosvRhPwhXTIOH7gy2LpienS4C0G/OaxWFhf9pSsPLEfJTALBFB52GXP5K0R64e/C+hnr/vJ/ZNdbHp6rH7F1zds+tzJmDpjImTPmsutwH5cuzC7VMmV/O2izrP0w==
-Received: from ME0P300MB0618.AUSP300.PROD.OUTLOOK.COM (2603:10c6:220:22c::12)
- by SY0P300MB0483.AUSP300.PROD.OUTLOOK.COM (2603:10c6:10:280::6) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Mon, 28 Dec
- 2026 09:41:19 +0000
-Received: from ME0P300MB0618.AUSP300.PROD.OUTLOOK.COM
- ([fe80::40c:1bbb:6484:38c]) by ME0P300MB0618.AUSP300.PROD.OUTLOOK.COM
- ([fe80::40c:1bbb:6484:38c%4]) with mapi id 15.21.0755.013; Mon, 28 Dec 2026
- 09:41:19 +0000
-From: Mingyu Liu <Edwardliu0214@outlook.com>
-To: David Howells <dhowells@redhat.com>,
-	Jarkko Sakkinen <jarkko@kernel.org>
-Cc: Mingyu Liu <Edwardliu0214@outlook.com>,
-	keyrings@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Eric Biggers <ebiggers@kernel.org>,
-	Kees Cook <kees@kernel.org>,
-	Mimi Zohar <zohar@linux.ibm.com>,
-	Randy Dunlap <rdunlap@infradead.org>
-Subject: [PATCH v3 2/2] keys: Add KUnit coverage for KEYCTL_MOVE keep guard
-Date: Mon, 28 Dec 2026 04:39:04 -0500
-Message-ID:
- <ME0P300MB06184CE17E7E9692D2042757AA22A@ME0P300MB0618.AUSP300.PROD.OUTLOOK.COM>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <ME0P300MB0618DBEDFE7B0DB35A09285DAA22A@ME0P300MB0618.AUSP300.PROD.OUTLOOK.COM>
-References: <ME0P300MB0618DBEDFE7B0DB35A09285DAA22A@ME0P300MB0618.AUSP300.PROD.OUTLOOK.COM>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: MW4PR02CA0019.namprd02.prod.outlook.com
- (2603:10b6:303:16d::23) To ME0P300MB0618.AUSP300.PROD.OUTLOOK.COM
- (2603:10c6:220:22c::12)
-X-Microsoft-Original-Message-ID:
- <20261228094018.38109-3-Edwardliu0214@outlook.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MVlLSgBE
+Received: by mail-wr2-f0.google.com with SMTP id ffacd0b85a97d-4f13d8d6e62so1924065f8f.1
+        for <keyrings@vger.kernel.org>; Mon, 28 Dec 2026 01:48:04 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798451283; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Ao7Fv6Ifhu8oLsEbmIJoqKsX4h8R08hGwVZ96w0a8l0Mpk31dQGB3SRSTOfR7x4W/+
+         dpWc6eL3jIdq431Ilc+EELPRBlkV+Seagf+5sC+bBjCyoo+exswtbLaGyT4IzEa7Vyxm
+         Kio791tnkxLjWOm4Ke0papcnqGWWfN95sPiUaMhwWmehjD/Mpd9HNtVo1PWwAfFUZqph
+         pF/YbfZPF+shDrDv+gE4wSL6XiMbXLlPtoRnmN+ShhphfrUHeSEZ/Y79aPL6fGBx0Lth
+         ZLAxAeb4kvm+YP6Nk9yqpSP5boHtUEmFiPLbWqhipo1DJ89EJJWH2Q9+4uSnmpnR5s2b
+         7vlQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date
+         :mime-version:from:dkim-signature;
+        bh=HKPfAOU3kJhG2QVW7z/QU3pQFWjo4rUIHXg2NwP4gXc=;
+        fh=C3z4b7ql+axo+DWQb935jjN+Qy9wZPlCKhdgdhIrVN0=;
+        b=HOiNfx7VJfYgdLJBkCxKOWBhCUCg2Wx1FNyqC7s/I3FkpIz+30opw00kJTa2fWE9XI
+         XLAyetipxcN7ZWP3vchw8uMb7s85exve7yI3vFRmpFZico1nqmaVFrQhuryBwrVYEqu2
+         v87fUjwNrS3mndl70vnnEUqbnhdMa9/JWyJdd7+yHhkITE185LGJP+BaN03sjteNVeUi
+         uk7M66tdhBMvlz/6JtjFG5xTw2Vy3cBv8q9DiTGr9r6bPdExZlIonO/KiWi2OVwq38KW
+         PfemiUT2Asbh2Dtt33eKnvMyebTx1AqCFTBW5AHSmO7/PM5aUyUirrO/7dHSoNgrMgc1
+         EA2g==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798451283; x=1799056083; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:mime-version:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=HKPfAOU3kJhG2QVW7z/QU3pQFWjo4rUIHXg2NwP4gXc=;
+        b=MVlLSgBE7VTIH+Jn7h14LUZC8SjmmlYa31Jiz7GX7wuF839OkCvoaxQYKpfsHlheAE
+         bJsClaiI8bvq4vyfLuvUhNEyLfmXfPX2WiHf0JpP9OyB1JTMRXmXxnYtoKIiM51GmcnR
+         AcK0WhTI6PcQahgA+rztmXdzg7P0MpwTvTiODOIbBdKQl6Klia1oiIS1QDlIInvx11Tg
+         XfTwdiXo0/6RaCptMtdEykNfiTU/LwcJIo3lDTa4Z9IL7u5J8939Rkv2wJh4c3ggyjf3
+         hajTZps+ca+4+rvAT7Yqlwg678ct2xEzerbeSRkfTrxq4J0PIzC5AuVbKayPFWn0W836
+         YB1g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798451283; x=1799056083;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:mime-version:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=HKPfAOU3kJhG2QVW7z/QU3pQFWjo4rUIHXg2NwP4gXc=;
+        b=LaSjuzOinT7tp13QRtK79I0aPYuKRu6surscoFiJiPVeUOgRevYXoaHymmsV0UisSG
+         /XzvU13XkHia8uJ43ZIMASsed6dojdUpAo+4fF566hx1VhEUXReSHC8F+uH/NxZ0ZQMf
+         bv2iWe9TAiEC4aLCGGwtWPNkfitzND5vfgHbqVqSUoqkt2iE9335Gg4QxoSr/TKrJVfz
+         2b/uLphqfE5V/ifwHUPgzx5RWsqM6CyL15HO6NGmocZP1D6s02WePmTp41sIrXesSv0y
+         X/yT9XXf+mOU0ZBNewVkkOzwAO/kd79tpH/0dRbiyx/QQv6ly6FJRZifha1Wm+u+R74p
+         lIvA==
+X-Gm-Message-State: AB4q+uFK+MdcGtB5oPG3BhrxTPEe9PCaeuomyRp6aw6/ucNbLEhQyFlz
+	rG6VRbeh4swEuhr6AFIG6uwvIQEWQQYnYPaOsHEEdJo3YDe6F5DvGOkKdouSC1oGmIcKrD6D/dJ
+	NNUgMoTjokCiX8SlW+QFbsXmyN4UE4lE=
+X-Gm-Gg: AZFdTZcXwSiR7l6kIMpWHlOmSOS4+tu0MY0Np+g1xbqzhHYkWJDif+qvGa2u38udecl
+	SwLqgxeYd0aNKm1AMxoOYst1qPgMjqu3tqXQMv8xROG8MuweKvbDLkDhIv4HqWMT7x8eezl6DAm
+	4tq8SaeVUAj02HkP923SkIdZONXVYJeoWa4i7MBKqNVTix39R4ZiXMx7WNTDhGyD+hz/M/ZINEu
+	IOIPjfQArWJfU7Y3GXYlpSaRgMs9PyjkDdW+mX8ZgkzTLxX4JFyHg5fksMBAUvfknlpHNGRw+gz
+	5GWqB7BwIspNmSHe49FOYKeHDM0T5mpw3YI4OzlMleABhrMrceve2e5I5FxUbFl92x1RF5uPn4O
+	MFp5EodYFpsz/9s1mCJb7IIEqJaRks8GkXGiqbtEb32S7IQVKeZdrDze5eql5IDXBKuMUb4ZVNc
+	HXstBZQqGhgSLsLw==
+X-Received: by 2002:a05:6000:420c:b0:4ef:f467:901d with SMTP id
+ ffacd0b85a97d-4f00e1d5d63mr29028753f8f.53.1798451283418; Mon, 28 Dec 2026
+ 01:48:03 -0800 (PST)
+Received: from 410555476276 named unknown by gmailapi.google.com with
+ HTTPREST; Mon, 28 Dec 2026 04:48:02 -0500
+From: sakuyaizayoi979@gmail.com
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -102,245 +106,52 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: ME0P300MB0618:EE_|SY0P300MB0483:EE_
-X-MS-Office365-Filtering-Correlation-Id: 66989417-3a9d-42ee-a88c-08df64c6b952
-X-Microsoft-Antispam:
-	BCL:0;ARA:14566002|23021999003|15080799012|5072599009|41001999006|261223233016899003|51005399006|260925184616899003|24021099003|25010399006|19110799012|8060799015|3412199025|440099028|40105399003|1710799026;
-X-Microsoft-Antispam-Message-Info:
-	=?us-ascii?Q?O6c5plQvLwzKa0STKnXDCu7QxOzeQk6u7JL+u81b998GJJO3WQTMwU7hcVj3?=
- =?us-ascii?Q?gH985oMgDiDeSivne8blMs9/xPG7fQJCQ9yMfUma3WaLHK1JtDrrdAow1x0p?=
- =?us-ascii?Q?RHMOXN45XP52kD9fFtvEppi73CFF8Fl8JT1R3brPrmjn6ISXiJ/fBCim+qwG?=
- =?us-ascii?Q?8EFrLtbUYd8A9VD3Yq4fzOm6aiBRdLV+sRqTpuqrTdfuqqJctt7hmGdk9n7S?=
- =?us-ascii?Q?NANAiNxXugHzxoNyOiw77mHwxrdWNjfxzyZ2ZlJesPdwvYxcHXSQs38/4ex0?=
- =?us-ascii?Q?Ub1tbriMw3v5Zsrn7f18lqUXuRQPwy8xMKtQp2PwuNxXRnhCPeZ/v7KClKKm?=
- =?us-ascii?Q?48OcHPz75U42PAFWsI3Q1obWf5nnTzbSNHVw9pMRTJk7gyX+Qoh+4wURUxtl?=
- =?us-ascii?Q?aEjHrtMUmJvjIcYphxK/Cjx9VHLGJj/gkrM/Q2ij7VdgjPdxCnujY6+gumsw?=
- =?us-ascii?Q?ucVtJQX70yXaZkqOEwwfYceUKUcczwQ/IpvHlo4b2dSNW2C4L6qhva0fRsaI?=
- =?us-ascii?Q?qGWul3ScfDD92XxuM25MQ6lSsXoBEMFDH5O86Kk9ehNlovzOgt49BQUxUSF8?=
- =?us-ascii?Q?iFGJVgjk/R5Pr+i/hUWn/VasZaU+0Yqo9zSDkDaNEWyV6D5g5n54pPEMpVw6?=
- =?us-ascii?Q?/kYV+ssuwe/S/+L7rmZVA9WzZVct8/UsUcEymnolDkPXyCGt30UnAADrfGYs?=
- =?us-ascii?Q?5HQB6uwg9UnpUL9215l5ZZrioRBWPFdyynYH1HbJ5/u+l3E9VC/uRfjwoyzx?=
- =?us-ascii?Q?1f96xlM6hNmgItwhaxXvD/zzbUrAm08T+0IrbnI+xptUpta0ZOaDlkTaF9Oq?=
- =?us-ascii?Q?Bp53FoMGehWWNwO08e/WMB4tQVPNV/d9ngSZCpeV5O+A9Xa2HYA6DYHLqDvO?=
- =?us-ascii?Q?lpWW0rQJ6svlwLhhrxbjkfuTGD1o83hNRk+c1YiMFy8WjiukLleI0UAxKV7W?=
- =?us-ascii?Q?aRvuyIE7H7bPu5AeiWuc3lAAWapIJK4ybdxx8oiGEIjQH4RBdCu9878mnW7A?=
- =?us-ascii?Q?VHUT?=
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?HA+7tiLlh41b8piUZT3MvuzBmGuXolfZiArcy81BtjIXquswES4bu8RYNgLY?=
- =?us-ascii?Q?oR3M7Q/7iiP+6WAjULKrfq+aQVgEqYb3xQPsasJ94MW4ZD99vQD5R+oyFH9U?=
- =?us-ascii?Q?xP1HkjwBbloIPlMIG5SBVwWcUexdfNg/EovCa3fqgomCSWGWYQon7S3wiM8G?=
- =?us-ascii?Q?xtdIaEGGqziM/wjx8tRF5TLDBFwUeZ2TaN+3KrjDtAx0yUXxS8lU3ACQkmH2?=
- =?us-ascii?Q?z3IfqILuBU/naZxNsA0WnNXe7f59zWf6f2tNWpyL+HGy+kavjC8PSl/BrPmh?=
- =?us-ascii?Q?hkTpk4IkNfOiXdhgwj/xKbVRPHKu5421hQSH3WkziYOfu6fl1lDrF4EdO4TD?=
- =?us-ascii?Q?ZAl5JjXLf4hYreFSDpCsASjAKzwSs2dNKfR7AwCHSN+n26tH+oKf4BrOVosf?=
- =?us-ascii?Q?GsadcvrQKpeXnLsNPKiiKBIrHHfm/ON+zIg+S+ovzfdW0JBUylofl6KhUevh?=
- =?us-ascii?Q?DlxXWmuGP5Cfub8QdnISUi4uAzi7kXp0NybF2cuitNb+uXm+eJ9CGPwhj4qV?=
- =?us-ascii?Q?Wd/fof8vdwDOQXBkwfN22MiKnVHtx6AKmpAX/qt6Lv5p8xRO26s7vqUg7eyp?=
- =?us-ascii?Q?dU7Er5B4p30Gt2B9v7MMYEgwoQ43ODZIehf95trmbkULnCBFetQq8O7bPb6Q?=
- =?us-ascii?Q?MelJU9OHbevpxQLY9+bXooDlxfie/8PuUW6B+ydYM0jROoUqAINjH0rBk/xM?=
- =?us-ascii?Q?oSov0xUBcNz3Cy6iPIds+2rwEDqiAsdn4TskONjxJap+wqNAa4dCal5ghORh?=
- =?us-ascii?Q?9iQ/Og2ba6/JFeUAfZP27IJKinu7a5Lq5qCbVAl9kbr2MQDb0XQLc0kKyDZ9?=
- =?us-ascii?Q?/HLP4NKhaoNLos17GIHHAwwyQVnNXdozB9J3xceAZLX5VQfQa51z3JUf/gyD?=
- =?us-ascii?Q?WkYFp5bEX/dNX5X9R+6lYZzfa1IPEhTtUaPDjMOGYAwzatfb+Lx06SohS5zE?=
- =?us-ascii?Q?qNLhXrwWh7JtYWhn8UBoAjxaz2x2qo6SfyhGy4zm2P6T+sabbgkpH9IHJBkr?=
- =?us-ascii?Q?UkB3fAMObgIEGnDSjgWfPZUI7YoVmeVMxD1wEDM7HVjK6VDdGA297+Qki33+?=
- =?us-ascii?Q?8k6ACBORTrNsNzNNmeCeG6Wvj5GcH5FXMpgzBFZxmKQztHa7NqJn/i7SxLQT?=
- =?us-ascii?Q?Vq6LFMpOJi0WGvJi6DP9aLRWSmilcPhllTxRHG78tI9G3LwgvfLPD695Fd6S?=
- =?us-ascii?Q?kCUdDeELSOwG97XdTPhEeakO3F+8jzsSR9IOvw6ROSQWCIKRseWChq6iW493?=
- =?us-ascii?Q?rY6APRW3m64mzQz1w8KkcdOPy07S5BEw04ovUIx4bUh0fa3c19iy9OGFM4FV?=
- =?us-ascii?Q?ZZuN30It1Nyti/FSFG5Xf1anpar9rNYGLr5KDyMeJO0KRQMf8tetuMvbTdoJ?=
- =?us-ascii?Q?weaodKIXElYq8ph4i29w/oVcSvYpTABNgHXEIA2ClL1hdCrQIw=3D=3D?=
-X-OriginatorOrg: outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 66989417-3a9d-42ee-a88c-08df64c6b952
-X-MS-Exchange-CrossTenant-AuthSource: ME0P300MB0618.AUSP300.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Dec 2026 09:41:19.0992
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SY0P300MB0483
+Date: Mon, 28 Dec 2026 04:48:02 -0500
+X-Gm-Features: Aa3M54oKJrJ_CSEjWNFllTqbciKP_QTTHEgjil5Co8vVWjQb_qPPty5R29t4lyo
+Message-ID: <CABp393p63YcuY7AVN0_rdDfr-6ZyaJbWV4Kwz=0SCkhT1-MCJA@mail.gmail.com>
+Subject: [BUG] X.509: pre-2050 GeneralizedTime breaks import of Certum CA 2
+To: dhowells@redhat.com, lukas@wunner.de, ignat@linux.win
+Cc: keyrings@vger.kernel.org, linux-crypto@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Add keyring KUnit tests that exercise successful key_move(), rejection
-of moving a protected key out of a protected source keyring, and the
-same-keyring no-op path.
+Hello,
 
-Keep the test-only infrastructure separate from the KEYCTL_MOVE fix so
-the fix can be backported without pulling in the KUnit module.
+The asymmetric-key parser rejects the public Certum Trusted Network CA 2
+with EBADMSG while parsing its validity dates. It encodes both dates as
+GeneralizedTime: 20111006083956Z and 20461006083956Z. The certificate is in
+Mozilla NSS's trust store. Its SHA-256 fingerprint is:
 
-Signed-off-by: Mingyu Liu <Edwardliu0214@outlook.com>
----
- security/keys/Kconfig        |  13 ++++
- security/keys/Makefile       |   1 +
- security/keys/keyring_test.c | 121 +++++++++++++++++++++++++++++++++++
- 3 files changed, 135 insertions(+)
- create mode 100644 security/keys/keyring_test.c
+  B6:76:F2:ED:DA:E8:77:5C:D3:6C:B0:F6:3C:D1:D4:60:
+  39:61:F4:9E:62:65:BA:01:3A:2F:03:07:B6:D0:B8:04
 
-diff --git a/security/keys/Kconfig b/security/keys/Kconfig
-index 3f64d60d0..f5b960c69 100644
---- a/security/keys/Kconfig
-+++ b/security/keys/Kconfig
-@@ -127,4 +127,17 @@ config KEY_NOTIFICATIONS
- 	  This makes use of pipes to handle the notification buffer and
- 	  provides KEYCTL_WATCH_KEY to enable/disable watches.
- 
-+config KEYS_KUNIT_TEST
-+	tristate "KUnit tests for keyrings" if !KUNIT_ALL_TESTS
-+	depends on KUNIT
-+	default KUNIT_ALL_TESTS
-+	help
-+	  Build KUnit tests for keyring operations.
-+	  These tests exercise keyring link and move behavior, including
-+	  protection of KEY_FLAG_KEEP entries.
-+	  They are intended for KUnit runs on developer kernels and are not
-+	  needed for normal systems.
-+
-+	  If you are unsure how to answer this question, answer N.
-+
- endif # KEYS
-diff --git a/security/keys/Makefile b/security/keys/Makefile
-index 5f40807f0..fa583a4ea 100644
---- a/security/keys/Makefile
-+++ b/security/keys/Makefile
-@@ -23,6 +23,7 @@ obj-$(CONFIG_SYSCTL) += sysctl.o
- obj-$(CONFIG_PERSISTENT_KEYRINGS) += persistent.o
- obj-$(CONFIG_KEY_DH_OPERATIONS) += dh.o
- obj-$(CONFIG_ASYMMETRIC_KEY_TYPE) += keyctl_pkey.o
-+obj-$(CONFIG_KEYS_KUNIT_TEST) += keyring_test.o
- 
- #
- # Key types
-diff --git a/security/keys/keyring_test.c b/security/keys/keyring_test.c
-new file mode 100644
-index 000000000..0055b5022
---- /dev/null
-+++ b/security/keys/keyring_test.c
-@@ -0,0 +1,121 @@
-+// SPDX-License-Identifier: GPL-2.0-or-later
-+/*
-+ * KUnit tests for keyring operations.
-+ */
-+
-+#include <keys/user-type.h>
-+#include <kunit/test.h>
-+#include <linux/cred.h>
-+#include <linux/err.h>
-+#include <linux/key.h>
-+#include <linux/key-type.h>
-+#include <linux/keyctl.h>
-+#include <linux/module.h>
-+#include <linux/uidgid.h>
-+
-+static void keyring_test_key_put(void *data)
-+{
-+	key_put(data);
-+}
-+
-+static struct key *test_keyring_alloc(struct kunit *test, const char *desc,
-+				      unsigned long flags)
-+{
-+	struct key *keyring;
-+
-+	keyring = keyring_alloc(desc, GLOBAL_ROOT_UID, GLOBAL_ROOT_GID,
-+				current_cred(), KEY_POS_ALL | KEY_USR_ALL,
-+				KEY_ALLOC_NOT_IN_QUOTA | flags, NULL, NULL);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, keyring);
-+	KUNIT_ASSERT_EQ(test, kunit_add_action_or_reset(test,
-+							keyring_test_key_put,
-+							keyring), 0);
-+
-+	return keyring;
-+}
-+
-+static struct key *test_user_key_alloc(struct kunit *test, const char *desc,
-+				       struct key *keyring,
-+				       unsigned long flags)
-+{
-+	static const char payload[] = "payload";
-+	struct key *key;
-+	int ret;
-+
-+	key = key_alloc(&key_type_user, desc, GLOBAL_ROOT_UID, GLOBAL_ROOT_GID,
-+			current_cred(), KEY_POS_ALL | KEY_USR_ALL,
-+			KEY_ALLOC_NOT_IN_QUOTA | flags, NULL);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, key);
-+	KUNIT_ASSERT_EQ(test, kunit_add_action_or_reset(test,
-+							keyring_test_key_put,
-+							key), 0);
-+
-+	ret = key_instantiate_and_link(key, payload, sizeof(payload),
-+				       keyring, NULL);
-+	KUNIT_ASSERT_EQ(test, ret, 0);
-+
-+	return key;
-+}
-+
-+static void keyring_move_user_key(struct kunit *test)
-+{
-+	struct key *from, *to, *key;
-+	int ret;
-+
-+	from = test_keyring_alloc(test, "move-from", 0);
-+	to = test_keyring_alloc(test, "move-to", 0);
-+	key = test_user_key_alloc(test, "move-key", from, 0);
-+
-+	ret = key_move(key, from, to, 0);
-+	KUNIT_EXPECT_EQ(test, ret, 0);
-+
-+	ret = key_move(key, to, from, 0);
-+	KUNIT_EXPECT_EQ(test, ret, 0);
-+}
-+
-+static void keyring_move_keep_key_fails(struct kunit *test)
-+{
-+	struct key *from, *to, *key;
-+	int ret;
-+
-+	from = test_keyring_alloc(test, "keep-from", KEY_ALLOC_SET_KEEP);
-+	to = test_keyring_alloc(test, "keep-to", 0);
-+	key = test_user_key_alloc(test, "keep-key", from, 0);
-+
-+	KUNIT_ASSERT_TRUE(test, test_bit(KEY_FLAG_KEEP, &from->flags));
-+	KUNIT_ASSERT_TRUE(test, test_bit(KEY_FLAG_KEEP, &key->flags));
-+
-+	ret = key_move(key, from, to, 0);
-+	KUNIT_EXPECT_EQ(test, ret, -EPERM);
-+
-+	ret = key_move(key, to, from, 0);
-+	KUNIT_EXPECT_EQ(test, ret, -ENOENT);
-+}
-+
-+static void keyring_move_keep_same_keyring(struct kunit *test)
-+{
-+	struct key *keyring, *key;
-+	int ret;
-+
-+	keyring = test_keyring_alloc(test, "keep-same", KEY_ALLOC_SET_KEEP);
-+	key = test_user_key_alloc(test, "keep-same-key", keyring, 0);
-+
-+	ret = key_move(key, keyring, keyring, 0);
-+	KUNIT_EXPECT_EQ(test, ret, 0);
-+}
-+
-+static struct kunit_case keyring_test_cases[] = {
-+	KUNIT_CASE(keyring_move_user_key),
-+	KUNIT_CASE(keyring_move_keep_key_fails),
-+	KUNIT_CASE(keyring_move_keep_same_keyring),
-+	{}
-+};
-+
-+static struct kunit_suite keyring_test_suite = {
-+	.name = "keyring",
-+	.test_cases = keyring_test_cases,
-+};
-+
-+kunit_test_suite(keyring_test_suite);
-+
-+MODULE_LICENSE("GPL");
--- 
-2.43.0
+Reproduced without Wi-Fi or privileges on Arch Linux x86_64,
+7.3.11-zen1-2-zen, with keyutils 1.6.3 and OpenSSL 4.1.1:
 
+  p=3D/etc/ssl/certs/Certum_Trusted_Network_CA_2.pem
+  openssl x509 -in "$p" -outform DER |
+    keyctl session - keyctl padd asymmetric certum-compat-check @s
+
+Actual: add_key: Bad message (EBADMSG).
+The same command succeeds with Certum_Trusted_Network_CA.pem (no _2),
+which uses UTCTime. OpenSSL verifies the self-signature of both with
+`openssl verify -check_ss_sig -CAfile "$p" "$p"` using each file in turn.
+
+Linus's v7.4 and linux-next next-20261221 both still have the explicit
+1950=E2=80=932049 rejection in x509_decode_time(), checked in source only:
+https://github.com/torvalds/linux/blob/v7.4/crypto/asymmetric_keys/x509_cer=
+t_parser.c#L697-L715
+
+RFC 5280 section 4.1.2.5 requires issuers to use UTCTime through 2049
+(the CA's encoding does not meet that requirement). It also says that
+conforming applications must be able to process validity dates encoded
+as either UTCTime or GeneralizedTime. Would accepting this encoding on
+import, while still enforcing all date and signature checks, be
+appropriate for the kernel parser?
+
+Impact: ELL 0.83 tries to import the trust bundle into a kernel keyring
+on one of its PEAP certificate verification paths. Failure to import
+this unrelated root then aborts the entire trust-bundle verification.
+An offline test with the NSS 3.134 anchors reproduced the bundle failure;
+removing only CA 2 from the test bundle made the same chain pass. No
+network profile or trust store needs to be changed to reproduce add_key.
