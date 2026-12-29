@@ -1,56 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.121.94.184
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798563652;
-	b=vXiIn2YsmXOEr5Uw5jEDYiMTjvPtBA/+EJBr3jap6peipE0GuqSKjtmPiADYYp/3AVPk
-	 bwEpSEE2rUT0AzMBWgUJmpwGPCgJ9MMIaq27xEIz9/5HjLPu/dR7ODGbFnRNBHc2XxXcg
-	 RlaY5PfHoOqstwjFPaOCQxQ7B5kRPjZPhC2Ho3Es0sJBUMQy1TkXLcObQpgux9r04GxV9
-	 4HE3b/P0qOUjsekSW6ljxFijW9jAWQx2hCcRKlIiNlhypnRDjFNa1Eg0rauzghvwnAq5z
-	 qrQgZUuCQqwbgDiENdIXZi1fpYER+nwZBHKTLo5QQTbmzXjSmRORP2VqsmUYI5vil2A==
+	t=1798565007;
+	b=PhZT9yoCcEETc9W7vlw54ZLDYT3kbhwzKIscokGGWathCEOX25n77/4P1tncFLUwDpSK
+	 G3z4YZXB/PIF+axUr+VmiwikHGA+mKFci+Yg+8SoByolhpJqKjUyE49BWMAuFPaCAAUU7
+	 SskvTh10+eupJTMJ+xTPLI0yLrNsxYMlpY5eoicqGYKCINrUMoBbr7eDWZcojkkpBIH50
+	 AQEnIPzbuoNUqiGth6HzJJitOfJYDv4QyDiVNuCWdXLRgjlOGT5jmC86bcpIg5xTCcR2r
+	 30Gl35pqz+Q4zfwPWj/WR0PzWtG9AGihGi/iZVUBwL7wkMNei8wwOEfqqd3mEu26Q+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798563652;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=dH7edYAovRLzFdgVE0JyGfDd+5lSEwp3WR11xBaKuAQ=;
-	b=Cq/Eub+BqLli9qKSvI7F9dxqvEQI4kFMT4KCYXB6MGty3/4F7JMVsFPBuPg9I9CJs0Sz
-	 enYen1HKPns1m9Poba/uMgI7BYmYsGKKzTdcVXebmqtMcVdFhf5kTwY4yPLPruP/4bp4f
-	 +8pyy4J/DvtI+aeV24IYi1dAjiBUAJUNYo94K/MDW3fctQuI3c0dluIoqi5QYmlD/4pV8
-	 J8p1AJAeWbk4+3luvXZyvHuRz8x2olv8U91NAmB0plfOqpxeKlDD++EZfh0k1kE4VFcvX
-	 w2Bl7IjoPdhBCmx3WMdUfmLx2/NFLhbKG1ZYKCQ2P/obAi1EZrMGjWzukYTvh3NGLxQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798565007;
+	h=DMARC-Filter:X-KPN-MessageId:Received:Received:DKIM-Signature:
+	 X-KPN-MID:X-CMASSUN:X-KPN-VerifiedSender:Received:Date:From:To:
+	 Message-ID:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Priority:Importance:X-Originating-IP;
+	bh=WlLPvrYpgouvIlBEYwLZ+Vt9Ou7YenqjrciA/TYZ64I=;
+	b=agjOLdZHE5MXMNDhqKEe3Ik6qIdktl7j+636LOzhMk5S/mKdZIIDcLktuzRTfhNVC6HB
+	 rEaJD1wMGAawx9GJB9QplSOoI189W9YGDmGCCSLBXLCRZ1RfJsn5WmwXlNAqkzsj+2nY/
+	 GnRUSbzf9IKlsnzi6MIu2q2BIt5rNtZ/gUIIhfLlhT8rN0NMo1LEM3Aq+J6jUfphSADN0
+	 hbqI6Y3LYc412z2y0ERbITeyLhYjXm66+nGEEMmcVD08KB9YlGiGb6sokiMI+yQn1V2aD
+	 Qo7X2tmvRmxlO31r09sM4Ee4rXq5FKBRkscCiXFsBprWrhi2ywMhhinpZfCE9mUW1jA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TZkF+KZ0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=xs4all.nl;
+	spf=pass smtp.mailfrom=xs4all.nl;
+	dkim=pass header.d=xs4all.nl header.i=@xs4all.nl header.a=rsa-sha256 header.s=xs4all01 header.b=Xf+TGJhA;
+	arc=none smtp.remote-ip=195.121.94.184
+Received: from ewsoutbound.kpnmail.nl (ewsoutbound.kpnmail.nl [195.121.94.184])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77D51606A31F;
-	Tue, 29 Dec 2026 17:00:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1D4D606A31F
+	for <keyrings@vger.kernel.org>; Tue, 29 Dec 2026 17:23:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1D4D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=xs4all.nl
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xs4all.nl
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TZkF+KZ0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97F9D1F000D9;
-	Tue, 29 Dec 2026 17:00:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798563652;
-	bh=dH7edYAovRLzFdgVE0JyGfDd+5lSEwp3WR11xBaKuAQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=TZkF+KZ0ihCrrLS/iXWLpBnxk8QS6NV+KNeqICbbN4JBBdByuhFhW4whi61IVIbGb
-	 Dq2Yhe4ZGLcels4Zhoev70PSnR3iYAnP7vDAPx3O8guaeR8JLVaOvzPlLcDcHM+VCl
-	 ZCQobpqSLQyoU+aMruX+SpF47rRQq1G0uGVYkCBxw5alG5/ajWBPFTqmMlwYpOWZZ+
-	 eI7vyEW8xUwnsvYd8rt9T0GVVJ9NwsDtBxS/4VrG7hrBks9xRNkbFS1AuoWwfgr9ML
-	 1ln7Lv82P+ziCt+0suScqvUIrjcig4SLJSA9mtQph0sRjFkdMRGxAJFTSnDi9OhwrH
-	 fVbj13yma8wrg==
-Message-ID: <sashiko-outbox-291864@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] KEYS: bound the number of keyrings visited by a nested
- search
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Lee Seong Hyeon" <ihopenre@gmail.com>, dhowells@redhat.com, jarkko@kernel.org
-Cc: paul@paul-moore.com, jmorris@namei.org, serge@hallyn.com, keyrings@vger.kernel.org, linux-security-module@vger.kernel.org
-In-Reply-To: <20261229164916.46379-1-ihopenre@gmail.com>
-References: <20261229164916.46379-1-ihopenre@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=xs4all.nl header.i=@xs4all.nl header.a=rsa-sha256 header.s=xs4all01 header.b=Xf+TGJhA
+X-KPN-MessageId: 88c29857-03ac-11f2-98aa-005056994fde
+Received: from mta.kpnmail.nl (unknown [10.31.161.190])
+	by ewsoutbound.so.kpn.org (Halon) with ESMTPS
+	id 88c29857-03ac-11f2-98aa-005056994fde;
+	Tue, 29 Dec 2026 18:23:16 +0100 (CET)
+Received: from mtaoutbound.kpnmail.nl (unknown [10.128.135.189])
+	by mta.kpnmail.nl (Halon) with ESMTP
+	id 88c0649b-03ac-11f2-92cf-0050569977a2;
+	Tue, 29 Dec 2026 18:23:16 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=xs4all.nl; s=xs4all01;
+	h=content-type:mime-version:subject:message-id:to:from:date;
+	bh=WlLPvrYpgouvIlBEYwLZ+Vt9Ou7YenqjrciA/TYZ64I=;
+	b=Xf+TGJhAyMZcZegn5d2MGDsl9eIUtBlKdzcu2Sv4Q+dmEr6HJQ1M76Y+fGF4qez8jKTHnNV4KRS3G
+	 VPKt5hOCi59YHreRicSSTh4TJCp9VrQnAIDlkunFaC1XI09it1ydoyapVa8JFYCcV/x3sK/WJRhvPr
+	 hvHjZOuwf8vvPGC7atKkuIUfF7S8ngOqCfGakPw+iaQ39X1mkHUBYiVE5QPhIJceJ0ZSYmt+BmnhWz
+	 fjwKZu+UWXakB2bIWsblEo3ut8XJ0iRV0MiV/PPcOK3q9F76laginY+Lsv7rKL9F2b4OYFbb9Wxy8D
+	 zYp0wqIFfMdN1y6ha1oRSQvgiqJA2/g==
+X-KPN-MID: 33|e+KvAZffzj0dJxWFY3tIRVqHYJGoVXbNjjzNhps9x4tUqoVlfWSkjjhA1MBPrp1
+ dinwzEWCm3d6WOMHuPJiqaXxeFW8v2rwE/kZGW1qfUJI=
+X-CMASSUN: 33|hyDJhy729468WSqmaWJxA9Fdj45HEmULnSmScvRRz0/cqGW01Nsw3RVFg9ooC2H
+ gSwnX7BF2D89DWFEP9VzHiQ==
+X-KPN-VerifiedSender: Yes
+Received: from cpxoxapps-mh05 (cpxoxapps-mh05.personalcloud.so.kpn.org [10.128.135.211])
+	by mtaoutbound.kpnmail.nl (Halon) with ESMTPSA
+	id 88b3de4c-03ac-11f2-acfd-00505699eff2;
+	Tue, 29 Dec 2026 18:23:16 +0100 (CET)
+Date: Tue, 29 Dec 2026 18:23:16 +0100 (CET)
+From: Jori Koolstra <jkoolstra@xs4all.nl>
+To: Jan Kara <jack@suse.cz>, Jeff Layton <jlayton@kernel.org>,
+	Chuck Lever <cel@kernel.org>, Amir Goldstein <amir73il@gmail.com>,
+	Miklos Szeredi <miklos@szeredi.hu>,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
+	Jann Horn <jannh@google.com>, Kees Cook <kees@kernel.org>,
+	Andy Lutomirski <luto@kernel.org>,
+	=?UTF-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>,
+	=?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>,
+	Colin Walters <walters@verbum.org>, Paul Moore <paul@paul-moore.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	Jarkko Sakkinen <jarkko@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+	Eric Dumazet <eric.dumazet@gmail.com>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>, Simon Horman <horms@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"linux-fsdevel@vger.kernel.org" <linux-fsdevel@vger.kernel.org>,
+	"linux-api@vger.kernel.org" <linux-api@vger.kernel.org>,
+	"linux-security-module@vger.kernel.org"
+ <linux-security-module@vger.kernel.org>,
+	"keyrings@vger.kernel.org" <keyrings@vger.kernel.org>,
+	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+	"io-uring@vger.kernel.org" <io-uring@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	Christian Brauner <brauner@kernel.org>,
+	Al Viro <viro@zeniv.linux.org.uk>
+Message-ID: <420594150.2520986.1798564996462@kpc.webmail.kpnmail.nl>
+Subject: Re: [PATCH RFC v3 04/15] fs: add F_OFD_SEAL_REOPEN
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -60,144 +104,64 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 17:00:51 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Priority: 3
+Importance: Normal
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] keys: search_keyring_tree() visit limit bypassed by uncounted
-  walks
-- [High] keys: per-search nr_visited reset allows /proc/keys spinlock
-  stalls
-- [Medium] keys: search_keyring_tree() -ELOOP masked by -EAGAIN in cred
-  search
-- [Medium] keys: keyring_detect_cycle() allows valid links to hide keys
-  at search
---
+On Fri, Dec 18, 2026 at 03:09:37PM +0000, Josef Bacik wrote:
+> Whoever has a file can open it again through /proc/self/fd or with an empty
+> path, and only the mode of the inode decides how.  So the read end of a
+> pipe can become a write end, and a file that was passed read-only can
+> become writable.  The new open file doesn't have the seals either.
+> 
+> Add F_OFD_SEAL_REOPEN, which makes that fail with EPERM.  If a lookup gets
+> to an open file without walking a name, nd_lands_on_file() checks for the
+> seal.  stat(), readlink() and access() with F_OK still work, because they
+> pass LOOKUP_INSPECT.
+> 
+> move_mount(), FUSE_DEV_IOC_CLONE, SIOCKCMCLONE and PR_SET_MM_EXE_FILE don't
+> do a lookup, but can also lead to another open file, so they check for it
+> too.
+> /proc/pid/map_files still works, it needs CAP_CHECKPOINT_RESTORE and
+> tracers use it.
 
-commit f3151508cbb1b575e7a02b065b21fae981c3009a
-Author: Lee Seong Hyeon <ihopenre@gmail.com>
+Presumably, when you open a file read-only, you also want to block any
+kind of write action on it, not just through a reopen.
 
-KEYS: bound the number of keyrings visited by a nested search
+This specific case has a long history on the LKML. I gave a talk about
+some of it at LPC: https://lpc.events/event/20/contributions/2604/ , if
+you are interested. One of the issues is that there are just so many
+ways that an fd may be used within the kernel to circumvent the
+intention of something like your F_OFD_SEAL_REOPEN restriction.
 
-This commit adds a per-search visit counter to struct keyring_search_context
-and aborts search_keyring_tree() with -ELOOP once more than 2^18 keyrings
-have been visited.
+I only took a quick look at the code so far, but you also have to deal
+with truncate(2) and you can do things such as
 
-> diff --git a/security/keys/keyring.c b/security/keys/keyring.c
-> index 5080047ae4d71..092280854914f 100644
-> --- a/security/keys/keyring.c
-> +++ b/security/keys/keyring.c
-> @@ -31,6 +31,12 @@
->   */
->  #define KEYRING_SEARCH_MAX_DEPTH 6
-> =20
-> +/*
-> + * A keyring can be reached through many paths, so the depth limit alone=
- does
-> + * not bound the search.  Bound the number of keyrings visited as well.
-> + */
-> +#define KEYRING_SEARCH_MAX_VISITS (1U << 18)
-> +
+  char buf[64];
+  snprintf(buf, sizeof buf, "/proc/self/fd/%d", fd);
+  mount(buf, "target", NULL, MS_BIND, NULL);
 
-[Severity: Medium]
-Can valid key_link() calls now hide previously linked keys at search time?
+or
 
-keyring_detect_cycle(A, B) only walks child keyring B during key_link(A, B),
-so linking B succeeds even when the combined DAG under A exceeds
-KEYRING_SEARCH_MAX_VISITS.  Because __key_link() prepends newly linked
-keyrings to index->list via list_add_rcu(), linking such DAG branches pushes
-previously linked keyrings past the 2^18 cutoff.
+  int mntfd = open_tree(fd, "", OPEN_TREE_CLONE | AT_EMPTY_PATH);
+  move_mount(mntfd, "", AT_FDCWD, "target", MOVE_MOUNT_F_EMPTY_PATH);
 
-Subsequent searches then abort with -ELOOP before reaching those keys.  In
-lookup_user_key(), an -ELOOP from search_process_keyrings_rcu() is treated
-as not possessed, causing possessor-only (KEY_POS_*) keys to fail with
--EACCES even though every key_link() succeeded.
+where fd was opened as read-only.
 
-[ ... ]
+And worse, fsconfig(2) takes fds through FSCONFIG_SET_FD, so you'd have
+to be sure none of those options suddently break your seal.
 
-> @@ -638,6 +644,11 @@ static int search_keyring_tree(struct key *keyring,
->  			      (1 << KEY_FLAG_REVOKED)))
->  		return 0;
-> =20
-> +	if (++ctx->nr_visited > KEYRING_SEARCH_MAX_VISITS) {
-> +		ctx->result =3D ERR_PTR(-ELOOP);
-> +		return -ELOOP;
-> +	}
-> +
->  	if (search_keyring(keyring, ctx))
->  		goto found;
+This is not saying it can't be done (and LLMs make this easier), but
+just to provide some context for other readers.
 
-[Severity: High]
-Can uncounted walks in search_keyring_tree() still bypass the visit limit?
+Please CC me on next iterations, I am very much interested in this work :)
 
-Invalidated and revoked child keyrings return 0 before ctx->nr_visited is
-incremented.  Since key_task_permission() does not check KEY_FLAG_REVOKED
-and revoked keys stay linked until key_gc_delay, a depth-5 hub can recurse
-into every revoked child without charging the budget, including inside
-keyring_detect_cycle() while holding the global keyring_serialise_link_lock
-mutex.
+> 
+> All the other seals are going to add this one as well, or it would be easy
+> to get around them.
+> 
+> Signed-off-by: Josef Bacik <josef@bacik.io>
 
-Two other inner-loop paths are also uncounted: child keyrings that fail
-key_task_permission() skip recursion via continue without incrementing
-ctx->nr_visited, and KEYRING_SEARCH_LOOKUP_ITERATE searches (such as
-KEYCTL_SEARCH on asymmetric keys with id:/ex:/dn:) linearly walk all links
-in keyring_iterate() from search_keyring().
-
-Within the default 200-key / 20 KB quota, an unprivileged user can link ~139
-revoked or non-searchable keyrings into depth-5 hubs to force tens of
-millions of uncounted iterations per search, still triggering multi-second
-RCU stalls, soft lockups, and global keyring_serialise_link_lock stalls.
-
-[Severity: Medium]
-Should the visit limit check KEYRING_SEARCH_DETECT_TOO_DEEP before returning
--ELOOP, or update callers that do not expect -ELOOP on normal searches?
-
-Unlike the depth check below, this unconditionally sets ctx->result to
-ERR_PTR(-ELOOP).  In search_cred_keyrings_rcu(), -ELOOP falls into the
-default branch (err =3D key_ref) and does not stop the search, so
-key_ref =3D ret ? ret : err silently discards -ELOOP whenever an empty
-searchable thread or process keyring returned -EAGAIN.
-
-In search_process_keyrings_rcu(), the precedence reverses depending on
-whether -ELOOP came from current_cred() or rka->cred.  Downstream in
-request_key_and_link(), unmasked -ELOOP aborts without an upcall and leaks
-an undocumented -ELOOP to KEYCTL_SEARCH/request_key(), whereas masking it
-to -EAGAIN causes construct_alloc_key() to re-run the search under
-key_construction_mutex and allocate a duplicate key.
-
-[ ... ]
-
-> @@ -717,6 +728,7 @@ static bool search_nested_keyrings(struct key *keyrin=
-g,
->  	}
-> =20
->  	ctx->skipped_ret =3D 0;
-> +	ctx->nr_visited =3D 0;
-> =20
->  	if (search_keyring_tree(keyring, ctx, 0) <=3D 0) {
-
-[Severity: High]
-Does resetting ctx->nr_visited here allow /proc/keys readers to stall on
-key_serial_lock?
-
-Because search_nested_keyrings() grants a fresh 2^18 budget on every call
-and search_cred_keyrings_rcu() does not stop on -ELOOP, each
-search_cred_keyrings_rcu() call can perform up to 3 * 2^18 visits (and
-search_process_keyrings_rcu() up to 6 * 2^18) inside a single
-rcu_read_lock().
-
-When an unprivileged user reads world-readable /proc/keys, proc_keys_start()
-acquires the global key_serial_lock spinlock and proc_keys_show() calls
-search_cred_keyrings_rcu() for every key with KEY_POS_VIEW.  When possession
-fails and KEY_NEED_VIEW is denied, proc_keys_show() returns 0 with empty
-output, so seq_read_iter() keeps advancing through key_serial_tree without
-calling proc_keys_stop() to release key_serial_lock.
-
-Within the default 200-key quota, attaching a ~60-keyring DAG to thread,
-process, and session keyrings alongside ~140 KEY_POS_VIEW-only keys forces
-over 100 million counted visits in one non-preemptible key_serial_lock hold,
-blocking key_alloc(), key_lookup(), and key_gc() system-wide.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229164916.4637=
-9-1-ihopenre@gmail.com?part=3D1
+Thanks,
+Jori.
