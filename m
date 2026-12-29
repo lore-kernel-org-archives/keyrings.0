@@ -1,100 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.121.94.184
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798565007;
-	b=PhZT9yoCcEETc9W7vlw54ZLDYT3kbhwzKIscokGGWathCEOX25n77/4P1tncFLUwDpSK
-	 G3z4YZXB/PIF+axUr+VmiwikHGA+mKFci+Yg+8SoByolhpJqKjUyE49BWMAuFPaCAAUU7
-	 SskvTh10+eupJTMJ+xTPLI0yLrNsxYMlpY5eoicqGYKCINrUMoBbr7eDWZcojkkpBIH50
-	 AQEnIPzbuoNUqiGth6HzJJitOfJYDv4QyDiVNuCWdXLRgjlOGT5jmC86bcpIg5xTCcR2r
-	 30Gl35pqz+Q4zfwPWj/WR0PzWtG9AGihGi/iZVUBwL7wkMNei8wwOEfqqd3mEu26Q+g==
+	t=1798579392;
+	b=ESBDMBbqt+3Qsmt0Y9kU6iwu5qQpLuB7IoLiSEkkWeducAjV6T27IQPbCaKBkBgrmHuX
+	 sa2VQHbAZFWm9QqsEpsG8gQlz3MTYGflK/dXWKuVL0ZzQ2t4fCoqPCEhLR1yBNVt+llyq
+	 GSBt7FHyiU4AdT8R2ki6HdxxX3WmARfhsrFAQzkpfKzSHhrf/QJtP4Ce0L119HQBPHS1B
+	 b/qlcU+jOC5igNajnrh8O1xja3hTN9RTldhkEXD1/kESaA+33qZUPj41Mlml1r8cTI1AP
+	 +PBGbgkm2Pnr7kOcvUBM6IS8OzL/t+ymdWCUHuA8+0Qdi6xq1SaPiBKF+0wjOJVttAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798565007;
-	h=DMARC-Filter:X-KPN-MessageId:Received:Received:DKIM-Signature:
-	 X-KPN-MID:X-CMASSUN:X-KPN-VerifiedSender:Received:Date:From:To:
-	 Message-ID:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Priority:Importance:X-Originating-IP;
-	bh=WlLPvrYpgouvIlBEYwLZ+Vt9Ou7YenqjrciA/TYZ64I=;
-	b=agjOLdZHE5MXMNDhqKEe3Ik6qIdktl7j+636LOzhMk5S/mKdZIIDcLktuzRTfhNVC6HB
-	 rEaJD1wMGAawx9GJB9QplSOoI189W9YGDmGCCSLBXLCRZ1RfJsn5WmwXlNAqkzsj+2nY/
-	 GnRUSbzf9IKlsnzi6MIu2q2BIt5rNtZ/gUIIhfLlhT8rN0NMo1LEM3Aq+J6jUfphSADN0
-	 hbqI6Y3LYc412z2y0ERbITeyLhYjXm66+nGEEMmcVD08KB9YlGiGb6sokiMI+yQn1V2aD
-	 Qo7X2tmvRmxlO31r09sM4Ee4rXq5FKBRkscCiXFsBprWrhi2ywMhhinpZfCE9mUW1jA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798579392;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ugYOD26G0Qo4wIJ+T9k92f5JNUNu8LhYiCroHic73as=;
+	b=yFaJYsqCjxP2/Wkg13eiDAjD3iIifTH0eCst72W6t9Gyi6FUccZDfMJF55tG9F/BAiG4
+	 GoBqVgKyEtueYro39HUB+k6AEXkd66emtoJuapwIlhD/0cdxK6fJ6rumpKOPBx6488Fqp
+	 5OP06CGDOUB38pz/acZZ+xxG8vkGSu2HdcBtJ0jm7186bsAYrAEu7T8L+COZgkrVStVdg
+	 o6xURmXF0O4YcuP2EYP7D7AOr+zTIVKp0BeroHOaG71lV+Y4BsVoZ/2t2vKexpjm0cSE9
+	 1Hv/ZD3PzT5AA5+g4kbZQ2GNbz663DfQ9KCmKBGNzaXI3rI4j4NAZeQklZE5YXmXIBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=xs4all.nl;
-	spf=pass smtp.mailfrom=xs4all.nl;
-	dkim=pass header.d=xs4all.nl header.i=@xs4all.nl header.a=rsa-sha256 header.s=xs4all01 header.b=Xf+TGJhA;
-	arc=none smtp.remote-ip=195.121.94.184
-Received: from ewsoutbound.kpnmail.nl (ewsoutbound.kpnmail.nl [195.121.94.184])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ot/g4GM9";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1D4D606A31F
-	for <keyrings@vger.kernel.org>; Tue, 29 Dec 2026 17:23:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1D4D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=xs4all.nl
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xs4all.nl
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id F25B8606A31F;
+	Tue, 29 Dec 2026 21:23:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=xs4all.nl header.i=@xs4all.nl header.a=rsa-sha256 header.s=xs4all01 header.b=Xf+TGJhA
-X-KPN-MessageId: 88c29857-03ac-11f2-98aa-005056994fde
-Received: from mta.kpnmail.nl (unknown [10.31.161.190])
-	by ewsoutbound.so.kpn.org (Halon) with ESMTPS
-	id 88c29857-03ac-11f2-98aa-005056994fde;
-	Tue, 29 Dec 2026 18:23:16 +0100 (CET)
-Received: from mtaoutbound.kpnmail.nl (unknown [10.128.135.189])
-	by mta.kpnmail.nl (Halon) with ESMTP
-	id 88c0649b-03ac-11f2-92cf-0050569977a2;
-	Tue, 29 Dec 2026 18:23:16 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xs4all.nl; s=xs4all01;
-	h=content-type:mime-version:subject:message-id:to:from:date;
-	bh=WlLPvrYpgouvIlBEYwLZ+Vt9Ou7YenqjrciA/TYZ64I=;
-	b=Xf+TGJhAyMZcZegn5d2MGDsl9eIUtBlKdzcu2Sv4Q+dmEr6HJQ1M76Y+fGF4qez8jKTHnNV4KRS3G
-	 VPKt5hOCi59YHreRicSSTh4TJCp9VrQnAIDlkunFaC1XI09it1ydoyapVa8JFYCcV/x3sK/WJRhvPr
-	 hvHjZOuwf8vvPGC7atKkuIUfF7S8ngOqCfGakPw+iaQ39X1mkHUBYiVE5QPhIJceJ0ZSYmt+BmnhWz
-	 fjwKZu+UWXakB2bIWsblEo3ut8XJ0iRV0MiV/PPcOK3q9F76laginY+Lsv7rKL9F2b4OYFbb9Wxy8D
-	 zYp0wqIFfMdN1y6ha1oRSQvgiqJA2/g==
-X-KPN-MID: 33|e+KvAZffzj0dJxWFY3tIRVqHYJGoVXbNjjzNhps9x4tUqoVlfWSkjjhA1MBPrp1
- dinwzEWCm3d6WOMHuPJiqaXxeFW8v2rwE/kZGW1qfUJI=
-X-CMASSUN: 33|hyDJhy729468WSqmaWJxA9Fdj45HEmULnSmScvRRz0/cqGW01Nsw3RVFg9ooC2H
- gSwnX7BF2D89DWFEP9VzHiQ==
-X-KPN-VerifiedSender: Yes
-Received: from cpxoxapps-mh05 (cpxoxapps-mh05.personalcloud.so.kpn.org [10.128.135.211])
-	by mtaoutbound.kpnmail.nl (Halon) with ESMTPSA
-	id 88b3de4c-03ac-11f2-acfd-00505699eff2;
-	Tue, 29 Dec 2026 18:23:16 +0100 (CET)
-Date: Tue, 29 Dec 2026 18:23:16 +0100 (CET)
-From: Jori Koolstra <jkoolstra@xs4all.nl>
-To: Jan Kara <jack@suse.cz>, Jeff Layton <jlayton@kernel.org>,
-	Chuck Lever <cel@kernel.org>, Amir Goldstein <amir73il@gmail.com>,
-	Miklos Szeredi <miklos@szeredi.hu>,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
-	Jann Horn <jannh@google.com>, Kees Cook <kees@kernel.org>,
-	Andy Lutomirski <luto@kernel.org>,
-	=?UTF-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>,
-	=?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>,
-	Colin Walters <walters@verbum.org>, Paul Moore <paul@paul-moore.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	Jarkko Sakkinen <jarkko@kernel.org>, Jens Axboe <axboe@kernel.dk>,
-	Eric Dumazet <eric.dumazet@gmail.com>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>, Simon Horman <horms@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"linux-fsdevel@vger.kernel.org" <linux-fsdevel@vger.kernel.org>,
-	"linux-api@vger.kernel.org" <linux-api@vger.kernel.org>,
-	"linux-security-module@vger.kernel.org"
- <linux-security-module@vger.kernel.org>,
-	"keyrings@vger.kernel.org" <keyrings@vger.kernel.org>,
-	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
-	"io-uring@vger.kernel.org" <io-uring@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	Christian Brauner <brauner@kernel.org>,
-	Al Viro <viro@zeniv.linux.org.uk>
-Message-ID: <420594150.2520986.1798564996462@kpc.webmail.kpnmail.nl>
-Subject: Re: [PATCH RFC v3 04/15] fs: add F_OFD_SEAL_REOPEN
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ot/g4GM9
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 09E141F000D9;
+	Tue, 29 Dec 2026 21:23:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798579391;
+	bh=ugYOD26G0Qo4wIJ+T9k92f5JNUNu8LhYiCroHic73as=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ot/g4GM9EJLSS75fygIVghOFKKxEPbaSM5X9UFgWPuEX1Wl7ihphWsrOvlSWYQsX0
+	 jNcRZ/wHbkHv1YjabfsEIhQL4ewljdt6W+k/eNMtq7uDES9muS1BYVPlq9Izsr3PiN
+	 tJlp4LwiKo8ny1ULSLRODG+YHkF0N8c+Bv7ib1aHeHsbArsGQgkHwilSE7VoOdUbuY
+	 cscKBmP/aPTRVao90HtjKWuvsGYVJSILIqoL93k9z3ZJO52k7FNCBOg9AErdULIjmM
+	 cbhWkSzmnv4O4NUxCNYRNjETiUi9gC3iLIfw0IvKLiY8H+24dudReSvhjvV+mr2F/K
+	 eA9v5aV1gspug==
+Date: Tue, 29 Dec 2026 23:22:55 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Titouan Ameline de Cadeville <titouan.ameline@gmail.com>
+Cc: David Howells <dhowells@redhat.com>,
+	Trond Myklebust <trondmy@kernel.org>,
+	Anna Schumaker <anna@kernel.org>, Steve French <sfrench@us.ibm.com>,
+	Jeff Layton <jlayton@kernel.org>, Wang Lei <wang840925@gmail.com>,
+	Bryan Schumaker <bjschuma@netapp.com>,
+	Benjamin Coddington <bcodding@hammerspace.com>,
+	Thorsten Blum <blum@kernel.org>, Tim Bird <tim.bird@sony.com>,
+	Yingjie Wang <x-professor@outlook.com>, keyrings@vger.kernel.org,
+	linux-nfs@vger.kernel.org, netdev@vger.kernel.org,
+	BINAND Nicolas <nibi8z@proton.me>
+Subject: Re: [PATCH v2 1/2] keys, dns: reject dns_resolver keys not requested
+ by the kernel
+Message-ID: <azQkr7Mh0Lwjw17d@kernel.org>
+References: <20261229000331.333645-1-titouan.ameline@gmail.com>
+ <20261229001646.338502-1-titouan.ameline@gmail.com>
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -104,64 +66,92 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Priority: 3
-Importance: Normal
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261229001646.338502-1-titouan.ameline@gmail.com>
 
-On Fri, Dec 18, 2026 at 03:09:37PM +0000, Josef Bacik wrote:
-> Whoever has a file can open it again through /proc/self/fd or with an empty
-> path, and only the mode of the inode decides how.  So the read end of a
-> pipe can become a write end, and a file that was passed read-only can
-> become writable.  The new open file doesn't have the seals either.
+On Tue, Dec 29, 2026 at 01:16:37AM +0100, Titouan Ameline de Cadeville wrote:
+> dns_query() requests dns_resolver keys while using the private
+> dns_resolver_cache credentials, and the actual lookup is performed by
+> /sbin/request-key, invoked via call_usermodehelper().  That helper always
+> runs from a kernel worker thread, so it executes with init_nsproxy: the
+> initial network namespace, regardless of which namespace the original
+> caller is confined to.
 > 
-> Add F_OFD_SEAL_REOPEN, which makes that fail with EPERM.  If a lookup gets
-> to an open file without walking a name, nd_lands_on_file() checks for the
-> seal.  stat(), readlink() and access() with F_OK still work, because they
-> pass LOOKUP_INSPECT.
+> request_key(2) and add_key(2) let any unprivileged process create a key
+> of this type directly, with an attacker-chosen description, since no
+> ->vet_description() or ->request_key() hook restricts it.  The key type
+> is marked KEY_TYPE_NET_DOMAIN, but that flag only scopes key lookup and
+> caching per namespace; it does not confine the upcall itself.
 > 
-> move_mount(), FUSE_DEV_IOC_CLONE, SIOCKCMCLONE and PR_SET_MM_EXE_FILE don't
-> do a lookup, but can also lead to another open file, so they check for it
-> too.
-> /proc/pid/map_files still works, it needs CAP_CHECKPOINT_RESTORE and
-> tracers use it.
-
-Presumably, when you open a file read-only, you also want to block any
-kind of write action on it, not just through a reopen.
-
-This specific case has a long history on the LKML. I gave a talk about
-some of it at LPC: https://lpc.events/event/20/contributions/2604/ , if
-you are interested. One of the issues is that there are just so many
-ways that an fd may be used within the kernel to circumvent the
-intention of something like your F_OFD_SEAL_REOPEN restriction.
-
-I only took a quick look at the code so far, but you also have to deal
-with truncate(2) and you can do things such as
-
-  char buf[64];
-  snprintf(buf, sizeof buf, "/proc/self/fd/%d", fd);
-  mount(buf, "target", NULL, MS_BIND, NULL);
-
-or
-
-  int mntfd = open_tree(fd, "", OPEN_TREE_CLONE | AT_EMPTY_PATH);
-  move_mount(mntfd, "", AT_FDCWD, "target", MOVE_MOUNT_F_EMPTY_PATH);
-
-where fd was opened as read-only.
-
-And worse, fsconfig(2) takes fds through FSCONFIG_SET_FD, so you'd have
-to be sure none of those options suddently break your seal.
-
-This is not saying it can't be done (and LLMs make this easier), but
-just to provide some context for other readers.
-
-Please CC me on next iterations, I am very much interested in this work :)
-
+> The combination lets a process that was placed in a network namespace of
+> its own (CLONE_NEWNET, obtainable by an unprivileged user together with
+> CLONE_NEWUSER) with no network devices of any kind, and which therefore
+> cannot originate any traffic in its own namespace, still have the kernel
+> perform the resolution helper in the initial namespace and read the
+> result back through keyctl(KEYCTL_READ).  This defeats the isolation
+> such a namespace is meant to provide, and can be used as a channel out
+> of an otherwise network-less sandbox.
 > 
-> All the other seals are going to add this one as well, or it would be easy
-> to get around them.
+> Add a ->vet_description() hook that only accepts creation under
+> dns_resolver_cache, as was done for cifs.spnego by commit 3da1fdf4efbc
+> ("smb: client: reject userspace cifs.spnego descriptions").
 > 
-> Signed-off-by: Josef Bacik <josef@bacik.io>
+> This is visible to userspace: request_key(2) and add_key(2) can no longer
+> create dns_resolver keys, even with CAP_SYS_ADMIN, and fail with EPERM.
+> That includes testing a request-key.conf rule by hand with keyctl.
+> 
+> Fixes: 1a4240f4764a ("DNS: Separate out CIFS DNS Resolver code")
+> Reported-by: BINAND Nicolas <nibi8z@proton.me>
+> Signed-off-by: Titouan Ameline de Cadeville <titouan.ameline@gmail.com>
+> ---
+>  net/dns_resolver/dns_key.c | 9 +++++++++
+>  1 file changed, 9 insertions(+)
+> 
+> diff --git a/net/dns_resolver/dns_key.c b/net/dns_resolver/dns_key.c
+> index c12bf47d6363..68def1b7596e 100644
+> --- a/net/dns_resolver/dns_key.c
+> +++ b/net/dns_resolver/dns_key.c
+> @@ -14,6 +14,7 @@
+>  #include <linux/slab.h>
+>  #include <linux/string.h>
+>  #include <linux/kernel.h>
+> +#include <linux/cred.h>
+>  #include <linux/keyctl.h>
+>  #include <linux/err.h>
+>  #include <linux/seq_file.h>
+> @@ -34,6 +35,13 @@ const struct cred *dns_resolver_cache;
+>  
+>  #define	DNS_ERRORNO_OPTION	"dnserror"
+>  
+> +static int dns_resolver_vet_description(const char *description)
+> +{
+> +	if (current_cred() != dns_resolver_cache)
+> +		return -EPERM;
 
-Thanks,
-Jori.
+empty line
+
+> +	return 0;
+> +}
+> +
+>  /*
+>   * Preparse instantiation data for a dns_resolver key.
+>   *
+> @@ -309,6 +317,7 @@ static long dns_resolver_read(const struct key *key,
+>  struct key_type key_type_dns_resolver = {
+>  	.name		= "dns_resolver",
+>  	.flags		= KEY_TYPE_NET_DOMAIN | KEY_TYPE_INSTANT_REAP,
+> +	.vet_description = dns_resolver_vet_description,
+>  	.preparse	= dns_resolver_preparse,
+>  	.free_preparse	= dns_resolver_free_preparse,
+>  	.instantiate	= generic_key_instantiate,
+> -- 
+> 2.51.2
+> 
+
+I think the code change  could be right but commit message
+is too exhausting to read. Please write something consumable
+
+There's time before rc2 to do this properly.
+
+Br, Jarkko
