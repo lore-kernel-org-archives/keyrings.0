@@ -1,62 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.194
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798660921;
-	b=t/OhDVsR0caBJseYPQKZGpC4glVSwxSU2TE4xZOZ8XZpN2nvta5r5G2bLWjidCSAB84q
-	 rQN0cfZEUX4Ahv5qshxRjIg2QD3bousTkmFE4KetEby7HF2WN3lq8M6sQE9wsX6UOO1QH
-	 eCByBX8n3bsOTudhyDZl1qSwltwZUJ3cO1oIHcggL1i5x/0WLH3dN8ROXxeGuDBfG+I7U
-	 n4ZWmaxxPfWGGFNzErdbJHDiaAFAv/PK92YCnASwggTETSbmbXKPLVnDrCXnlyna4FOLV
-	 QkasGPrsCmOudix7G1b8bEgcJHqO4ovjCpMNZPzrfOfLHTxDSwR36X0hPovku43EfDw==
+	t=1798662749;
+	b=aUe/JuzlYHO5I4fvGocuFHmmaytVfChlKuiVxRzolY0vfuNuOUd4CmPTVszIITGlb//d
+	 mMf7V2dTndwwtnYXlJiKSgYqrcu+SFZVSDLrfzor9Y3tki3Gttj2Wnnh3drv8t3bs53aV
+	 zd/HWgmP2wD4zr2Fp0K9eiHwu/pJibRvPCdvN1uWyJfCZssACtTyhSGyncOfcyROeVZD8
+	 JWO3GJE5/CV4HC+WbVTwxZXhFHpVzNwBCVgNvkfhmGQaiqkpcO7MQPujrhad+9qaP7Tfh
+	 kFsjyru/QvyPPn+hQbizrxCMdVqkRlDpxjz1JiTSZQuxDZ4pYuSblyM5cvwDOIu3lZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798660921;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=TogvqEWs0uPmWePjeC1cl/60o3gbVcK7khdY5xFABlw=;
-	b=PI7xe75RVjFrWsKyWWmuusmqVL/fG9eSK1tMnuS65JfGuFT1S5zQK1eoOeFS7bNLAUl5
-	 +gs7xdzzL6ViK9pFsgtgRnZJw14s1Yg9uZiwTJo8fHGKDonTgS8Uo8Bq1gtA5MeGgGx/P
-	 nBMw6lIYFf3RZD2vwp8ak0m8xJFUs+8yCGMlYswwZgJIBZhtp3Frz6hGoTf4cMwGugC4r
-	 LtYOhHPfcBTiAOKzTu2Ue1IWBP3qbKgAHxwXWMrGea3aBUc20Tzye9YSQZhuoOp9qBBd6
-	 fJ4+LEsAFdzZywAeKDUZ4CoKZyK+5Xpv8jtiO5CkR7vmFZEpuOeoBsdYPLyv32M4JPw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798662749;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=AUbW5UoaKtvVmgsfCHBN8QHrZvz7cyOZUqDun7e+z74=;
+	b=NJjrOx+tNBu2n/Vw6FPM2mEdVCuK198m4nAfyeUz/MxiK0iWw2H8j5yr5wGofOrD91e4
+	 eCl15X4b8vLb7I7uCe0fd9HVdgEAl0y0NFO3l1d9c7YgBLBKVp2FlkB3N2u3S54MS/TS1
+	 uVIiA9wrfDMKcokn2eVQgxLPTORwd0wtgwNRY4rs5PdjZc+kzoDCzDPc6FVqc6Ho/MX5l
+	 FFp/9O2Xmx4WKuKqJVDIRhn5rhYf0B1SVmUskVdG4hmlqM74df9k24ax3xvj9pH+pBzwu
+	 v/+249sbkI632bXg7nFH20bUk9t0DzbSNk2hiu45W9NlJIIA/cd8QoIdQmRugpJ39tA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A0PJ4v8i;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Sh+LEGbD;
+	arc=none smtp.remote-ip=74.125.82.194
+Received: from mail-dy1-f194.google.com (mail-dy1-f194.google.com [74.125.82.194])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5168F606A689;
-	Wed, 30 Dec 2026 20:02:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BB43606A684
+	for <keyrings@vger.kernel.org>; Wed, 30 Dec 2026 20:32:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BB43606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A0PJ4v8i
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F28FF1F000E4;
-	Wed, 30 Dec 2026 20:01:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798660921;
-	bh=TogvqEWs0uPmWePjeC1cl/60o3gbVcK7khdY5xFABlw=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=A0PJ4v8i6wx0fKwFtMbN7gRnfdYfpX0fsg3553EIVIHCQmtVrmAwF0dziytjwK9il
-	 UK3Cb+v8OIiphhK75DbNtLbE2VCno9vG+p8lK1i9WLBZThc00GvMu9zI/PhfEb8J27
-	 AovdlgVAj3aDsV9coB/zN3yxSI900ieyi9qJ+V7342J2D43OAEOOiM+93Pi17kzm3D
-	 HgaAEmrgBXEcZlEMMoEE/uGOkmnG+bTBKcxMHyPYcJ84322jAUJ+wJVs7sYHHLwPiC
-	 kxfqRSQJBIoi0DRQMZ++JLt9VLVEkT7G/zLQo7OUMYIXiIr7r08wo4bshI6H9geFlw
-	 6ojnNpp6AS8Mw==
-Subject: Re: [PATCH v2 2/2] NFSv4: reject id_resolver keys not requested by
- the idmapper
-From: netdev-bot+sashiko@kernel.org
-To: titouan.ameline@gmail.com
-Cc: dhowells@redhat.com, jarkko@kernel.org, trondmy@kernel.org,
- anna@kernel.org, sfrench@us.ibm.com, jlayton@kernel.org, wang840925@gmail.com,
- bjschuma@netapp.com, bcodding@hammerspace.com, blum@kernel.org,
- tim.bird@sony.com, x-professor@outlook.com, keyrings@vger.kernel.org,
- linux-nfs@vger.kernel.org, netdev@vger.kernel.org, nibi8z@proton.me,
- kuba@kernel.org
-Date: Wed, 30 Dec 2026 20:01:59 +0000
-Message-ID: <179866091951.2435140.927965135686024914@kernel.org>
-In-Reply-To: <20261229001646.338502-2-titouan.ameline@gmail.com>
-References: <20261229001646.338502-2-titouan.ameline@gmail.com>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Sh+LEGbD
+Received: by mail-dy1-f194.google.com with SMTP id 5a478bee46e88-38acbc73b74so7237306eec.0
+        for <keyrings@vger.kernel.org>; Wed, 30 Dec 2026 12:32:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798662748; x=1799267548; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=AUbW5UoaKtvVmgsfCHBN8QHrZvz7cyOZUqDun7e+z74=;
+        b=Sh+LEGbDE2XKyP94m5Elm7kpj1gTIAKuMe5OEoWG4CGuLTdjECzjH3z6XcWsCO/sO/
+         7CxZ6sB74ZrjeYKsODfKt5GSx8iZgxF45100Cg5MAjmww3kBCGBo5Qfpi7/nHKFCIsRR
+         oskfLwl2XJTL8qTj64ibfWX2i65mQCnBcOEUFigS8XLPpvabVonE0h4WWRAmRTsEiQ1R
+         gO2vPICRLGwd/UI15E4IfJbRv5dp8CG1NKri+NlsemCnQmt5OPPCTqhHpvPy8FdfQ6+M
+         VBnZS1riLfZpxPqRVfoXIZxVLeNRM0oKtyxJB6Vtjk95jg/KMDRt4gE3prb3jCZaSsTi
+         Cz2Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798662748; x=1799267548;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=AUbW5UoaKtvVmgsfCHBN8QHrZvz7cyOZUqDun7e+z74=;
+        b=nBCFUDDTlV2oFJ6RQE/SLf9R8uDvpym27sRDUJPENK8XNacwHiLIlIsNG3tzNQABsL
+         m4s2+Y/nlpnN8vL/ysLn0KzK9Wm+HxvqKapiXsR9H5n3VPlKsIjPP4mtbEtDQ5rYp7vj
+         hOP9JPAxCzE5MLQLOaCcWBQZnwTHNi4EFEfi6GAwY/JBvbZZgrKtedDN8AXTCbPxn/Dc
+         aH2nLSbDmXFXLMcTPaveg965yvtNK/GUurDsSOIAli2G1d0xbtr8w6l/67aUZnECQvTy
+         doSOrAfTSi6rT8nE4FyUktDOcHgeksR98XmWio0Kx+SJl9x5cLGdvJjcfrgM6NoMnNS9
+         IK5Q==
+X-Forwarded-Encrypted: i=1; AL+hErG7cyf2o9hVOn1NSZvb0MJmy8h2k7rBiyA15O0Jm64BzGnKP8dnyolO/5OjVV33yPjMdPxcS8D4sg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGSzXwDK7RdU7wqn6E+Hwvd6wBTUSxO8IMqKcTGACMR/WLZaZKH
+	8fYj/1Har3kTZnkDqaHdxDNQuS822HIV7xUKjqjFwcWUgs9zeiYwIGfezV5GaDinbSyIQg==
+X-Gm-Gg: AZFdTZf5w6YQXVw/6pixS+wbQrzva1jbadL4Ozbl81x24eSNeB1sSWGWHa6PQobr2bU
+	syHr23B8QrFixC76kQwR1+XzqXBIM/H1adh04LfQUrRikLdRKbU3JxeDn6zltHk3FFjRICW9acP
+	2HGXBqLedfODIeRxgCxLN87EgJQU8mG2LH2gib+wa+KJF1HBDdWbkoG5odpEiW9MEdH3f26i0xP
+	0wCtp47YKzJkVXYzBmNanO4P2CfZ5owBR9PIDiobVcv6JUdgDLMaTZ7jc2q/mDD/7b6M44lVI7i
+	TTPQGkqBw+fG4mEkCLt6607SKGKp8R6a4R76l5t7Y5QK7GjB+ko5Z6w11nzbyCifMjLTFFiIXi5
+	AePs299cRB6TjQNXgi31OrdWL0BRqgu3L5mX7XvewFZdliRiXVc9gA3jHTV0GNs9J0xZxbhrUxV
+	0212UOqv0PBYmoeqbyx8f0G9Iy1S5giukUxFB1H7Z1P3Oj08M5niGksgtzC36r6BL34QMW2tTe5
+	7JD/yQguxpRHJizzU/3MIhrPtl9dd1GDtAfLpxtbVSdGL3XzBRa1NpBNbvBXZajqUPTMJK+lMj8
+	Q7KmjEkSXHT4Mi5+rAc4/kMD3U+Sc9MbNmm5pTtQ0Z2SDD+yEz9mpovTbUba6b90ZLgoud8y3yK
+	4Sm46I8fl66YDZkKuwtp1VAEeOOhQfA==
+X-Received: by 2002:a05:7300:a202:b0:38a:c2d4:6025 with SMTP id 5a478bee46e88-38ad4a71408mr29735809eec.7.1798662748003;
+        Wed, 30 Dec 2026 12:32:28 -0800 (PST)
+Received: from localhost.localdomain (c-24-5-74-208.hsd1.ca.comcast.net. [24.5.74.208])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d38c24cecsm46239847eec.10.2026.12.30.12.32.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 12:32:27 -0800 (PST)
+From: "R. A. Yin" <ryingp@gmail.com>
+To: David Howells <dhowells@redhat.com>,
+	Lukas Wunner <lukas@wunner.de>,
+	Ignat Korchagin <ignat@linux.win>,
+	Herbert Xu <herbert@gondor.apana.org.au>
+Cc: "David S. Miller" <davem@davemloft.net>,
+	keyrings@vger.kernel.org,
+	linux-crypto@vger.kernel.org,
+	"R. A. Yin" <ryingp@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] pkcs7: Fix out-of-bounds read of indefinite length certificates
+Date: Wed, 30 Dec 2026 12:29:21 -0800
+Message-ID: <20261230202921.2932-1-ryingp@gmail.com>
+X-Mailer: git-send-email 2.46.0.windows.1
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -66,216 +101,64 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+pkcs7_extract_cert() adds two bytes to the length of a certificate that
+uses the indefinite length form, to make room for the end-of-contents
+octets.  But asn1_ber_decoder() has already counted them: the length it
+passes to the action function comes from asn1_find_indefinite_length()
+and runs up to and including the matching end-of-contents octets.
 
-Low priority / nit picks for your consideration:
+x509_cert_parse() is therefore told that the certificate is two bytes
+longer than it is.  If a malformed certificate is the last thing in the
+message, the X.509 parser can read past the end of the buffer:
 
-New issues:
-- [Low] NFSv4: nfs_idmap_init() registers key type before setting
-  id_resolver_cache
+  BUG: KASAN: slab-out-of-bounds in asn1_ber_decoder+0x1ac/0x8ed
+  Read of size 1 at addr ff110000025793ae by task repro/32
+  Call Trace:
+   asn1_ber_decoder
+   x509_cert_parse
+   pkcs7_extract_cert
+   asn1_ber_decoder
+   pkcs7_parse_message
+   verify_pkcs7_signature
 
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but the sibling
-  id_legacy key type (key_type_id_resolver_legacy in fs/nfs/nfs4idmap.c)…
-- [Medium] This problem wasn't introduced by this patch, but
-  nfs_idmap_lookup_id() in fs/nfs/nfs4idmap.c parses a key payload as a…
-- [Medium] This problem wasn't introduced by this patch, but
-  nfs_idmap_get_key() in fs/nfs/nfs4idmap.c performs a non-atomic read-…
+The overread is at most two bytes and the message is then rejected with
+-EBADMSG.
 
---
+Drop the adjustment.  Well-formed indefinite length certificates are
+still accepted, as the length already covers them.
 
-NFSv4: reject id_resolver keys not requested by the idmapper
+The bug was found with the CBMC model checker, driven by an AI assistant
+(Claude), which also wrote this patch and changelog.  Tested in QEMU with
+KASAN on v7.4, with and without the current mainline pkcs7_parser.c: the
+report goes away, and signed messages with definite and indefinite length
+certificates still verify.
 
-This commit adds a ->vet_description() hook to the id_resolver key type so
-that only callers running with the private id_resolver_cache credentials can
-create such keys. Userspace request_key(2) and add_key(2) calls for this type
-now fail with EPERM. The id_legacy key type is left unchanged.
+Fixes: 2e3fadbf730f ("PKCS#7: Implement a parser [RFC 2315]")
+Cc: stable@vger.kernel.org
+Signed-off-by: R. A. Yin <ryingp@gmail.com>
+---
+ crypto/asymmetric_keys/pkcs7_parser.c | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
-> diff --git a/fs/nfs/nfs4idmap.c b/fs/nfs/nfs4idmap.c
-> index bc397110d977f..2728520d1f5e9 100644
-> --- a/fs/nfs/nfs4idmap.c
-> +++ b/fs/nfs/nfs4idmap.c
-> @@ -183,8 +183,16 @@ static int nfs_map_numeric_to_string(__u32 id, char *buf, size_t buflen)
->  	return snprintf(buf, buflen, "%u", id);
->  }
->  
-> +static int id_resolver_vet_description(const char *description)
-> +{
-> +	if (current_cred() != id_resolver_cache)
-> +		return -EPERM;
-> +	return 0;
-> +}
-> +
->  static struct key_type key_type_id_resolver = {
->  	.name		= "id_resolver",
-> +	.vet_description = id_resolver_vet_description,
-
-[Severity: Low]
-Can this read of id_resolver_cache race with the store in
-nfs_idmap_init()?
-
-nfs_idmap_init() registers the key type first and only sets the pointer
-afterwards:
-
-	ret = register_key_type(&key_type_id_resolver);
-	...
-	ret = register_key_type(&key_type_id_resolver_legacy);
-	...
-	cred->thread_keyring = keyring;
-	cred->jit_keyring = KEY_REQKEY_DEFL_THREAD_KEYRING;
-	id_resolver_cache = cred;
-
-Once the first register_key_type() drops key_types_sem, key_type_lookup()
-can find id_resolver. An add_key(2) or request_key(2) call from any task
-can then reach id_resolver_vet_description() through key_alloc() while
-nfs_idmap_init() is still running:
-
-CPU1 nfs_idmap_init()             CPU2 add_key(2)
-  register_key_type(id_resolver)
-                                    key_type_lookup()
-                                    key_alloc()
-                                      id_resolver_vet_description()
-                                        loads id_resolver_cache
-  id_resolver_cache = cred
-
-Both accesses are plain and nothing orders them, so KCSAN could report a
-data race here when nfsv4 is loaded as a module. No key type callback
-read id_resolver_cache before this patch, so the race is new.
-
-The practical impact looks small. The pointer is only compared, never
-dereferenced, and it is NULL until the store, so a userspace caller in
-this window should still get -EPERM. The NFS client cannot issue
-requests until register_nfs_version() runs, after nfs_idmap_init() has
-returned.
-
-Still, now that the hook depends on id_resolver_cache, would it make
-sense to finish setting up cred and assign id_resolver_cache before
-registering key_type_id_resolver? key_types_sem would then order the
-store before any lookup that can find the type.
-
-If you go that way, the error paths need some care. id_resolver_cache
-would have to be reset to NULL when registration fails, and the keyring
-must not be put twice once cred->thread_keyring owns the reference.
-
-[Severity: High]
-This is a pre-existing issue, but should key_type_id_resolver_legacy in
-fs/nfs/nfs4idmap.c get the same hook?
-
-The commit message says:
-
-> The id_legacy type is left alone: it has its own ->request_key() and
-> never runs /sbin/request-key.
-
-That is accurate for the upcall, but does it cover id_legacy keys that were
-planted beforehand with add_key(2)?
-
-For example, a uid 0 task in init_user_ns, including container root with all
-capabilities dropped, could run:
-
-    add_key("id_legacy", "uid:alice@example.com", "0", 2,
-            KEY_SPEC_USER_SESSION_KEYRING)
-
-id_resolver_cache comes from prepare_kernel_cred(&init_task), which leaves
-session_keyring NULL. search_cred_keyrings_rcu() in
-security/keys/process_keys.c then falls back to the uid 0 user-session
-keyring:
-
-	/* or search the user-session keyring */
-	else if ((user_session = get_user_session_keyring_rcu(cred))) {
-
-nfs_idmap_request_key() requests id_legacy whenever the id_resolver request
-fails, and it is the only type used when idmap->user_ns is not init_user_ns:
-
-	if (IS_ERR(rkey)) {
-		mutex_lock(&idmap->idmap_mutex);
-		rkey = request_key_with_auxdata(&key_type_id_resolver_legacy,
-						desc, NULL, "", 0, idmap);
-
-If no valid id_legacy key is already in .id_resolver, wouldn't this find the
-planted key, and nfs_idmap_get_key() then accept its payload as the mapping?
-
-That would let the caller choose the uid or gid that nfs_map_name_to_uid()
-and nfs_map_group_to_gid() report for a given name on the whole client.
-
-Both types are requested under id_resolver_cache, so could
-id_resolver_vet_description() be used for id_legacy as well?
-
->  	.preparse	= user_preparse,
-
-[Severity: Medium]
-This isn't a bug introduced by this patch, but can nfs_idmap_lookup_id() in
-fs/nfs/nfs4idmap.c read past the end of id_str[] when the key payload is not
-NUL-terminated?
-
-user_preparse() accepts any blob of 1 to 32767 bytes, with no check for a
-terminator. nfs_idmap_get_key() copies the payload by length only:
-
-	ret = payload->datalen;
-	if (ret > 0 && ret <= data_size)
-		memcpy(data, payload->data, ret);
-
-nfs_idmap_lookup_id() then parses the uninitialised 11-byte stack buffer as
-a string:
-
-	char id_str[NFS_UINT_MAXLEN];
-	...
-	data_size = nfs_idmap_get_key(name, namelen, type, id_str, NFS_UINT_MAXLEN, idmap);
-	if (data_size <= 0) {
-		ret = -EINVAL;
-	} else {
-		ret = kstrtol(id_str, 10, &id_long);
-
-With a payload of exactly 11 decimal digits, the loop in
-_parse_integer_limit() would continue beyond id_str[] until it meets a
-non-digit. With a shorter payload that has no NUL, it would parse
-uninitialised stack bytes.
-
-The legacy rpc_pipefs downcall stores the NUL explicitly. An id_legacy key
-added with add_key(2), or an id_resolver key instantiated by the request-key
-helper, has no such guarantee.
-
-Could the lookup reject payloads whose last byte is not NUL, or use a buffer
-one byte larger and terminate it at data_size?
-
->  	.free_preparse	= user_free_preparse,
->  	.instantiate	= generic_key_instantiate,
-
-[Severity: Medium]
-This is a pre-existing issue, but can the permission update in
-nfs_idmap_get_key() in fs/nfs/nfs4idmap.c overwrite a concurrent
-keyctl(KEYCTL_SETPERM) on the same key?
-
-The update is a non-atomic read-modify-write under rcu_read_lock() only:
-
-	rcu_read_lock();
-	rkey->perm |= KEY_USR_VIEW;
-
-keyctl_setperm_key() in security/keys/keyctl.c writes the same field while
-holding key->sem for write, which the NFS path never takes:
-
-	down_write(&key->sem);
-	...
-		key->perm = perm;
-
-Is this sequence possible when an ID lookup finds a key whose owner is
-changing its permissions?
-
-CPU1 nfs_idmap_get_key()          CPU2 keyctl_setperm_key()
-  loads old rkey->perm
-                                    down_write(&key->sem)
-                                    key->perm = perm
-                                    up_write(&key->sem)
-                                    returns 0
-  stores old perm | KEY_USR_VIEW
-
-The new mask would be lost even though keyctl reported success.
-
-Could the update be done under key->sem before entering the RCU section? It
-might also be possible to drop it, since construct_alloc_key() and
-__key_create_or_update() already set KEY_USR_VIEW by default.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261229001646.338502-1-titouan.ameline%40gmail.com
+diff --git a/crypto/asymmetric_keys/pkcs7_parser.c b/crypto/asymmetric_keys/pkcs7_parser.c
+index d15c522d1e83..54983d83f3f3 100644
+--- a/crypto/asymmetric_keys/pkcs7_parser.c
++++ b/crypto/asymmetric_keys/pkcs7_parser.c
+@@ -459,14 +459,11 @@ int pkcs7_extract_cert(void *context, size_t hdrlen,
+ 	/* We have to correct for the header so that the X.509 parser can start
+ 	 * from the beginning.  Note that since X.509 stipulates DER, there
+ 	 * probably shouldn't be an EOC trailer - but it is in PKCS#7 (which
+-	 * stipulates BER).
++	 * stipulates BER).  If there is one, vlen already includes it.
+ 	 */
+ 	value -= hdrlen;
+ 	vlen += hdrlen;
+ 
+-	if (((u8*)value)[1] == 0x80)
+-		vlen += 2; /* Indefinite length - there should be an EOC */
+-
+ 	x509 = x509_cert_parse(value, vlen);
+ 	if (IS_ERR(x509))
+ 		return PTR_ERR(x509);
