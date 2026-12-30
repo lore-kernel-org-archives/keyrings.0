@@ -1,56 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798583332;
-	b=MCsC3O1Dd7t/iJe+DXgZiDJiAYYvhOmr6sapddDGeTpqlg5gAq/Dhe0CfEkyzYLcH4TG
-	 UFugJ55TNR/i6fqKsa4gQr+52igrEQkw2OT4xC+L/nXxdDzan8LDUtC3ZZROfpBcCOLZw
-	 0nqeqjZTHIRYU81qKIR0HfYAUV6rIvGUW27fmr5E4BLkb2wU9X7B1EoUt5lFs0Rwy0/wD
-	 X2xMlykI4sRE+GqxQoNzv1au9BrsfxTsqsg4FH1mVTCuVFSmlRkdJnoi2eUd6FONGVQ6p
-	 w/EyBfvarXIU3RNqEbwpZwHNJE+fLEe8RHFYFTAWXjQJ4qbnx8JZVWBZwBNqkcuXMZg==
+	t=1798589145;
+	b=xOYsc+Hs4R4CQPYucokU9UFmGqmqS22aVYOn31y0I/Vr27/deZc54QhK9DKHxOyFyzaD
+	 QlJPpvwaA/Xk/UVcLdmczr/x/VcqZuPJ1SG5fIFXuLks6yKNxCCCkLIMpnImkD/W98//d
+	 4ohscluFiL4fPTqu4NEfl/ULkQdWk/qjnb+pTc0k9Mh9+oe+FvfVFnCuNOf+lus8HXqDJ
+	 CUf10ZwHN10noT+hzdJG3SIa/nWOZNmxUaThXDNfcPTVevCZ4Lw8xlWFao8jArMOtuHT3
+	 rRyzrugYc0xVPqTjBCn6f8+yzLlXZido9sCmNm6omuDznam9t8hZbil4Z2lKj1uB7GA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798583332;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=5pU30Hhm2NuR0E92S2vgagxmZd/Ed00+17M/HyXCEBQ=;
-	b=3in3WswfcFkHeG26vQZk6WWBBOUtxH4jaGxMr2FktRn7m2mNnmu67nodRtFvlLwAvOgQ
-	 xtzhVn+t8P/d/gEZ7dDMmD0Pq8/McMiKQCRn0AHPgHbpc1xJ4FrfcmBTv6PIK7TrxC9RM
-	 2T0w3g+gdXh6zLZZ09XWstEA3N7TuUHdnQTuXc87Bkr1EgjpVwEPRnwnUBh1MApcEzwRr
-	 MijyddCr1gaA8hgOMLbH/7H9lpovQprlDyQcickV1WxrSZ7GTY2ZRzlsYdv58wEu7lcuS
-	 UUghYZgBuYIbcZKu6hqwC7pAAMdlk3m93rl1ukcTfpCxrZ5T9wbJWlaPNNyMleAluOw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798589145;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=pvYG/FJFyj/e7VVXl7TBaIh6uGn72GxTWWva3mirRUQ=;
+	b=NCRzeHXmauXBg/jLBS/a1+SoTzybQViLpswJLR3Jq//PChRuUI70sXjZKCS/aJhu8nWA
+	 83OsUDDVGTNVvGDCWt++EzAdWcGKwdHwvdObNJBLyMLn/Wlg3UXgGQxkMg9qyS9tcicdS
+	 lCY5Bjr3wq2Qx65s9oEmEqdTxRSTEqxjSZZPBYzj07rssNft7lcLMeOvUzslFTKCYDylc
+	 CsvFKOqATbmdDor26Fs+AYG9Ap5+IfY0D97AKgPd8V0VsKc5VdkUNphBXEfXStsrXjyIP
+	 Wh1/gXUx1avJDIOJ4yCxEy6+UpuoviYrDlRSP4cUFNIe1OS7ImnXCLxag6zm1MBkdRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M52bIsgZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HY0kzibB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id D8A55606A31F;
-	Tue, 29 Dec 2026 22:28:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0E62606A682
+	for <keyrings@vger.kernel.org>; Wed, 30 Dec 2026 00:05:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M52bIsgZ
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id E20151F000D9;
-	Tue, 29 Dec 2026 22:28:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HY0kzibB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB99B1F000D9;
+	Wed, 30 Dec 2026 00:05:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798583332;
-	bh=5pU30Hhm2NuR0E92S2vgagxmZd/Ed00+17M/HyXCEBQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=M52bIsgZqgjbNUOynRbta6nX+ulmh5FHd4l2WW5w7sDyN11de37fGVhZwsYEqTAZk
-	 6AOF7dlko+DdPtW1QB98RwPkIUhgDtRxDUBn6Itm5af/iGe1FjXCtZtNI+OvPBAC6/
-	 LcZDmut38Db2JmDJt3eU+I919U8Aj0HeSP7sqq7/hYGaV2U+VbyOySAEtwt9sw/rJe
-	 6K8vVG83SYG0zpla42sK9nWIetfarnPWM4CtfR5fh7iNhKhzYB0QIygS6K4Nt1R86o
-	 b54BitHbo2SH81iWMxD95NZqofapPckPwOCuWC95NXzov2ie5iQK4bJovIdbpwuMli
-	 i8quJii9DGAug==
-Date: Wed, 30 Dec 2026 00:28:48 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Mingyu Liu <Edwardliu0214@outlook.com>
-Cc: David Howells <dhowells@redhat.com>, keyrings@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Eric Biggers <ebiggers@kernel.org>,
-	Kees Cook <kees@kernel.org>, Mimi Zohar <zohar@linux.ibm.com>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Guicai Ma <maguicai@kylinos.cn>, stable@vger.kernel.org
-Subject: Re: [PATCH v4 1/2] keys: Enforce keep guard when moving keys
-Message-ID: <azQ0IBG-dXltC6ZC@kernel.org>
-References: <ME0P300MB061815853C12C1296917B8EDAA21A@ME0P300MB0618.AUSP300.PROD.OUTLOOK.COM>
- <ME0P300MB06185D5F57F76AAF9D386CDFAA21A@ME0P300MB0618.AUSP300.PROD.OUTLOOK.COM>
+	s=k20260515; t=1798589144;
+	bh=pvYG/FJFyj/e7VVXl7TBaIh6uGn72GxTWWva3mirRUQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=HY0kzibBD9Me0Hd3dywJNvrVnSE5CbIs9tz2FYatfSIuJHidGIIUrxMq1WT/nPOWS
+	 pvOswg7RQX9xo3aW2qSmPcp7Te43Ryrcw0OdTuuHM0P+vOgqN47UPaLxZtQQYhXPE/
+	 ZKPJr+x0kXBzQyE0szu5gPzwHGX9/480gciR9uYa2FDROBaoBpKSp96sK2SAAMJmSJ
+	 b/qVhpg3b1u7S2TaY7JZZatkCSzED5Pjyd3UlbGG0IxHWbWOmQndWrbNEgv0RQnmaJ
+	 3kilNmZS+fjEe12QNs5Llgqaj1ZgWtECPgR2HYOCdj1RsWuMspppt0iw6DQ/iHwuEf
+	 REnJ/IqjaDPGg==
+Message-ID: <sashiko-outbox-292184@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/2] keys, dns: reject dns_resolver keys not requested
+ by the kernel
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Titouan Ameline de Cadeville" <titouan.ameline@gmail.com>, "David
+ Howells" <dhowells@redhat.com>, "Jarkko Sakkinen" <jarkko@kernel.org>, "Trond
+ Myklebust" <trondmy@kernel.org>, "Anna Schumaker" <anna@kernel.org>
+Cc: "Steve French" <sfrench@us.ibm.com>, "Jeff Layton" <jlayton@kernel.org>, "Wang
+ Lei" <wang840925@gmail.com>, "Bryan Schumaker" <bjschuma@netapp.com>, "Benjamin
+ Coddington" <bcodding@hammerspace.com>, "Thorsten Blum" <blum@kernel.org>, "Tim
+ Bird" <tim.bird@sony.com>, "Yingjie Wang" <x-professor@outlook.com>, keyrings@vger.kernel.org, "BINAND
+ Nicolas" <nibi8z@proton.me>, "Chuck Lever" <cel@kernel.org>
+In-Reply-To: <20261229000331.333645-1-titouan.ameline@gmail.com>
+References: <20261229000331.333645-1-titouan.ameline@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -60,100 +66,100 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ME0P300MB06185D5F57F76AAF9D386CDFAA21A@ME0P300MB0618.AUSP300.PROD.OUTLOOK.COM>
+Date: Wed, 30 Dec 2026 00:05:43 +0000
 
-On Mon, Dec 28, 2026 at 10:41:06PM -0500, Mingyu Liu wrote:
-> KEYCTL_MOVE removes the source link as part of moving a key between
-> keyrings. keyctl_keyring_unlink() rejects removal of a
-> KEY_FLAG_KEEP-protected key from a KEY_FLAG_KEEP-protected keyring, but
-> key_move() is missing this check, so KEYCTL_MOVE can be used to take a
-> protected key out of a protected keyring.
-> 
-> Enforce the same restriction in key_move() with -EPERM when both the
-> source keyring and key are protected. Leave same-keyring moves as a
-> no-op so callers can continue to use KEYCTL_MOVE idempotently. Document
-> the errno so callers can distinguish the protected removal case.
-> 
-> Check the flags after __key_move_lock() has taken from_keyring->sem.
-> __key_instantiate_and_link() clears KEY_FLAG_USER_CONSTRUCT before it
-> sets KEY_FLAG_KEEP on a new key, while holding the semaphore of the
-> keyring that the key is being linked into. A check made without that
-> semaphore can run between the two, miss KEY_FLAG_KEEP and let the move
-> go ahead once the semaphore is released.
-> 
-> Fixes: ed0ac5c7ec37 ("keys: Add a keyctl to move a key between keyrings")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Mingyu Liu <Edwardliu0214@outlook.com>
-> ---
->  Documentation/security/keys/core.rst |  1 +
->  security/keys/keyctl.c               |  2 ++
->  security/keys/keyring.c              | 15 +++++++++++----
->  3 files changed, 14 insertions(+), 4 deletions(-)
-> 
-> diff --git a/Documentation/security/keys/core.rst b/Documentation/security/keys/core.rst
-> index a60b2f725..580803b1f 100644
-> --- a/Documentation/security/keys/core.rst
-> +++ b/Documentation/security/keys/core.rst
-> @@ -616,6 +616,7 @@ The keyctl syscall functions are:
->       A process must have link permission on the key for this function to be
->       successful and write permission on both keyrings.  Any errors that can
->       occur from KEYCTL_LINK also apply on the destination keyring here.
-> +     If the key and source keyring are protected, EPERM will be returned.
->  
->  
->    *  Unlink a key or keyring from another keyring::
-> diff --git a/security/keys/keyctl.c b/security/keys/keyctl.c
-> index 22cdec278..e3b1ee5ea 100644
-> --- a/security/keys/keyctl.c
-> +++ b/security/keys/keyctl.c
-> @@ -588,6 +588,8 @@ long keyctl_keyring_unlink(key_serial_t id, key_serial_t ringid)
->   * the caller Write permission.  There must also be a link in the from keyring
->   * to the key.  If both keyrings are the same, nothing is done.
->   *
-> + * If the key and source keyring are protected, -EPERM will be returned.
-> + *
->   * If successful, 0 will be returned.
->   */
->  long keyctl_keyring_move(key_serial_t id, key_serial_t from_ringid,
-> diff --git a/security/keys/keyring.c b/security/keys/keyring.c
-> index 5080047ae..26895a52c 100644
-> --- a/security/keys/keyring.c
-> +++ b/security/keys/keyring.c
-> @@ -1522,10 +1522,11 @@ EXPORT_SYMBOL(key_unlink);
->   * some of the user's key data quota to hold the link on @to_keyring.
->   *
->   * Returns 0 if successful, -ENOTDIR if either keyring isn't a keyring,
-> - * -EKEYREVOKED if either keyring has been revoked, -EDQUOT if there is
-> - * insufficient key data quota remaining to add another link or -ENOMEM if
-> - * there's insufficient memory.  If KEYCTL_MOVE_EXCL is set, then -EEXIST will
-> - * be returned if there's already a matching key in @to_keyring.
-> + * -EKEYREVOKED if either keyring has been revoked, -EPERM if this would remove
-> + * a protected key from a protected keyring, -EDQUOT if there is insufficient
-> + * key data quota remaining to add another link or -ENOMEM if there's
-> + * insufficient memory.  If KEYCTL_MOVE_EXCL is set, then -EEXIST will be
-> + * returned if there's already a matching key in @to_keyring.
->   *
->   * It is assumed that the caller has checked that it is permitted for a link to
->   * be made (the keyring should have Write permission and the key Link
-> @@ -1552,6 +1553,12 @@ int key_move(struct key *key,
->  	ret = __key_move_lock(from_keyring, to_keyring, &key->index_key);
->  	if (ret < 0)
->  		goto out;
-> +
-> +	ret = -EPERM;
-> +	if (test_bit(KEY_FLAG_KEEP, &from_keyring->flags) &&
-> +	    test_bit(KEY_FLAG_KEEP, &key->flags))
-> +		goto error;
-> +
->  	ret = __key_unlink_begin(from_keyring, key, &from_edit);
->  	if (ret < 0)
->  		goto error;
-> -- 
-> 2.43.0
-> 
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] keys, dns: missing Signed-off-by trailer in commit message
+- [Low] dns_resolver: data race on dns_resolver_cache during
+  init_dns_resolver()
+--
 
-I'll have to look this later with time.
+commit 4dbcc500f241f15f245a64a147215068256086ad
+Author: Titouan Ameline de Cadeville <titouan.ameline@gmail.com>
 
-Br, Jarkko
+> keys, dns: reject dns_resolver keys not requested by the kernel
+>
+> dns_query() requests dns_resolver keys while using the private
+> dns_resolver_cache credentials, and the actual lookup is performed by
+> /sbin/request-key, invoked via call_usermodehelper().  That helper always
+> runs from a kernel worker thread, so it executes with init_nsproxy: the
+> initial network namespace, regardless of which namespace the original
+> caller is confined to.
+>
+> request_key(2) and add_key(2) let any unprivileged process create a key
+> of this type directly, with an attacker-chosen description, since no
+> ->vet_description() or ->request_key() hook restricts it.  The key type
+> is marked KEY_TYPE_NET_DOMAIN, but that flag only scopes key lookup and
+> caching per namespace; it does not confine the upcall itself.
+>
+> The combination lets a process that was placed in a network namespace of
+> its own (CLONE_NEWNET, obtainable by an unprivileged user together with
+> CLONE_NEWUSER) with no network devices of any kind, and which therefore
+> cannot originate any traffic in its own namespace, still have the kernel
+> perform the resolution helper in the initial namespace and read the
+> result back through keyctl(KEYCTL_READ).  This defeats the isolation
+> such a namespace is meant to provide, and can be used as a channel out
+> of an otherwise network-less sandbox.
+>
+> Add a ->vet_description() hook that only accepts creation under
+> dns_resolver_cache, as was done for cifs.spnego by commit 3da1fdf4efbc
+> ("smb: client: reject userspace cifs.spnego descriptions").
+>
+> This is visible to userspace: request_key(2) and add_key(2) can no longer
+> create dns_resolver keys, even with CAP_SYS_ADMIN, and fail with EPERM.
+> That includes testing a request-key.conf rule by hand with keyctl.
+>
+> Fixes: 1a4240f4764a ("DNS: Separate out CIFS DNS Resolver code")
+> Reported-by: BINAND Nicolas <nibi8z@proton.me>
+
+[Severity: High]
+This commit is missing a Signed-off-by trailer, which is required for the
+Developer's Certificate of Origin before it can be merged.
+
+> diff --git a/net/dns_resolver/dns_key.c b/net/dns_resolver/dns_key.c
+> index c12bf47d63636..68def1b7596e2 100644
+> --- a/net/dns_resolver/dns_key.c
+> +++ b/net/dns_resolver/dns_key.c
+
+[ ... ]
+
+> @@ -34,6 +35,13 @@ const struct cred *dns_resolver_cache;
+> =20
+>  #define	DNS_ERRORNO_OPTION	"dnserror"
+> =20
+> +static int dns_resolver_vet_description(const char *description)
+> +{
+> +	if (current_cred() !=3D dns_resolver_cache)
+> +		return -EPERM;
+> +	return 0;
+> +}
+
+[Severity: Low]
+Can this plain read of dns_resolver_cache race with init_dns_resolver()
+during module load?
+
+When CONFIG_DNS_RESOLVER=3Dm, init_dns_resolver() publishes
+key_type_dns_resolver via register_key_type() before storing
+dns_resolver_cache =3D cred.  A concurrent add_key() can look up the type
+and call dns_resolver_vet_description() while that store is in flight:
+
+CPU0                              CPU1
+init_dns_resolver()
+  register_key_type(...)
+    up_write(&key_types_sem)
+                                  add_key("dns_resolver", ...)
+                                    ...
+                                    key_alloc()
+                                      dns_resolver_vet_description()
+                                        read dns_resolver_cache
+  dns_resolver_cache =3D cred  <-- data race
+
+This triggers a KCSAN data race report (though dns_resolver_cache is only
+compared and not dereferenced).  Setting dns_resolver_cache =3D cred before
+register_key_type() and clearing it on registration failure would order
+the write before up_write(&key_types_sem) and eliminate the race.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229000331.3336=
+45-1-titouan.ameline@gmail.com?part=3D1
