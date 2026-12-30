@@ -1,101 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798648300;
-	b=bEtuIZkpt69DP1It8ozLqUiGvKpgjtR9Ri4+wJcs8u/92SkQAykXBpZBna3F70kpYNAQ
-	 IJ01sUdQ8oEhlqKlkBwjmGq7boQkPnLtvjAZhmhXxI+lr2NEfT1fC+xOXRJ31bxTvBsnp
-	 ShPnTNLrXndSz35d0aeJGqPNqasUrscVCtqSVX/EWFIlTapjM3FnUsS1xBlfKop5SZy1E
-	 Zpn1gqURhNuNbU5QVBxC0QlLURrupwTaK90WMHOurUnus+MO3rbsc/GYYeiNevagRLawb
-	 ORh4KWEk+Bcr3tcW4AZbClQkw6+xGiRv/G+PqLykjLwQ+VDpmecl4uvCXwzi8MCyC3g==
+	t=1798649014;
+	b=tkiF1jr4/cBQ8QGwGgkVvlpH5iRBgBRc3pwbJkWiD5Zg2Cl2UpvYQ1zlSmUNUmN2rU2a
+	 LhfbZ/ptHtC+SjgCPr8mMB7uPgZX1Q+7X0kyJTs42BRhjfAj+Re2FHhZ9M4vupYzKjbZa
+	 6kQmwnoQTIwFRmqMUAjFEsA0kgaEm5BJgF8/K+aVyGbpmYqPMPAC5CjLf4bG3RBUL1ukl
+	 KtR/soN5NSXI5+2wlw4sU9jYC667Aur/iLmzsLWkJ6Y7ddtcp78TgQk7YmiQzSBe3AnLV
+	 MNzBebCb6kcNwgBmvYgXFt87OJaimuLjgwk3+Mpwl3Ip8Ia93VTqXVNyI9irGnI2LHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798648300;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=cRuCxoDeeCNIKuNhzUXrqWSAoLHqGnNw3T/YZi4V1YE=;
-	b=j0u1ExAVRhl1iX4P9g1dTdZDhOsEJRIB4bawcVK590XbXeZdY7VaCB94gshqPgYdkUwL
-	 ocV21OtKqIYqWN3c8OwaAu1ExAjQJqA0UM6gg5fPy7XP+NC9N85x7qpIdUFD9YzR7i49v
-	 hGie0v3Sjl7+xRj8HCkE+w61+vfDtt7oKTIRZdnWNG/zGRTOIesWFOqhc0R6aH1BdUzAW
-	 Tu1fWznraULB08EjfEeE867GFgHjcUK3PK5Agqq4Rr1Rmlu/yZkjfYJToMzRRFJK6U404
-	 FOPIk15AcIi10mDKVggpdzRItf0xW54rrvB73Iv3inmDTnW5YZsOa6ZpvZuN9xWpI9Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798649014;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=ODK/NCo9gbUL7X5PgWmv/1Nptf5qc/GJwZaIAi7a/Bk=;
+	b=Pg/gyWb6f5jqoRWmYVG+cJgQkndhtj/wrDEM3NrhzqH0kKSt9nwnUD/U/I5Ode+vCPiw
+	 uXPEi2DA21uX2MvHWGwaLGRl/cpKSSFoX6/pq0egVGeVezvlm0EuvQnZ0o1lESCXdu2wt
+	 ziBhKMxB19NStgyozxQPhRH+y2/n7eLwPD8gamPDZHnZjUY6zctIQ9XeNEOD+YqnpjNf0
+	 fQRGwEVbWBvtgafCtfLv4HFnOPcIOs042pIOW7RdgwK3DyDVKteGJajnRCSoIWicclWbS
+	 t/ajgTeXnsYypd64f13Syyl7WOdC2EeFmI8qavSz0hDrl2W36OG81CAZKll7Vm9R16A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MQnZlMFp;
-	arc=none smtp.remote-ip=209.85.210.170
-Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bOsnhZrN;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFA5E606A683
-	for <keyrings@vger.kernel.org>; Wed, 30 Dec 2026 16:31:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFA5E606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40496606A683;
+	Wed, 30 Dec 2026 16:43:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MQnZlMFp
-Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8e8253e8cc1so3191738b3a.1
-        for <keyrings@vger.kernel.org>; Wed, 30 Dec 2026 08:31:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798648299; x=1799253099; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=cRuCxoDeeCNIKuNhzUXrqWSAoLHqGnNw3T/YZi4V1YE=;
-        b=MQnZlMFpJBbF3IQEj7VksOdcAoOTY2PXeAhJB0eibvCgW1nB7Me5GD9sDqizbpnXPe
-         +ozPbyVcrRM7u2vJwgQAmASgcNEuqDQXeh4TPMcRfkD84JZO5lf15qQAcU/02/9sAcP1
-         kUqyuaa1IX74CH5yhddlqwnIpWSWnuZbDNtffWL6MWzSeR3V5HodU1tCedqM0kEviWTD
-         Ae1ffugl/vWnbIv8b7o+mvXtf+8cKFgGJOfgQKbaydKMAIYhOuZcvMuhkOIDuGQHzGZO
-         GxSTPDZcllL7AfDwse3Q3iyiR8w/fUGdHHcKE3R7hB7jBX5NfNTxVxcdjwiUJQhi8l6A
-         IUZQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798648299; x=1799253099;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=cRuCxoDeeCNIKuNhzUXrqWSAoLHqGnNw3T/YZi4V1YE=;
-        b=exJ+B5IKRvA36eqU+Ba5tRQkAHcDBWWImZIuwIr/HZ4zQgd3U7TVwdXQBVWMh/FWJQ
-         /SrOV4q/qiAnr6ce1f8l5RWpf55rEv+XkwD3eVfKe+/4R9c5vTDCUWl4WdyHaVAfDU3R
-         5E9LMFIsaQI96aWXMP/a+zNLkwVlPKpFZ4AqAWnyUg5tuGjLJn/FoqOgv0bWgilnpXGH
-         eMjM3X4yljnVIvo7v0e0WPoCFZm/Oph1Dv5Q5TBmPm2mFRSHqTlim7Nux1ojg93+hfZd
-         5ojHvNR6gqlnFolodYmOtDZ/FBzcp0xy48Bn6AGOrXKJGUu9+ApN/qiUoW7jEZM1WupS
-         y+qQ==
-X-Forwarded-Encrypted: i=1; AL+hErGVnIDsUd1kY0wU6jqiZJERuZ8ZNplkbYPGzYd++aJgIcmmHVKaohNWFcR7bEanFTAhBXTEA2RmXA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGGN6Ekhbs9aO71vMAIjMwA0mFRkUInm3I4vvhSqvXCmBwUULFz
-	NRhq9qjRAbkx1L1JwZEaC7X3oaOVt5udKwQPwtVQQgHwdLuTTPpLky1eZgHcoA==
-X-Gm-Gg: AZFdTZfM2KRXaWOHhA12B7FWpGjF3lCz6X0z/b3acPhUswkQPkes6Ztw9U9pndG9jPS
-	k0mIRt3MvpcrCuGYw7ZGLX9YLAMwwZvipIXtPSyyN4iuHLgfEuey8phC/uynFXfVcDkqGIDbCIt
-	2xnGZoRc3ORV3iOtwfBEraXcHcqZj7/m8xrNS7GeB4rutMVfit+nb+nTW8MaJbnIHP02DNFAmjF
-	zcs4f3TLtdqknh25qm75rb03hupPCC87RzdMblWN208P5ojQm+lFch8BIq4rY7iIZfxg9XKdQ2r
-	Rlni/NW7baKu0TjNYhCHIewZbeKWAsoa0rLYuJtamdKHArEZ6wCmpZLUHtLV5aBZpeTdn2t4ulR
-	GjzIvQpNfCd9vB4VqXU8MYdptJPjg5HYVwyitbFEf/rtNH+/nye3k9bKsmOL0qJ07swv4Mo+9zZ
-	uLxS8+HiuUZLTyFtLkvyWfo6l17T/86TV6WlUyJZ1fpuX1j2+c3SbHT2Tm1C+3yTce95F2qsU+S
-	TCUOPOLVxWHRiUBZgs7g+OB7HuR9blm+ZNLqu430xGOS1eRtVPn39tEEa0Epr4iLi8DTkBPzrM/
-	Y4pJXII2ovC7f2nzghrwsTNTMfWhxb3DHEkiMEx6LCrz+e+ONk3EsbSsJ6FvEoZKphBCoimwt0v
-	z9GtyTPl8epRqAiAqWNeBcVyhFAFHOd7Gdj7SFrWXe1QZvOSY+B3QnW5attTO1Bnp+kKMw0L5Yp
-	pH+zU=
-X-Received: by 2002:a17:90b:5605:b0:3bc:de5:f92e with SMTP id 98e67ed59e1d1-3bc0de5fa38mr15654566a91.15.1798648299187;
-        Wed, 30 Dec 2026 08:31:39 -0800 (PST)
-Received: from localhost.itotolink.net ([42.117.110.163])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce47a0ecf04sm7590768a12.28.2026.12.30.08.31.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 08:31:38 -0800 (PST)
-From: Lee Seong Hyeon <ihopenre@gmail.com>
-To: dhowells@redhat.com,
-	jarkko@kernel.org
-Cc: paul@paul-moore.com,
-	jmorris@namei.org,
-	serge@hallyn.com,
-	keyrings@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v3 2/2] KEYS: do not hold key_serial_lock while listing /proc/keys
-Date: Wed, 30 Dec 2026 23:31:02 +0700
-Message-ID: <20261230163102.1899-3-ihopenre@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261230163102.1899-1-ihopenre@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bOsnhZrN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 71BE91F000DA;
+	Wed, 30 Dec 2026 16:43:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798649013;
+	bh=ODK/NCo9gbUL7X5PgWmv/1Nptf5qc/GJwZaIAi7a/Bk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=bOsnhZrN5Gi2DHphNydTe27BYpGUsZnoo/xtp9wRFiyEk/xps/NOrsoonuv4j3vtJ
+	 RWcpsmCA1jd8BeE9sVacCTRglM3kvHoSR86bx2LDKIgD11+dnkYbq8q562qyChzwOD
+	 4APuIcEoYBG5+FuGyvAbLjgzNsJi3N29HHFUH7Eh/4VcaS6DEJutg7qfSPlRZuIpGI
+	 ETwbr38feHGv3qx9iAwBIv86tdWv9L/HZIxZe/Ev/eUgc+jbl4c4k+zyBvB/xgOEUC
+	 LZqhIYAorMbgVOvCBo7Uv9ZUaiYs6G1bNqg30i3tIvORuC0y7mWsuK22cCZheDdzBa
+	 /bgZjVSY37nbA==
+Message-ID: <sashiko-outbox-293099@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 2/2] KEYS: do not hold key_serial_lock while listing
+ /proc/keys
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Lee Seong Hyeon" <ihopenre@gmail.com>, dhowells@redhat.com, jarkko@kernel.org
+Cc: paul@paul-moore.com, jmorris@namei.org, serge@hallyn.com, keyrings@vger.kernel.org, linux-security-module@vger.kernel.org
+In-Reply-To: <20261230163102.1899-3-ihopenre@gmail.com>
 References: <20261230163102.1899-1-ihopenre@gmail.com>
+ <20261230163102.1899-3-ihopenre@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -105,199 +61,171 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Wed, 30 Dec 2026 16:43:33 +0000
 
-For each key that its possessor may view, proc_keys_show() searches the
-keyrings of the reader to find out whether the reader possesses the key.
-This happens with key_serial_lock held. Keys that the reader may not view
-produce no output, so the lock can be held over any number of them.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [High] keys: proc_keys_show() UAF racing keyctl_setperm_key() and key
+  type teardown
+- [Medium] keys: proc_keys_show() reads key->index_key outside RCU
+  racing GC pass 3
+- [Medium] keys: proc_keys_next() returns NULL on fatal signal,
+  corrupting seq_file pos
+- [Medium] keys: proc_keys_next() regresses /proc/keys to O(N log N)
+  with lock churn
+--
 
-With 130 such keys and a large tree of nested keyrings, one read of
-/proc/keys took about 3 s in a VM with 2 vCPUs. An add_key() call by
-another user was blocked for all of that time. Limiting the work of each
-search is not enough, because the number of keys adds up.
+commit 8ca69ad1c43a1bca2b344f7fb864963aad397078
+Author: Lee Seong Hyeon <ihopenre@gmail.com>
 
-Take a reference to the current key instead, and hold key_serial_lock only
-to find the next one. Reschedule between keys and stop if the reader has
-been killed. In the same test, the longest add_key() call now takes 21 ms.
+KEYS: do not hold key_serial_lock while listing /proc/keys
 
-Without the lock, the type of a key can be unregistered while the key is
-being shown. The garbage collector clears key->perm first and waits for an
-RCU grace period before it changes key->type, so do the permission check
-and the output in one RCU read-side critical section.
+This commit changes /proc/keys iteration to take a reference on the current
+key and drop key_serial_lock between keys, while extending the RCU read-side
+critical section in proc_keys_show() across the permission check and output.
 
-The usage count in the output does not include the new reference. Keys
-that have no references left and only wait for the garbage collector are no
-longer listed.
+> diff --git a/security/keys/proc.c b/security/keys/proc.c
+> index aea06a74d0fe0..376a3230d040a 100644
+> --- a/security/keys/proc.c
+> +++ b/security/keys/proc.c
 
-Fixes: 927942aabbbe ("KEYS: Make /proc/keys check to see if a key is possessed before security check")
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Seong Hyeon <ihopenre@gmail.com>
----
- security/keys/proc.c | 77 +++++++++++++++++---------------------------
- 1 file changed, 30 insertions(+), 47 deletions(-)
+[ ... ]
 
-diff --git a/security/keys/proc.c b/security/keys/proc.c
-index aea06a74d..376a3230d 100644
---- a/security/keys/proc.c
-+++ b/security/keys/proc.c
-@@ -61,26 +61,20 @@ __initcall(key_proc_init);
-  * Implement "/proc/keys" to provide a list of the keys on the system that
-  * grant View permission to the caller.
-  */
--static struct rb_node *key_serial_next(struct seq_file *p, struct rb_node *n)
--{
--	struct user_namespace *user_ns = seq_user_ns(p);
--
--	n = rb_next(n);
--	while (n) {
--		struct key *key = rb_entry(n, struct key, serial_node);
--		if (kuid_has_mapping(user_ns, key->uid))
--			break;
--		n = rb_next(n);
--	}
--	return n;
--}
- 
-+/*
-+ * Find the first key at or after @id that the reader's user namespace can see
-+ * and take a reference to it, so that key_serial_lock can be dropped.
-+ */
- static struct key *find_ge_key(struct seq_file *p, key_serial_t id)
- {
- 	struct user_namespace *user_ns = seq_user_ns(p);
--	struct rb_node *n = key_serial_tree.rb_node;
- 	struct key *minkey = NULL;
-+	struct rb_node *n;
- 
-+	guard(spinlock)(&key_serial_lock);
-+
-+	n = key_serial_tree.rb_node;
- 	while (n) {
- 		struct key *key = rb_entry(n, struct key, serial_node);
- 		if (id < key->serial) {
-@@ -100,7 +94,9 @@ static struct key *find_ge_key(struct seq_file *p, key_serial_t id)
- 		return NULL;
- 
- 	for (;;) {
--		if (kuid_has_mapping(user_ns, minkey->uid))
-+		/* Skip keys that are awaiting the gc. */
-+		if (kuid_has_mapping(user_ns, minkey->uid) &&
-+		    refcount_inc_not_zero(&minkey->usage))
- 			return minkey;
- 		n = rb_next(&minkey->serial_node);
- 		if (!n)
-@@ -110,50 +106,37 @@ static struct key *find_ge_key(struct seq_file *p, key_serial_t id)
- }
- 
- static void *proc_keys_start(struct seq_file *p, loff_t *_pos)
--	__acquires(key_serial_lock)
- {
--	key_serial_t pos = *_pos;
- 	struct key *key;
- 
--	spin_lock(&key_serial_lock);
--
- 	if (*_pos > INT_MAX)
- 		return NULL;
--	key = find_ge_key(p, pos);
--	if (!key)
--		return NULL;
--	*_pos = key->serial;
--	return &key->serial_node;
--}
--
--static inline key_serial_t key_node_serial(struct rb_node *n)
--{
--	struct key *key = rb_entry(n, struct key, serial_node);
--	return key->serial;
-+	key = find_ge_key(p, *_pos);
-+	if (key)
-+		*_pos = key->serial;
-+	return key;
- }
- 
- static void *proc_keys_next(struct seq_file *p, void *v, loff_t *_pos)
- {
--	struct rb_node *n;
-+	struct key *key = v;
- 
--	n = key_serial_next(p, v);
--	if (n)
--		*_pos = key_node_serial(n);
--	else
--		(*_pos)++;
--	return n;
-+	*_pos = (loff_t)key->serial + 1;
-+	key_put(key);
-+	cond_resched();
-+	if (fatal_signal_pending(current))
-+		return NULL;
-+	return proc_keys_start(p, _pos);
- }
- 
- static void proc_keys_stop(struct seq_file *p, void *v)
--	__releases(key_serial_lock)
- {
--	spin_unlock(&key_serial_lock);
-+	key_put(v);
- }
- 
- static int proc_keys_show(struct seq_file *m, void *v)
- {
--	struct rb_node *_p = v;
--	struct key *key = rb_entry(_p, struct key, serial_node);
-+	struct key *key = v;
- 	unsigned long flags;
- 	key_ref_t key_ref, skey_ref;
- 	time64_t now, expiry;
-@@ -172,15 +155,18 @@ static int proc_keys_show(struct seq_file *m, void *v)
- 					   KEYRING_SEARCH_RECURSE),
- 	};
- 
-+	/* If the key type is being unregistered, the gc clears key->perm and
-+	 * then waits for RCU readers before it changes key->type.
-+	 */
-+	guard(rcu)();
-+
- 	key_ref = make_key_ref(key, 0);
- 
- 	/* determine if the key is possessed by this process (a test we can
- 	 * skip if the key does not indicate the possessor can view it
- 	 */
- 	if (key->perm & KEY_POS_VIEW) {
--		rcu_read_lock();
- 		skey_ref = search_cred_keyrings_rcu(&ctx);
--		rcu_read_unlock();
- 		if (!IS_ERR(skey_ref)) {
- 			key_ref_put(skey_ref);
- 			key_ref = make_key_ref(key, 1);
-@@ -194,8 +180,6 @@ static int proc_keys_show(struct seq_file *m, void *v)
- 
- 	now = ktime_get_real_seconds();
- 
--	rcu_read_lock();
--
- 	/* come up with a suitable timeout value */
- 	expiry = READ_ONCE(key->expiry);
- 	if (expiry == TIME64_MAX) {
-@@ -232,7 +216,7 @@ static int proc_keys_show(struct seq_file *m, void *v)
- 		   showflag(flags, 'U', KEY_FLAG_USER_CONSTRUCT),
- 		   state < 0 ? 'N' : '-',
- 		   showflag(flags, 'i', KEY_FLAG_INVALIDATED),
--		   refcount_read(&key->usage),
-+		   refcount_read(&key->usage) - 1, /* not counting ours */
- 		   xbuf,
- 		   key->perm,
- 		   from_kuid_munged(seq_user_ns(m), key->uid),
-@@ -245,7 +229,6 @@ static int proc_keys_show(struct seq_file *m, void *v)
- 		key->type->describe(key, m);
- 	seq_putc(m, '\n');
- 
--	rcu_read_unlock();
- 	return 0;
- }
- 
--- 
-2.53.0
+>  static void *proc_keys_next(struct seq_file *p, void *v, loff_t *_pos)
+>  {
+> -	struct rb_node *n;
+> +	struct key *key =3D v;
+> =20
+> -	n =3D key_serial_next(p, v);
+> -	if (n)
+> -		*_pos =3D key_node_serial(n);
+> -	else
+> -		(*_pos)++;
+> -	return n;
+> +	*_pos =3D (loff_t)key->serial + 1;
+> +	key_put(key);
+> +	cond_resched();
+> +	if (fatal_signal_pending(current))
+> +		return NULL;
 
+[Severity: Medium]
+Can returning NULL on a fatal signal here desynchronize the seq_file
+position?
+
+seq_operations->next() is expected to return ERR_PTR() on error and NULL
+only at end-of-sequence.  When seq_lseek() or a non-contiguous pread() calls
+traverse(), a NULL return exits the loop with error =3D=3D 0, so m->read_pos
+(and file->f_pos on lseek()) advances to the target offset while m->index
+remains at the aborted key serial.
+
+On pread(), seq_read_iter() then falls through to proc_keys_start() and
+outputs data from that earlier offset; on lseek(), any surviving task
+sharing the open file description will read from the wrong position.
+
+Returning ERR_PTR(-EINTR) here (and checking fatal_signal_pending() in
+proc_keys_start()) lets traverse() reset the seq_file state on error.
+proc_keys_stop() would also need an IS_ERR(v) check before calling
+key_put(v).
+
+> +	return proc_keys_start(p, _pos);
+>  }
+
+[Severity: Medium]
+Does re-entering proc_keys_start() on every key regress /proc/keys
+enumeration to O(N log N) with per-key lock churn?
+
+Previously, proc_keys_next() stepped via rb_next() in O(1) amortized time
+under a single key_serial_lock acquisition per buffer fill without touching
+key->usage.  Now each mapped key acquires and releases key_serial_lock,
+descends key_serial_tree from the root, and performs refcount_inc_not_zero()
+and key_put() on cacheline 0 of struct key (shared with serial and
+serial_node), even for keys that proc_keys_show() immediately rejects.
+
+On systems with large key trees (key_quota_root_maxkeys defaults to
+1,000,000), this adds lock and cacheline contention against concurrent
+add_key() and key_lookup() callers.
+
+Since key_garbage_collector() only calls rb_erase() after key->usage reaches
+zero, key->serial_node stays linked while proc_keys_next() holds its
+reference, so taking key_serial_lock before key_put() would allow advancing
+in O(1) via rb_next().
+
+[ ... ]
+
+> @@ -172,15 +155,18 @@ static int proc_keys_show(struct seq_file *m, void =
+*v)
+>  					   KEYRING_SEARCH_RECURSE),
+>  	};
+
+[Severity: Medium]
+Does the ctx initializer above guard(rcu)() race with
+key_garbage_collector() updating key->type?
+
+ctx.index_key copies key->index_key (which is unioned with key->type) before
+guard(rcu)() is entered and without key_serial_lock or key->sem.  Because
+proc_keys_show() is now preemptible here, any still-referenced dead key
+returned by find_ge_key() has key->type read concurrently with GC pass 3
+writing key->type =3D &key_type_dead, and a reader preempted before
+guard(rcu)() can retain a stale ctx.index_key.type pointer.
+
+Initializing ctx.index_key inside guard(rcu)() after verifying the key is
+not dead and has KEY_POS_VIEW set avoids this data race.
+
+> =20
+> +	/* If the key type is being unregistered, the gc clears key->perm and
+> +	 * then waits for RCU readers before it changes key->type.
+> +	 */
+> +	guard(rcu)();
+
+[Severity: High]
+Can proc_keys_show() still hit a use-after-free on key->type and
+key->payload if keyctl_setperm_key() races with key type unregistration?
+
+key_garbage_collector() pass 1 clears key->perm without holding key->sem,
+while keyctl_setperm_key() overwrites key->perm under key->sem without
+checking KEY_FLAG_DEAD.  Pass 2 never clears key->perm again, and pass 3
+skips synchronize_rcu() when the graveyard is empty before waking
+unregister_key_type():
+
+kworker (gc)             CPU1 (setperm)           CPU2 (/proc/keys)
+
+                         lookup_user_key()
+pass 1:
+  set KEY_FLAG_DEAD
+  key->perm =3D 0
+                         down_write(&key->sem)
+                         key->perm =3D perm
+                         up_write(&key->sem)
+pass 2:
+  synchronize_rcu()
+                                                  find_ge_key()
+                                                  proc_keys_show()
+                                                    guard(rcu)()
+                                                    key_task_permission()
+                                                      /* sees perm !=3D 0 */
+pass 3:
+  down_write(&key->sem)
+  key->type =3D &key_type_dead
+  destroy(key)
+  memset(payload, KEY_DESTROY)
+  up_write(&key->sem)
+  wake unregister_key_type()
+  /* module unloads */
+                                                    key->type->name
+                                                    key->type->describe()
+                                                      <-- use-after-free
+
+Because proc_keys_show() holds neither key->sem nor key_type_srcu,
+key->type->name and the double load in key->type->describe() can touch
+unloaded module memory, hit a NULL function pointer if key->type switches to
+&key_type_dead between the check and call, or dereference freed or
+KEY_DESTROY-poisoned payload pointers in modular callbacks such as
+asymmetric_key_describe().
+
+Checking the monotonic KEY_FLAG_DEAD flag inside the RCU (or key_type_srcu)
+critical section, and rejecting keyctl_setperm_key() on KEY_FLAG_DEAD keys
+under key->sem, would close this race.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230163102.1899=
+-1-ihopenre@gmail.com?part=3D2
