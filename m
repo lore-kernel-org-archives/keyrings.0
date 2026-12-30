@@ -1,64 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798589839;
-	b=XtVFcDoHuHse0+oDFCHGCiqMVlDaJVjrFcdt094B4/HZpyjgFt7RUyLDMBakmny85L/I
-	 veRzmUxUqne6C6quTBwnavhsSg2tHOJHdf9WIpG43NTsD48dYlFCRssYSjARIcgirBi4G
-	 nF4Lc68Zl/2uncaSkoPC9Sh/qnyf7Lil2ZSRyIzRG95gB33BOS6dFIDzH3SVrPKZOKVzR
-	 IFj17szlVaBsxhitXzlpgXg5esWHt2vWGncHHpxJ26ZYc8Z0Lxsj2IrzZAPalBFHMUrz3
-	 o1UX4SWONDqdfpBdZUaKWsC28lIV8vk56qFtwa3eiUheGjOjpG5qoaVQqACN3GblRCg==
+	t=1798593846;
+	b=x/ayBseBWJzRu5fP3NkKxcRrg9VwgItpfDPaxnQIc/8O7tRPTr6Y96RhTSHdsV2E0AX0
+	 TyRKZ3f77eePIKIuHlIwyLI5CqjeNTN25+Gw0sth4F6DBZRH1HKTannFngOpIaznwuSGc
+	 REv1Z4GoGI6avHDLLtEsXbVnoHdp1CVoV+K78lz9+J1lQz4T54akgQXcuKYGR8CMzHuu6
+	 2brMto8XoUeiyyRRRFiK6RfF3ZJ5tEXnxRjs5Nizm8FHn/lBEtgZBX7VFjz00eZLBp1q/
+	 khmqYw1eBZzVUHGg+LM73bkgCzPwMxfb77xV7rNG/FFYAATtInWX8GbtX2f72F7IsNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798589839;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Iw7z0cH3eHjDPRIKxwfj3chfsgjCkvP7/QPrwbXSRWg=;
-	b=j3mGP8HyYd4L/0/813uBYsW7Qa7RyR6kxagVXxGGLGiDpN+0wx65YCGxaUcjBpqGJWut
-	 R4gemicoFjGvw5iT+TDXnFAk56CrLxkV/z6wgRubp5OIpnYZwFLcoPdtZPMUIgigy50wZ
-	 SBcVn3WDIeLzNCBW0JaCvg2lGcBkRRF4VkGoFAKECvmYbJqvjmOPIOhiTTqNTcBFmmcw6
-	 G0k1MY5DcGw7qpMltBxtqOzGWGCeNvlB2nw3gUirA6rif0KrtzAJDssVA2iuAVjGkDvwQ
-	 08DabhBCY2En+BEZJkE7enlyPYEJ1Y96HUH6Kfe283MJJQNP/9eAubD8gwJKJPH6JKQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798593846;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=oRqWD9FJzetnLRcDubRpyn9mohXfMpPkhzMDcA/VrS0=;
+	b=Hor2TlPBHgGuIMFF9YKopqKjAwm80l6PZja5T+vxio6BJNVOyjVDh4cO7eq/I0wleaGZ
+	 wA0KTjoRnGgjBU/oDip6fVWDickzGCSphgEkZ8EZlnEoJyyh3GQ+0A1qpbXrGD99FaIso
+	 ZQM8l6womQJFLezrFNoCzzoxu7pAzVvBGdPPNWJO36XA7TI1Rk2QWlYl0wyKA7HdfR6t2
+	 ixZo04U2lyib4jVBbRiylxC3JkLyTnGzadcxeDDv+uYgrb4QUiynEXh9VgDPeZ8Xxx0yk
+	 9FVDnVmUw11EjB1LWQIVNjBK9Q3wb1A31tAxMpTh6vMNpuAzyVqwrXC56EYwZ0gvvkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KdF5k5jl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T05y1Kyt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 847FE606A31F
-	for <keyrings@vger.kernel.org>; Wed, 30 Dec 2026 00:17:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 2502F606A682;
+	Wed, 30 Dec 2026 01:24:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KdF5k5jl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 595031F000D9;
-	Wed, 30 Dec 2026 00:17:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T05y1Kyt
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 150271F000DA;
+	Wed, 30 Dec 2026 01:24:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798589839;
-	bh=Iw7z0cH3eHjDPRIKxwfj3chfsgjCkvP7/QPrwbXSRWg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=KdF5k5jlg1ArS3LPJnhtSmDlIxmXnuqLxIT50+bnYqi1oVFj+gY2fib80svqib7bK
-	 4Jru68hvLpd4F7LyIwkQoK2EcQD+emCAHiADIFJiEroSwwRcDCGnRRtG42yGcCBKl3
-	 Cnz5Fo6beklrJr/qmYwzZic+E6kVv50i4A1KJHPkjg7HhXn0Xuf0JrZBgbBnCJPiim
-	 TwbA6Jnm2MQoKdTwQNdmZS3C3pFGDXXrkjxazxnaGQ53AKmcoIEzBRrcpC/guVShSE
-	 8bJ4MkC1kT3hIywen3wGvY/QE2qqBUsKyN4YK1nShrPg6nSw56NmjyFqn+sgiEoLWN
-	 jxQiwpviSJ3NA==
-Message-ID: <sashiko-outbox-292188@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/2] NFSv4: reject id_resolver keys not requested by
- the idmapper
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Titouan Ameline de Cadeville" <titouan.ameline@gmail.com>, "David
- Howells" <dhowells@redhat.com>, "Jarkko Sakkinen" <jarkko@kernel.org>, "Trond
- Myklebust" <trondmy@kernel.org>, "Anna Schumaker" <anna@kernel.org>
-Cc: "Steve French" <sfrench@us.ibm.com>, "Jeff Layton" <jlayton@kernel.org>, "Wang
- Lei" <wang840925@gmail.com>, "Bryan Schumaker" <bjschuma@netapp.com>, "Benjamin
- Coddington" <bcodding@hammerspace.com>, "Thorsten Blum" <blum@kernel.org>, "Tim
- Bird" <tim.bird@sony.com>, "Yingjie Wang" <x-professor@outlook.com>, keyrings@vger.kernel.org, "BINAND
- Nicolas" <nibi8z@proton.me>, "Chuck Lever" <cel@kernel.org>
-In-Reply-To: <20261229001646.338502-2-titouan.ameline@gmail.com>
-References: <20261229000331.333645-1-titouan.ameline@gmail.com>
- <20261229001646.338502-1-titouan.ameline@gmail.com>
- <20261229001646.338502-2-titouan.ameline@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798593845;
+	bh=oRqWD9FJzetnLRcDubRpyn9mohXfMpPkhzMDcA/VrS0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=T05y1KytysuZs+18baPXfwW4dJtAo4ndlj0W1CGSqkB+kpcJOTR/Njpuc1amSJ20Q
+	 SfoxYJtviZy/ThE3NuYQzfVSnp4LmO9pbumQUflv1H1azLK1z7bpBUhY+9FSJH25Wh
+	 +4AU0WdlOXKLuxY8cFIMpxNENRgD1C7/HPXFKoIacMYES6PQjAeWlBEh0ruAV93Q7P
+	 GGITzCtDvGsyv92+A7JizAWm/eTDx3cm5wJfmyWR3uI/F7gkRTp3nTcPkvzwCBLIHl
+	 slUbyySqM7Tr8FmgxZs1r1z6bW/sbt+Ew/nLRzVQdLZ2N2dtIupjCs4SqBgUM4dYVW
+	 h+4bDmRH/rcaA==
+Date: Wed, 30 Dec 2026 03:24:02 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Lee Seong Hyeon <ihopenre@gmail.com>
+Cc: dhowells@redhat.com, paul@paul-moore.com, jmorris@namei.org,
+	serge@hallyn.com, keyrings@vger.kernel.org,
+	linux-security-module@vger.kernel.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] KEYS: bound the number of keyrings visited by a nested
+ search
+Message-ID: <azRdMqiEz65dAk_6@kernel.org>
+References: <20261229164916.46379-1-ihopenre@gmail.com>
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -68,70 +59,100 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 00:17:18 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261229164916.46379-1-ihopenre@gmail.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] NFSv4: nfs_idmap_init() registers key type before setting
-  id_resolver_cache
---
+On Tue, Dec 29, 2026 at 11:49:16PM +0700, Lee Seong Hyeon wrote:
+> search_keyring_tree() limits the depth of a nested search, but not the
+> number of keyrings it visits. A keyring that is linked from several parents
+> is searched again through each path, so the amount of work can grow
+> exponentially with the depth. The whole search runs under rcu_read_lock()
+> and does not check for signals.
+> 
+> An unprivileged user can stay within the default key quota and still make a
+> single system call search for tens of seconds. In a VM with 2 vCPUs this
+> took about 25 s and triggered an RCU stall on 7.4.0+ (ec4bfec84). On
+> 6.12.123 it took about 73 s and also triggered a soft lockup. The task did
+> not react to SIGKILL and another task bound to the same CPU did not run
+> until the search ended.
+> 
+> Count the visited keyrings and fail the search with -ELOOP after 2^18. A
+> search that reaches every keyring through one path only needs that many
+> distinct keyrings to hit the limit, which is far above the default quota
+> for non-root users.
+> 
+> With the limit the same call returns -ELOOP in less than 10 ms. Finding a
+> key in deeply nested and in 150 sibling keyrings, searching for a missing
+> key and refusing a cycle give the same results as before.
+> 
+> The problem was found with the help of Claude (claude-opus-5-6), an AI
+> assistant, which also wrote the fix, the tests and this description. A
+> reproducer is available to the maintainers on request.
+Please write a real commit messagee and stop mentioning Claude.
 
-commit e99479ed9e6453bdbef7bb5ef4d824cfd28d0cb4
-Author: Titouan Ameline de Cadeville <titouan.ameline@gmail.com>
+I don't care about your text editor.
 
-NFSv4: reject id_resolver keys not requested by the idmapper
-
-This commit adds a vet_description callback to key_type_id_resolver so
-that only callers using the id_resolver_cache credentials can create
-id_resolver keys.
-
-> diff --git a/fs/nfs/nfs4idmap.c b/fs/nfs/nfs4idmap.c
-> index bc397110d977f..2728520d1f5e9 100644
-> --- a/fs/nfs/nfs4idmap.c
-> +++ b/fs/nfs/nfs4idmap.c
-> @@ -183,8 +183,16 @@ static int nfs_map_numeric_to_string(__u32 id, char =
-*buf, size_t buflen)
->  	return snprintf(buf, buflen, "%u", id);
->  }
-> =20
-> +static int id_resolver_vet_description(const char *description)
-> +{
-> +	if (current_cred() !=3D id_resolver_cache)
-> +		return -EPERM;
-> +	return 0;
-> +}
+> 
+> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lee Seong Hyeon <ihopenre@gmail.com>
+> ---
+>  security/keys/internal.h |  1 +
+>  security/keys/keyring.c  | 12 ++++++++++++
+>  2 files changed, 13 insertions(+)
+> 
+> diff --git a/security/keys/internal.h b/security/keys/internal.h
+> index 4cf6b8070..6009eb9df 100644
+> --- a/security/keys/internal.h
+> +++ b/security/keys/internal.h
+> @@ -134,6 +134,7 @@ struct keyring_search_context {
+>  
+>  	/* Internal stuff */
+>  	int			skipped_ret;
+> +	unsigned int		nr_visited;
+>  	bool			possessed;
+>  	key_ref_t		result;
+>  	time64_t		now;
+> diff --git a/security/keys/keyring.c b/security/keys/keyring.c
+> index 5080047ae..092280854 100644
+> --- a/security/keys/keyring.c
+> +++ b/security/keys/keyring.c
+> @@ -31,6 +31,12 @@
+>   */
+>  #define KEYRING_SEARCH_MAX_DEPTH 6
+>  
+> +/*
+> + * A keyring can be reached through many paths, so the depth limit alone does
+> + * not bound the search.  Bound the number of keyrings visited as well.
+> + */
+> +#define KEYRING_SEARCH_MAX_VISITS (1U << 18)
 > +
->  static struct key_type key_type_id_resolver =3D {
->  	.name		=3D "id_resolver",
-> +	.vet_description =3D id_resolver_vet_description,
-
-[Severity: Low]
-Can this read of id_resolver_cache race with nfs_idmap_init()?
-
-In nfs_idmap_init(), register_key_type(&key_type_id_resolver) publishes
-the key type and drops key_types_sem before id_resolver_cache =3D cred
-runs.  When nfsv4 is loaded as a module, a concurrent add_key(2) can look
-up the key type and enter id_resolver_vet_description() before that store:
-
-CPU0                                CPU1
-nfs_idmap_init()
-  register_key_type(
-    &key_type_id_resolver)
-                                    add_key()
-                                      key_type_lookup()
-                                      ...
-                                      id_resolver_vet_description()
-  id_resolver_cache =3D cred;             read id_resolver_cache  <-- data =
-race
-
-Neither side synchronizes the access to id_resolver_cache, which triggers
-a KCSAN data race during module load (though normal builds still fail
-closed with -EPERM since id_resolver_cache starts as NULL).
-
-Assigning id_resolver_cache before register_key_type(&key_type_id_resolver)
-and clearing it on error after unregistering would order the store before
-publication via key_types_sem.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229001646.3385=
-02-1-titouan.ameline@gmail.com?part=3D2
+>  /*
+>   * Keyrings are inserted at the head of @list, other keys at the tail, so
+>   * recursive search can stop at the first non-keyring.
+> @@ -638,6 +644,11 @@ static int search_keyring_tree(struct key *keyring,
+>  			      (1 << KEY_FLAG_REVOKED)))
+>  		return 0;
+>  
+> +	if (++ctx->nr_visited > KEYRING_SEARCH_MAX_VISITS) {
+> +		ctx->result = ERR_PTR(-ELOOP);
+> +		return -ELOOP;
+> +	}
+> +
+>  	if (search_keyring(keyring, ctx))
+>  		goto found;
+>  
+> @@ -717,6 +728,7 @@ static bool search_nested_keyrings(struct key *keyring,
+>  	}
+>  
+>  	ctx->skipped_ret = 0;
+> +	ctx->nr_visited = 0;
+>  
+>  	if (search_keyring_tree(keyring, ctx, 0) <= 0) {
+>  		kleave(" = false");
+> 
+> base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
+> -- 
+> 2.53.0
+> 
