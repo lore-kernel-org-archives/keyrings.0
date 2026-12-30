@@ -1,57 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798637350;
-	b=CbadQ1SgBuhiPyCq8CcNk6rzcb3rZ61yiQZyyElXgDOllBTsXqzhMhk5ujZvJMjNXmg+
-	 fBT/ZIG+xst87ql7T/3BmKfNQu+bor/QtcwGd+etgUsXSEqL22BA8en050M2C+7MW5tK+
-	 djwOyKiRoqWNQodcfr4VF5gfJaO7dAvMxKihlgrEyXTDXTwMwTiu8ydF25Uxp9uuHWl2Y
-	 RdTiABl4BvyNmC0wjd2nwi1uh9YiPvPAeyrppJyS960vARPd37P1sbPvjLDdFp0PsXxUy
-	 ATuDszEhU5pc12T99Dqmm5/Gyh/QthHRMVAUduOLJZ7CWEUmCTB+x4fXPAY8ZuYOY1g==
+	t=1798648279;
+	b=cKrzoPeYiK8nuVpGrIeQJIQWgG/IfiDwWcw/q4mlyxV7o4kEOUfXrscemMPfKgbB4+z5
+	 fNa11AMgkAZlyHkTn69IzJ1y47Lo2D+0V0M/z/qtqwNkEadlDstf4vUl/MKI4px9k0jdK
+	 /PjU/rd5uaW4t1LnTR6QS4fRxUehRRxeIwpW/fK05VsKPSBNDCN/OaTHoBAcnnQQpwZ5c
+	 78MtMqdqlQKwM9sFPpuVIltGvcTUDAyt9QikxhH4bV6Amq8L7VccbZkCl7xq4uJtkZMcy
+	 6Hoe2Rvq0pIccqZR2Axl+QrDLTToic03BhDshvmdT/EigCF1mNdm3elgAwfjSo5z6bA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798637350;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=ePG+OOmjdLnLUBq8V6sYKaQHxN8/ccD5Twmc15qs1UI=;
-	b=MmXbBTGR3xUQu9lvmfsZ13kbsfUU1gsIfWvBjGMigtGxptyUZ9hl6HcaF5swCsFA+rlQ
-	 8SEgdMRp/g9uqzipKNha0N1DyevTSLlxjcqX3O7b3xYovxXXbkqQY1oKwgty0LkCM8LZn
-	 jrKMs5yyouKpT76WlJqKxgUrks+EQkFF4tgi+UmnNvlDjZ1HXP50eaJhaugeN2Kh0aG8N
-	 WmHbdgjsbh9P/q0AvEuRt6sOzmk8uANEzhv7xUvdGsLHJsl5evLoBvYP6pJ0XzDRBwDcz
-	 jOWqUSSxvKqNUiWMlFap7Dvy2WVkutWbHTqfV7D4f6WcCjs3ZxYA5qoiURO97wlhnhg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798648279;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=xxIgpiJxb7pvXlkCfX7JeS1W/+IKjJOD7S7QLs+rWaM=;
+	b=rNbDpX9dMD59YU8xd9DYjL56OPuOGjOaOrvhtL5JfiFmyh0rTA52hm0eoQvd1Dxfbvkk
+	 wL1/xXX4aLj87xb2Kdm0mQkr7EN2OfppI6LcEGf+hi9GNWEKTdsVcwLaXINr+WKnbeLPD
+	 fHVXeCAL/3h7fLbQrwVnZWxWQVVjWPpRDb8mvlihcelnsk5XlFWUByI30wE/QGjW5dQrj
+	 1nUC3IFPlBdKxGB1zlHm/pjHmWCUDJQaobq1qXpqnbTf27cAWQiBjYVXhdrVdmyVW5i78
+	 uTrv82hGhDhddx7Oewc4ZPTpAJcC7I9OEUwG09p/2WQFVpTAhyR9wC+pKVMVNwoYFOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fNCH3x9P;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aRA9QJ9A;
+	arc=none smtp.remote-ip=209.85.215.182
+Received: from mail-pg1-f182.google.com (mail-pg1-f182.google.com [209.85.215.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A379606A31F;
-	Wed, 30 Dec 2026 13:29:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F323F606A31F
+	for <keyrings@vger.kernel.org>; Wed, 30 Dec 2026 16:31:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F323F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fNCH3x9P
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC3AD1F000DA;
-	Wed, 30 Dec 2026 13:29:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798637350;
-	bh=ePG+OOmjdLnLUBq8V6sYKaQHxN8/ccD5Twmc15qs1UI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=fNCH3x9Pw4EcCnHyQJEHbzGmap3w8taQTYTWeUYHgHHRWtBIjm8ohJ3SlocYlN+Vu
-	 bCTEyJ/1gnReWRNmN+ShbdFmbhLTSYXFZ3hVxicvWNDWXB0RnCJkSTq8KzxuxxWEmz
-	 anG3t+SwbBp8eefilWb7K4dF2Y/w2ferLODjzbV3LXDbk8jLl/0a8l1S4k4kxuQ4K6
-	 Jn+DVsUYvm7urY72fe17K+rxLNqqv4VOjOBb+2PMA7tgRwBsx+6d3XpxVosIN5/aFK
-	 bR2uy0tN7jJrh0w1wr9brfehJ1Hc/bpBbroHE4cGUT05ikv/buTaPLByiX0pAeFyiB
-	 uieV/wrYVGXzw==
-Message-ID: <sashiko-outbox-292857@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/2] KEYS: limit the total search work while listing
- /proc/keys
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Lee Seong Hyeon" <ihopenre@gmail.com>, dhowells@redhat.com, jarkko@kernel.org
-Cc: paul@paul-moore.com, jmorris@namei.org, serge@hallyn.com, keyrings@vger.kernel.org, linux-security-module@vger.kernel.org
-In-Reply-To: <20261230131743.1916-3-ihopenre@gmail.com>
-References: <20261230131743.1916-1-ihopenre@gmail.com>
- <20261230131743.1916-3-ihopenre@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aRA9QJ9A
+Received: by mail-pg1-f182.google.com with SMTP id 41be03b00d2f7-cc758830601so5252365a12.2
+        for <keyrings@vger.kernel.org>; Wed, 30 Dec 2026 08:31:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798648278; x=1799253078; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=xxIgpiJxb7pvXlkCfX7JeS1W/+IKjJOD7S7QLs+rWaM=;
+        b=aRA9QJ9AB9kkdljtle2om7yh/238RX3RtONKs0XA/1lrGlwcL+S0FcYs6neu7oZNjk
+         V0o/VxCGlVurNtJOFumSLf07+usLLtI6jJZ3kYCqZwf9NSW5S4q2gxFJKTp5u6PSwWy3
+         U9+esBkbR5eErZcXNDBoZNDCkSMh7DLAX8EWmOpkQmrJ8CDEh/O3+w4lupyCGGyM13/a
+         0AnAbWUY9zKDT4xPohiqhyNBEbl8TQGPj8Bo5D6THwb9brZdiWmq5/hHIURSfH1EPLPg
+         Y6kAOEJvaBpsQ0nWFn+VurImK1oXLR/VEgS4s7ZHunMtbYrtNKxqKUqcZdoLvqU8Lcfd
+         RgSQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798648278; x=1799253078;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=xxIgpiJxb7pvXlkCfX7JeS1W/+IKjJOD7S7QLs+rWaM=;
+        b=MhKCgQa5jyuLKW9y/ti9lA3jLRJ2czNU5f5Sy+vEi10pRE28gAHnMSQc6JipiMb8jR
+         GRWp7sU6l1vMkI+D2iJ7DWZb03CdvjWI9/M3kSfNb01I98Mfs84MY1xnKcNwvRt3lOn3
+         0sTMrHEDWg5WXEwi7Od+yuJQABQbhtHM0Aur5IVc6mM8gzXSY1jv2LzLFVAuNRQhfMK1
+         mn1vkEarKWqgyPUwVSnQpKUngvEnPUsqgTaVYuuRxid3F0FRyqu8CU8zX4zGLk5y46VK
+         FXTuGpuMg1OWQCE8uGzlzeMvcSID+BvYWd+ppW2/CSgWnfzKTudxyXqHRdma10eLxocS
+         gyUQ==
+X-Forwarded-Encrypted: i=1; AL+hErEysyPdKyTAEguSVfkcQ4D84wez/Sk5UG9ZeWi7RCMw8jojlIdQb3lyaSVCl+i4otyNaXClvowqIA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGjGcU1PNEmpeY91RJ3pt5GXAtvgcHAxHSJLt0AiCqDdnVdYg7l
+	0pr0RIS0apyHtsnV/5A3muKqcZkfAPa7KAbdBQMCGc412jtAF0ER+oSIlNrksWNM
+X-Gm-Gg: AZFdTZft2eAC6qA2NQMCvrlShC3LYBsBAAxfyF1G+E5fqvswSqCc4DtaorWpPRHjbLp
+	bC3U1gOTkPx5F0ndXQTYjeZ3SENadUaMMD1z1o5t5ArWeh9RVk5a2MR+X6e4QUSSil8+5yovwkn
+	kQSSfjGLtDCVP2NHdL4/pgoAH1kHt9EjUQKUzdfZ2Dy/mKoMdzYtQqcFxl/q35d2Zv5ohFwfYb+
+	WYWWUkxzGl8q9YPjRka1FQn6YXnGiV4q4KNVz/3Wekj1zyKN1p07At+aLJ3g7ft6SdmePsRBHbi
+	PyRQLunbvBmCSlhG1HWuPklYku/xeqQLfw4aGeB1p1PNKpS9KDU39wyH3SIppivy+qaThP8NWup
+	PxQ8HiRR5qbsLaIHdFHyM4cZIIvaHVGEydI3F6nYUbOwG+Jfv7XnfK3D5hPTW8SEyg4ulYAVS7q
+	2UOXRuEQIkv5gS6sl67UPdWDfFQVASpYyUA/0ObT4tK6SFAjMBwVdHM77oVh9V3slG5oQxvgZwZ
+	wcjrQIrOND7ZScikjKOkKICqywbZscPoaF1yhi91LtRtP0fr8SA3x2AJUts+PBA2AoV8wEM1Cpo
+	W+FTFo8xC27eU06pJgJdpi2d3Z+hQjLVd13jnhRG7R3gIESQvSq+1eeRVSZHPgsvnaIaJ9rYT09
+	LyPT/6bvb//trd/2slxAYxt8TWCHqC190SxOhg/DY7LSWeY9TLYCCYVCKOhKcvcevfbqsCWY4lu
+	CLckU=
+X-Received: by 2002:a05:6a20:2586:b0:42e:1cc0:452b with SMTP id adf61e73a8af0-430dd41b2c3mr25147857637.33.1798648278094;
+        Wed, 30 Dec 2026 08:31:18 -0800 (PST)
+Received: from localhost.itotolink.net ([42.117.110.163])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce47a0ecf04sm7590768a12.28.2026.12.30.08.31.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 08:31:17 -0800 (PST)
+From: Lee Seong Hyeon <ihopenre@gmail.com>
+To: dhowells@redhat.com,
+	jarkko@kernel.org
+Cc: paul@paul-moore.com,
+	jmorris@namei.org,
+	serge@hallyn.com,
+	keyrings@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v3 0/2] KEYS: limit the work done by nested keyring searches
+Date: Wed, 30 Dec 2026 23:31:00 +0700
+Message-ID: <20261230163102.1899-1-ihopenre@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -61,126 +102,57 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 13:29:09 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] keys: shared nr_visited in proc_keys_show() hides nested keys
-  and breaks seek
-- [Low] keys: shared nr_visited in proc_keys_show() leaks cross-user key
-  count oracle
-- [Low] keys: Fixes tag cites 06ec7be557a1 instead of 927942aabbbe
---
+A search through nested keyrings has no limit on the total work, so an
+unprivileged user can keep a CPU busy in the kernel for tens of seconds
+with a single system call. Patch 1 adds a limit to the search. Patch 2
+stops /proc/keys, which searches once per key, from holding
+key_serial_lock during the searches.
 
-commit 7ddf20dad087e4574ce8202a33862bd564fddfa8
-Author: Lee Seong Hyeon <ihopenre@gmail.com>
+Tested in a VM on top of ec4bfec84a86, also with KASAN, PROVE_LOCKING and
+PROVE_RCU. Finding a key six keyrings deep and in the last of 150 sibling
+keyrings, searching for a missing key and refusing a cycle work as before.
+/proc/keys gives the same output for different read sizes and for pread(),
+and was read while other tasks created, revoked and invalidated keys.
+Unregistering a key type during a read was only checked by reading the
+code.
 
-> KEYS: limit the total search work while listing /proc/keys
->
-> For each key that its possessor may view, proc_keys_show() searches the
-> keyrings of the reader to find out whether the reader possesses the key.
-> This happens with key_serial_lock held. Keys that the reader may not view
-> produce no output, so the lock can be held over any number of them.
->
-> The limit on a single search does not help much here, because it applies
-> to each key separately. With 130 such keys and a large tree of nested
-> keyrings, reading /proc/keys still took more than a second in a VM with
-> 2 vCPUs, and nobody else can allocate or look up a key during that time.
->
-> Share one limit between all searches done under the same key_serial_lock
-> section. Once it is used up, only keys linked directly to the thread,
-> process or session keyring are still recognised as possessed. The others
-> are listed only if the reader may view them without possession.
->
-> With this change the same read takes less than 10 ms.
->
-> Fixes: 06ec7be557a1 ("[PATCH] keys: restrict contents of /proc/keys to Vi=
-ewable keys")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Seong Hyeon <ihopenre@gmail.com>
+An AI assistant was used to find the problem and to write the patches, the
+descriptions and the tests. A reproducer is available to the maintainers
+on request.
 
-[Severity: Low]
-Should the Fixes tag cite 927942aabbbe ("KEYS: Make /proc/keys check to
-see if a key is possessed before security check") instead of 06ec7be557a1
-("[PATCH] keys: restrict contents of /proc/keys to Viewable keys")?
+v2 -> v3:
+ - Patch 1: no change.
+ - Patch 2: rewritten. Drop key_serial_lock during the searches instead of
+   sharing one limit between them. The shared limit could hide possessed
+   keys and made the output depend on the read size and on the keys of
+   other users.
+ - Patch 2: corrected the Fixes tag.
 
-The earlier commit only added a non-possessed key_task_permission() check;
-the later one introduced the keyring search under key_serial_lock in
-proc_keys_show() that this patch limits.
+v1 -> v2:
+ - Rewrote the commit message.
+ - Also count revoked keyrings, keyrings without search permission and
+   the keys checked by an iterative search.
+ - Share the limit between all keyrings searched by one call.
+ - Do not hide -ELOOP behind -EAGAIN from another keyring.
+ - New patch 2 for /proc/keys.
 
-> diff --git a/security/keys/proc.c b/security/keys/proc.c
-> index aea06a74d0fe0..91e793f4c8e22 100644
-> --- a/security/keys/proc.c
-> +++ b/security/keys/proc.c
+v2: https://lore.kernel.org/20261230131743.1916-1-ihopenre@gmail.com
+v1: https://lore.kernel.org/20261229164916.46379-1-ihopenre@gmail.com
 
-[ ... ]
+Lee Seong Hyeon (2):
+  KEYS: limit the number of links a nested keyring search looks at
+  KEYS: do not hold key_serial_lock while listing /proc/keys
 
-> @@ -113,8 +114,10 @@ static void *proc_keys_start(struct seq_file *p, lof=
-f_t *_pos)
->  	__acquires(key_serial_lock)
->  {
->  	key_serial_t pos =3D *_pos;
-> +	unsigned int *nr_visited =3D p->private;
->  	struct key *key;
-> =20
-> +	*nr_visited =3D 0;
->  	spin_lock(&key_serial_lock);
-> =20
->  	if (*_pos > INT_MAX)
+ security/keys/internal.h     |  2 +
+ security/keys/keyring.c      | 15 +++++++
+ security/keys/proc.c         | 77 ++++++++++++++----------------------
+ security/keys/process_keys.c |  6 +++
+ 4 files changed, 53 insertions(+), 47 deletions(-)
 
-[ ... ]
 
-> @@ -176,11 +180,14 @@ static int proc_keys_show(struct seq_file *m, void =
-*v)
-> =20
->  	/* determine if the key is possessed by this process (a test we can
->  	 * skip if the key does not indicate the possessor can view it
-> +	 * - key_serial_lock is held over many keys, so they share one limit
->  	 */
->  	if (key->perm & KEY_POS_VIEW) {
-> +		ctx.nr_visited =3D *nr_visited;
->  		rcu_read_lock();
->  		skey_ref =3D search_cred_keyrings_rcu(&ctx);
->  		rcu_read_unlock();
-> +		*nr_visited =3D ctx.nr_visited;
->  		if (!IS_ERR(skey_ref)) {
->  			key_ref_put(skey_ref);
->  			key_ref =3D make_key_ref(key, 1);
+base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
+-- 
+2.53.0
 
-[Severity: Medium]
-Can sharing *nr_visited across a proc_keys_start()..proc_keys_stop()
-section silently hide legitimately possessed nested keys and break
-lseek()/pread() consistency?
-
-key_create_or_update() sets KEY_POS_VIEW by default, so other users'
-unviewable keys still run search_cred_keyrings_rcu() and charge
-*nr_visited.  Since they produce no output, seq_read_iter() stays in the
-same start()..stop() section without resetting the counter.
-
-Once *nr_visited hits KEYRING_SEARCH_MAX_VISITS (262,144),
-search_keyring_tree() returns -ELOOP on child keyrings and
-proc_keys_show() ignores it, silently omitting later possessed nested
-keys that are only viewable via KEY_POS_VIEW.
-
-Resetting *nr_visited only in proc_keys_start() also makes key visibility
-depend on read() buffer sizes.  In particular, traverse() scans from
-offset 0 in a single start()..stop() section, so lseek() or pread() can
-omit keys that sequential reads emitted and shift file offsets.
-
-[Severity: Low]
-Does charging other users' unviewable keys to *nr_visited turn /proc/keys
-into a cross-user key count oracle?
-
-An unprivileged user can link a nested keyring graph (without view bits)
-of K visits per search and a depth-1 canary key with only KEY_POS_VIEW
-set.  Each lower-serial unviewable KEY_POS_VIEW key owned by another user
-or root then adds K to *nr_visited before the canary is reached.
-
-By varying K and checking whether the canary appears in /proc/keys, the
-user can count other users' and root's KEY_POS_VIEW keys below the
-canary's serial number, undermining the covert-channel protection of
-random serial assignment in key_alloc_serial().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230131743.1916=
--1-ihopenre@gmail.com?part=3D2
