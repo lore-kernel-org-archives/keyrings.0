@@ -1,113 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798660087;
-	b=Ft4+12++oR5tmta7VbnE17xYkWupQlxxNetFzT5pFISuaggbQw+5o2dzOCB5h5wvARJp
-	 iedGj6U6ed6VgS4yZ44hNCrskbdQ+CvMNDDXPLtraXZ7Qaj/UZAqesF2yMD3aC3BLkSMh
-	 EII/UhkBTtDO6acZFoKEKWk6ELZGmAJ+rX6ta0qrNgPDf+zCVyXhEj67l04uGJpdi1Gbh
-	 OCSpBClv5SPB33i7nD4UHtxYfhzXnj8fTGpE79DvPk3qRUtSE1EKFAluHz+WPWGMYgGJ3
-	 dFBNLaB0FFpe9OCKgLwq7QVtrtSO3wDPVm4jc9hR2atNHGJ8H/mLmU3gSbRzttpDB1Q==
+	t=1798660916;
+	b=K1lwkKx8rPQ8Rh3O7Qt1hBap2US7yasvDa3cyUdLXrqwIlBbrAJ5MuGgKerDMTCYdN0b
+	 NmJYaF8LmyNQCKHPc5GGAQSuvSbTgIzM+NrK+E1cyj5epeK5MfyOYpEZWiwMPqB6KEzWZ
+	 UOUFFjNyw3yJxCn04zktJWAP6ZWtqJstDoyIKoYqJH7+KSiAgQPXyp8oQAUfOs66v5ZJF
+	 abtFc/g4DSwSuFms2fufq8zOkoDhCRyBBC0IkZN/6r0GP4sHgxa2rbvwKkz3x85flQeoc
+	 qjrP0SaLz263BADHa2dmK/i1/kV4CCoGQIFCwShNdLO8BsDpTy1VIGPu+HfWD+oFptw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798660087;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=H3nvcGBa3Hei4vCxqLNKWPysgnlno+y6TL8EPgZVkrk=;
-	b=DP3UOxu+JKs7TUoqAuBaD8cqZ2buXWaCVw4B/f/pQRisojwP+z/ikWrrYeBD/CtpmT/E
-	 rHICrgxSUM27ZbObpozCH7J5aOJZGVb38BEWfVTu2lD5OfhXTR8EYTypGullsPata+9y3
-	 ZwfSD5bnWYRwWdVpXd1hOEWSMjwgIvXt6d5IrwK2BtSBrxvaUVrJgSQ9oaBISo1cl/ROh
-	 d5DxBGoHhPvZAo/ccrtqfuN7apqGGehmqOR/0Dafi5BDYhb9fcUBaGwNWO33G7gPvQl/L
-	 EPGcOOndh+3jXLyrrWvoF7s2FUJ4GWMYKu+yqRwYfIBm9ki3TLkJocUrk1VkOfxpe8w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798660916;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=waOhyQDNGsqG1K/+mulQAJgx/i1sZtw56oA/YXj+KSk=;
+	b=rTbutwG4r0NUIDm5J0yUjxKD1VnewVUGRrq6modn4z8ZwoBMd9T5qb/tzOBS0ZN2yW/b
+	 277eUBMMRKQ3HpTJwb3nTjCXhnuX6LSTNcghQrdaluyFT6p36lkBwI8OyxGWXkbLbAfLa
+	 Cd6tBzqrn6/m5Wdc4HD7CjE6elq/q1sNgS5M76cPr5KPR1npc9WU7io4Mop6mVzlziNu+
+	 myMekCXgv7Rf777eGjZRR3uFGCSZ/U/6efJDAqputRMkiO85sax3fmvyPj9g2svFwLzSC
+	 NgslB/y0zWlUPCPvvwOn8UBnF0QF+EmMc3xwK59vExE4V9P+n0JQpVFUmVxEDyp4tNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nU77djOx;
-	arc=none smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VMKBEfaN;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59B45606A690
-	for <keyrings@vger.kernel.org>; Wed, 30 Dec 2026 19:48:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59B45606A690
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31CC3606A685;
+	Wed, 30 Dec 2026 20:01:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nU77djOx
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4f157907a7dso2713781f8f.2
-        for <keyrings@vger.kernel.org>; Wed, 30 Dec 2026 11:48:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798660085; x=1799264885; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=H3nvcGBa3Hei4vCxqLNKWPysgnlno+y6TL8EPgZVkrk=;
-        b=nU77djOxdjJLUiDvC1GQ1zIDxgRya5ltKswztrYImisWhMwXPmq4R0FNiNrwMGiNu7
-         nfdHIyICvVYlbVg0PMC6pJ//580ieJKYK12Gd7hFCuPU2Tn979cqzIxclSAyO7yDO7fm
-         47iA+BAhOOdgOlsMXxZZdQ5fF47xUvryuVxrHBejbcN0J+JfzXRffIekWwdg6fKlE5xX
-         ijBjDR5RwE02k8yVoAjD569DawUk4e91bl4mPzlWQTa6stBqmA3appHVXA4iGWdoBiYC
-         YjRHmsfcuLcsaieI7uSL0NiAH23JZZkvrqbFPSDhsvE81B7m5lVrSgCK/fAsx9H3ZCkb
-         bBcw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798660085; x=1799264885;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=H3nvcGBa3Hei4vCxqLNKWPysgnlno+y6TL8EPgZVkrk=;
-        b=0ZJ+d3hbeofijVtR8iwJu6HePF3Cx9d5qfOO5DcrlAj+D5Se0oGPX0OJL/JbaMK6zD
-         gNggOo+SVGuE014UZAN99jd3rioq7HIm2MyZZHqwjvEyHnKVYEcV96WPIb5l+2kRrMHj
-         2W9FzWOfWa1+a1z1Gpq4l5C8+s4YDgqfFDMmA7/uvmkBmIi/hbc00Sy1hkn9carmg+ye
-         vOCvjfxpLVpON6Bs6ulWPKnpMGCgmoeW+pN9n0AV2Ko9SAx3I9ZbdYnJNxHRwKjgFO9N
-         YV0mCJeNxNs9aaEGTSEZtifi0mc9//KXT9L6Sj8c1mBL7j9OKPuq52eW6dnTMJVjqFDv
-         RBEQ==
-X-Forwarded-Encrypted: i=1; AL+hErFx9nXvQAfq1wlkw4jv3V4LNrOB8ESZgyzrytVTJqgWJhVTltPAgVA+mqI5+p04JtXEidfY+P6OSA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGEX4gW/FVbFJEygC5e8EISps9nYLANWFDMoG76AUzhQMWAOjLK
-	X20WnnMFuCTvjHzlBCmY4Bho+YBw3BQZP0UuNdXolyG1m4E43Vnf6IF1
-X-Gm-Gg: AZFdTZc5amigYv8IkkQr1RzPiTM1m74BMebz+wqI6P4XPNYMAq1MD2k2F2LtwTtyGZg
-	Q4g4aMcDRZUwNxZiNECi9GgBQ9iQ/c6Lt2KIQEi/JcwIh6jSfv+SlfZCeZeXnu4+7of9HaapzgL
-	QeBqNmX2q+tD6wPV58F9DvCaWagb5+7ZtEOTaPA3Lo5yBGkj9W73G9ILNWwE+sDDfxrAoSbvYfI
-	GAAKWrFgUNFBUAH2hrVzYCKIzy5lcrLCjvmjgJ2z+w5Nmg9/qqgVOR1/2aCiwm99r9yEnnQJq0s
-	nlFY/HIux9LZBkqXZ0efzEKafmYh99d9KSf3te9hZVTKspVvjAL0B808JzIfPlgqJ65lJN4F/DP
-	73a907t+UkrAIURQE+QKAuM6KV3pexYPJspErYozJrpBisu74JLHRsr1vRiJdkNdznVybLIltah
-	27+yrDmSm8P8GCiv2nT1r6C/bD2AmNniCGEbZD72gvmuP3NcCmgHjCha52bF7ulCsunr9NTjdpJ
-	QVtWz6vVe+FoxKiz/0/zVT0Jwi4YAK/8qOxya1UMuGLqHdg4irdNfkfDWx6d+iqd4mDTRNL0kiK
-	orPHTMwXDDNkZ299vxGRpiaS2STNrmxFez8grfO+xb+xob465EBwwo1SbTPJtqXAtPdp/Jyqed+
-	OChJ2qGfAtZR6KlbeLnykeSheBXsOupUW0USizCfZqJ8l
-X-Received: by 2002:a05:6000:471c:b0:4a7:b365:19df with SMTP id ffacd0b85a97d-4f00e0e021bmr50047787f8f.35.1798660084803;
-        Wed, 30 Dec 2026 11:48:04 -0800 (PST)
-Received: from nixos ([2a0d:e487:6ef:7157:76c6:b8a2:cffe:8619])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff8a077ccsm59248468f8f.26.2026.12.30.11.48.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 11:48:04 -0800 (PST)
-From: Titouan Ameline de Cadeville <titouan.ameline@gmail.com>
-To: netdev@vger.kernel.org,
-	linux-nfs@vger.kernel.org,
-	keyrings@vger.kernel.org,
-	David Howells <dhowells@redhat.com>,
-	Jarkko Sakkinen <jarkko@kernel.org>,
-	Trond Myklebust <trondmy@kernel.org>,
-	Anna Schumaker <anna@kernel.org>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: linux-kernel@vger.kernel.org,
-	Wang Lei <wang840925@gmail.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Jeff Layton <jlayton@kernel.org>,
-	Benjamin Coddington <bcodding@hammerspace.com>,
-	Steve French <stfrench@microsoft.com>,
-	Thorsten Blum <blum@kernel.org>,
-	BINAND Nicolas <nibi8z@proton.me>,
-	Titouan Ameline de Cadeville <titouan.ameline@gmail.com>
-Subject: [PATCH v3 2/2] NFSv4: reject id_resolver keys not requested by the idmapper
-Date: Wed, 30 Dec 2026 20:47:43 +0100
-Message-ID: <20261230194743.427843-3-titouan.ameline@gmail.com>
-X-Mailer: git-send-email 2.51.2
-In-Reply-To: <20261230194743.427843-1-titouan.ameline@gmail.com>
-References: <20261229001646.338502-1-titouan.ameline@gmail.com>
- <20261230194743.427843-1-titouan.ameline@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VMKBEfaN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29C241F000DA;
+	Wed, 30 Dec 2026 20:01:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798660916;
+	bh=waOhyQDNGsqG1K/+mulQAJgx/i1sZtw56oA/YXj+KSk=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=VMKBEfaN1Vzhmw7NZnz1ZitAaoWb1N90BAU5fH8hPbF+WVhf0WsZBzESn1Ne0r9a3
+	 nikHmp1b8uKOusHxiF0MiLT1RMwlCIpajeMHG9RjVd4U2tr52eVA6m+JbVOwgb9BtW
+	 93mcYPwGCIrPwE1IYtmasVfyaj03gyBoqI/K5siJcDT57aZ0pYjJSAq6/Keb5JltPS
+	 RPIhoCGhAMC7qUUFMd3UtjcjyWpPuNGdeKHn43SIKcUgWzMPoLmMZ7eSozHTcEZKeK
+	 BdL2qLoZ/+3Xb4KxLvmIoMogx5cECvkPkDPXrkPce6lmzvMxqt2/uMCBGAxKvOnDyD
+	 Zbz92h70KY5mQ==
+Subject: Re: [PATCH 1/2] keys, dns: reject dns_resolver keys not requested by
+ the kernel
+From: netdev-bot+sashiko@kernel.org
+To: titouan.ameline@gmail.com
+Cc: dhowells@redhat.com, jarkko@kernel.org, trondmy@kernel.org,
+ anna@kernel.org, sfrench@us.ibm.com, jlayton@kernel.org, wang840925@gmail.com,
+ bjschuma@netapp.com, bcodding@hammerspace.com, blum@kernel.org,
+ tim.bird@sony.com, x-professor@outlook.com, keyrings@vger.kernel.org,
+ linux-nfs@vger.kernel.org, netdev@vger.kernel.org, nibi8z@proton.me,
+ kuba@kernel.org
+Date: Wed, 30 Dec 2026 20:01:54 +0000
+Message-ID: <179866091476.2435140.16459406068891770223@kernel.org>
+In-Reply-To: <20261229000331.333645-1-titouan.ameline@gmail.com>
+References: <20261229000331.333645-1-titouan.ameline@gmail.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -117,76 +66,195 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-The id_resolver key type has exactly the same shape as dns_resolver. No
-vet_description() and no ->request_key(), so an unprivileged task can
-create an id_resolver key with a description it chooses, and the kernel
-runs /sbin/request-key for it.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issue(s) to consider.
 
-This patch is more defense in depth of the same kind of patterns !
+Critical: 0 · High: 1 · Medium: 0 · Low: 3
 
-Did the same as first patch about publish cache credentials before 
-registering the key type so the new vet_description cant observe a 
-NULL cache during module load
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Fixes: 955a857e0626 ("NFS: new idmapper")
-Reported-by: BINAND Nicolas <nibi8z@proton.me>
-Signed-off-by: Titouan Ameline de Cadeville <titouan.ameline@gmail.com>
----
- fs/nfs/nfs4idmap.c | 18 ++++++++++++++----
- 1 file changed, 14 insertions(+), 4 deletions(-)
+- [High] The fix does not close the bug class described in its commit
+  message.
+- [Low] Documentation/networking/dns_resolver.rst still says, under
+  "Reading DNS Keys from Userspace", that dns_resolver keys can be read…
+- [Low] The commit has no Signed-off-by from its author, Titouan Ameline
+  de Cadeville.
+- [Low] dns_resolver: data race on dns_resolver_cache during
+  init_dns_resolver()
 
-diff --git a/fs/nfs/nfs4idmap.c b/fs/nfs/nfs4idmap.c
-index f629c397557d..48507091ef13 100644
---- a/fs/nfs/nfs4idmap.c
-+++ b/fs/nfs/nfs4idmap.c
-@@ -183,8 +183,16 @@ static int nfs_map_numeric_to_string(__u32 id, char *buf, size_t buflen)
- 	return snprintf(buf, buflen, "%u", id);
- }
- 
-+static int id_resolver_vet_description(const char *description)
-+{
-+	if (current_cred() != id_resolver_cache)
-+		return -EPERM;
-+	return 0;
-+}
-+
- static struct key_type key_type_id_resolver = {
- 	.name		= "id_resolver",
-+	.vet_description = id_resolver_vet_description,
- 	.preparse	= user_preparse,
- 	.free_preparse	= user_free_preparse,
- 	.instantiate	= generic_key_instantiate,
-@@ -217,6 +225,11 @@ int nfs_idmap_init(void)
- 		goto failed_put_cred;
- 	}
- 
-+	set_bit(KEY_FLAG_ROOT_CAN_CLEAR, &keyring->flags);
-+	cred->thread_keyring = keyring;
-+	cred->jit_keyring = KEY_REQKEY_DEFL_THREAD_KEYRING;
-+	id_resolver_cache = cred;
-+
- 	ret = register_key_type(&key_type_id_resolver);
- 	if (ret < 0)
- 		goto failed_put_key;
-@@ -225,15 +238,12 @@ int nfs_idmap_init(void)
- 	if (ret < 0)
- 		goto failed_reg_legacy;
- 
--	set_bit(KEY_FLAG_ROOT_CAN_CLEAR, &keyring->flags);
--	cred->thread_keyring = keyring;
--	cred->jit_keyring = KEY_REQKEY_DEFL_THREAD_KEYRING;
--	id_resolver_cache = cred;
- 	return 0;
- 
- failed_reg_legacy:
- 	unregister_key_type(&key_type_id_resolver);
- failed_put_key:
-+	id_resolver_cache = NULL;
- 	key_put(keyring);
- failed_put_cred:
- 	put_cred(cred);
+--
+
+keys, dns: reject dns_resolver keys not requested by the kernel
+
+This commit adds a ->vet_description() hook to the dns_resolver key type so
+that keys can only be created under the private dns_resolver_cache
+credentials. The aim is to stop unprivileged processes in an isolated network
+namespace from using request_key(2) or add_key(2) to trigger the
+/sbin/request-key upcall in the initial network namespace.
+
+> Fixes: 1a4240f4764a ("DNS: Separate out CIFS DNS Resolver code")
+> Reported-by: BINAND Nicolas <nibi8z@proton.me>
+
+[Severity: Low]
+This isn't a code issue, but the commit message has no Signed-off-by line
+from the patch author. The trailers shown above are the complete block.
+
+Could the patch be resent with the sign-off, as described under "Sign your
+work - the Developer's Certificate of Origin" in
+Documentation/process/submitting-patches.rst?
+
+> diff --git a/net/dns_resolver/dns_key.c b/net/dns_resolver/dns_key.c
+> index c12bf47d63636..68def1b7596e2 100644
+> --- a/net/dns_resolver/dns_key.c
+> +++ b/net/dns_resolver/dns_key.c
+
+[ ... ]
+
+> @@ -34,6 +35,13 @@ const struct cred *dns_resolver_cache;
+>  
+>  #define	DNS_ERRORNO_OPTION	"dnserror"
+>  
+> +static int dns_resolver_vet_description(const char *description)
+> +{
+> +	if (current_cred() != dns_resolver_cache)
+> +		return -EPERM;
+
+[Severity: Low]
+Does this read of dns_resolver_cache race with the assignment in
+init_dns_resolver() when dns_resolver is built as a module?
+
+init_dns_resolver() registers the key type first and only sets the
+pointer afterwards, with no lock held:
+
+net/dns_resolver/dns_key.c:init_dns_resolver() {
+    ...
+	ret = register_key_type(&key_type_dns_resolver);
+	if (ret < 0)
+		goto failed_put_key;
+    ...
+	dns_resolver_cache = cred;
+    ...
+}
+
+Once register_key_type() drops key_types_sem, add_key(2) or
+request_key(2) on another CPU can look up the type and reach the new
+hook:
+
+  key_alloc()
+    type->vet_description()
+      dns_resolver_vet_description()
+        reads dns_resolver_cache
+
+The reader holds key_types_sem for read, but the writer holds nothing at
+that point, so the two plain accesses are unordered and KCSAN can report
+a data race. Before this patch none of the key type callbacks looked at
+dns_resolver_cache, so the ordering in init_dns_resolver() didn't
+matter.
+
+The practical impact looks small. The hook only compares the pointer and
+never dereferences it, and a userspace task's credentials match neither
+NULL nor the new cred, so the caller should get -EPERM either way.
+
+Could init_dns_resolver() finish setting up cred and assign
+dns_resolver_cache before calling register_key_type(), and reset it to
+NULL on the registration failure path? The store would then be ordered
+before the up_write(&key_types_sem) that makes the type visible.
+
+[Severity: High]
+Can an unprivileged process in its own user, mount and network namespaces
+still reach the upcall in the initial namespaces through dns_query()?
+
+The check in dns_resolver_vet_description() passes for every in-kernel
+caller, because dns_query() installs these credentials itself:
+
+net/dns_resolver/dns_query.c:dns_query() {
+    ...
+	scoped_with_creds(dns_resolver_cache)
+		rkey = request_key_net(&key_type_dns_resolver, desc, net, options);
+    ...
+}
+
+Some callers pass a hostname that comes from mount parameters, and those are
+parsed before mount_capable() is checked. With kafs available, for example:
+
+  fsopen("afs")
+  fsconfig(FSCONFIG_SET_STRING, "source", "%attacker.example.com:vol")
+    vfs_fsconfig_locked()
+      vfs_parse_fs_param()
+        afs_parse_source()
+          afs_lookup_cell()
+
+and then, from the cell manager work that afs_lookup_cell() waits for:
+
+  afs_manage_cell()
+    afs_update_cell()
+      afs_dns_query()
+        dns_query(cell->net->net, "afsdb", cell->name, ...)
+
+fsopen() only needs may_mount(), which CLONE_NEWUSER plus CLONE_NEWNS
+satisfies. In the fsconfig() path, mount_capable() is only called from
+vfs_cmd_create().
+
+Legacy mount(2) has the same ordering. do_new_mount() parses the source and
+the mount data first, and only then does:
+
+	if (!err && !mount_capable(fc))
+		err = -EPERM;
+
+so the lookup has already run by the time -EPERM is returned.
+
+The result also looks readable by the caller. On success the resolved
+addresses appear in /proc/net/afs/<cell>/vlservers, which is mode 0444. On
+failure, different lookup outcomes give different fsconfig() errors.
+
+ceph_dns_resolve_name() appears to be a second route, using the Ceph source
+and mon_addr parameters when CONFIG_CEPH_LIB_USE_DNS_RESOLVER is enabled.
+
+Does this leave open the channel out of a network-less sandbox that the
+commit message describes? Would it need a check on the originating namespace
+or capability in dns_query() or its callers, or an upcall confined to the
+requesting network namespace?
+
+> +	return 0;
+> +}
+> +
+
+[ ... ]
+
+> @@ -309,6 +317,7 @@ static long dns_resolver_read(const struct key *key,
+>  struct key_type key_type_dns_resolver = {
+>  	.name		= "dns_resolver",
+>  	.flags		= KEY_TYPE_NET_DOMAIN | KEY_TYPE_INSTANT_REAP,
+> +	.vet_description = dns_resolver_vet_description,
+
+[Severity: Low]
+Should Documentation/networking/dns_resolver.rst be updated along with this
+hook? Under "Reading DNS Keys from Userspace" it still says:
+
+    Keys of dns_resolver type can be read from userspace using keyctl_read() or
+    "keyctl read/print/pipe".
+
+With this hook in place, only keys created through dns_query() can exist.
+construct_alloc_key() gives those keys Read for a possessor only:
+
+	perm |= KEY_USR_VIEW;
+	if (ctx->index_key.type->read)
+		perm |= KEY_POS_READ;
+
+dns_query() then adds only KEY_USR_VIEW, and init_dns_resolver() gives
+userspace only View and Read on the .dns_resolver keyring, so ordinary
+processes, including root, can't gain possession through it.
+
+The documented read worked in practice for keys that userspace had created
+itself, and those are now rejected with -EPERM.
+
+Could the document say that userspace can no longer create keys of this type,
+and that the read described there no longer works for ordinary processes?
+
 -- 
-2.51.2
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261229000331.333645-1-titouan.ameline%40gmail.com
