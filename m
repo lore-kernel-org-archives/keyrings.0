@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798636756;
-	b=hnL5FZrOcz0LqXU8WSjQmt0wBgTD79jKaTRCp+1VefF/xCsYtfV/lQFrVHQ1S2VKl+MY
-	 YWrfe9hXRVZTlTpDZ1FOFltGz9fWe4+upQTiqDkEJ1JXWaeLIDPbBb79vD4TDAh3Tql+k
-	 asawK9kNX3fyeZNs2yNjTCVazPVORJDxagI+jBjMbNvdd0xIlQyrCHVuhClDvzNKyPWAO
-	 NKWu4ES2eh+dgHpLMyImeuNBknOaB+tA74TbCb2Y/93e7BA2TYCL0qxDLJlxU/MfyMkoB
-	 ENHGxlpVVKsbbqPtXlRKOMrDcGIYGlNcUCGZoqK9Byq24bpGfPFK1ksCFm0VXdYjykw==
+	t=1798636763;
+	b=s3a93yZWf+cRfJWSy3wgRUpShbrXe6g7XdFnJTz0m3IsDE2Y+AF0ktmXMLMJZHN4BXq8
+	 aLt10JtxBR+yI1gLY6tZxu1Ov4bjYwpy6XHnShYNqg+Hwci+lpN14h6FTaqCZNO2N220p
+	 rXPhE6JN8jR/Dxp/0aseNYnhxqgLcuV4z0yhU2CKdBsOak5aYwjBNxxrPXPPXz1BUVB39
+	 qXUcIVhhpkI4HzfDdFSexkLW+AFgE3vxj28FhG+A4e+V4HYBW7zQtzVq7NWWPOWKgh5rG
+	 9gT1fD1yJnJiI6ZGbaLSQWosAtUPGtRWUuctDy7cOlyvKUYcLOLUy9vUb1R4IN6TdJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798636756;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798636763;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=A/1adu4QO2hKOHrajQ57J19+7FZxSKfHeOPlYjNjgoc=;
-	b=22m+smlBntJ9Ll0Fx+BdJf6MivgLMGbaJBKsHalGmuX7J2N6biTXTVw7fhZh802wAzPb
-	 ICjZZSqbmQaW/tUgxT+laAWGU4pGBmT0AdGeAC/9IUwJYF3wnH19U1/qnWx8kTfA5OhO8
-	 8732fQT0TSgvqtWegx048ZotKX9e7PyvkuvzCWCijyOai6k8TeuqqCt95EJ82DGN+lKHK
-	 QxIq//CJs6jWxdPdCsnVqWOTa8Cmk8BcYghJLNvOUq5V39dJUUIuAv/TmP7bblL99or3u
-	 eFIiKjsOvDpmf3ZUR+22TOCyI4gQz0JiiKtRp/ba7ixuQh64FCNjWQb6KQ/bvkjLgMQ==
+	bh=gVmokEY5b2gVM+EOifDajE+Kp9Rc8Vv8LHzAzPPXUdc=;
+	b=ZVXCxyXzrw8BXXWQGbQa0RIx2aC9uheZQfgKl3B3D8kovbPOAwzUpLwiCjLlrqxBntLL
+	 FmSpQY8OPpCXFhZtK9M+aI1BYvRJX4O5m1/bIx/Cu9fHdK6pABFp79urxD0mSjuDamj/E
+	 8/cQCw84uQ2Jsz+VEEgS6w1H/RtFOdIRxb4Uic/dXJvMjjOLBsy58vSUyUpD61MoE0Qil
+	 B8ExvcyCO+hKSxxL9UZPy4C7yOGAvi0oIZwvjjPYCUlPc8AQPHT06bkEzII65zSgj+WaO
+	 OhFtshDSJmPveA18meBOMI1PYHuifvSPGsoWGUjTY4oJ5fd4+XZ+98/KIc9qIxNr14Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=05bG71hk;
-	arc=none smtp.remote-ip=209.85.214.169
-Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Hyd6i+9W;
+	arc=none smtp.remote-ip=209.85.214.172
+Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A266606A682
-	for <keyrings@vger.kernel.org>; Wed, 30 Dec 2026 13:19:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A266606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A5C3606A31F
+	for <keyrings@vger.kernel.org>; Wed, 30 Dec 2026 13:19:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A5C3606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=05bG71hk
-Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f7607efdb3so63892555ad.3
-        for <keyrings@vger.kernel.org>; Wed, 30 Dec 2026 05:19:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Hyd6i+9W
+Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f7656669f6so41959565ad.3
+        for <keyrings@vger.kernel.org>; Wed, 30 Dec 2026 05:19:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798636756; x=1799241556; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798636762; x=1799241562; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=A/1adu4QO2hKOHrajQ57J19+7FZxSKfHeOPlYjNjgoc=;
-        b=05bG71hk5Q9P2OXEMmjU5T0z1mdXq5EmYPowWYkVF1O9qP3UqVGqK4+0jxRTdFZor9
-         iK7fJhG1nVlPvlctUMVPBJbGHDejqiG9MxIXXOq2owKaBTDvHyHGEIH0w0+5IGtlo7xT
-         CozK5lZh2/eBbzS2/d0Q+v5ZAk+ty2Su32HFhrHd/sxQWpNUHOzAjkvoU37Rf8hH21GS
-         vX7M1Zr995fMs+cxMZgiXQHLJbwEa4aZdUii2F5Io9E8ayDuF9y0in/kM2I33fahAho6
-         /YWkIuVcL4r+iKgV6DRa5AxFptf9VEp1gd4BICSXGu9LQ3gVLGpflfvBQ6sD0Bt+LiAA
-         tRrQ==
+        bh=gVmokEY5b2gVM+EOifDajE+Kp9Rc8Vv8LHzAzPPXUdc=;
+        b=Hyd6i+9WP3eE2aLnvproP/NHR1S3cV2YAGAE2veNckfChnjoc+cEnyh5c5naA34Gtp
+         jSuKh821F/pu+BdCvC3Bb0htiTJEBwFasJki/DfDNvQz+8j1GAcO9jtvhwZFhDTxQfjT
+         VNSdSUlVnVcj0Xd89l2b4DpO6VmGBq49egeDInKq6n909SR34r3Y6pe7wYC821nIHrdK
+         MEATS9Ihs8sjtx0/ogHNVXpQZRcwgs7bpd64724EhV5XKJYURk+81J1g18NwGgpL0HkD
+         CokYcZgQ1HVqkZjAhoFfoo6r76VP9tkc0tkNNYCD0b5HXKoIAoqGU3X1aP9FslT7Pt5Q
+         C5Sg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798636756; x=1799241556;
+        d=1e100.net; s=20260707; t=1798636762; x=1799241562;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=A/1adu4QO2hKOHrajQ57J19+7FZxSKfHeOPlYjNjgoc=;
-        b=0VXhGnWbFM0dql3o6TfcWYFzZX887s8bXl7F//khzO4opvsVjmFh3bfvYE5NauTaaN
-         qq+Uyo1AZQBSlxNodwDPVNBG6E1FzKfqTN8yym3PbWZEXz7laHfOxIAd8v1Ca8jEw5rF
-         3PolTitCWgHLztEIWfoJVU0zIgS8pXZRirUFbXUHVyGTTdjqsHff5NO130brVXytOgBr
-         YGpvxSwaWYTzMlnUPbL3MMERR5MhiMOheEsWiTR+j/7qT4GvYBzuS9gCrX4tyLHuEZLD
-         61Bnrwondx027Gey8WqULRHYR155a9OyusRSjkdrSw3DsdmpY+GlhFoD/HEpFXaG+2j+
-         7oRA==
-X-Forwarded-Encrypted: i=1; AL+hErEUY1M3QrGcGfFGYR1tgR1mWtvvkluB4yAivMasbJYt4sx3qbihCQ4YBPL+LBltCLmOPPTA25sTVA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uH8lPY72u6WNeL/A7qoLBIb8XfT+dRBSWv29N8krX9x/+tL8fNt
-	hJe8269YrrLbG+oDTW00lQwiPYsb1OP6w9q4uEJky9KBTtv33TXKajsq
-X-Gm-Gg: AZFdTZcH5tJSQaq/b3iX1QjkLcgEjVJdtR+U5bjid0aJJXF4FSbHBib3IPPegDpBEig
-	HptTtHn2mk2G+kycKN20WxH8x1Zjp9w4IbZe4wc8cvP1azt9Iugp/+TXuRrE7knJ6ejfhGCMDav
-	I0h8UCjs8MSsr48HuDgpbCCrAmKKtqR1WytnYhqlBCxVJzO90iz6bIroM0wCsouatK4YcdO0MZM
-	IMc5iIZ8em+Kb27fPKkouw/aOFh8Q3w1LRLADOg1qqzyOFBvb6iG6X6qEmlF8M2R50kCbQTmqk+
-	nwB+8xxSewHGfK77yjIBG8BKVFfOq7E3wmA+H5ETz79SrOOMJSBVPqIiL0HBDo27lZBtvMlBJWJ
-	mw3uNgGzJySE0xmXh4Bzl7NvXwATlxu5ENaTlURKlaKR9vYUYbvcv1mooz3BuIoeVl/KMTxDBXX
-	vckp9ZP5Ye+/Brbeym/n7UHP09sB3d7rpxPQOkM1ydE00F40kfIpt1Ll9ejfWUdwqtCbKwXS5m8
-	EHFghexrwqcvhxiYKaAYBp/IfbyqptNGN/dJp3WLUpUQ+N8GY8V0QLvfOBgufQvw9Rp2pk3HBtg
-	b6e+SXlfyE9OJgV9jtFTtbyzkBtlq2RBFm8CgiTNJWuQB03IVT/gNwEu1fUTEGpXRd1hv2bcRKR
-	UTXSvvA5TBG9i7g60ysoxgykc+hz5BKTg+iu9Pv4WpXP8NnrRzHOL4UevjOwmUFagbxXefyapv+
-	t7UQAP6EXTexJ1vc2/M0cVFadO
-X-Received: by 2002:a17:902:f789:b0:2e9:9522:ed3a with SMTP id d9443c01a7336-2f772325c26mr211709235ad.22.1798636755676;
-        Wed, 30 Dec 2026 05:19:15 -0800 (PST)
+        bh=gVmokEY5b2gVM+EOifDajE+Kp9Rc8Vv8LHzAzPPXUdc=;
+        b=NW0MidF7DTaQcjMPukgbVrUrj8NkTiWB6Hp9IBY7GbkgOFhDoY+RZQ6VPCW7y5my7T
+         xpUPjoTuJuq2y8Uo1kvJRK91TRGPubAW7ZFiq+wUyX8bn9P+HO623XB260IKisZErm21
+         HCdTh76mprLsA8ON4lWE2IYd/aXpPMMN0Z1CUg5oDtJkswP6x05rR+og3RZbrEIuWq/E
+         Pz1uw/LHZhXDKs7aM3U7UWkPie9ID3Hm0yTc9mK1iqu8uyV/DQpxzY6p8QnLZ46h0+So
+         qj1NrUK2TtC8zDXpetDyxetJz18pA7VbBnPTtdpdXnHon1LrBFkiFcEoep9GgefGl9ZA
+         9p6A==
+X-Forwarded-Encrypted: i=1; AL+hErFT14STs+MgOlTN8IGVMvDcWKUytyZSjuzF7HZze52wyiqzwsWXB9zeHb6Ixb6p1ekZm0uVxS9Jjw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEEF0gbODCFV0ANb2qKABoJbJ1DZ2+VEMtSGAIhPXCGMHA2fr5L
+	KaADXPFHzf43UzjYFLqPIkfhY2A5hSH6yKMFk1ELP86gam88wp+i/Mub
+X-Gm-Gg: AZFdTZfEfs00RDemj0PuhyoQYeoNw+OTOB4LbZVCG/0Vb32NvDyed62vjpkU8eN2AbC
+	nihDNiJL2RQn2OzF1WpKQ77VecnOWTF7HkPmydMhvzsmeTkB1k3Alo20z/ddn81E574NpM20OQy
+	gELwMQ+Z4PI1toqMSyAOFKT1GQHNkaRAIlY3+59AUNzN6LG+fXrK4xfqPyckAe3+lhbul6KWb9u
+	U2hjjp8MflOuX3KEnQuB9ge8LTIPCfOpDl/WPmUk9Uo0WISd4aVcb5yeSqAyOAAEmMBUCwGtvsI
+	zgXeUs7kDsafOA/RgmCTVbfZIXI6mIpakWa6qdECtYNvk02/RuiyRRmSbbEDgPFmW/o9tz6v6wl
+	ZY4ckoLdmbHKTTCPlRuBsf78oSXTA/YlFrIgZ/BWeM4CRNBvQwuo6845HN6vDiVUHKr4KtNEJGq
+	j9RagTklfyjW13NxITm7dO266MZvCGNaRYVm6o1DdZnzgJdcIUKBf5eG9lsxVXl+i1fJM4ghUua
+	RK6bn/whp8RKJR/TXuuwjWfXo5UiyMlkuDrw0TlSbyc1VEGXnuhv9RpzA9cqEO2hOAmdMv75krv
+	NFuGJUKzRHjInFn05sylX4O5Kg8aASqEetoIncg3KtzwsbikuHKSYQxho986d3Dqs0DzRJBc270
+	UB6hMdHBWMaeCi2s7d4TemUshbkMtCFORMU8QbQzJUqy6CIhN4OiSNHmYWbRrBRlc+xkU2Eo6Kw
+	Nfy1k=
+X-Received: by 2002:a17:902:f651:b0:2f7:1d68:7995 with SMTP id d9443c01a7336-2f772110aa4mr206317255ad.10.1798636762257;
+        Wed, 30 Dec 2026 05:19:22 -0800 (PST)
 Received: from localhost.itotolink.net ([42.117.110.163])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f598647f55sm221730825ad.72.2026.12.30.05.19.12
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f598647f55sm221730825ad.72.2026.12.30.05.19.17
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 05:19:15 -0800 (PST)
+        Wed, 30 Dec 2026 05:19:21 -0800 (PST)
 From: Lee Seong Hyeon <ihopenre@gmail.com>
 To: dhowells@redhat.com,
 	jarkko@kernel.org
@@ -90,9 +90,9 @@ Cc: paul@paul-moore.com,
 	linux-security-module@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v2 1/2] KEYS: limit the number of links a nested keyring search looks at
-Date: Wed, 30 Dec 2026 20:17:42 +0700
-Message-ID: <20261230131743.1916-2-ihopenre@gmail.com>
+Subject: [PATCH v2 2/2] KEYS: limit the total search work while listing /proc/keys
+Date: Wed, 30 Dec 2026 20:17:43 +0700
+Message-ID: <20261230131743.1916-3-ihopenre@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261230131743.1916-1-ihopenre@gmail.com>
 References: <20261230131743.1916-1-ihopenre@gmail.com>
@@ -107,121 +107,78 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-search_keyring_tree() limits how deep a search goes, but not how much work
-it does. A keyring that is linked from several parents is searched again
-through each of them, so the work can grow exponentially with the depth.
-The search runs under rcu_read_lock() and does not check for signals.
+For each key that its possessor may view, proc_keys_show() searches the
+keyrings of the reader to find out whether the reader possesses the key.
+This happens with key_serial_lock held. Keys that the reader may not view
+produce no output, so the lock can be held over any number of them.
 
-An unprivileged user can build such a tree within the default key quota.
-On 7.4.0+ in a VM with 2 vCPUs, a single request_key() call then ran for
-about 25 s and triggered an RCU stall warning. The task ignored SIGKILL,
-and another task bound to the same CPU did not run until the search ended.
+The limit on a single search does not help much here, because it applies
+to each key separately. With 130 such keys and a large tree of nested
+keyrings, reading /proc/keys still took more than a second in a VM with
+2 vCPUs, and nobody else can allocate or look up a key during that time.
 
-Count the links that the search looks at and fail it with -ELOOP after
-2^18 of them. Count links to revoked keyrings and to keyrings without
-search permission as well, and all keys in a keyring if the key type needs
-an iterative search. Skipping those is cheap, but it can be repeated just
-as often.
+Share one limit between all searches done under the same key_serial_lock
+section. Once it is used up, only keys linked directly to the thread,
+process or session keyring are still recognised as possessed. The others
+are listed only if the reader may view them without possession.
 
-Let all keyrings searched by one search_process_keyrings_rcu() call share
-the limit. Report -ELOOP from there even if another keyring was searched
-without finding a match. Otherwise request_key() would treat the key as
-missing and go on to construct a new one.
+With this change the same read takes less than 10 ms.
 
-keyring_detect_cycle() uses the same search, so linking a keyring whose
-own tree exceeds the limit now fails with -ELOOP. In a tree over the
-limit, a key may not be found even though it is linked. Reaching 2^18
-links without linking keyrings repeatedly takes far more keys than the
-default quota of 200 allows a non-root user.
-
-With this change the call above returns -ELOOP within 10 ms.
-
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Fixes: 06ec7be557a1 ("[PATCH] keys: restrict contents of /proc/keys to Viewable keys")
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Seong Hyeon <ihopenre@gmail.com>
 ---
- security/keys/internal.h     |  2 ++
- security/keys/keyring.c      | 15 +++++++++++++++
- security/keys/process_keys.c |  6 ++++++
- 3 files changed, 23 insertions(+)
+ security/keys/proc.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/security/keys/internal.h b/security/keys/internal.h
-index 4cf6b8070..b29c56527 100644
---- a/security/keys/internal.h
-+++ b/security/keys/internal.h
-@@ -134,6 +134,8 @@ struct keyring_search_context {
+diff --git a/security/keys/proc.c b/security/keys/proc.c
+index aea06a74d..91e793f4c 100644
+--- a/security/keys/proc.c
++++ b/security/keys/proc.c
+@@ -44,7 +44,8 @@ static int __init key_proc_init(void)
+ {
+ 	struct proc_dir_entry *p;
  
- 	/* Internal stuff */
- 	int			skipped_ret;
-+	unsigned int		nr_visited;	/* Links charged to this search */
-+	bool			too_many;	/* Search was cut short */
- 	bool			possessed;
- 	key_ref_t		result;
- 	time64_t		now;
-diff --git a/security/keys/keyring.c b/security/keys/keyring.c
-index 5080047ae..d45c207db 100644
---- a/security/keys/keyring.c
-+++ b/security/keys/keyring.c
-@@ -31,6 +31,12 @@
-  */
- #define KEYRING_SEARCH_MAX_DEPTH 6
+-	p = proc_create_seq("keys", 0, NULL, &proc_keys_ops);
++	p = proc_create_seq_private("keys", 0, NULL, &proc_keys_ops,
++				    sizeof(unsigned int), NULL);
+ 	if (!p)
+ 		panic("Cannot create /proc/keys\n");
  
-+/*
-+ * A keyring can be reached through many paths, so the depth limit alone does
-+ * not bound the search.  Bound the number of links it looks at as well.
-+ */
-+#define KEYRING_SEARCH_MAX_VISITS (1U << 18)
-+
- /*
-  * Keyrings are inserted at the head of @list, other keys at the tail, so
-  * recursive search can stop at the first non-keyring.
-@@ -621,6 +627,7 @@ static int search_keyring(struct key *keyring, struct keyring_search_context *ct
- 		return ctx->iterator(key, ctx);
- 	}
+@@ -113,8 +114,10 @@ static void *proc_keys_start(struct seq_file *p, loff_t *_pos)
+ 	__acquires(key_serial_lock)
+ {
+ 	key_serial_t pos = *_pos;
++	unsigned int *nr_visited = p->private;
+ 	struct key *key;
  
-+	ctx->nr_visited += keyring_nr_links(keyring);
- 	return keyring_iterate(keyring, ctx->iterator, ctx);
- }
++	*nr_visited = 0;
+ 	spin_lock(&key_serial_lock);
  
-@@ -659,6 +666,14 @@ static int search_keyring_tree(struct key *keyring,
- 			return -ELOOP;
- 		}
+ 	if (*_pos > INT_MAX)
+@@ -154,6 +157,7 @@ static int proc_keys_show(struct seq_file *m, void *v)
+ {
+ 	struct rb_node *_p = v;
+ 	struct key *key = rb_entry(_p, struct key, serial_node);
++	unsigned int *nr_visited = m->private;
+ 	unsigned long flags;
+ 	key_ref_t key_ref, skey_ref;
+ 	time64_t now, expiry;
+@@ -176,11 +180,14 @@ static int proc_keys_show(struct seq_file *m, void *v)
  
-+		/* Charge for keyrings that get skipped below, too. */
-+		if (ctx->nr_visited >= KEYRING_SEARCH_MAX_VISITS) {
-+			ctx->too_many = true;
-+			ctx->result = ERR_PTR(-ELOOP);
-+			return -ELOOP;
-+		}
-+		ctx->nr_visited++;
-+
- 		if (!(ctx->flags & KEYRING_SEARCH_NO_CHECK_PERM) &&
- 		    key_task_permission(make_key_ref(key, ctx->possessed),
- 					ctx->cred, KEY_NEED_SEARCH) < 0)
-diff --git a/security/keys/process_keys.c b/security/keys/process_keys.c
-index c878a5f8d..1e62078ae 100644
---- a/security/keys/process_keys.c
-+++ b/security/keys/process_keys.c
-@@ -526,6 +526,10 @@ key_ref_t search_process_keyrings_rcu(struct keyring_search_context *ctx)
- 	struct request_key_auth *rka;
- 	key_ref_t key_ref, ret = ERR_PTR(-EACCES), err;
- 
-+	/* all the keyrings searched below share one limit */
-+	ctx->nr_visited = 0;
-+	ctx->too_many = false;
-+
- 	key_ref = search_cred_keyrings_rcu(ctx);
- 	if (!IS_ERR(key_ref))
- 		goto found;
-@@ -557,6 +561,8 @@ key_ref_t search_process_keyrings_rcu(struct keyring_search_context *ctx)
- 	/* no key - decide on the error we're going to go for */
- 	if (err == ERR_PTR(-ENOKEY) || ret == ERR_PTR(-ENOKEY))
- 		key_ref = ERR_PTR(-ENOKEY);
-+	else if (ctx->too_many)
-+		key_ref = ERR_PTR(-ELOOP);
- 	else if (err == ERR_PTR(-EACCES))
- 		key_ref = ret;
- 	else
+ 	/* determine if the key is possessed by this process (a test we can
+ 	 * skip if the key does not indicate the possessor can view it
++	 * - key_serial_lock is held over many keys, so they share one limit
+ 	 */
+ 	if (key->perm & KEY_POS_VIEW) {
++		ctx.nr_visited = *nr_visited;
+ 		rcu_read_lock();
+ 		skey_ref = search_cred_keyrings_rcu(&ctx);
+ 		rcu_read_unlock();
++		*nr_visited = ctx.nr_visited;
+ 		if (!IS_ERR(skey_ref)) {
+ 			key_ref_put(skey_ref);
+ 			key_ref = make_key_ref(key, 1);
 -- 
 2.53.0
 
