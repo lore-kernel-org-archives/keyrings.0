@@ -1,111 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.37.111.173
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798738714;
-	b=zIvLLLSWKui5Iy2otb0K69ZD1Nx+sz0GuTIC0G1Q/pTnJ+KnfBWeUOnCcnra6tNmNPPc
-	 9MI5/dgAegpygfh5gcHQNCstRjBMyhwV+YpteMukRA8UYOvJ4JDPGQjfAPFkco5rJxWVL
-	 NH/gFHIwgrTpPGEc9D0YZmC5IY40vqNsTF7VqM/GlAYsMbtbJxWdE7O7Dr+lJE+x6zXlg
-	 U7GhcVyE1uRn7MwmiPZmEutP8/yVnMHyFZd9vMmIRPJRcO+CGeBq2YxTkZe28BCr5pXhe
-	 7okv9T66Byj3PzndHwBrh6q4WacXlmeLdFUbGIbpSUhNKX2CuuO+ngxtqGaURcHp2wQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798738714;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Autocrypt:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=T879z+6yg2zbCQ0ElhbtRELRO8wH4qVranVGBOEOIVY=;
-	b=XPJH+Yv+8VomIczXQCvMGV0FYL3Aykc1RNZD8VNfVHWRY0lU5hCjdqkYcsKhSijKPm1x
-	 xQ3l6DLIQwRqbdTNsLFsS2iDCObBFbNORs5MWsGb796GIg7+MbVXS3NRsJLNvYMRv7WSI
-	 CiI9t3UvrD7Ag6P61yLM/JTHGQ8+FiwSc9Xj5/F4IRI44WTAydfNMqi61sT8xCmNf6euX
-	 oOI/eSIvZF7ikC9EsoCD4VKAVADNDSaC1MN5cYOcFu4k3J79fODHl5q3UwmJwAqvQGF+D
-	 MsYKjqkmI9LmIQofxaEEOSjgFs2ftE/oy2W8w+3dHNBinJ8eJGzVBMzlFpfnbzdHuEw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=HansenPartnership.com;
-	spf=pass smtp.mailfrom=HansenPartnership.com;
-	dkim=pass header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b="h/BcSDPq";
-	arc=none smtp.remote-ip=198.37.111.173
-Received: from lamorak.hansenpartnership.com (lamorak.hansenpartnership.com [198.37.111.173])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.133
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798739961;
+	b=W6/8eQK5Tx6fi9XLZs2edhkkXEBgTvNR2PIGWmIjhltbmfPZI7a+5i47EMc0EHBXQKDc
+	 ec5Fg9qkinqGR3enciE/q9+PRZwt7Y+JUHRFx5zP9qJXQpPEregREfoMMNRsta4TDoJsL
+	 e182/hC7BOuyiWB/ojI5VXCmUTB2Z7scxrFpGh6AQXl0JkibozlDawD9oOHDft5xnzczM
+	 ZaSC1nB8ZEd/n5xyQweCrI6Uasb1wrlPe5mtOTwUSM17tilhjFP1/yayEEo4pR5GdqX2R
+	 ofneZtfKN3nmWcgQ8idNb7wr8MD1e5y15hFfUrP2Q06o5X75tQp1z4+reQFmUKK2sog==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798739961;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=ijyS+xjPxO5NEsCAY4T8DZGegt1/Y57O/H6ZCegmAUc=;
+	b=dJL1nycZ8RSj333ll4COHhrZZXlrA0tnaVKUyguEgJQRZzVu+uUf0v7puXU00JbkiRcL
+	 OqajCbjsuJxuRiiW6lW75to+wubS/BymLo8snzuKi/48Q3UbDkixith/OBF7rMBSfJ7so
+	 HQZiPfad66bwtWUww0ky2ZYHREGBWXnXxzrxNemYjI5WEPMNUbdnGRqpQnRhi9rLKi00z
+	 GHHu3DQrgNkLwQvoaF2I+R5i8uEkZawHdp1b6sBHztIHP+kZE3GM2sO16IenLvwZhTz4A
+	 +uadoVR9Yf0DcxhvNJZARek20fI9Sta+Rg6dha6YNyfHtpzY9nTSKbR2U7VgmkMxSWw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0TyDl9ND;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.133
+Received: from mail-yx2-f5.google.com (mail-yx2-f5.google.com [74.125.224.133])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA9AD606A31F;
-	Thu, 31 Dec 2026 17:38:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA9AD606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=HansenPartnership.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=HansenPartnership.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21B93606A31F
+	for <keyrings@vger.kernel.org>; Thu, 31 Dec 2026 17:59:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21B93606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=h/BcSDPq
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-	d=hansenpartnership.com; s=20151216; t=1798738712;
-	bh=Fo6DQq6lONhcMkGxRp5uGo0zTUoBbIlMPYzNeSkymy0=;
-	h=Message-ID:Subject:From:To:Date:In-Reply-To:References:From;
-	b=h/BcSDPq6I5f9RWFL//Ane+RvNoT08Q0zauZY+EMR/iAz05XCsNiYDvavO51UIujg
-	 TjWLOQE2WIDPB8ijoV0jS50krg/JdA5Y31iOLimTxSz7ORcjSgBhF/QZgh5QCQmQ1t
-	 WKeqvptEN5lPNSDN6S5ByIs23tS1W/FSnxjtEGvA=
-Received: from lingrow.int.hansenpartnership.com (unknown [IPv6:2601:5c4:4300:8521::8309])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by lamorak.hansenpartnership.com (Postfix) with ESMTPSA id 7F43C1C0388;
-	Thu, 31 Dec 2026 12:38:31 -0500 (EST)
-Message-ID: <d9c3b55f6f9f7f8ab9b1ac992ec58b82fdfe3924.camel@HansenPartnership.com>
-Subject: Re: [PATCH RFC v2 00/15] fs: add seals to open files
-From: James Bottomley <James.Bottomley@HansenPartnership.com>
-To: Andy Lutomirski <luto@amacapital.net>
-Cc: Andy Lutomirski <luto@kernel.org>, Josef Bacik <josef@bacik.io>, 
- Christian Brauner	 <brauner@kernel.org>, Alexander Viro
- <viro@zeniv.linux.org.uk>, Jan Kara	 <jack@suse.cz>, Jeff Layton
- <jlayton@kernel.org>, Chuck Lever <cel@kernel.org>,  Amir Goldstein
- <amir73il@gmail.com>, Miklos Szeredi <miklos@szeredi.hu>, Sarai Aleksa
- <aleksa@amutable.com>,  Alexander Mikhalitsyn <alexander@mihalicyn.com>,
- Jann Horn <jannh@google.com>, Kees Cook <kees@kernel.org>, 
- =?ISO-8859-1?Q?Micka=EBl_Sala=FCn?=	 <mic@digikod.net>,
- =?ISO-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,  Colin Walters
- <walters@verbum.org>, Paul Moore <paul@paul-moore.com>, Serge Hallyn
- <sergeh@kernel.org>,  David Howells <dhowells@redhat.com>, Jarkko Sakkinen
- <jarkko@kernel.org>, Jens Axboe <axboe@kernel.dk>, Eric Dumazet
- <eric.dumazet@gmail.com>, Kuniyuki Iwashima <kuniyu@google.com>, Abeni
- Paolo	 <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, "David
- S. Miller"	 <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Simon
- Horman	 <horms@kernel.org>, Greg Kroah-Hartman
- <gregkh@linuxfoundation.org>, Jiri Slaby	 <jirislaby@gmail.com>,
- linux-fsdevel@vger.kernel.org, linux-api@vger.kernel.org, 
-	linux-security-module@vger.kernel.org, keyrings@vger.kernel.org, 
-	netdev@vger.kernel.org, io-uring@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Date: Thu, 31 Dec 2026 12:38:30 -0500
-In-Reply-To: <0B59E4AA-3E2B-4CFD-BABA-86873AD477F5@amacapital.net>
-References: 
-	<104f4309d22e1b78de64d7f2e73f2a9f9e16e91e.camel@HansenPartnership.com>
-	 <0B59E4AA-3E2B-4CFD-BABA-86873AD477F5@amacapital.net>
-Autocrypt: addr=James.Bottomley@HansenPartnership.com;
- keydata=mQENBE58FlABCADPM714lRLxGmba4JFjkocqpj1/6/Cx+IXezcS22azZetzCXDpm2MfNE
- lecY3qkFjfnoffQiw5rrOO0/oRSATOh8+2fmJ6el7naRbDuh+i8lVESfdlkoqX57H5R8h/UTIp6gn
- 1mpNlxjQv6QSZbl551zQ1nmkSVRbA5TbEp4br5GZeJ58esmYDCBwxuFTsSsdzbOBNthLcudWpJZHU
- RfMc0ew24By1nldL9F37AktNcCipKpC2U0NtGlJjYPNSVXrCd1izxKmO7te7BLP+7B4DNj1VRnaf8
- X9+VIApCi/l4Kdx+ZR3aLTqSuNsIMmXUJ3T8JRl+ag7kby/KBp+0OpotABEBAAG0N0phbWVzIEJvd
- HRvbWxleSA8SmFtZXMuQm90dG9tbGV5QEhhbnNlblBhcnRuZXJzaGlwLmNvbT6JAVgEEwEIAEICGw
- MGCwkIBwMCBhUIAgkKCwQWAgMBAh4BAheAAhkBFiEE1WBuc8i0YnG+rZrfgUrkfCFIVNYFAml2ZBI
- FCS3GUMIACgkQgUrkfCFIVNZKjQf/deRzlXZClKxTC/Ee2yEPqqS7mm/INUA49KdQQ5oIhSxkUBy0
- 9J4qjMIo5F8ZFkFTqikBqeL35LKu7O7rn8WETfX8Bxvos3HUsl3jHo34DES4MUFIpoQPgtiLRGwLb
- K0cVCAArR2u2qj4ABmTRrs1I1kvdjEw6gatOuXtEe/j5O2fvfzTq9GBr0Q3n2IAsFXi4hLlx6VPE8
- tyWUZ8BWJKtih3JAeUiXFvASL3McV0rV9RnU0VbjEQEhSE7PMYhWpnDC9AyBb0lXJllQRvC3NSkUB
- 8KVQgNNxRPss0WE/nBoZ4dFA42jTyzTz8lNylxZoAWV7WJb3QxVg4oCodRVrxxrQhSmFtZXMgQm90
- dG9tbGV5IDxqZWpiQGtlcm5lbC5vcmc+iQFVBBMBCAA/AhsDBgsJCAcDAgYVCAIJCgsEFgIDAQIeA
- QIXgBYhBNVgbnPItGJxvq2a34FK5HwhSFTWBQJgS5mYBQkbNYS9AAoJEIFK5HwhSFTWBpwIAL5Bk3
- 5FB34U6iHmDzzgdCbxLTs43T/YQyJpcGIvopBvnI/fDY8oSG6Df64/O6B+1R+A8TDp6ZG5ysUWnCC
- 6GuIaEHemBYkitMPglR6+sGCMQY7O0mlsPvdssvKK1KI9Bno4VU6ogaF2qVzefSqg1Djmf/DcsxWP
- rI/jdJ8FB5AYR2rjIdDFc+zRdAJuavo1/anyY2wgpFh/3R8IOYAEfWV9nGgYkf9+tA4EIn1sxE0I3
- L5oW2N3mbyRrkzuBwO8ztMCwqEPk7moWzhokcZqMXiAIahaZdkashJC+s2X2RZSGCy+g+pvY5NN4B
- BVG5XwLgVBqbHMTcxE0fbmPqz+q6O0LEphbWVzIEJvdHRvbWxleSA8amVqYkBoYW5zZW5wYXJ0bmV
- yc2hpcC5jb20+iQFXBBMBCABBFiEE1WBuc8i0YnG+rZrfgUrkfCFIVNYFAmODZ5ACGwMFCRs1hL0F
- CwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4AACgkQgUrkfCFIVNZu0Af/TzvL2/NdgAcw9uN3x60H8
- jc4QUq14VpxcFEFEMpcj1morkX/G93V+56HBBaXZj+yK8PhxIA/SIz+sU7C/0YvKuvzakP8ZX/7WJ
- e32SOUtjfr/VTaqjIBzNj6OxLvZpmNbBw7s6DwhhNpHOWqJ/1ml+PtDRDV71IB58yVqQjp1xlNKVl
- ZppcJ5908EJzsFnRIVjiQiDSKoppqB2BCibBbrWcln7CiWMyOC/cco6SIn6twH+f7+aivJ3xGcOE2
- a9gBKF5rNi9TBoX9oyPmshv/TDmnohsVrH7AYXlGYfZTk15SWEiROh1QX8/uD9wl/gcIv5EDUpT/F
- L2jzOsA5663bw==
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2 
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0TyDl9ND
+Received: by mail-yx2-f5.google.com with SMTP id 956f58d0204a3-681d486a0c6so2830132d50.0
+        for <keyrings@vger.kernel.org>; Thu, 31 Dec 2026 09:59:21 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798739960; cv=none;
+        d=google.com; s=arc-20260327;
+        b=BFkVF6M9vvR7cj8NmuHnxzrN0nqCPhJRLf18+HI5bSaUl8EH/5skyoifhDtn8mDGeC
+         JwQ+N/vO4Q0a76BUILzfk0tyiX3sfto+PvOTrF3fsqXEUFVvozDpAAFRar/q+yge/+UT
+         TZPbu+c8WITYvqUlf4ivBrPwehC4a1iDwAwS+v5YiRxnGcjlr9qlP/5gvEw7PosDjqgH
+         vYb5cC9uAsl069YKy3ISVjr2tLfHYrSQuNv14FOceP8DiieaeQ7z7//g7iP4MuYMfwA7
+         2orqGRJL0i0DN1YobLYpZr+zLOn1uSGaQR36pfF5UURPwXvFyOVdr/b4HyQDh+lehMQo
+         j9Nw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=ijyS+xjPxO5NEsCAY4T8DZGegt1/Y57O/H6ZCegmAUc=;
+        fh=2mpWFWyVo6aAo3zuB+kihDnyTeURpRYeOvB/JSPHhXA=;
+        b=T+6CMh4FR4L6TUhEaa4cKffrNMWnr/bsf4h+ZEIaVY+Xq/lurK8t1pR9v+NlliPAr8
+         zvbw0lIQZUmVaEjOdMfYzDAQU4WgoyZYlgLrv2Duf+5ZIURKVjfBZzdr2kQl8CwdQlRA
+         4j03dPzgKeyDfxuDuIExgrS5ZCpeESKOsCw8bERCPa6lAQkeYc5JB9dxoEtwNLv03z1z
+         7Z/PEqVXQEKgLqnfRP/NnUWzfVvt8YGHU408Dpy/tNyFFlJcznc+i3oGUhBQLBMdhU8E
+         dpEWJS27kBVthBsAOIGG7YPXEjJtMJ8lWZZqCC9R+FOwWPDR2KMPNDcDWHKUzzMq1W/2
+         WI7w==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798739960; x=1799344760; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ijyS+xjPxO5NEsCAY4T8DZGegt1/Y57O/H6ZCegmAUc=;
+        b=0TyDl9NDM9c/lMvWjTQeWF4pd5olQf9VkMeDp350oZU3wZfdgpkYFSmnuOJ5BL8wZq
+         07MhymzPf7nSTY0oKl/hh49sHtuvOWY/2RJI5FeUGpElwmjf0X4c5/O+7tVUM38i1X6R
+         YepesB6xZMFs0gln7+xcAa4XFAJRyXEiewmBe2wBfY5v0U2PAuhXMFVmyI+QHYYYnWO5
+         QjcQxb7fjYyd6SuJ8BzQbU6XNCDe8w8wH5hVilCeRZVUukgPRez/D6IJnOJ7K6b7GsbM
+         q4LjkPgBNgOkI2kE7XqAEUmpk621p0owNTDk3f0xzPE3KmKBa2w7fzyRLtoqrAp6iDb6
+         Ys2g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798739960; x=1799344760;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ijyS+xjPxO5NEsCAY4T8DZGegt1/Y57O/H6ZCegmAUc=;
+        b=PSa+SpYugM+uRXrInxNnAXEnpKhIROlXkGK1BYY7fRfVqmpt9z8kCP0A11it4EaT5A
+         xIbUoA4Tc96ErLqMKd8nQX0ZdgJ3mYguD7CzHawSnTQh7MtWMUz2ysCFcXvU3JaSMFKc
+         lAUB0U0BbTOoRJQ/QiEOaI2n8Xc9FI/H1vRgCcvZAf0Bg2yi+nXtJCYQu0kBBpSEgAOe
+         Ulp+72+aO4XuFt2wxe/0S+vL2iWeNw8tAJaPggO355fZUmAKqr1EHGpb3949XTYtSO6p
+         TB6Nqr/Ouk4lHMrC2FHYkqeBa4+W45AHmQ0KCpE5Fz44rs/W/TkQ51Yjw7oyaA8hkmNG
+         Qucw==
+X-Forwarded-Encrypted: i=1; AL+hErFD/zo1kdTTzxzVCb8FDWVV7x8HRuNZlK/sGYe51/12QW18DYbjHwxXLfFjCAupJQqOFtlPCa1FXw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEdSGoW2UGPb8c3mgkOvFLosfemlhnBE5wypWysaehR/UOLpgHr
+	xtOcSMYP7b4rQt5LXEuUeDT38kUfAxodVrXQBmEFRWiywuUGqirTUR8Z5zZPI3ngz9vbA9oEIJd
+	jnPg4q8HosD9tO0M+VIlkmqOYTnx/bcw=
+X-Gm-Gg: AZFdTZdYO1tXCvUFlMktskbMlZERx1pLtueOOUlc1WvlPsT5i1qxxOlhAw5+4cynfex
+	X/B7Yec0g9ykjIy+TJHY7gOYjtkI746bbK8EfJjCcG8HZAJ/rygfii02ze64rxvnaW+D97sIEn3
+	9d5gak1uxLI9jZXAUpkDLEN7jMvIb9TPHt+yEZAW2YiT8/RNaOaIUhWIEqMIOA/pRgGAQ6yucJE
+	cX5EV48IhY2EWtDqtw+kIk8BhJbgEWeiEvwm3H0SiM6HI55PzT0aZZds4IB+fe+jLtIXtZ37JZY
+	7xNl1NO+lR5vu5JV8tIdiGh2Mg/fwpVvcvF2cbmXlqB1s+QKXQNHy6dY+z2PxGYbZkaD+ZcJp24
+	DXoiZolAbJzRXBLDvUqCa8bH8JUckSWJVNyBus8Vl9yzcp/FYmqJLEeI=
+X-Received: by 2002:a05:690e:12c2:b0:681:d799:90fa with SMTP id
+ 956f58d0204a3-6820eb7ec82mr7314504d50.83.1798739960381; Thu, 31 Dec 2026
+ 09:59:20 -0800 (PST)
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -115,85 +104,49 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <20261230202921.2932-1-ryingp@gmail.com> <20261231093607.945029-1-maguicai@kylinos.cn>
+In-Reply-To: <20261231093607.945029-1-maguicai@kylinos.cn>
+From: "R. A. Yin" <ryingp@gmail.com>
+Date: Thu, 31 Dec 2026 09:59:07 -0800
+X-Gm-Features: Aa3M54qe5vrtfVMVL6W5pnWSrdkK4d5MFeUIPuBB8WqUjR0nfCZQw04MJ2qOfQg
+Message-ID: <CAJZZNz2SA51M3Jua=mYdKPoGVc0KnEyqABfBWsLwbwmcwu7w=g@mail.gmail.com>
+Subject: Re: [PATCH] pkcs7: Fix out-of-bounds read of indefinite length certificates
+To: Guicai Ma <maguicai@kylinos.cn>
+Cc: David Howells <dhowells@redhat.com>, Lukas Wunner <lukas@wunner.de>, 
+	Ignat Korchagin <ignat@linux.win>, Herbert Xu <herbert@gondor.apana.org.au>, 
+	"David S. Miller" <davem@davemloft.net>, keyrings@vger.kernel.org, 
+	linux-crypto@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Thu, 2026-12-31 at 10:52 -0600, Andy Lutomirski wrote:
->=20
-> > On Dec 31, 2026, at 9:20=E2=80=AFAM, James Bottomley
-> > <James.Bottomley@hansenpartnership.com> wrote:
-> >=20
-> > =EF=BB=BFOn Wed, 2026-12-16 at 12:31 -0800, Andy Lutomirski wrote:
-> > > On Wed, Dec 16, 2026 at 12:20=E2=80=AFPM Josef Bacik <josef@bacik.io>
-> > > wrote:
-> > [...]
-> > > > - Only the process that opened a file can seal it now, instead
-> > > > of everybody with the same uid.=C2=A0 Otherwise a child could use i=
-t
-> > > > against its parent (G=C3=BCnther).
-> > >=20
-> > > I continue to think that this is problematic.=C2=A0 And I still kind
-> > > of think the best solution is to make sealing be an open/reopen-
-> > > time operation instead of something that one does to an existing
-> > > OFD.
-> >=20
-> > For container managers that's not going to work because a container
-> > manager likely wants to do privileged operations on the fd before
-> > sealing it and passing it on to the container (say
-> > creation/modification of configuration or attestation data and
-> > passing it on read only).=C2=A0 If the system only trusts the container
-> > manager so far, the latter may only have the bare fd to work with
-> > and so might not have enough access to reopen ... unless we add
-> > some kind of new O_REOPEN flag to openat that actually does a
-> > reopen of the underlying struct file*.
->=20
-> That=E2=80=99s more or less what I meant.=C2=A0 Imagine a syscall like
-> reopen_sealed(fd, seals, =E2=80=A6).=C2=A0 It opens a new OFD referring t=
-o the
-> same underlying object but with seals attached.
+On Thu, Dec 31, 2026 at 1:36=E2=80=AFAM Guicai Ma <maguicai@kylinos.cn> wro=
+te:
+>
+> On Wed, Dec 30, 2026 at 12:29:21 -0800, R. A. Yin wrote:
+> > Drop the adjustment.  Well-formed indefinite length certificates are
+> > still accepted, as the length already covers them.
+>
+> In lib/asn1_decoder.c, the constructed-type end ops subtract the 2-byte
+> EOC from len.  pkcs7.asn1 matches Certificate as ANY, and the ANY path
+> takes len from asn1_find_indefinite_length(), which leaves the EOC in
+> len.  No other callback under crypto/asymmetric_keys/ adds 2 bytes for
+> the EOC.
+>
+> Tested on arm64 KVM (KASAN, UBSAN, PROVE_LOCKING, PKCS7_TEST_KEY), base
+> v7.4-22502-g19ccdec18fd37, using add_key("pkcs7_test", ...).  The
+> malformed message ends with an indefinite-length certificate missing
+> its signature; the unpatched kernel hits the 1-byte slab-out-of-bounds
+> read in asn1_ber_decoder() via x509_cert_parse().  With the patch,
+> add_key() returns -EBADMSG, and no KASAN, UBSAN or lockdep warnings
+> appear.  Signed messages with a self-signed certificate, in definite
+> and indefinite length forms, still pass pkcs7_verify() and stop at
+> -ENOKEY in the trust lookup.
+>
+> Reviewed-by: Guicai Ma <maguicai@kylinos.cn>
+> Tested-by: Guicai Ma <maguicai@kylinos.cn>
 
-Well, sys_dup<n> does that but it installs a new fd with the same
-underlying file object.  What you want is a new fd with a new struct
-file pointing at the same object as the original.  There are marginal
-uses for this outside sealing (like a process wanting two fd's with
-separate offsets into a file) so I suppose adding an O_DUP (instead of
-O_REOPEN) would cover this.
+Hi Guicai,
 
-> Windows has had DuplicateHandle, which does approximately this, since
-> the early days of NT.=C2=A0 I grew up programming on Win32, and this is
-> one of the things that I thought Windows did much better than Linux.
->=20
-> FWIW, Windows has handles that have privilege masks, and multiple
-> differently privileged handles can refer to the same opened file
-> (called FILE_OBJECT).=C2=A0 We could do this too - put our =E2=80=9Cseals=
-=E2=80=9D or
-> privilege on the fd, cloexec-style, instead of on the struct file.
+Thank you for the review, and for testing it on arm64.
 
-Struct file has no uniqueness requirements.  If a process does two
-opens of the same file, it will get two struct file objects (with two
-different fds).
-
-> In fact, I like that idea. I think we will also want bits like on on
-> cwd, root, and the results of path-lookup operations that never
-> create a struct file (all the syscalls that look up a path and do
-> something like readlink, chmod, etc).=C2=A0 Having a privilege mask that=
-=E2=80=99s
-> an independent object as opposed to a field in struct file might give
-> a cleaner implementation.
-
-Well fd is an integer in table pointing to a structure (currently
-struct file), so what you're suggesting is effectively splitting struct
-file in two.  I suppose we're sort of already accepted this by adding
-the close on exec bitmap; however, I don't really see the benefit of
-the split since we can do everything you want with a unitary struct
-file.  If we really could save resources by having a light and heavy
-version of the split where most ops only needed the light version,
-perhaps that would be more appealing.
-
-> Sometimes a good way to design something is to find an existing
-> system that already did it well :)
-
-Heh, I'll tell my colleagues that ... they like to hear about Windows
-doing stuff better than Linux ...
-
-Regards,
-
-James
+R. A. Yin
