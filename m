@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798678266;
-	b=fZSRtILsX5i7NYNdthiPYw5222gtXnzjBWYyZmS91/SGyBQE+RgLm6phgiu7r/9VRzLV
-	 8IVmBXyQBEWqjnKK6shQ99jkNaOOk3tDy49QbsImPAFLQ6ChTPzYjCzThfegUsHeWYAVi
-	 41fMfdwLhyET+DUeWmivSYWbMa71E1xESAPfYCnJZ+92Kxb1bgRguWLfkp7xwqV6wWxwL
-	 VLv1l05wx+1ZtAFhODKI46OWP/tmeQmLi6VCneRn2t6xMhJatNON5IaOa4gVGzKHK3D3L
-	 uE3tphOucjNLaBm47V956buDwm9OO/Rd9QE7DERugGUR6rzZvMs58AYSwICNxXYAtpQ==
+	t=1798687205;
+	b=LcfyJ6greLxYgS549NCqRZ4JASwTnf3P/Vhyoq/NE31w/KGITvp+X+NgaQKSPDmpGzzy
+	 R1B4z/KMn7JF2SRwQVwWI/vqrdL/sC+Re4PlF/igeRskEGGncuGLWSRW1gHD1OAx06e4c
+	 ygmYWD9FgwqpMCSOjBNDgrxVJnA9dGmE9Qt+ehuBGJpGmzU2h6oRL8PSQOD9o5/Rfpvwe
+	 HmyGOAp0h6SAWQYRlY0lj/sqHp7OMnfZaLjR6JdEZMlCNSDzVYL5prhAr4KzAgs5banwR
+	 itxxc0jSM/V7cwAN+Mh2krE1EpYVlDB35bJvoe1wesd6fyHV/sRZZwn2Ij4Ox7LAMYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798678266;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=MgU92u+t79IgGagru8NjDFVOgOYXuf0eAnueoXqOcPk=;
-	b=Vj5hsjeZtupMv2gz3TgoC+RRbEaQWULrSliBx5S9q+Yffsj/Jmsv6YdNhBR3N8nOTDpq
-	 z9/XZMKci5J3qRHat+qaM3Oc+YQyNMo3oU/pOlc8lwio2ceRnp5NPKImuobhKdEQ70m2P
-	 AhcC8G3+ktz1AaiuAjG0t+9HzYoJ4u4EfpIm79Tad+zjn+HKypPyW1pTP/m3YrnI8BRtP
-	 8ur0oDdyomGaoLN8M4+VLBChj4IYO4MNDrZCNsNj3f1vH3GWVX+x/hgT6DJSRTsdOUFXL
-	 ci5R28Wzx4Hcoq4YvksJ1+rq/QUhLd9U4w4itnAnrX/QtDzWnniud6Oe48+FENhV5xw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798687205;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=qgAuO+CDUGCKO5kZoXHCrS8YaDehJLl4iBd5tQPZxA8=;
+	b=HnfVbV+igR+69ejBlcjPkDE3Ax+bPVAsT7L6MwmDNQAULTsqw9Ludq4LUHd9WPDxS+rX
+	 Lcb6hAjs4CuLaWOV7OpYQ/qhxq8rW2Htgqh9SHABd2c1h/FLvzcCIEq4d0xb0V6pThRl4
+	 2Ahv4eFuieVhjJhcfh4d3BAnIdhbqOHl98BYG3TTY63DbJszvaiX3oxOlFfAYMyGI0qHG
+	 wO41NGCM0AG8wUI6V6J8EJV8OJnuLvgU7spljcbQh1uHgbjTAynM0b0IvK/MzeeqKhmIX
+	 0ZSdA962ev1Za0lEhSM2WlbE9CCw1L4wZqKbdL7b+HeBjlz5Ql3K2FUvEIDXar9AhKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FTRl01KT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XNLMfOp5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id D4290606A31F;
-	Thu, 31 Dec 2026 00:51:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 63676606A31F;
+	Thu, 31 Dec 2026 03:20:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FTRl01KT
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id E15571F000DA;
-	Thu, 31 Dec 2026 00:51:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XNLMfOp5
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 75E9D1F000DA;
+	Thu, 31 Dec 2026 03:20:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798678266;
-	bh=MgU92u+t79IgGagru8NjDFVOgOYXuf0eAnueoXqOcPk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=FTRl01KT6SXqAWkllfMB5SxsUp/GdfXTIEdLp0PYAuL2C2Ednt9s9mmVYgr4GXYYP
-	 O8Jdl30qc1/oNzarnmszp+KPo751aREYT52aVAOAqL6s9kmPt/ooG4BsZ95h1wUQiK
-	 hhJ77AoNzgDN/J8iKykIKwbwz95sRpGxOwyHeI0PQLqNRuAjHJPmBv6luD+dPFDwP/
-	 Bt5jY+cCseEW3t1MU+uvlTsSxqq5R7eWEPL4h53KzZt1K74WsKh6ePC2wgwfXqT9Vl
-	 XWKX6WwHVnvevF7/ivdJ1h3KpGk5xedE0oHRJGHjKlrFyK5+ALDaFlkuuHAy17aiMl
-	 JId+jISwdAUKQ==
-Date: Thu, 31 Dec 2026 02:51:02 +0200
+	s=k20260515; t=1798687205;
+	bh=qgAuO+CDUGCKO5kZoXHCrS8YaDehJLl4iBd5tQPZxA8=;
+	h=From:To:Cc:Subject:Date;
+	b=XNLMfOp5rOYFLbPDZtZKl8GLty2sCRnrKvrM8MquThKfI3UoTSEqLKv5U5Y7EXOY6
+	 3JAJ0RkVb/zcY5CmUXHGEbnIUyD2Da0uVXQiT5nxjUrACzoUSsfesCchVVB860V4+u
+	 eZUadGjpLlStn28b11fgUGK1ILg3sNC1Don6/sqSV9eJ1Qnhy9G65lONsUwaRdjrYX
+	 P8SbyepDPJSTn6heB64mOSQ/O1QI+2DWTCZekheW9T1rwkxAxpw0L1e/6jCoRYjuqS
+	 VagnG3/Tu6usrxfx2mw5yVFPlO6C72GKWUaFwTahKFviERExBJQSOpHFtQI83a66dd
+	 tnmXydVRbWg2w==
 From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Lee Seong Hyeon <ihopenre@gmail.com>
-Cc: dhowells@redhat.com, paul@paul-moore.com, jmorris@namei.org,
-	serge@hallyn.com, keyrings@vger.kernel.org,
-	linux-security-module@vger.kernel.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2 2/2] KEYS: limit the total search work while listing
- /proc/keys
-Message-ID: <azWm9gaySBWm92wE@kernel.org>
-References: <20261230131743.1916-1-ihopenre@gmail.com>
- <20261230131743.1916-3-ihopenre@gmail.com>
- <azV8hZp3mq2hXsoD@kernel.org>
+To: keyrings@vger.kernel.org
+Cc: Jarkko Sakkinen <jarkko@kernel.org>,
+	linux-security-module@vger.kernel.org,
+	David Howells <dhowells@redhat.com>,
+	James Morris <jmorris@namei.org>,
+	Lee Seong Hyeon <ihopenre@gmail.com>,
+	Paul Moore <paul@paul-moore.com>,
+	"Serge E. Hallyn" <serge@hallyn.com>
+Subject: [PATCH 0/2] KEYS: Cache subtree visits
+Date: Thu, 31 Dec 2026 05:19:57 +0200
+Message-ID: <20261231031959.943157-1-jarkko@kernel.org>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -61,49 +61,41 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <azV8hZp3mq2hXsoD@kernel.org>
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 30, 2026 at 11:49:57PM +0200, Jarkko Sakkinen wrote:
-> On Wed, Dec 30, 2026 at 08:17:43PM +0700, Lee Seong Hyeon wrote:
-> > For each key that its possessor may view, proc_keys_show() searches the
-> > keyrings of the reader to find out whether the reader possesses the key.
-> > This happens with key_serial_lock held. Keys that the reader may not view
-> > produce no output, so the lock can be held over any number of them.
-> > 
-> > The limit on a single search does not help much here, because it applies
-> > to each key separately. With 130 such keys and a large tree of nested
-> > keyrings, reading /proc/keys still took more than a second in a VM with
-> > 2 vCPUs, and nobody else can allocate or look up a key during that time.
-> > 
-> > Share one limit between all searches done under the same key_serial_lock
-> > section. Once it is used up, only keys linked directly to the thread,
-> > process or session keyring are still recognised as possessed. The others
-> > are listed only if the reader may view them without possession.
-> > 
-> > With this change the same read takes less than 10 ms.
-> > 
-> > Fixes: 06ec7be557a1 ("[PATCH] keys: restrict contents of /proc/keys to Viewable keys")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Lee Seong Hyeon <ihopenre@gmail.com>
-> 
-> So these changes IMHO are not a bug fix.
-> 
-> The changes kernel to a different kernel, which does not have that
-> particular regression but changes uAPI behavior. LLM eager fix would be
-> probably appropriate term for something like this.
-> 
-> Honestly I don't know how can a problem that can be stated in a single
-> sentence becomes a novel in these commit messages...
+Thanks to Lee Seong Hyeon for pointing out that repeated searches of
+shared keyrings can stall a CPU and keep key_serial_lock held for too
+long in /proc/keys [1].
 
-It comes down to this:
+My concern with the proposed limit is that a search can return -ELOOP
+before reaching a matching key, and /proc/keys can omit keys visible
+through KEY_POS_VIEW.
 
-	Reproduce does not verify a bug fix.
+This series instead caches unsuccessful subtree visits by keyring and
+depth and holds key_serial_lock only around find_ge_key() in /proc/keys.
 
-It only verifies that the changed kernel tree does not carry the a
-bug that reproduces with the reproducer.
+[1] https://lore.kernel.org/r/20261230131743.1916-1-ihopenre@gmail.com
 
-Do you disagree with this?
+Cc: keyrings@vger.kernel.org
+Cc: linux-security-module@vger.kernel.org
+Cc: David Howells <dhowells@redhat.com>
+Cc: James Morris <jmorris@namei.org>
+Cc: Jarkko Sakkinen <jarkko@kernel.org>
+Cc: Lee Seong Hyeon <ihopenre@gmail.com>
+Cc: Paul Moore <paul@paul-moore.com>
+Cc: "Serge E. Hallyn" <serge@hallyn.com>
 
-Br, Jarkko
+Jarkko Sakkinen (2):
+  KEYS: Cache repeated searches by keyring and depth
+  KEYS: Drop key_serial_lock before proc_keys_show()
+
+ security/keys/keyring.c      | 86 ++++++++++++++++++++++++++++++++----
+ security/keys/proc.c         | 67 ++++++++++------------------
+ security/keys/process_keys.c | 14 ++++--
+ 3 files changed, 111 insertions(+), 56 deletions(-)
+
+
+base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
+--
+2.47.3
+
