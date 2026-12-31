@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798687209;
-	b=p3ae9gcELyslVfZzxA+8DBZ2HOLDO5FfmXKbannLfVHiZTfB3pz9BoHXm5tPYHSVA5fW
-	 3X8B6eA9fnqB6954uRDDqkont7MlbygSP1F+gg4VRqVi9c/mVPyIrZuy17tJG2i0LPiJw
-	 hyukmixOyv4qZbjoZcWIuREOGfBMcsdF1LttGnjnqL3Vaayhi5wq6lzrkDnE9aX29RJO/
-	 XlaRkgCt9kEEXoWB9Mdb6Ij81uHM9cCxqIyIgNMWfkkUTM0MLQFehkSR1GvBVcRTrzsRm
-	 L/1MQYw7a2Df1qt4fTXwDms3npuG3LhTZEUmMLLvYHGbRyXcMBL06zuycXk39sHRjdg==
+	t=1798687212;
+	b=XkVsKz2m95ODkUE346++R3naRIwIY/saMHsLVztCmTIrMaVERSawmVGrQVDmjAij+s7t
+	 169AN4+US+lDhskQq4yEt1kiZbs12WU0GjtxGo34Seoz8B9bOjBKZUuVb3yvSUDnW0flT
+	 SD3a4+LZ2wopOjDsWJ8XCKT4KoCccaGb00cpBpNyC33p8/18mSgjt2l1sIRQo+okJu+6R
+	 EkOgin16PgRc4w1Scail4/MjNsaLvTfkUjS2mkWuAo1VnG08bOZSdxzyCrnNqp8Lq+2xw
+	 doC+gtWzwXnPMV5zmYx4tqs9sxPYi0ZkZjwsEzCbBTpkavEAH9s9r/NvFRlLQrj+6Qg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798687209;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798687212;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=bIqNAw7GrCB1OBtKwp34NpSSqpvxDYfZqDaKUzHUwZE=;
-	b=amXCaP8D5opdHfukS+diazyrEH/0crD1dc6nR3aOZWBPgWppQdG4Ba9Bl2yDzQPN8uuh
-	 gumWPbMAWAQkDftSLTvhuwgzOFrWHRTnsX4yd6z0qDcgU2Va739mwp2MAs5OxMOhnFNya
-	 20rFvw6stviZFYYYVoMSJJ1NT4g6q3kJwWSCTJyVjUUOMzn31flvH2d2SwDv4R5R00Nq2
-	 eiNIPiVnoZtoya5FtkU2h7emmzcVZjklQurE9IKJ0jsoxZX36jEC92Az3ZaIBAG8GTtdZ
-	 xMjoTwTF8ca7a2Mys/ljd2o/yy47MAEae2Lkhe2XoqLlWKk4gSI19LD/+ujH30VWx9Q==
+	bh=Pm5cBXFn4Gw9vEpKEwS9EpYp+1VYbM7oe1eW7UV+eBg=;
+	b=Xir0/S7ypbqfr3ZX+ffPZhSHoFDGQo2kOcy6wZgTkF2ega3VjOYmBcazMHZsImFUcuYJ
+	 bSYPEqvAmy36X1bhykny5rTaGozcSXrz0RFOn3DaC/hK7M0s/K0bDzt2cXHFv8HcQz8GK
+	 hHm0eFgwIn9Ru7irLFS8HgJ0gNizJ3469R7hMaYEr/C0LdQBOhFYOscQXPOu69vDO2Ayd
+	 n/X+8kk9qSEAA6OXW9CiD7XECENdrDOlcpDTYvQtKyrbuUK2r9D5vXwJQ77ucwS3d1vEq
+	 Jb1PkKX4eiMBUJQbvhvSfrZa1z9XRI7QUgJGhFBKpKJlfjpB+auHKjwUbM13SF7pkBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e70r58FI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SeeZ3h7w;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 01F4B606A683;
-	Thu, 31 Dec 2026 03:20:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id CEC62606A31F;
+	Thu, 31 Dec 2026 03:20:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e70r58FI
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 42A101F000DA;
-	Thu, 31 Dec 2026 03:20:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SeeZ3h7w
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 2760D1F000DC;
+	Thu, 31 Dec 2026 03:20:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798687208;
-	bh=bIqNAw7GrCB1OBtKwp34NpSSqpvxDYfZqDaKUzHUwZE=;
+	s=k20260515; t=1798687212;
+	bh=Pm5cBXFn4Gw9vEpKEwS9EpYp+1VYbM7oe1eW7UV+eBg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=e70r58FIw4bOC/ZHdrvECKmtqoGuZpeAJKf3gpfAAnmb06cioRN0nALaG+r0aoy3U
-	 DrKCm5arQnmiTkHppYuC81FJtnVr4Wrq3zgbwwb8Iv9IGqa8hkuKNoF1rbRI4g4uKH
-	 WVlqt4cronYlAWTPO8qbwwUi8PtfsBtRVozKfYm8CF0/DEvPPcpabmta4AfmqMc4HZ
-	 Rr2Jvtb+dUrdU6eIpa4mKVFe/ZV0ivc2I5CMIyAY555CjFSKJOcTFFjRc2qAu2olCE
-	 VPLCeveS9yhT95spbQK6RrSLHJokO8iJ7iJOEsPBqGWkZWLfSNGevjnFnVImUrl9Lj
-	 c3e+ouPjAlLug==
+	b=SeeZ3h7whFZij3FetlDbzd0HB889HaC/KJUnRZ46sFr5AglhgGXRJ6ZrFg+4wpAlz
+	 QRrISVYJFpgWsC/tTqRD29fm60HvA3GgY+cl9CXauKcOiu0Myyk6INx7n2eqY+pRTz
+	 C65ENtjAl0Un8kbJs3qDDGsPUjXGvPujnJDbWORH72d3Z8vjh8I8itP2eBEu6Nyyel
+	 og9h0yLF38ZQF0jXNFHELAEdORxwSlwdcWJH9XzkQF/Rm0qJSeuy863GOnI9We6mvD
+	 1UdGaNfremoqCT23yb6Ul09au0qwNTuEbiPRvGBozt92rbK1OeeZyIyt2Z4LGdITrC
+	 nJ+xqx2E3W1BQ==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: keyrings@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -49,9 +49,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Paul Moore <paul@paul-moore.com>,
 	"Serge E. Hallyn" <serge@hallyn.com>,
 	stable@vger.kernel.org
-Subject: [PATCH 1/2] KEYS: Cache repeated searches by keyring and depth
-Date: Thu, 31 Dec 2026 05:19:58 +0200
-Message-ID: <20261231031959.943157-2-jarkko@kernel.org>
+Subject: [PATCH 2/2] KEYS: Drop key_serial_lock before proc_keys_show()
+Date: Thu, 31 Dec 2026 05:19:59 +0200
+Message-ID: <20261231031959.943157-3-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261231031959.943157-1-jarkko@kernel.org>
 References: <20261231031959.943157-1-jarkko@kernel.org>
@@ -66,272 +66,148 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When several paths lead to the same keyring, search_keyring_tree() can
-traverse the same subtree once per path. The depth determines how far the
-search can descend below that keyring.
+proc_keys_show() calls search_cred_keyrings_rcu() under key_serial_lock
+for keys with KEY_POS_VIEW. This blocks key_lookup() during the search.
 
-Address this by reusing the cached error on subsequent visits, and
-propagate -ENOMEM from xa_store() through search_cred_keyrings_rcu() and
-search_process_keyrings_rcu().
+Hold key_serial_lock around find_ge_key(). Keep the key alive under
+RCU and resume at key->serial + 1 since GC can unlink serial_node.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Fixes: 927942aabbbe ("KEYS: Make /proc/keys check to see if a key is possessed before security check")
 Cc: stable@vger.kernel.org
 Reported-by: Lee Seong Hyeon <ihopenre@gmail.com>
-Closes: https://lore.kernel.org/r/20261230131743.1916-2-ihopenre@gmail.com
+Closes: https://lore.kernel.org/r/20261230131743.1916-3-ihopenre@gmail.com
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- security/keys/keyring.c      | 86 ++++++++++++++++++++++++++++++++----
- security/keys/process_keys.c | 14 ++++--
- 2 files changed, 88 insertions(+), 12 deletions(-)
+ security/keys/proc.c | 67 +++++++++++++++-----------------------------
+ 1 file changed, 23 insertions(+), 44 deletions(-)
 
-diff --git a/security/keys/keyring.c b/security/keys/keyring.c
-index 5080047ae4d7..592361a9c5ce 100644
---- a/security/keys/keyring.c
-+++ b/security/keys/keyring.c
-@@ -20,6 +20,7 @@
- #include <linux/rhashtable.h>
- #include <linux/siphash.h>
- #include <linux/workqueue.h>
-+#include <linux/xarray.h>
- #include <keys/keyring-type.h>
- #include <linux/uaccess.h>
- #include <net/net_namespace.h>
-@@ -624,28 +625,73 @@ static int search_keyring(struct key *keyring, struct keyring_search_context *ct
- 	return keyring_iterate(keyring, ctx->iterator, ctx);
- }
- 
-+/* Number of keyrings to visit before recording completed subtrees. */
-+#define KEYRING_SEARCH_UNTRACKED 1024
-+
-+/* Record the last error (or zero) for each unsuccessful subtree search. */
-+struct keyring_subtree_cache {
-+	struct xarray done;
-+	unsigned int visits;
-+};
-+
-+static unsigned long keyring_cache_index(const struct key *keyring, int depth)
-+{
-+	BUILD_BUG_ON(sizeof(struct key) <= KEYRING_SEARCH_MAX_DEPTH);
-+
-+	return (unsigned long)keyring + depth;
-+}
-+
-+static int keyring_cache_store(struct keyring_subtree_cache *cache,
-+			       const struct key *keyring, int depth,
-+			       key_ref_t result)
-+{
-+	return xa_err(xa_store(&cache->done, keyring_cache_index(keyring, depth),
-+			       xa_mk_value(-PTR_ERR(result)),
-+			       GFP_NOWAIT | __GFP_NOWARN));
-+}
-+
- /*
-  * Depth-first search of @keyring and its nested keyrings.
+diff --git a/security/keys/proc.c b/security/keys/proc.c
+index aea06a74d0fe..171e6663d7b0 100644
+--- a/security/keys/proc.c
++++ b/security/keys/proc.c
+@@ -61,20 +61,6 @@ __initcall(key_proc_init);
+  * Implement "/proc/keys" to provide a list of the keys on the system that
+  * grant View permission to the caller.
   */
- static int search_keyring_tree(struct key *keyring,
--			       struct keyring_search_context *ctx, int depth)
-+			       struct keyring_search_context *ctx,
-+			       struct keyring_subtree_cache *cache, int depth)
+-static struct rb_node *key_serial_next(struct seq_file *p, struct rb_node *n)
+-{
+-	struct user_namespace *user_ns = seq_user_ns(p);
+-
+-	n = rb_next(n);
+-	while (n) {
+-		struct key *key = rb_entry(n, struct key, serial_node);
+-		if (kuid_has_mapping(user_ns, key->uid))
+-			break;
+-		n = rb_next(n);
+-	}
+-	return n;
+-}
+-
+ static struct key *find_ge_key(struct seq_file *p, key_serial_t id)
  {
- 	struct keyring_index *links;
- 	struct keyring_link *link;
-+	key_ref_t prev = NULL;
-+	bool tracked = false;
-+	bool nested = false;
-+	void *entry;
- 	int ret;
- 
- 	if (keyring->flags & ((1 << KEY_FLAG_INVALIDATED) |
- 			      (1 << KEY_FLAG_REVOKED)))
- 		return 0;
- 
-+	if (cache->visits < KEYRING_SEARCH_UNTRACKED) {
-+		cache->visits++;
-+	} else {
-+		entry = xa_load(&cache->done, keyring_cache_index(keyring, depth));
-+		if (entry) {
-+			if (xa_to_value(entry))
-+				ctx->result = ERR_PTR(-(long)xa_to_value(entry));
-+			return 0;
-+		}
-+
-+		tracked = true;
-+		prev = ctx->result;
-+		ctx->result = NULL;
-+	}
-+
- 	if (search_keyring(keyring, ctx))
- 		goto found;
- 
- 	if (!(ctx->flags & KEYRING_SEARCH_RECURSE))
--		return 0;
-+		goto done;
- 	links = rcu_dereference(keyring->index);
- 	if (!links)
--		return 0;
-+		goto done;
- 
- 	list_for_each_entry_rcu(link, &links->list, list) {
- 		struct key *key = keyring_link_key(link);
-@@ -654,23 +700,37 @@ static int search_keyring_tree(struct key *keyring,
- 			break;
- 		if (depth >= KEYRING_SEARCH_MAX_DEPTH) {
- 			if (!(ctx->flags & KEYRING_SEARCH_DETECT_TOO_DEEP))
--				return 0;
-+				break;
- 			ctx->result = ERR_PTR(-ELOOP);
- 			return -ELOOP;
- 		}
-+		nested = true;
- 
- 		if (!(ctx->flags & KEYRING_SEARCH_NO_CHECK_PERM) &&
- 		    key_task_permission(make_key_ref(key, ctx->possessed),
- 					ctx->cred, KEY_NEED_SEARCH) < 0)
- 			continue;
- 
--		ret = search_keyring_tree(key, ctx, depth + 1);
-+		ret = search_keyring_tree(key, ctx, cache, depth + 1);
- 		if (ret < 0)
- 			return ret;
- 		if (ret)
- 			goto found;
+ 	struct user_namespace *user_ns = seq_user_ns(p);
+@@ -109,51 +95,49 @@ static struct key *find_ge_key(struct seq_file *p, key_serial_t id)
  	}
- 
-+	if (tracked &&
-+	    (nested ||
-+	     ctx->match_data.lookup_type == KEYRING_SEARCH_LOOKUP_ITERATE)) {
-+		ret = keyring_cache_store(cache, keyring, depth, ctx->result);
-+		if (ret) {
-+			ctx->result = ERR_PTR(ret);
-+			return ret;
-+		}
-+	}
-+
-+done:
-+	if (tracked && !ctx->result)
-+		ctx->result = prev;
- 	return 0;
- 
- found:
-@@ -686,7 +746,9 @@ static int search_keyring_tree(struct key *keyring,
- static bool search_nested_keyrings(struct key *keyring,
- 				   struct keyring_search_context *ctx)
- {
-+	struct keyring_subtree_cache cache;
- 	struct key *key;
-+	int ret;
- 
- 	kenter("{%d},{%s,%s}",
- 	       keyring->serial,
-@@ -718,7 +780,12 @@ static bool search_nested_keyrings(struct key *keyring,
- 
- 	ctx->skipped_ret = 0;
- 
--	if (search_keyring_tree(keyring, ctx, 0) <= 0) {
-+	xa_init(&cache.done);
-+	cache.visits = 0;
-+	ret = search_keyring_tree(keyring, ctx, &cache, 0);
-+	if (!xa_empty(&cache.done))
-+		xa_destroy(&cache.done);
-+	if (ret <= 0) {
- 		kleave(" = false");
- 		return false;
- 	}
-@@ -764,7 +831,8 @@ static bool search_nested_keyrings(struct key *keyring,
-  * Returns a pointer to the found key and increments the key usage count if
-  * successful; -EAGAIN if no matching keys were found, or if expired or revoked
-  * keys were found; -ENOKEY if only negative keys were found; -ENOTDIR if the
-- * specified keyring wasn't a keyring.
-+ * specified keyring wasn't a keyring; -ENOMEM if the search could not be
-+ * completed for lack of memory.
-  *
-  * In the case of a successful return, the possession attribute from
-  * @keyring_ref is propagated to the returned key reference.
-@@ -777,7 +845,7 @@ key_ref_t keyring_search_rcu(key_ref_t keyring_ref,
- 
- 	ctx->iterator = keyring_search_iterator;
- 	ctx->possessed = is_key_possessed(keyring_ref);
--	ctx->result = ERR_PTR(-EAGAIN);
-+	ctx->result = NULL;
- 
- 	keyring = key_ref_to_ptr(keyring_ref);
- 	key_check(keyring);
-@@ -794,7 +862,7 @@ key_ref_t keyring_search_rcu(key_ref_t keyring_ref,
- 	ctx->now = ktime_get_real_seconds();
- 	if (search_nested_keyrings(keyring, ctx))
- 		__key_get(key_ref_to_ptr(ctx->result));
--	return ctx->result;
-+	return ctx->result ?: ERR_PTR(-EAGAIN);
  }
  
- /**
-diff --git a/security/keys/process_keys.c b/security/keys/process_keys.c
-index c878a5f8d47c..549882225e27 100644
---- a/security/keys/process_keys.c
-+++ b/security/keys/process_keys.c
-@@ -399,7 +399,7 @@ void key_fsgid_changed(struct cred *new_cred)
-  *
-  * Returns a pointer to the key with the key usage count incremented if
-  * successful, -EAGAIN if we didn't find any matching key or -ENOKEY if we only
-- * matched negative keys.
-+ * matched negative keys, or -ENOMEM if a search could not be completed.
-  *
-  * In the case of a successful return, the possession attribute is set on the
-  * returned key reference.
-@@ -433,6 +433,8 @@ key_ref_t search_cred_keyrings_rcu(struct keyring_search_context *ctx)
- 		case -ENOKEY: /* negative key */
- 			ret = key_ref;
- 			break;
-+		case -ENOMEM:
-+			goto found;
- 		default:
- 			err = key_ref;
- 			break;
-@@ -454,6 +456,8 @@ key_ref_t search_cred_keyrings_rcu(struct keyring_search_context *ctx)
- 		case -ENOKEY: /* negative key */
- 			ret = key_ref;
- 			break;
-+		case -ENOMEM:
-+			goto found;
- 		default:
- 			err = key_ref;
- 			break;
-@@ -476,6 +480,8 @@ key_ref_t search_cred_keyrings_rcu(struct keyring_search_context *ctx)
- 		case -ENOKEY: /* negative key */
- 			ret = key_ref;
- 			break;
-+		case -ENOMEM:
-+			goto found;
- 		default:
- 			err = key_ref;
- 			break;
-@@ -498,6 +504,8 @@ key_ref_t search_cred_keyrings_rcu(struct keyring_search_context *ctx)
- 		case -ENOKEY: /* negative key */
- 			ret = key_ref;
- 			break;
-+		case -ENOMEM:
-+			goto found;
- 		default:
- 			err = key_ref;
- 			break;
-@@ -527,7 +535,7 @@ key_ref_t search_process_keyrings_rcu(struct keyring_search_context *ctx)
- 	key_ref_t key_ref, ret = ERR_PTR(-EACCES), err;
+-static void *proc_keys_start(struct seq_file *p, loff_t *_pos)
+-	__acquires(key_serial_lock)
++/*
++ * Find the first key at or after *_pos.  The caller's RCU read lock keeps the
++ * key alive once key_serial_lock is dropped, but not its place in the tree, so
++ * serial_node must not be used.
++ */
++static struct key *proc_keys_find(struct seq_file *p, loff_t *_pos)
+ {
+-	key_serial_t pos = *_pos;
+ 	struct key *key;
  
- 	key_ref = search_cred_keyrings_rcu(ctx);
--	if (!IS_ERR(key_ref))
-+	if (!IS_ERR(key_ref) || key_ref == ERR_PTR(-ENOMEM))
- 		goto found;
- 	err = key_ref;
+-	spin_lock(&key_serial_lock);
+-
+ 	if (*_pos > INT_MAX)
+ 		return NULL;
+-	key = find_ge_key(p, pos);
+-	if (!key)
+-		return NULL;
+-	*_pos = key->serial;
+-	return &key->serial_node;
++
++	spin_lock(&key_serial_lock);
++	key = find_ge_key(p, *_pos);
++	spin_unlock(&key_serial_lock);
++
++	if (key)
++		*_pos = key->serial;
++	return key;
+ }
  
-@@ -548,7 +556,7 @@ key_ref_t search_process_keyrings_rcu(struct keyring_search_context *ctx)
- 			key_ref = search_cred_keyrings_rcu(ctx);
- 			ctx->cred = cred;
+-static inline key_serial_t key_node_serial(struct rb_node *n)
++static void *proc_keys_start(struct seq_file *p, loff_t *_pos)
++	__acquires(RCU)
+ {
+-	struct key *key = rb_entry(n, struct key, serial_node);
+-	return key->serial;
++	rcu_read_lock();
++	return proc_keys_find(p, _pos);
+ }
  
--			if (!IS_ERR(key_ref))
-+			if (!IS_ERR(key_ref) || key_ref == ERR_PTR(-ENOMEM))
- 				goto found;
- 			ret = key_ref;
- 		}
+ static void *proc_keys_next(struct seq_file *p, void *v, loff_t *_pos)
+ {
+-	struct rb_node *n;
+-
+-	n = key_serial_next(p, v);
+-	if (n)
+-		*_pos = key_node_serial(n);
+-	else
+-		(*_pos)++;
+-	return n;
++	(*_pos)++;
++	return proc_keys_find(p, _pos);
+ }
+ 
+ static void proc_keys_stop(struct seq_file *p, void *v)
+-	__releases(key_serial_lock)
++	__releases(RCU)
+ {
+-	spin_unlock(&key_serial_lock);
++	rcu_read_unlock();
+ }
+ 
+ static int proc_keys_show(struct seq_file *m, void *v)
+ {
+-	struct rb_node *_p = v;
+-	struct key *key = rb_entry(_p, struct key, serial_node);
++	struct key *key = v;
+ 	unsigned long flags;
+ 	key_ref_t key_ref, skey_ref;
+ 	time64_t now, expiry;
+@@ -178,9 +162,7 @@ static int proc_keys_show(struct seq_file *m, void *v)
+ 	 * skip if the key does not indicate the possessor can view it
+ 	 */
+ 	if (key->perm & KEY_POS_VIEW) {
+-		rcu_read_lock();
+ 		skey_ref = search_cred_keyrings_rcu(&ctx);
+-		rcu_read_unlock();
+ 		if (!IS_ERR(skey_ref)) {
+ 			key_ref_put(skey_ref);
+ 			key_ref = make_key_ref(key, 1);
+@@ -194,8 +176,6 @@ static int proc_keys_show(struct seq_file *m, void *v)
+ 
+ 	now = ktime_get_real_seconds();
+ 
+-	rcu_read_lock();
+-
+ 	/* come up with a suitable timeout value */
+ 	expiry = READ_ONCE(key->expiry);
+ 	if (expiry == TIME64_MAX) {
+@@ -245,7 +225,6 @@ static int proc_keys_show(struct seq_file *m, void *v)
+ 		key->type->describe(key, m);
+ 	seq_putc(m, '\n');
+ 
+-	rcu_read_unlock();
+ 	return 0;
+ }
+ 
 -- 
 2.47.3
 
