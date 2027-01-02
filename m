@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798863537;
-	b=hTW+pY4I9nOK6+L4ybmKsHFlSXweaWbqMkuEd3IvvYyPDHy2bI5kqJdmyQ4r/XdIwsIW
-	 fMZwKssvROL+n+mNq/Sd5PTLpt9Y9n1s+ttZxJZDrH8wq00w85AsuZ5yJXr/GebUQIiN0
-	 +gDED/f+nBZDUP3frRgmmgDQjq5nwWcCzTFunZPcVeYaLo2oTXZZPrT984gN+P/LdVs8/
-	 MCm+SITpa4BqLXqg2JlXVqdrEu97rulWKdb3yR605GcFgbWGfbhOeAg3rvAErmv3HBElb
-	 4mRuHccK1ChVs/2sg3HY3hKlJWm14crsjRqeYzOq6VvA5fbG9lOlpRho65zb4d0s2vQ==
+	t=1798863541;
+	b=oGDjfidyK2280vI5i5G/x/ENOl8v6CRJdL4CUE2KjlSDfOyOoEt/4NMlV2uDNPjLMGhT
+	 o9PrZmzbnRMssj8szhADVuSzArbFrPa++0TbJ6DIAXgEDTjK4VF1KTB1jDkI3J2JziAPh
+	 K+yjmVV2M+byPfaSBIliecl8q0hSWVRPphGODymrizUxf/ORQVLeZ9i4P3Kppi+yU9Wxm
+	 YO/BvhQ25gVOT2HBUFq5HkCH50v7BfqlzdKAsdTqfN/3AfchjmP3iU8fFzxdSRwwqkmwC
+	 QxcAH2VwPQi7r/cX93Py+sTVaoZ847nDQXz+Ww8oCJjJYXcHNO092tzBRq63tBcdqTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798863537;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798863541;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=1G3TUBRBdhggsghsgMyBUnhr/LzGZrV91CFdc8trFTg=;
-	b=WOibTkLPPMNBfKocoNqxXF4tmdWqE6kNFS0/nemQxjjcC9D1dkLSccQheyu9cxsooXVJ
-	 0sXkLiIQpLHs3kSfrzxuUleutH5dT3uH+HzA+ATKHZduSoF5+biE0tKrw4DXFcqmyuyis
-	 ogGECfInogbGB0L8Vv7B7vVTLzLX99rdFl8o24/QT2ihow49bHu8WUXgHmxPAC541bemb
-	 FxyNKjN0tqzAUZqe2p1zZm6VHrixX7oDHOwrUfO9Gqc5tdA0Bv12Ulf/2icvZpwdUhKPb
-	 FDpVKlTLqugCHS2s1rrKehbtaaDud6NIJwN7FekKZN6y9rksiu8QkePc4BucjjPcb3Q==
+	bh=89swsG8hezQY34G304WHLD71eew0XTxmKx0Z3gMUyqg=;
+	b=eB3Y9IuLQEzzkIlam0fdYTPkfeOyVugIBSpJyd5u2NHW+SUBw4LXZnf+Q6HppoIYG3Rt
+	 5XJSKF0ZVHUrB4L5S0+ryatzMAEzEJXdHUnh+R7LodsrzBuNmHJDHv0BhgC9dNGmjRclB
+	 EKFTDKo1A0gVptegZ0IMRp9q/d2Y8vvRECwgNu6LkSxkfDPJnbvAtsDmO0+DnOJlu70pF
+	 leFVqhbLDUK8SqoPRRatqteApjdrIbUsxjlI/SQqySEjgcVJ3kOla+7v8V7ftvrXneaan
+	 yNF6Oi9ZNgTbAA4iIIyXpWDCNyZavfUSRc9j38jr7hqovuIG/cJU587CDMRHUGVOQWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=USE2F0dW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h9kWRqau;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 56173606A683;
-	Sat,  2 Jan 2027 04:18:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id ED579606A68D;
+	Sat,  2 Jan 2027 04:19:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=USE2F0dW
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 5315C1F000D8;
-	Sat,  2 Jan 2027 04:18:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h9kWRqau
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 240CF1F000CA;
+	Sat,  2 Jan 2027 04:19:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798863537;
-	bh=1G3TUBRBdhggsghsgMyBUnhr/LzGZrV91CFdc8trFTg=;
+	s=k20260515; t=1798863540;
+	bh=89swsG8hezQY34G304WHLD71eew0XTxmKx0Z3gMUyqg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=USE2F0dWLnZyhZsI0qfz9jw+vbKba0MV78vzghUHW3CskZPBpYRXr2YDCXdXi4G9M
-	 IvMbdZjGbldSbhV1exCu491Hb+B8NjQYM17+DTBDaux2eC17+nXDc+IfDssr4Q3Nhp
-	 C3upIqYmUkfZTe/KQbFTh8dl9XrBH9GZ7e+DxUWJaOuCbEYEUaBo3DEKEfQpnfoXw4
-	 E+OF7MKPJmKo+tzET9dioSgFZ67ygH0JfnDQiz7umHTTV+G0BYmTfO8V4x+jjC+tXN
-	 uNK8MoDT2f/FZrHt/+S23JZGOX1lClscuHpbjutj2Nb/96DiYxnk92OjKdRXzWbF0R
-	 opTRJpM0qpRvA==
+	b=h9kWRqauvgbmEkFkVvrLFZFcTxUglzyPkMAyJrFIm0NDwRaxTBDhvKnPzEQmGmJC8
+	 bsQdUpzXuk7HWk9DxgJ/ukrVSSPawWyQBFiq34vZG5gPyUIAwo5+DQiKLwt42fwu4t
+	 L+GbKtMe9EKl6Uu1eXCu4GtPLI61WLjFHbXyW9f8rL5qZ6GJP/Pn9Rwzaha8Fvswq4
+	 V4Qimokj9dP5Z2ETykXN5racOqAAUUiW6THdTT92romyau7NeYWGh1cTpEO8/iHqSH
+	 fs7klN7/p9O+XLB1zf9FPgUjhLF2Pho8UKK2IZ7BUiclC228EPbostnX/eLD5FLfYd
+	 8qdrvWm7nWzIg==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: linux-integrity@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -89,9 +89,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Trond Myklebust <trondmy@kernel.org>,
 	Vasily Gorbik <gor@linux.ibm.com>,
 	Willem de Bruijn <willemb@google.com>
-Subject: [PATCH v11 07/15] NFSv4: Move idmap key types into a separate module
-Date: Sat,  2 Jan 2027 06:18:15 +0200
-Message-ID: <20270102041823.1606873-8-jarkko@kernel.org>
+Subject: [PATCH v11 08/15] smb: client: Clear idmap/SPNEGO caches when the last session is unloaded
+Date: Sat,  2 Jan 2027 06:18:16 +0200
+Message-ID: <20270102041823.1606873-9-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20270102041823.1606873-1-jarkko@kernel.org>
 References: <20270102041823.1606873-1-jarkko@kernel.org>
@@ -106,388 +106,256 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The idmap cache must not pin nfsv4 until module exit, but clearing it
-on the last unmount discards valid mappings and makes unmount wait
-for key garbage collection.
+CIFS caches idmap and SPNEGO keys until module exit. Once the keys pin
+CIFS, the module cannot unload to release them.
 
-Register both key types in nfs4idmap_keys and keep the cache in nfsv4.
-Pass the legacy pipe upcall with the request so the key type needs no
-permanent reference to nfsv4. Drop the authorisation key reference if
-preparing the upcall fails.
-
-Drop the task-local request cache on server teardown, even when other
-mounts share the same client. Revoke the shared cache and flush both
-key types only on idmapper shutdown.
+For unloadable builds, drop any matching key from the current task
+before decrementing the session count. Clear the caches when the last
+session is freed and flush both key types outside cifs_session_mutex.
+Wait for the work in normal process context, but not from a worker or
+reclaim path. Skip the work entirely if neither key type is in use.
 
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- fs/nfs/Makefile             |  2 +-
- fs/nfs/nfs4client.c         |  1 +
- fs/nfs/nfs4idmap.c          | 79 +++++++++++--------------------------
- fs/nfs/nfs4idmap.h          | 11 ++++++
- fs/nfs/nfs4idmap_keys.c     | 72 +++++++++++++++++++++++++++++++++
- include/linux/key.h         |  6 +++
- security/keys/request_key.c | 14 +++++++
- 7 files changed, 128 insertions(+), 57 deletions(-)
- create mode 100644 fs/nfs/nfs4idmap_keys.c
+ fs/smb/client/cifs_spnego.c |  6 ++++
+ fs/smb/client/cifsacl.c     |  8 ++++-
+ fs/smb/client/cifsfs.c      |  4 +++
+ fs/smb/client/cifsproto.h   | 11 +++++++
+ fs/smb/client/misc.c        | 58 +++++++++++++++++++++++++++++++++++--
+ include/linux/key-type.h    |  5 ++++
+ security/keys/gc.c          |  2 +-
+ 7 files changed, 90 insertions(+), 4 deletions(-)
 
-diff --git a/fs/nfs/Makefile b/fs/nfs/Makefile
-index c895521f27f3..a12df468a94e 100644
---- a/fs/nfs/Makefile
-+++ b/fs/nfs/Makefile
-@@ -22,7 +22,7 @@ obj-$(CONFIG_NFS_V3) += nfsv3.o
- nfsv3-y := nfs3super.o nfs3client.o nfs3proc.o nfs3xdr.o
- nfsv3-$(CONFIG_NFS_V3_ACL) += nfs3acl.o
- 
--obj-$(CONFIG_NFS_V4) += nfsv4.o
-+obj-$(CONFIG_NFS_V4) += nfs4idmap_keys.o nfsv4.o
- CFLAGS_nfs4trace.o += -I$(src)
- nfsv4-y := nfs4proc.o nfs4xdr.o nfs4state.o nfs4renewd.o nfs4super.o nfs4file.o \
- 	  delegation.o nfs4idmap.o callback.o callback_xdr.o callback_proc.o \
-diff --git a/fs/nfs/nfs4client.c b/fs/nfs/nfs4client.c
-index 440f8496b717..556fb0cbad46 100644
---- a/fs/nfs/nfs4client.c
-+++ b/fs/nfs/nfs4client.c
-@@ -645,6 +645,7 @@ static void nfs4_destroy_server(struct nfs_server *server)
- 	nfs4_purge_state_owners(server, &freeme);
- 	nfs4_free_state_owners(&freeme);
- 	kfree(server->delegation_hash_table);
-+	nfs_idmap_drop_cached_request();
+diff --git a/fs/smb/client/cifs_spnego.c b/fs/smb/client/cifs_spnego.c
+index 3088f3643406..34575ca7e745 100644
+--- a/fs/smb/client/cifs_spnego.c
++++ b/fs/smb/client/cifs_spnego.c
+@@ -200,6 +200,12 @@ cifs_get_spnego_key(struct cifs_ses *sesInfo,
+ 	return spnego_key;
  }
  
- /*
-diff --git a/fs/nfs/nfs4idmap.c b/fs/nfs/nfs4idmap.c
-index f629c397557d..5103149eff3e 100644
---- a/fs/nfs/nfs4idmap.c
-+++ b/fs/nfs/nfs4idmap.c
-@@ -56,7 +56,6 @@
- #define NFS_UINT_MAXLEN 11
- 
- static const struct cred *id_resolver_cache;
--static struct key_type key_type_id_resolver_legacy;
- 
- struct idmap_legacy_upcalldata {
- 	struct rpc_pipe_msg pipe_msg;
-@@ -183,25 +182,10 @@ static int nfs_map_numeric_to_string(__u32 id, char *buf, size_t buflen)
- 	return snprintf(buf, buflen, "%u", id);
- }
- 
--static struct key_type key_type_id_resolver = {
--	.name		= "id_resolver",
--	.preparse	= user_preparse,
--	.free_preparse	= user_free_preparse,
--	.instantiate	= generic_key_instantiate,
--	.revoke		= user_revoke,
--	.destroy	= user_destroy,
--	.describe	= user_describe,
--	.read		= user_read,
--};
--
- int nfs_idmap_init(void)
- {
- 	struct cred *cred;
- 	struct key *keyring;
--	int ret = 0;
--
--	printk(KERN_NOTICE "NFS: Registering the %s key type\n",
--		key_type_id_resolver.name);
- 
- 	cred = prepare_kernel_cred(&init_task);
- 	if (!cred)
-@@ -213,39 +197,22 @@ int nfs_idmap_init(void)
- 				KEY_USR_VIEW | KEY_USR_READ,
- 				KEY_ALLOC_NOT_IN_QUOTA, NULL, NULL);
- 	if (IS_ERR(keyring)) {
--		ret = PTR_ERR(keyring);
--		goto failed_put_cred;
-+		put_cred(cred);
-+		return PTR_ERR(keyring);
- 	}
- 
--	ret = register_key_type(&key_type_id_resolver);
--	if (ret < 0)
--		goto failed_put_key;
--
--	ret = register_key_type(&key_type_id_resolver_legacy);
--	if (ret < 0)
--		goto failed_reg_legacy;
--
- 	set_bit(KEY_FLAG_ROOT_CAN_CLEAR, &keyring->flags);
- 	cred->thread_keyring = keyring;
- 	cred->jit_keyring = KEY_REQKEY_DEFL_THREAD_KEYRING;
- 	id_resolver_cache = cred;
- 	return 0;
--
--failed_reg_legacy:
--	unregister_key_type(&key_type_id_resolver);
--failed_put_key:
--	key_put(keyring);
--failed_put_cred:
--	put_cred(cred);
--	return ret;
- }
- 
- void nfs_idmap_quit(void)
- {
- 	key_revoke(id_resolver_cache->thread_keyring);
--	unregister_key_type(&key_type_id_resolver);
--	unregister_key_type(&key_type_id_resolver_legacy);
- 	put_cred(id_resolver_cache);
-+	key_gc_flush(&key_type_id_resolver, &key_type_id_resolver_legacy);
- }
- 
- /*
-@@ -276,6 +243,8 @@ static ssize_t nfs_idmap_get_desc(const char *name, size_t namelen,
- 	return desclen;
- }
- 
-+static int nfs_idmap_legacy_upcall(struct key *authkey, struct idmap *idmap);
-+
- static struct key *nfs_idmap_request_key(const char *name, size_t namelen,
- 					 const char *type, struct idmap *idmap)
- {
-@@ -290,9 +259,14 @@ static struct key *nfs_idmap_request_key(const char *name, size_t namelen,
- 	if (!idmap->user_ns || idmap->user_ns == &init_user_ns)
- 		rkey = request_key(&key_type_id_resolver, desc, "");
- 	if (IS_ERR(rkey)) {
-+		struct nfs_idmap_request request = {
-+			.upcall = nfs_idmap_legacy_upcall,
-+			.idmap = idmap,
-+		};
-+
- 		mutex_lock(&idmap->idmap_mutex);
- 		rkey = request_key_with_auxdata(&key_type_id_resolver_legacy,
--						desc, NULL, "", 0, idmap);
-+						desc, NULL, "", 0, &request);
- 		mutex_unlock(&idmap->idmap_mutex);
- 	}
- 	if (!IS_ERR(rkey))
-@@ -392,7 +366,6 @@ static const match_table_t nfs_idmap_tokens = {
- 	{ Opt_find_err, NULL }
- };
- 
--static int nfs_idmap_legacy_upcall(struct key *, void *);
- static ssize_t idmap_pipe_downcall(struct file *, const char __user *,
- 				   size_t);
- static void idmap_release_pipe(struct inode *);
-@@ -405,18 +378,6 @@ static const struct rpc_pipe_ops idmap_upcall_ops = {
- 	.destroy_msg	= idmap_pipe_destroy_msg,
- };
- 
--static struct key_type key_type_id_resolver_legacy = {
--	.name		= "id_legacy",
--	.preparse	= user_preparse,
--	.free_preparse	= user_free_preparse,
--	.instantiate	= generic_key_instantiate,
--	.revoke		= user_revoke,
--	.destroy	= user_destroy,
--	.describe	= user_describe,
--	.read		= user_read,
--	.request_key	= nfs_idmap_legacy_upcall,
--};
--
- static void nfs_idmap_pipe_destroy(struct dentry *dir,
- 		struct rpc_pipe_dir_object *pdo)
- {
-@@ -479,6 +440,14 @@ nfs_idmap_new(struct nfs_client *clp)
- 	return error;
- }
- 
-+void nfs_idmap_drop_cached_request(void)
++struct key_type *cifs_spnego_clear_cache(void)
 +{
-+	if (IS_MODULE(CONFIG_NFS_V4) && IS_ENABLED(CONFIG_MODULE_UNLOAD)) {
-+		key_drop_cached_request(&key_type_id_resolver);
-+		key_drop_cached_request(&key_type_id_resolver_legacy);
++	keyring_clear(spnego_cred->thread_keyring);
++	return &cifs_spnego_key_type;
++}
++
+ int
+ init_cifs_spnego(void)
+ {
+diff --git a/fs/smb/client/cifsacl.c b/fs/smb/client/cifsacl.c
+index d0f6a55c61cd..5ad25b180368 100644
+--- a/fs/smb/client/cifsacl.c
++++ b/fs/smb/client/cifsacl.c
+@@ -114,7 +114,7 @@ cifs_idmap_key_vet_description(const char *description)
+ 	return 0;
+ }
+ 
+-static struct key_type cifs_idmap_key_type = {
++struct key_type cifs_idmap_key_type = {
+ 	.name        = "cifs.idmap",
+ 	.vet_description = cifs_idmap_key_vet_description,
+ 	.instantiate = cifs_idmap_key_instantiate,
+@@ -539,6 +539,12 @@ sid_to_id(struct cifs_sb_info *cifs_sb, struct smb_sid *psid,
+ 	return 0;
+ }
+ 
++struct key_type *cifs_idmap_clear_cache(void)
++{
++	keyring_clear(root_cred->thread_keyring);
++	return &cifs_idmap_key_type;
++}
++
+ int
+ init_cifs_idmap(void)
+ {
+diff --git a/fs/smb/client/cifsfs.c b/fs/smb/client/cifsfs.c
+index d1c12eab3df0..6f551b2a9d42 100644
+--- a/fs/smb/client/cifsfs.c
++++ b/fs/smb/client/cifsfs.c
+@@ -2293,6 +2293,7 @@ init_cifs(void)
+ 
+ out_clean_proc:
+ 	cifs_proc_clean();
++	cifs_cancel_session_cache_clear();
+ 	exit_cifs_idmap();
+ out_cifs_swn_init:
+ #ifdef CONFIG_CIFS_SWN_UPCALL
+@@ -2341,6 +2342,9 @@ exit_cifs(void)
+ 	unregister_filesystem(&smb3_fs_type);
+ 	cifs_proc_clean();
+ 	cifs_release_automount_timer();
++	flush_workqueue(serverclose_wq);
++	flush_workqueue(cifsiod_wq);
++	cifs_cancel_session_cache_clear();
+ 	exit_cifs_idmap();
+ #ifdef CONFIG_CIFS_SWN_UPCALL
+ 	cifs_genl_exit();
+diff --git a/fs/smb/client/cifsproto.h b/fs/smb/client/cifsproto.h
+index df5837ace319..580e8486c7e2 100644
+--- a/fs/smb/client/cifsproto.h
++++ b/fs/smb/client/cifsproto.h
+@@ -58,8 +58,19 @@ do {									\
+ } while (0)
+ int init_cifs_idmap(void);
+ void exit_cifs_idmap(void);
++extern struct key_type cifs_idmap_key_type;
++struct key_type *cifs_idmap_clear_cache(void);
++void cifs_cancel_session_cache_clear(void);
+ int init_cifs_spnego(void);
+ void exit_cifs_spnego(void);
++#ifdef CONFIG_CIFS_UPCALL
++struct key_type *cifs_spnego_clear_cache(void);
++#else
++static inline struct key_type *cifs_spnego_clear_cache(void)
++{
++	return NULL;
++}
++#endif
+ const char *build_path_from_dentry(struct dentry *direntry, void *page);
+ char *__build_path_from_dentry_optional_prefix(struct dentry *direntry,
+ 					       void *page, const char *tree,
+diff --git a/fs/smb/client/misc.c b/fs/smb/client/misc.c
+index e0110f2a8a1b..87419fee7282 100644
+--- a/fs/smb/client/misc.c
++++ b/fs/smb/client/misc.c
+@@ -8,10 +8,15 @@
+ 
+ #include <linux/slab.h>
+ #include <linux/ctype.h>
++#include <linux/key-type.h>
+ #include <linux/mempool.h>
++#include <linux/mutex.h>
++#include <linux/sched.h>
+ #include <linux/vmalloc.h>
++#include <linux/workqueue.h>
+ #include "cifsglob.h"
+ #include "cifsproto.h"
++#include "cifs_spnego.h"
+ #include "cifs_debug.h"
+ #include "smberr.h"
+ #include "nterr.h"
+@@ -33,6 +38,11 @@ struct tcon_list {
+ 	struct cifs_tcon *tcon;
+ };
+ 
++/* Serialize session admission with deferred idmap/SPNEGO cache clearing. */
++static DEFINE_MUTEX(cifs_session_mutex);
++static void cifs_cache_clear_workfn(struct work_struct *work);
++static DECLARE_WORK(cifs_cache_clear_work, cifs_cache_clear_workfn);
++
+ /* The xid serves as a useful identifier for each incoming vfs request,
+    in a similar way to the mid which is useful to track each sent smb,
+    and CurrentXid can also provide a running counter (although it
+@@ -74,7 +84,6 @@ sesInfoAlloc(void)
+ 
+ 	ret_buf = kzalloc_obj(struct cifs_ses);
+ 	if (ret_buf) {
+-		atomic_inc(&sesInfoAllocCount);
+ 		spin_lock_init(&ret_buf->ses_lock);
+ 		ret_buf->ses_status = SES_NEW;
+ 		++ret_buf->ses_count;
+@@ -86,10 +95,36 @@ sesInfoAlloc(void)
+ 		spin_lock_init(&ret_buf->chan_lock);
+ 		get_random_bytes(&ret_buf->enc_nonce_high,
+ 				 sizeof(ret_buf->enc_nonce_high));
++
++		mutex_lock(&cifs_session_mutex);
++		atomic_inc(&sesInfoAllocCount);
++		mutex_unlock(&cifs_session_mutex);
+ 	}
+ 	return ret_buf;
+ }
+ 
++static void
++cifs_cache_clear_workfn(struct work_struct *work)
++{
++	struct key_type *idmap = NULL, *spnego = NULL;
++
++	mutex_lock(&cifs_session_mutex);
++	if (!atomic_read(&sesInfoAllocCount)) {
++		idmap = cifs_idmap_clear_cache();
++		spnego = cifs_spnego_clear_cache();
 +	}
++	mutex_unlock(&cifs_session_mutex);
++
++	if (idmap && !atomic_read(&sesInfoAllocCount))
++		key_gc_flush(idmap, spnego);
++}
++
++void
++cifs_cancel_session_cache_clear(void)
++{
++	cancel_work_sync(&cifs_cache_clear_work);
 +}
 +
  void
- nfs_idmap_delete(struct nfs_client *clp)
+ sesInfoFree(struct cifs_ses *buf_to_free)
  {
-@@ -493,6 +462,7 @@ nfs_idmap_delete(struct nfs_client *clp)
- 	rpc_destroy_pipe_data(idmap->idmap_pipe);
- 	put_user_ns(idmap->user_ns);
- 	kfree(idmap);
-+	nfs_idmap_drop_cached_request();
- }
+@@ -101,7 +136,6 @@ sesInfoFree(struct cifs_ses *buf_to_free)
+ 	}
  
- static int nfs_idmap_prepare_message(char *desc, struct idmap *idmap,
-@@ -564,18 +534,14 @@ static void nfs_idmap_abort_pipe_upcall(struct idmap *idmap,
- 		nfs_idmap_complete_pipe_upcall(data, ret);
- }
- 
--static int nfs_idmap_legacy_upcall(struct key *authkey, void *aux)
-+static int nfs_idmap_legacy_upcall(struct key *authkey, struct idmap *idmap)
- {
- 	struct idmap_legacy_upcalldata *data;
- 	struct request_key_auth *rka = get_request_key_auth(authkey);
- 	struct rpc_pipe_msg *msg;
- 	struct idmap_msg *im;
--	struct idmap *idmap = aux;
- 	struct key *key = rka->target_key;
--	int ret = -ENOKEY;
--
--	if (!aux)
--		goto out1;
-+	int ret;
- 
- 	/* msg and im are freed in idmap_pipe_destroy_msg */
- 	ret = -ENOMEM;
-@@ -602,6 +568,7 @@ static int nfs_idmap_legacy_upcall(struct key *authkey, void *aux)
- 
- 	return ret;
- out2:
-+	key_put(data->authkey);
- 	kfree(data);
- out1:
- 	complete_request_key(authkey, ret);
-diff --git a/fs/nfs/nfs4idmap.h b/fs/nfs/nfs4idmap.h
-index de44d7330ab3..4ac1e67e4043 100644
---- a/fs/nfs/nfs4idmap.h
-+++ b/fs/nfs/nfs4idmap.h
-@@ -45,11 +45,22 @@ struct nfs_client;
- struct nfs_server;
- struct nfs_fattr;
- struct nfs4_string;
-+struct idmap;
-+struct key;
+ 	unload_nls(buf_to_free->local_nls);
+-	atomic_dec(&sesInfoAllocCount);
+ 	kfree(buf_to_free->serverOS);
+ 	kfree(buf_to_free->serverDomain);
+ 	kfree(buf_to_free->serverNOS);
+@@ -117,6 +151,26 @@ sesInfoFree(struct cifs_ses *buf_to_free)
+ 		kref_put(&iface->refcount, release_iface);
+ 	spin_unlock(&buf_to_free->iface_lock);
+ 	kfree_sensitive(buf_to_free);
 +
-+extern struct key_type key_type_id_resolver;
-+extern struct key_type key_type_id_resolver_legacy;
-+
-+struct nfs_idmap_request {
-+	int (*upcall)(struct key *authkey, struct idmap *idmap);
-+	struct idmap *idmap;
-+};
- 
- int nfs_idmap_init(void);
- void nfs_idmap_quit(void);
- int nfs_idmap_new(struct nfs_client *);
- void nfs_idmap_delete(struct nfs_client *);
-+void nfs_idmap_drop_cached_request(void);
- 
- void nfs_fattr_init_names(struct nfs_fattr *fattr,
- 		struct nfs4_string *owner_name,
-diff --git a/fs/nfs/nfs4idmap_keys.c b/fs/nfs/nfs4idmap_keys.c
-new file mode 100644
-index 000000000000..6bd6d8de8423
---- /dev/null
-+++ b/fs/nfs/nfs4idmap_keys.c
-@@ -0,0 +1,72 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/* Key types for the NFSv4 idmapper. */
-+
-+#include <linux/key-type.h>
-+#include <linux/module.h>
-+#include <keys/user-type.h>
-+
-+#include "nfs4idmap.h"
-+
-+struct key_type key_type_id_resolver = {
-+	.name		= "id_resolver",
-+	.preparse	= user_preparse,
-+	.free_preparse	= user_free_preparse,
-+	.instantiate	= generic_key_instantiate,
-+	.revoke		= user_revoke,
-+	.destroy	= user_destroy,
-+	.describe	= user_describe,
-+	.read		= user_read,
-+};
-+EXPORT_SYMBOL_GPL(key_type_id_resolver);
-+
-+static int nfs_idmap_request_legacy(struct key *authkey, void *aux)
-+{
-+	struct nfs_idmap_request *request = aux;
-+
-+	/* Only the NFS client supplies a pipe for a legacy request. */
-+	if (!request) {
-+		complete_request_key(authkey, -ENOKEY);
-+		return -ENOKEY;
++	if (IS_MODULE(CONFIG_CIFS) && IS_ENABLED(CONFIG_MODULE_UNLOAD)) {
++		key_drop_cached_request(&cifs_idmap_key_type);
++		if (IS_ENABLED(CONFIG_CIFS_UPCALL))
++			key_drop_cached_request(&cifs_spnego_key_type);
 +	}
 +
-+	/* The caller in nfsv4 owns the request until this call returns. */
-+	return request->upcall(authkey, request->idmap);
-+}
++	if (atomic_dec_and_test(&sesInfoAllocCount) &&
++	    IS_MODULE(CONFIG_CIFS) && IS_ENABLED(CONFIG_MODULE_UNLOAD)) {
++		if (!key_type_in_use(&cifs_idmap_key_type) &&
++		    (!IS_ENABLED(CONFIG_CIFS_UPCALL) ||
++		     !key_type_in_use(&cifs_spnego_key_type)))
++			return;
 +
-+struct key_type key_type_id_resolver_legacy = {
-+	.name		= "id_legacy",
-+	.preparse	= user_preparse,
-+	.free_preparse	= user_free_preparse,
-+	.instantiate	= generic_key_instantiate,
-+	.revoke		= user_revoke,
-+	.destroy	= user_destroy,
-+	.describe	= user_describe,
-+	.read		= user_read,
-+	.request_key	= nfs_idmap_request_legacy,
-+};
-+EXPORT_SYMBOL_GPL(key_type_id_resolver_legacy);
-+
-+static int __init nfs_idmap_keys_init(void)
-+{
-+	int ret;
-+
-+	ret = register_key_type(&key_type_id_resolver);
-+	if (ret)
-+		return ret;
-+	ret = register_key_type(&key_type_id_resolver_legacy);
-+	if (ret)
-+		unregister_key_type(&key_type_id_resolver);
-+	return ret;
-+}
-+
-+static void __exit nfs_idmap_keys_exit(void)
-+{
-+	unregister_key_type(&key_type_id_resolver_legacy);
-+	unregister_key_type(&key_type_id_resolver);
-+}
-+
-+module_init(nfs_idmap_keys_init);
-+module_exit(nfs_idmap_keys_exit);
-+
-+MODULE_DESCRIPTION("NFSv4 idmapper key types");
-+MODULE_LICENSE("GPL");
-diff --git a/include/linux/key.h b/include/linux/key.h
-index 79864e86d5ec..a4a610f9b0d5 100644
---- a/include/linux/key.h
-+++ b/include/linux/key.h
-@@ -429,6 +429,12 @@ void __key_gc_flush(struct key_type * const *types);
- #define key_gc_flush(...) \
- 	__key_gc_flush((struct key_type *[]){ __VA_ARGS__, NULL })
- 
-+#ifdef CONFIG_KEYS_REQUEST_CACHE
-+void key_drop_cached_request(const struct key_type *type);
-+#else
-+static inline void key_drop_cached_request(const struct key_type *type) {}
-+#endif
-+
- extern key_ref_t keyring_search(key_ref_t keyring,
- 				struct key_type *type,
- 				const char *description,
-diff --git a/security/keys/request_key.c b/security/keys/request_key.c
-index 7cbead02a114..61e96452dd79 100644
---- a/security/keys/request_key.c
-+++ b/security/keys/request_key.c
-@@ -47,6 +47,20 @@ static void cache_requested_key(struct key *key)
- #endif
++		queue_work(system_dfl_long_wq, &cifs_cache_clear_work);
++		if (!(current->flags &
++		      (PF_WQ_WORKER | PF_MEMALLOC | PF_MEMALLOC_NOFS |
++		       PF_MEMALLOC_NOIO)))
++			flush_work(&cifs_cache_clear_work);
++	}
  }
  
-+#ifdef CONFIG_KEYS_REQUEST_CACHE
-+/* Drop the current task's reference before flushing a key type. */
-+void key_drop_cached_request(const struct key_type *type)
+ struct cifs_tcon *
+diff --git a/include/linux/key-type.h b/include/linux/key-type.h
+index 448fe8825d8b..f7b35d958270 100644
+--- a/include/linux/key-type.h
++++ b/include/linux/key-type.h
+@@ -171,6 +171,11 @@ struct key_type {
+ 
+ extern struct key_type key_type_keyring;
+ 
++/* Includes restrictions and keys awaiting destruction. */
++static inline bool key_type_in_use(const struct key_type *type)
 +{
-+	struct key *key = current->cached_requested_key;
-+
-+	if (key && key->type == type) {
-+		current->cached_requested_key = NULL;
-+		key_put(key);
-+	}
++	return atomic_read_acquire(&type->nr_keys) != 0;
 +}
-+EXPORT_SYMBOL_GPL(key_drop_cached_request);
-+#endif
-+
- /**
-  * complete_request_key - Complete the construction of a key.
-  * @authkey: The authorisation key.
+ extern int register_key_type(struct key_type *ktype);
+ extern void unregister_key_type(struct key_type *ktype);
+ 
+diff --git a/security/keys/gc.c b/security/keys/gc.c
+index 129628aeb235..784b27e2c528 100644
+--- a/security/keys/gc.c
++++ b/security/keys/gc.c
+@@ -339,7 +339,7 @@ static void key_gc_reap(struct key_type * const *types)
+ static bool key_gc_needed(struct key_type * const *types)
+ {
+ 	for (; *types; types++)
+-		if (atomic_read_acquire(&(*types)->nr_keys))
++		if (key_type_in_use(*types))
+ 			return true;
+ 	return false;
+ }
 -- 
 2.47.3
 
