@@ -1,79 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798890325;
-	b=InMfLpibjG7B4DIAXjCnvch86p7UjFwJ3Y8vvq6moKQPEM5t1ek6FiUElRi6txFteyRt
-	 setYKdckml2Oyx8SfXJAURD72DLMU5h6noE62dFQqspmq5rIoR4NAiRoPpmR4RukvGXrE
-	 uiNYCrla20kfwkfSVEGs/m+mejUlBqWAp3RJWXG4707rJJbraGaRHJnMiZzlEJ5NwFewr
-	 eFwD/AOEFNn+w5opM5lUG0lYMwtUlMCmnkAix6wheTh3abliaIqVjo8BC+Gq+Ggbe6xzt
-	 AAdbA1EBVYMQnppnm4RCWfehCjBIZ2EVQ+sKJSzxFZ8jGUyfzSpMParT1SI5bC2P2yQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798890325;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=SswIasFaxIvBtyqF0nxGI1AsCW3cZRj2j8Ps+yGrqYE=;
-	b=dW6zCp/INjgiuBi2qRsarw+9D+RVje6Qt2D+Tb85Etk1X7oZ+HxvMrI/K4Tt/NtfR0FG
-	 g/bhZ+m+cNgKB//mUkimm/czCSkzbXs1EdwmB91Qj/YWBnyWV01xR3V3Ps/DAX3VOIY2d
-	 EGQq4lXjZx+zaaB+XwNjgJ2dqJfRuSfh+KqH3SxWgjPHOjzKvDRitxmlGhrKhtNASWypp
-	 CpIVOsu1ReKK/aooyb3DsgkKNjKJrK0RCbUQtrVbMtev2iNo3aLwU2AVl1dfbnpiX1G8P
-	 pLC+bofrqVhFYqWl2yfs1KoFt02iJaV6KPbNCNquXveQfO8cuEk1zvwrwfxEfgGjahA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E3KIM6Tt;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C43E6606A68D;
-	Sat,  2 Jan 2027 11:45:25 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E3KIM6Tt
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798890325;
-	b=VTpCIGwEJPWOlgFG/d3hWHucDAbd+T+lEfFDXHN1rXxtrTJZd6STCvETZTPoBS4GCVJC
-	 ArvQS52G2PL29Z4z20EQt+18Ur36tLMgTMt2AY4lXVOHj3xq4qAppd8P8Zrl80VsiR8hs
-	 hHau9hbntl+90e1q8k6IpV3KZLMyC2JQUJ3M2BD2MgsZI6A2L9WF69ThABdai3gI/UWCv
-	 w4LXN/SNuBjYcH98SQeSKKtfhI9MVDHlmMVnTCYkbkP9UMAl0+p7qcMKe9PV1Q3nPk00P
-	 3A0u2N/swbpH7UodSVtGRQMAKLt1aaRtyhivMsyZUdQfeaysA2Yw3elBnkXaJqwhTVg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798890325;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=SswIasFaxIvBtyqF0nxGI1AsCW3cZRj2j8Ps+yGrqYE=;
-	b=bJW96qp9NmdyShimPWiX7Z0nTO89Ewv0PhY9OX5MF0RRNQbXfOL9t/12xaUYmBVqAL33
-	 O0N/CidYjgjy3FG7aLRJtqjQOdtxC46qoV+IOu2JHI0CklHFZV82mEQoG7jCLU7aofKS6
-	 SmfrYofHawK+uq+S52s+TjMpYsA7RiwBnLcOezZHDBnbLTg3khGwwUv8PocLLb9ds3uk/
-	 KrT1lacXs+1Sg6Y0jdV0dopV78OleUEMDJWQq5cRpA92p4lC/hdP96Ax5e9PWs/5lGYCz
-	 yR5Ie9Ak5Pbi85X9WbUjOphRyy/jMcMkMZG65T6z3YaVT6f2/bJEapfRHjbJ2fnLmMg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.171
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798891361;
+	b=k9J4xAHDlDhrpdZznGDxy4wOFMVg2WnnNuLGHsRDWviewbI6bb3DgvJT8B+otV3A7PQR
+	 SIqYUKHbAKKRERkN4G2hobOhWuQk4p5yplOXjt/eB+zDVcLatkSYdoYZRkg9nJ15wzwA0
+	 zDByJEsE3PlZHgW8JAJnLYpCbaw1PNY+bREtSb35kfzTjIltUpwhptQXabUXvIljmOM3U
+	 TSMAphn1X72gWiRy0zxyrfgU6aRt+9LfK+G2Nc8wjwC3dplGzFLEBugH27Y8JyvW5PmWq
+	 6UYg9b/WqYBD+6dTjFVG75BnxA1G8FnXdHX5i9NIXgIaIT0b95CElsoVKLzsCLu6Eag==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798891361;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Rspamd-Queue-Id;
+	bh=bO80U+iq8mfuP03AK1LLbSwGkQc6h8RTk6HeRj6FHDI=;
+	b=op4XhUgwsSFNf58GNBginMMMIqAmwLrorfilCV2BjF5SdL8nPrCKu9dcDc3kxwz0Gsiu
+	 lRd+3Vu2toxAYRyn32w28uGxAWccut89QxBw54gGo6selMjhaa5BFwrcALfGF62rnc5gV
+	 a+jqrWyR5btOSeu9twulxACEJBFb1p4mXcJosBazRnuUFsgN79D/XL5DM5ftKzc6dVVwR
+	 sZhVhrY0l0iCBSSWWnZpwdKngZhXu9rBKfnmfHZrxnMLy4A8x6o7AZd/X3VowjY4UcGrn
+	 QYwfsC/f58ybWUPaPF5jGv8RtvFaemA+565dkTtdF4sjjEOC7zOZISWa2/eXy84VSnA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bigon.be;
+	spf=pass smtp.mailfrom=bigon.be;
+	dkim=pass header.d=bigon.be header.i=@bigon.be header.a=rsa-sha256 header.s=MBO0001 header.b=utlWf8Ni;
+	arc=none smtp.remote-ip=80.241.56.171
+Received: from mout-p-201.mailbox.org (mout-p-201.mailbox.org [80.241.56.171])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 27FF41F000D0;
-	Sat,  2 Jan 2027 11:45:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798890325;
-	bh=SswIasFaxIvBtyqF0nxGI1AsCW3cZRj2j8Ps+yGrqYE=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=E3KIM6TtJyQxXh9Km4Xe+B+UvBq3EI1cwAxzfAF9FkjUy339B+ZxWbdS3kF9HjmeX
-	 BhKUiPAws7VmbGfQ2Z6p/Y3Q5fBmmnL1ijHK/DC7vQ4m/nC53SSGX0WPVqQKlLUL50
-	 NQMaWLgfYIm1yEONMBWhqh2gG5Lu0cRmKgWV1BmIKHkyG+E8OxYm3aOtMqEB/aPma4
-	 ojCf6AgXcjaT8m8P3LGNiApld9Se9xvya8wcs81pnflMITQmLsCBE5IROUBGETAp/1
-	 cc9VvCUdJ15I5XMWxzROrWfX5qPxHrBPs5EqJZzKQgpiEqgN3h1U8rZjV5EzLNBrBl
-	 sjsFxlk1zqk4Q==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id AE83059562;
-	Sat,  2 Jan 2027 11:45:24 +0000 (UTC)
-From: Emir Faruk Topal via B4 Relay <devnull+topalemirfaruk1.gmail.com@kernel.org>
-Date: Sat, 02 Jan 2027 14:45:24 +0300
-Subject: [PATCH v2 2/2] insert-sys-cert: match System.map symbol names
- exactly
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FE93606A683
+	for <keyrings@vger.kernel.org>; Sat,  2 Jan 2027 12:02:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FE93606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bigon.be
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bigon.be
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=bigon.be header.i=@bigon.be header.a=rsa-sha256 header.s=MBO0001 header.b=utlWf8Ni
+Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-201.mailbox.org (Postfix) with ESMTPS id 4k1fSR3QPGzMlt7
+	for <keyrings@vger.kernel.org>; Sat, 02 Jan 2027 13:02:31 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bigon.be; s=MBO0001;
+	t=1798891351;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=bO80U+iq8mfuP03AK1LLbSwGkQc6h8RTk6HeRj6FHDI=;
+	b=utlWf8NiYxfKAWWNXd0LcbSYi/sXSk+MuJ8i+NBqy20sfBUqKJna0kyEx6WMz6WMR11HSc
+	DOftgpTzgoenyHtnL4TXfpCNIo/el5SzjwtHdTakhVHqSqada6W1ERghwbExCam6WJzuvH
+	pB1Ey1rGMzR+ZX7jFeWZRqBFjkG9d1xAwxdji+LoKZOi+k70JpuoU2mTR0f86Ru1As1jns
+	ed1/7bECWmbmh9qlziSgaa8XX6oLEtVaYOFuJ0j/ps/a9TKfmw208CaWiMQuPD4GaM5vnR
+	iH3GW7jPxeeMwOpC3eb30BKIy0BamXWMuDzMIpM18UWICKBpl0WrAf91j7GI0g==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of bigon@bigon.be designates 2001:67c:2050:b231:465::1 as permitted sender) smtp.mailfrom=bigon@bigon.be
+Received: from bigon (uid 1000)
+	(envelope-from bigon@bigon.be)
+	id 5fe7e
+	by eriador.bigon.be (DragonFly Mail Agent v0.14 on eriador);
+	Sat, 02 Jan 2027 13:02:29 +0100
+From: Laurent Bigonville <bigon@bigon.be>
+To: dhowells@redhat.com,
+	jarkko@kernel.org
+Cc: keyrings@vger.kernel.org,
+	Bastian Germann <bage@debian.org>,
+	stable@vger.kernel.org
+Subject: [PATCH] KEYS: DH: Fix KDF parameter layout for x32 callers
+Date: Sat,  2 Jan 2027 13:02:29 +0100
+Message-ID: <20270102120229.165444-1-bigon@bigon.be>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -83,68 +77,73 @@ List-Unsubscribe: <mailto:keyrings+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:keyrings+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20270102-insert-sys-cert-fixes-v2-2-7dde0f044c1e@gmail.com>
-References: <20270102-insert-sys-cert-fixes-v2-0-7dde0f044c1e@gmail.com>
-In-Reply-To: <20270102-insert-sys-cert-fixes-v2-0-7dde0f044c1e@gmail.com>
-To: zohar@linux.ibm.com, dhowells@redhat.com, jarkko@kernel.org
-Cc: linux-kernel@vger.kernel.org, keyrings@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798890323; l=1459;
- i=topalemirfaruk1@gmail.com; s=20270102; h=from:subject:message-id;
- bh=R43g6vaJXG3DFv835JOJpBWLft8EAeKkwGSRsdEjewY=;
- b=TOlqWr0rC8Xb2jl7Kf5NCC2h5C7Qml6qbFJkaIwUy/wrhxEcrAoDcn5CZwe+5B26A8m0/GJmY
- hjhTBJHEDXbCwx0Molt3FFb35n6cX1o/P1VR5qQ/PWDELyhNjEyEjNC
-X-Developer-Key: i=topalemirfaruk1@gmail.com; a=ed25519;
- pk=sJyGqxY2+7IhwfepHMbk+wkQRiIqWUk3jbsPfB4XWlc=
-X-Endpoint-Received: by B4 Relay for topalemirfaruk1@gmail.com/20270102
- with auth_id=2091
-X-Original-From: Emir Faruk Topal <topalemirfaruk1@gmail.com>
-Reply-To: topalemirfaruk1@gmail.com
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 4k1fSR3QPGzMlt7
 
-From: Emir Faruk Topal <linuxgundem@protonmail.com>
+keyctl(KEYCTL_DH_COMPUTE) with KDF parameters always fails for x32
+processes, typically with -EFAULT.
 
-When the ELF symbol table is missing, get_symbol_from_map() finds a
-symbol by searching each System.map line with strstr().  strstr()
-matches a substring, so the name "system_extra_cert" also matches the
-line for "system_extra_cert_used".
+struct keyctl_kdf_params contains two pointers, so its layout differs
+between 32-bit and 64-bit userspace. ia32 tasks enter through
+compat_sys_keyctl(), which converts the structure, but keyctl is a
+"common" entry in syscall_64.tbl, so x32 tasks enter through the native
+sys_keyctl(). keyctl_dh_compute() then copies the 44-byte x32 structure
+as if it were the 56-byte native one, and the two 32-bit pointers are
+combined into one bogus hashname pointer.
 
-If "system_extra_cert_used" appears first, the certificate symbol is
-resolved to that other symbol.  The reserved size is then computed as
-zero, and insertion fails with "Certificate is larger than the reserved
-area!" even though the certificate fits.
+Use the compat handler when in_compat_syscall() is true, which includes
+x32. Plain DH computation is unaffected, as struct keyctl_dh_params only
+contains 32-bit integers.
 
-Compare the symbol name at the end of the line instead.  Terminate the
-line at the newline, take the text after the last space, and require an
-exact match.
+This was noticed through the keyutils test suite, whose
+keyctl/dh_compute/valid test fails in the Debian x32 builds.
 
-Fixes: c4c361059585 ("KEYS: Reserve an extra certificate symbol for inserting without recompiling")
-Signed-off-by: Emir Faruk Topal <linuxgundem@protonmail.com>
+Tested in QEMU with a small program using the SP800-56A SHA-256 vector
+from that test, built for amd64, x32 and i386. Before this change the
+x32 KDF call returns -EFAULT; afterwards all three return the expected
+output. Also compile-tested with CONFIG_COMPAT=n and with
+CONFIG_KEY_DH_OPERATIONS=n.
+
+The analysis, the fix, the test program and this changelog were produced
+with Claude Code (Claude Opus 5.6).
+
+Reported-by: Bastian Germann <bage@debian.org>
+Closes: https://bugs.debian.org/1159840
+Fixes: f1c316a3ab9d ("KEYS: add SP800-56A KDF support for DH")
+Cc: stable@vger.kernel.org
+Signed-off-by: Laurent Bigonville <bigon@bigon.be>
 ---
- scripts/insert-sys-cert.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ security/keys/dh.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/scripts/insert-sys-cert.c b/scripts/insert-sys-cert.c
-index 46c8b9b8d8..ebc4ca8f9c 100644
---- a/scripts/insert-sys-cert.c
-+++ b/scripts/insert-sys-cert.c
-@@ -109,9 +109,11 @@ static void get_symbol_from_map(Elf_Ehdr *hdr, FILE *f, char *name,
- 			err("Missing line ending.\n");
- 			return;
- 		}
--		n = strstr(l, name);
--		if (n)
-+		*p = '\0';
-+		n = strrchr(l, ' ');
-+		if (n && strcmp(n + 1, name) == 0)
- 			break;
-+		n = NULL;
- 	}
- 	if (!n) {
- 		err("Unable to find symbol: %s\n", name);
+diff --git a/security/keys/dh.c b/security/keys/dh.c
+index da64c3584..7c877b9d8 100644
+--- a/security/keys/dh.c
++++ b/security/keys/dh.c
+@@ -4,6 +4,7 @@
+  * Copyright (c) 2016, Intel Corporation
+  */
+ 
++#include <linux/compat.h>
+ #include <linux/slab.h>
+ #include <linux/uaccess.h>
+ #include <linux/scatterlist.h>
+@@ -303,6 +304,13 @@ long keyctl_dh_compute(struct keyctl_dh_params __user *params,
+ {
+ 	struct keyctl_kdf_params kdfcopy;
+ 
++#ifdef CONFIG_COMPAT
++	/* x32 uses the native keyctl() entry point, but has 32-bit pointers */
++	if (in_compat_syscall())
++		return compat_keyctl_dh_compute(params, buffer, buflen,
++				(struct compat_keyctl_kdf_params __user *)kdf);
++#endif
++
+ 	if (!kdf)
+ 		return __keyctl_dh_compute(params, buffer, buflen, NULL);
+ 
 
+base-commit: 4282ca8931bb8199f569bb2bb46752b22b6b31f4
 -- 
-2.47.3
-
+2.98.0
 
