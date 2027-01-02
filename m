@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1798890325;
-	b=lw4C7Tc/lQ24l6CuLZ00vKD6Z6h5zzzRwEiI0sQTAWXJ7yW5DOBiZCIDS3U+qnFQW3w0
-	 u6LT4c+Y+AHAi9z/JHOOy+PVYfm6yj/tWly0AbXV9kOpYeInsjrqzdgkN4kxV66TvWThZ
-	 /n5pm/5RnrpxWiir8MG55LnUSfSCA1laTwJHyLkWF2xEBf/0kQAUSDt0FAk3vI7Fu8fKw
-	 KDCIyrAMH22RZpK7C/sDEYH4yAGmYmtIw1OsCwW+rfYimVrPASa/qOQO2N/t2nIG8X/Pf
-	 Iztwlyr6XVrspAw4pnjaCtuya0IlisU6ILKEdXsTCU9wsENRnJe1SNXzLQkjBLBAA7Q==
+	b=InMfLpibjG7B4DIAXjCnvch86p7UjFwJ3Y8vvq6moKQPEM5t1ek6FiUElRi6txFteyRt
+	 setYKdckml2Oyx8SfXJAURD72DLMU5h6noE62dFQqspmq5rIoR4NAiRoPpmR4RukvGXrE
+	 uiNYCrla20kfwkfSVEGs/m+mejUlBqWAp3RJWXG4707rJJbraGaRHJnMiZzlEJ5NwFewr
+	 eFwD/AOEFNn+w5opM5lUG0lYMwtUlMCmnkAix6wheTh3abliaIqVjo8BC+Gq+Ggbe6xzt
+	 AAdbA1EBVYMQnppnm4RCWfehCjBIZ2EVQ+sKJSzxFZ8jGUyfzSpMParT1SI5bC2P2yQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798890325;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=ejsvTxDtlLQcrwzVlzM2YpMuJyzslGVjzxH9rShuGZY=;
-	b=CfORekZZ5eISFQsFmIi6TwtwYsPM/tpgBWocPlhka7XfL6sYLQX498sWe39YlC8mfd9j
-	 v/85MR5wwAVt6duaPD8mR4aXjr+4rrgML7vu5nQ/pgIj8nK9zKi/CAXsLlMl6eeEglP9X
-	 ZObzwdOhtgc+Yc0/uquwhCV+2PoJQ2vYm2/QSgzEOBvdH9BIjR8vGCo7kA5DmhPni0lii
-	 0QeW2RVTYhneRYtZPW+664mhzILyvdDiaHZs+rh6IRBPPny7JREZauybutSUGXDx70Jc5
-	 PM0DPvjqaFLIhaDt694ympY6euQHdwy5lQX0vorLrKF9w/WAiNcYdbmRR2JCPmO+IAw==
+	bh=SswIasFaxIvBtyqF0nxGI1AsCW3cZRj2j8Ps+yGrqYE=;
+	b=dW6zCp/INjgiuBi2qRsarw+9D+RVje6Qt2D+Tb85Etk1X7oZ+HxvMrI/K4Tt/NtfR0FG
+	 g/bhZ+m+cNgKB//mUkimm/czCSkzbXs1EdwmB91Qj/YWBnyWV01xR3V3Ps/DAX3VOIY2d
+	 EGQq4lXjZx+zaaB+XwNjgJ2dqJfRuSfh+KqH3SxWgjPHOjzKvDRitxmlGhrKhtNASWypp
+	 CpIVOsu1ReKK/aooyb3DsgkKNjKJrK0RCbUQtrVbMtev2iNo3aLwU2AVl1dfbnpiX1G8P
+	 pLC+bofrqVhFYqWl2yfs1KoFt02iJaV6KPbNCNquXveQfO8cuEk1zvwrwfxEfgGjahA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="X/Sf72q7";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E3KIM6Tt;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A11B3606A68A;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C43E6606A68D;
 	Sat,  2 Jan 2027 11:45:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X/Sf72q7
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E3KIM6Tt
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1798890325;
-	b=NNFECxf3447tGKqhnS3wl5h5roeipav055g8hy+JP30NlMsfIfazcVE6nZ2UaiOCiEyV
-	 GNSTl+5yKeJOBfeySsbNvTwqxSjOEqrc4AfU2tNhWTed5Cdb7r+aYG6mWaKlX2tnYTCiQ
-	 SqltSKMawKarStWnPKcRVbwjn5ZuUEvt2vwH42LgDN3Dc+33kyuL0s1Aaf92iSOqOzJ0A
-	 RJy0AuXDIjxTW5h7cvKO2heZ0kwpmKOlLZQAVn6Otnjiy5/IKXcooiKjFoL6AVE2meaaT
-	 lUmbsNAf/PplNXVGk3ro0of118auZ+7lcdL6+xHxGAiYIOe3KTIUiaduKm1RJC9ej1w==
+	b=VTpCIGwEJPWOlgFG/d3hWHucDAbd+T+lEfFDXHN1rXxtrTJZd6STCvETZTPoBS4GCVJC
+	 ArvQS52G2PL29Z4z20EQt+18Ur36tLMgTMt2AY4lXVOHj3xq4qAppd8P8Zrl80VsiR8hs
+	 hHau9hbntl+90e1q8k6IpV3KZLMyC2JQUJ3M2BD2MgsZI6A2L9WF69ThABdai3gI/UWCv
+	 w4LXN/SNuBjYcH98SQeSKKtfhI9MVDHlmMVnTCYkbkP9UMAl0+p7qcMKe9PV1Q3nPk00P
+	 3A0u2N/swbpH7UodSVtGRQMAKLt1aaRtyhivMsyZUdQfeaysA2Yw3elBnkXaJqwhTVg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1798890325;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To;
-	bh=ejsvTxDtlLQcrwzVlzM2YpMuJyzslGVjzxH9rShuGZY=;
-	b=EF4zwjU9YLi+ImeRbiYLx5dc2YL28jRMgGH99qlc+oYEmCrJFCBTa/rDFPFwe6CgnXyn
-	 fpHe0yRykQGBgJTzB8p0tubGaB+b7O6Oz8iqOUllqLA+UTdEGpD5bLlaHHXMv52lFJab5
-	 VyE7HOb8Q1BA5OzRxaeZaP/wvxIwb0NaR3dJom16t+9yrgn1kmuQVN1ywh5gbTUKk08L1
-	 W7PzdxdWjLxqIqIutlC7eNxcZOamDuubGTkrTQ784RyUZBcU9HIn8xzNtjH9Bxk5d4fRG
-	 balmIoI28gIckqIeJqqYc+y1taEtGiEEB24vvdbW8WArAzg59nOfOKDW+W0bUuZ4hhA==
+	bh=SswIasFaxIvBtyqF0nxGI1AsCW3cZRj2j8Ps+yGrqYE=;
+	b=bJW96qp9NmdyShimPWiX7Z0nTO89Ewv0PhY9OX5MF0RRNQbXfOL9t/12xaUYmBVqAL33
+	 O0N/CidYjgjy3FG7aLRJtqjQOdtxC46qoV+IOu2JHI0CklHFZV82mEQoG7jCLU7aofKS6
+	 SmfrYofHawK+uq+S52s+TjMpYsA7RiwBnLcOezZHDBnbLTg3khGwwUv8PocLLb9ds3uk/
+	 KrT1lacXs+1Sg6Y0jdV0dopV78OleUEMDJWQq5cRpA92p4lC/hdP96Ax5e9PWs/5lGYCz
+	 yR5Ie9Ak5Pbi85X9WbUjOphRyy/jMcMkMZG65T6z3YaVT6f2/bJEapfRHjbJ2fnLmMg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D90941F000E6;
-	Sat,  2 Jan 2027 11:45:24 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 27FF41F000D0;
+	Sat,  2 Jan 2027 11:45:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798890325;
-	bh=ejsvTxDtlLQcrwzVlzM2YpMuJyzslGVjzxH9rShuGZY=;
+	bh=SswIasFaxIvBtyqF0nxGI1AsCW3cZRj2j8Ps+yGrqYE=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=X/Sf72q7hacOYAIhZlvbNa28zH4Q2kAFCqQp7IY7UX7DXJSww8STylnYjjz6oWSrY
-	 ysz0f3oAcqQKKpGYL0larJbnIGB3KJTZe6sQ6Ej6/4Rf792/7T00WmdY5nqTSX1atZ
-	 eEDcrQuY+ZmeivzxymQNtfH0s+1Cl7Zlznl5p3bCvlyDBHL8mnFR3FPBFiAwdTdUfV
-	 aouzUtxZkZPfrMUowZccGYUoHmePoCCZiF/KVlqRFKa/x1sdenNqPAUCedsHgA754Q
-	 iEdvByzY3ggwTvxnoXPWBx7txvBm7GuCDuIymTfypOur5BcKdM5+vk7zyfhswuztDi
-	 uCLFyoP9zy8Qg==
+	b=E3KIM6TtJyQxXh9Km4Xe+B+UvBq3EI1cwAxzfAF9FkjUy339B+ZxWbdS3kF9HjmeX
+	 BhKUiPAws7VmbGfQ2Z6p/Y3Q5fBmmnL1ijHK/DC7vQ4m/nC53SSGX0WPVqQKlLUL50
+	 NQMaWLgfYIm1yEONMBWhqh2gG5Lu0cRmKgWV1BmIKHkyG+E8OxYm3aOtMqEB/aPma4
+	 ojCf6AgXcjaT8m8P3LGNiApld9Se9xvya8wcs81pnflMITQmLsCBE5IROUBGETAp/1
+	 cc9VvCUdJ15I5XMWxzROrWfX5qPxHrBPs5EqJZzKQgpiEqgN3h1U8rZjV5EzLNBrBl
+	 sjsFxlk1zqk4Q==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6AE9659561;
+	by lkml.kernel.org (Postfix) with ESMTP id AE83059562;
 	Sat,  2 Jan 2027 11:45:24 +0000 (UTC)
 From: Emir Faruk Topal via B4 Relay <devnull+topalemirfaruk1.gmail.com@kernel.org>
-Date: Sat, 02 Jan 2027 14:45:23 +0300
-Subject: [PATCH v2 1/2] insert-sys-cert: compare certificates with memcmp()
+Date: Sat, 02 Jan 2027 14:45:24 +0300
+Subject: [PATCH v2 2/2] insert-sys-cert: match System.map symbol names
+ exactly
 X-Mailing-List: keyrings@vger.kernel.org
 List-Id: <keyrings.vger.kernel.org>
 List-Post: <mailto:keyrings@vger.kernel.org>
@@ -84,17 +85,17 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20270102-insert-sys-cert-fixes-v2-1-7dde0f044c1e@gmail.com>
+Message-Id: <20270102-insert-sys-cert-fixes-v2-2-7dde0f044c1e@gmail.com>
 References: <20270102-insert-sys-cert-fixes-v2-0-7dde0f044c1e@gmail.com>
 In-Reply-To: <20270102-insert-sys-cert-fixes-v2-0-7dde0f044c1e@gmail.com>
 To: zohar@linux.ibm.com, dhowells@redhat.com, jarkko@kernel.org
 Cc: linux-kernel@vger.kernel.org, keyrings@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798890323; l=1450;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798890323; l=1459;
  i=topalemirfaruk1@gmail.com; s=20270102; h=from:subject:message-id;
- bh=97JwJHpMvkK8wXFcWPXbRNgL5ius9+48iJazigrFXPU=;
- b=pJag2AASy3yNlcYUYA2U8hISu+aC9G5vIQil11Jdqlop2MBt/is2CBQoLDG2UbmEdGSmuxUPb
- QB09WUvqUv9DChXnpjSfKi+dDt1bLiIWBgAC3GJOtbPU+u8SgZ+LfDU
+ bh=R43g6vaJXG3DFv835JOJpBWLft8EAeKkwGSRsdEjewY=;
+ b=TOlqWr0rC8Xb2jl7Kf5NCC2h5C7Qml6qbFJkaIwUy/wrhxEcrAoDcn5CZwe+5B26A8m0/GJmY
+ hjhTBJHEDXbCwx0Molt3FFb35n6cX1o/P1VR5qQ/PWDELyhNjEyEjNC
 X-Developer-Key: i=topalemirfaruk1@gmail.com; a=ed25519;
  pk=sJyGqxY2+7IhwfepHMbk+wkQRiIqWUk3jbsPfB4XWlc=
 X-Endpoint-Received: by B4 Relay for topalemirfaruk1@gmail.com/20270102
@@ -104,38 +105,44 @@ Reply-To: topalemirfaruk1@gmail.com
 
 From: Emir Faruk Topal <linuxgundem@protonmail.com>
 
-insert-sys-cert skips the write when the certificate already stored in
-vmlinux has the same size and contents as the new file.  The comparison
-uses strncmp(), which stops at the first NUL byte.
+When the ELF symbol table is missing, get_symbol_from_map() finds a
+symbol by searching each System.map line with strstr().  strstr()
+matches a substring, so the name "system_extra_cert" also matches the
+line for "system_extra_cert_used".
 
-X.509 certificates are DER encoded and normally contain NUL bytes.  If a
-new certificate has the same size as the stored one and the same bytes
-up to the first NUL, strncmp() reports a match even when later bytes
-differ.  The tool then prints "Certificate was already inserted.",
-exits successfully, and leaves vmlinux unchanged.
+If "system_extra_cert_used" appears first, the certificate symbol is
+resolved to that other symbol.  The reserved size is then computed as
+zero, and insertion fails with "Certificate is larger than the reserved
+area!" even though the certificate fits.
 
-Compare the certificate bytes with memcmp() instead.  A certificate
-that is actually identical is still reported as already inserted.
+Compare the symbol name at the end of the line instead.  Terminate the
+line at the newline, take the text after the last space, and require an
+exact match.
 
 Fixes: c4c361059585 ("KEYS: Reserve an extra certificate symbol for inserting without recompiling")
 Signed-off-by: Emir Faruk Topal <linuxgundem@protonmail.com>
 ---
- scripts/insert-sys-cert.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ scripts/insert-sys-cert.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/scripts/insert-sys-cert.c b/scripts/insert-sys-cert.c
-index 8902836c23..46c8b9b8d8 100644
+index 46c8b9b8d8..ebc4ca8f9c 100644
 --- a/scripts/insert-sys-cert.c
 +++ b/scripts/insert-sys-cert.c
-@@ -387,7 +387,7 @@ int main(int argc, char **argv)
- 
- 	/* If the existing cert is the same, don't overwrite */
- 	if (cert_size == *used &&
--	    strncmp(cert_sym.content, cert, cert_size) == 0) {
-+	    memcmp(cert_sym.content, cert, cert_size) == 0) {
- 		warn("Certificate was already inserted.\n");
- 		exit(EXIT_SUCCESS);
+@@ -109,9 +109,11 @@ static void get_symbol_from_map(Elf_Ehdr *hdr, FILE *f, char *name,
+ 			err("Missing line ending.\n");
+ 			return;
+ 		}
+-		n = strstr(l, name);
+-		if (n)
++		*p = '\0';
++		n = strrchr(l, ' ');
++		if (n && strcmp(n + 1, name) == 0)
+ 			break;
++		n = NULL;
  	}
+ 	if (!n) {
+ 		err("Unable to find symbol: %s\n", name);
 
 -- 
 2.47.3
